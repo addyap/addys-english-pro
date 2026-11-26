@@ -8,6 +8,7 @@ import { Reveal, RevealStagger } from '@/components/motion/Reveal';
 import { TestimonialSkeleton } from '../components/SkeletonLoader';
 import { testimonials } from '@/data/testimonials';
 import { PLATFORM_COUNT } from '@/data/platforms';
+import ClassPhoto from '../components/ClassPhoto';
 
 const Testimonials = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -148,6 +149,9 @@ const Testimonials = () => {
               . Elles sont reproduites ici telles quelles, sans modification.
             </p>
           </Reveal>
+
+          {/* A real class, not a stock image */}
+          <ClassPhoto />
 
           {/* Testimonials */}
           <RevealStagger className="visual-testimonials-grid space-y-6">

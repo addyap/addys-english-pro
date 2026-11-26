@@ -1,6 +1,7 @@
 import React from 'react';
 import AudienceLandingPage from '@/components/pages/AudienceLandingPage';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
+import ClassPhoto from '@/components/ClassPhoto';
 
 const AnglaisEntreprise = () => (
   <AudienceLandingPage
@@ -32,6 +33,7 @@ const AnglaisEntreprise = () => (
       { q: "Comment se passe la facturation ?", a: "Convention de formation classique, facturation directe à l'entreprise. Je suis enregistré auprès de la DREETS Provence-Alpes-Côte d'Azur en tant qu'organisme de formation." },
       { q: "Pouvez-vous adapter le contenu à notre secteur ?", a: "Oui, c'est la base de mon approche. Vocabulaire technique, situations métier, documents internes — tout est intégré au programme dès la phase de conception." },
     ]}
+    showcase={<ClassPhoto heading="Une formation collective en entreprise" />}
     closingPitch="Vous voulez faire monter vos équipes en compétence sur l'anglais professionnel ? Décrivez-moi votre contexte et je vous propose un cadre de formation adapté."
   />
 );

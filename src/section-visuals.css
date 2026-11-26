@@ -113,3 +113,17 @@
   .visual-testimonials-grid { grid-template-columns:1fr; }
   .training-option { padding:24px; min-height:0; }
 }
+
+/* Real class photo (ClassPhoto.tsx) */
+.class-photo { margin:0 0 40px; overflow:hidden; border-radius:20px; background:#111631; color:#F2EDE1; box-shadow:0 18px 50px -24px rgba(17,22,49,.55); }
+.class-photo__frame { aspect-ratio:1600/913; overflow:hidden; }
+.class-photo__frame img { display:block; width:100%; height:100%; object-fit:cover; }
+.class-photo__caption { display:grid; gap:6px; padding:20px 24px 24px; }
+.class-photo__kicker { color:#c9bfff; font:600 11px/1.4 'Inter',sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+.class-photo__heading { font-size:1.375rem; line-height:1.25; color:#fff; }
+.class-photo__text { max-width:68ch; color:#d9d3c7; font:400 15px/1.65 'Inter',sans-serif; }
+@media (max-width: 640px) {
+  .class-photo { border-radius:14px; margin-bottom:32px; }
+  .class-photo__caption { padding:16px 16px 20px; }
+  .class-photo__heading { font-size:1.2rem; }
+}

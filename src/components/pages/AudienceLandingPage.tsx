@@ -18,11 +18,13 @@ export interface AudiencePageProps {
   closingPitch: string;
   ctaHref?: string;
   ctaLabel?: string;
+  /** Optional block shown after "Comment je travaille", e.g. a real class photo. */
+  showcase?: React.ReactNode;
 }
 
 export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
   seo, h1, sub, pourQui, comment, benefits, faqs, closingPitch,
-  ctaHref = '/contact?sujet=anglais', ctaLabel = 'Demander un devis',
+  ctaHref = '/contact?sujet=anglais', ctaLabel = 'Demander un devis', showcase,
 }) => {
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -93,6 +95,8 @@ export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
               ))}
             </div>
           </Reveal>
+
+          {showcase}
 
           {/* Ce que vous obtenez */}
           <section className="mb-12">
