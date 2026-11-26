@@ -129,3 +129,6 @@
 }
 .class-photo__link { color:#fff; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#c9bfff; }
 .class-photo__link:hover { text-decoration-thickness:2px; }
+/* Homepage English chapter: real group photo, shown uncropped */
+.home-chapter--english .visual-home-photo--class .home-chapter-art { aspect-ratio:1600/913; object-position:center; }
+.visual-home-photo--class figcaption { font-size:11px; }

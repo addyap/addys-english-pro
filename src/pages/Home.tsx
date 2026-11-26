@@ -353,7 +353,19 @@ const Home = () => {
                     Britannique natif, certifié Formateur Professionnel d'Adultes. Je ne vous fais pas réciter des règles — je vous mets en mouvement : réunions, présentations, emails, appels. En présentiel sur la Côte d'Azur ou à distance, et entre deux séances avec les outils que j'ai conçus pour vous.
                   </p>
                 </div>
-                <figure className="visual-home-photo"><img className="home-chapter-art" src="/visuals/learning-workshop.jpg" alt="Scène d’illustration : des adultes échangent autour de leurs notes pendant un atelier" width="1200" height="800" loading="lazy" decoding="async" /><figcaption>Photo d’illustration · Pexels</figcaption></figure>
+                {/* A real class (CAPG, Grasse, Nov 2026), not a stock image. Kept at
+                    its natural width so nobody at the edges of the group is cropped. */}
+                <figure className="visual-home-photo visual-home-photo--class">
+                  <img
+                    className="home-chapter-art"
+                    src="/photos/groupe-capg-grasse-2026-1600.webp"
+                    srcSet="/photos/groupe-capg-grasse-2026-800.webp 800w, /photos/groupe-capg-grasse-2026-1600.webp 1600w"
+                    sizes="(max-width: 1023px) 100vw, 560px"
+                    alt="Onze participants souriants posent en groupe devant une haie de palmiers, à l'issue de leur formation d'anglais professionnel à la CAPG, à Grasse."
+                    width="1600" height="913" loading="lazy" decoding="async"
+                  />
+                  <figcaption>Fin de formation · CAPG, Grasse · novembre 2026</figcaption>
+                </figure>
               </div>
 
               <p className="home-stations-label mt-7 font-heading text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#8b93b6]">À qui s’adressent les formations</p>
