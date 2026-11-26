@@ -1,7 +1,7 @@
 import React from 'react';
 import { YEARS_OF_EXPERIENCE, EXPERIENCE_FLOOR, PRICE_RANGE, CONTENT_LAST_REVIEWED_ISO, formatMonthYearFR } from '@/lib/utils';
 import { Link } from 'react-router-dom';
-import { MY_TOOLS, toolHref, toolOpensNewTab } from '@/data/platforms';
+import { MY_TOOLS, PLATFORM_COUNT, toolHref, toolOpensNewTab } from '@/data/platforms';
 import { Globe, BookOpen, ExternalLink, Building, GraduationCap, Target, School, University, MessageCircle, Mail, ArrowRight, Headphones } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import AvisClients from '../components/AvisClients';
@@ -34,7 +34,7 @@ const FEATURED_TOOLS = MY_TOOLS.filter((p) => ['SpeakUp AI', 'ListenUp'].include
 // Client logos (static row in the Passagers section)
 const CLIENT_LOGOS = [
   { src: "/lovable-uploads/a3da9e3b-1f6c-447a-b308-2ca44d071c67.png", alt: "Logo IGY Vieux-Port de Cannes, partenaire formation anglais", name: "IGY Vieux-Port de Cannes" },
-  { src: "/lovable-uploads/694fcb0f-d52b-44f3-8cbc-6c1a051e416b.webp", alt: "Logo ITEC, école partenaire pour formations d'anglais", name: "ITEC" },
+  { src: "/lovable-uploads/694fcb0f-d52b-44f3-8cbc-6c1a051e416b.webp", alt: "Logo de l'Association ITEC, organisme de formation partenaire", name: "ITEC" },
   { src: "/lovable-uploads/6668f20c-7d63-477f-a5be-856e631eaaef.webp", alt: "Logo ESCCOM, école de commerce partenaire formations anglais", name: "ESCCOM" },
   { src: "/lovable-uploads/69034832-a004-43a5-b367-f4726a4d126a.webp", alt: "Logo Ingeneria Project, entreprise partenaire pour formations d'anglais professionnel", name: "Ingeneria" },
   { src: "/lovable-uploads/edj-nice-logo.webp", alt: "Logo EDJ Nice, L'école du journalisme, partenaire formation anglais", name: "EDJ Nice" },
@@ -42,6 +42,9 @@ const CLIENT_LOGOS = [
 
 // Project screenshots, copied from the old studio portfolio (now The Vitrine).
 const PROJECT_SCREENSHOTS_BASE = '/projects';
+
+/** The homepage shows a few; all of them live on /creation-site-web-multilingue. */
+const HOME_PROJECT_COUNT = 4;
 
 const FEATURED_PROJECTS = [
   {
@@ -407,6 +410,16 @@ const Home = () => {
                   click away on the resources page. Each is a separate app forwarded
                   under this domain (vercel.json), so plain <a>, not <Link>. */}
               <div className="home-showcase home-tools">
+                {/* Fluentory gets its own banner so the free tools read as part of
+                    the English offer, not a footnote to it. */}
+                <Link to="/ressources-en-ligne" className="home-tools-banner"
+                  onClick={() => trackEvent('home_fluentory_banner_click', { target: '/ressources-en-ligne' })}>
+                  <img
+                    src="/fluentory/fluentory-banner.webp"
+                    alt={`Fluentory, English in Context : ${PLATFORM_COUNT} plateformes gratuites pour progresser en anglais`}
+                    width={1640} height={624} loading="lazy" decoding="async"
+                  />
+                </Link>
                 <div className="home-showcase-intro">
                   <div>
                     <span className="home-showcase-kicker home-tools-kicker">
@@ -420,7 +433,7 @@ const Home = () => {
                     </p>
                   </div>
                   <Link to="/ressources-en-ligne">
-                    Toutes les ressources <ArrowRight size={18} aria-hidden="true" />
+                    Les {PLATFORM_COUNT} plateformes <ArrowRight size={18} aria-hidden="true" />
                   </Link>
                 </div>
                 <div className="home-showcase-grid home-tools-grid">
@@ -446,206 +459,8 @@ const Home = () => {
           </section>
         </div>
 
-        {/* ===== STATION 03 · LIGNE CRÉATIONS (amber) — links the creations. subdomain ===== */}
-        <section className="home-chapter home-chapter--web relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-creations">
-          <div className="pointer-events-none absolute inset-0" aria-hidden="true"
-            style={{ background: 'radial-gradient(60% 70% at 92% 0%, rgba(240,151,74,.12), transparent 55%)' }} />
-          <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#F0974A] opacity-50" aria-hidden="true" />
-          <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#F0974A]" aria-hidden="true"
-            style={{ boxShadow: '0 0 0 4px #070b22, 0 0 12px rgba(240,151,74,.55)' }} />
-          <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 py-14 sm:py-20">
-            <div className="home-chapter-intro">
-              <div>
-                <div className="home-chapter-label flex items-center gap-3 flex-wrap">
-                  <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">02 · Création de sites web</span>
-                </div>
-                <h2 id="station-creations" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">
-                  Des sites web multilingues, pour une clientèle internationale
-                </h2>
-                <p className="mt-3 max-w-2xl text-[#CBCFE4] font-body leading-relaxed">
-                  Je crée des <strong className="text-white">sites web en plusieurs langues</strong> pour les entreprises qui accueillent des clients venus d'ailleurs : en français, en anglais et dans les langues de votre clientèle. Je développe aussi des <strong className="text-white">outils numériques sur mesure</strong>, avec l'IA, de la conception à la mise en ligne. Basé sur la Côte d'Azur, j'accompagne des clients partout en France et à l'étranger.
-                </p>
-              </div>
-              <img className="home-chapter-art" src="/illustrations/web-and-learning-tools.webp" alt="Illustration d'un site web et d'un outil pédagogique sur tablette, reliés par une ligne orange" width="1200" height="800" loading="lazy" decoding="async" />
-            </div>
-            <div className="home-service-facts mt-8 grid gap-3 sm:grid-cols-3 max-w-3xl">
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Sites web</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Multilingues, pensés pour convertir</h3></div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Outils métier</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Apps &amp; automatisations</h3></div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Éducation</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Outils pédagogiques sur mesure</h3></div>
-            </div>
-            <Link to="/creation-site-web-multilingue"
-               onClick={() => trackEvent('station_route_click', { formation: 'creations', target: '/creation-site-web-multilingue' })}
-               className="home-service-link mt-8 inline-flex items-center gap-2 bg-[#F0974A] text-[#1a1200] font-heading font-bold uppercase tracking-[0.12em] text-xs px-6 py-3.5 rounded-full hover:-translate-y-0.5 transition-transform">
-              Voir mes sites web <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-
-            <div className="home-showcase">
-              <div className="home-showcase-intro">
-                <div>
-                  <span className="home-showcase-kicker">Réalisations en ligne</span>
-                  <h3>Des projets que vous pouvez explorer.</h3>
-                </div>
-                <a href="https://thevitrine.fr/#work" target="_blank" rel="noopener">
-                  Voir toutes les réalisations <ArrowRight size={18} aria-hidden="true" />
-                </a>
-              </div>
-              <div className="home-showcase-grid">
-                {FEATURED_PROJECTS.map((project) => (
-                  <a key={project.name} className="home-project" href={project.url} target="_blank" rel="noopener noreferrer"
-                    onClick={() => trackEvent('home_project_click', { project: project.name, target: project.url })}>
-                    <div className="home-project-image">
-                      <img
-                        src={`${PROJECT_SCREENSHOTS_BASE}/${project.screenshot}.jpg`}
-                        srcSet={`${PROJECT_SCREENSHOTS_BASE}/responsive/${project.screenshot}-480.webp 480w, ${PROJECT_SCREENSHOTS_BASE}/responsive/${project.screenshot}-960.webp 960w, ${PROJECT_SCREENSHOTS_BASE}/${project.screenshot}.jpg 1200w`}
-                        sizes="(max-width: 640px) calc(100vw - 68px), (max-width: 1200px) calc((100vw - 120px) / 2), 540px"
-                        alt={`Capture d'écran de ${project.name}`}
-                        width="1200" height="750" loading="lazy" decoding="async"
-                      />
-                      <span aria-hidden="true"><ExternalLink size={19} /></span>
-                    </div>
-                    <div className="home-project-copy">
-                      <span>{project.type}</span>
-                      <strong>{project.name}</strong>
-                      <p><b>Le besoin</b>{project.need}</p>
-                      <p><b>La réponse</b>{project.solution}</p>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===== STATION 04 · LIGNE IA (violet) — links /ia ===== */}
-        <section className="home-chapter home-chapter--ai relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-ia">
-          <div className="pointer-events-none absolute inset-0" aria-hidden="true"
-            style={{ background: 'radial-gradient(60% 70% at 92% 0%, rgba(122,98,255,.12), transparent 55%)' }} />
-          <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#7A62FF] opacity-50" aria-hidden="true" />
-          <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#7A62FF]" aria-hidden="true"
-            style={{ boxShadow: '0 0 0 4px #070b22, 0 0 12px rgba(122,98,255,.55)' }} />
-          <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 py-14 sm:py-20">
-            <div className="home-chapter-intro">
-              <div>
-                <div className="home-chapter-label flex items-center gap-3 flex-wrap">
-                  <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">03 · IA générative</span>
-                </div>
-                <h2 id="station-ia" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">
-                  L'IA générative, appliquée à votre métier
-                </h2>
-                <p className="mt-3 max-w-2xl text-[#CBCFE4] font-body leading-relaxed">
-                  Des formations concrètes à l'IA générative pour les professionnels et les équipes : ChatGPT, ingénierie de prompts et outils IA, branchés directement sur vos tâches réelles — du gain de temps dès la première session.
-                </p>
-              </div>
-              <img className="home-chapter-art" src="/illustrations/ai-workflow.webp" alt="Illustration d'une tâche transformée en document utile grâce à un parcours d'IA guidé" width="1200" height="800" loading="lazy" decoding="async" />
-            </div>
-            <div className="home-service-facts mt-8 grid gap-3 sm:grid-cols-3 max-w-3xl">
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Pour qui</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Équipes &amp; indépendants</h3></div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Format</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Atelier sur mesure</h3></div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Résultat</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Productivité réelle</h3></div>
-            </div>
-            <a href="/ia"
-               onClick={() => trackEvent('station_route_click', { formation: 'ia', target: '/ia' })}
-               className="home-service-link mt-8 inline-flex items-center gap-2 bg-[#6A4FF0] text-white font-heading font-bold uppercase tracking-[0.12em] text-xs px-6 py-3.5 rounded-full hover:-translate-y-0.5 transition-transform">
-              Découvrir les formations IA <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </section>
-
-      {/* "Le Conducteur" follows all three service chapters. */}
-      {/* ===== PROOF · THREE SERVICES — La Ligne dark treatment.
-           Folds the old trust strip + SEO intro into one station; every metric,
-           the full crawlable text and both links are preserved. ===== */}
-      <section className="home-proof relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-interchange">
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true"
-          style={{ background: 'radial-gradient(60% 70% at 92% 0%, rgba(246,164,99,.10), transparent 55%), radial-gradient(120% 90% at 50% 120%, rgba(11,16,48,.9), transparent 55%)' }} />
-        {/* the line — spine + interchange node */}
-        <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px opacity-50" aria-hidden="true"
-          style={{ background: 'linear-gradient(180deg,#E8473B,#F0974A 55%,#7A62FF)' }} />
-        <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#E8473B]" aria-hidden="true"
-          style={{ boxShadow: '0 0 0 4px #070b22, 0 0 12px rgba(232,71,59,.55)' }} />
-
-        <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 py-14 sm:py-20">
-          <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">En quelques chiffres</span>
-          <h2 id="station-interchange" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">
-            Un formateur, trois savoir-faire.
-          </h2>
-          <p className="mt-3 max-w-2xl text-[#CBCFE4] font-body leading-relaxed">
-            Un parcours de formateur, au service de vos projets en anglais et sur le web, avec l'IA en complément.
-          </p>
-
-          <RevealStagger className="home-metrics mt-9 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
-            <Reveal variant="up">
-              <p className="text-3xl sm:text-4xl font-extrabold text-white font-heading"><CountUp value={YEARS_OF_EXPERIENCE} suffix="+" /></p>
-              <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em] text-[#8b93b6]">Années d'expérience</p>
-            </Reveal>
-            <Reveal variant="up">
-              <p className="text-3xl sm:text-4xl font-extrabold text-white font-heading"><CountUp value={500} suffix="+" /></p>
-              <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em] text-[#8b93b6]">Apprenants accompagnés</p>
-            </Reveal>
-            <Reveal variant="up">
-              <p className="text-3xl sm:text-4xl font-extrabold text-white font-heading">FPA</p>
-              <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em] text-[#8b93b6]">Certifié depuis 2017</p>
-            </Reveal>
-            <Reveal variant="up">
-              <p className="text-3xl sm:text-4xl font-extrabold text-white font-heading"><CountUp value={24} suffix=" h" /></p>
-              <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em] text-[#8b93b6]">Réponse en jours ouvrés</p>
-            </Reveal>
-          </RevealStagger>
-
-          <p className="home-proof-description mt-9 max-w-4xl text-sm text-[#9aa2c0] font-body leading-relaxed">
-            Antony Addy propose des <strong className="text-[#F2EDE1] font-semibold">formations d'anglais pour adultes</strong> adaptées aux professionnels,
-            en présentiel dans le Var et les Alpes-Maritimes (Fréjus, Saint-Raphaël, Cannes, Antibes, Nice, Monaco) ou à distance partout en France et dans le monde.
-            Britannique natif basé à Fréjus, certifié Formateur Professionnel d'Adultes depuis 2017 et fort de plus de {EXPERIENCE_FLOOR} ans d'enseignement (notamment à l'EDJ Nice), il accompagne particuliers,
-            cadres, entreprises et centres de formation dans l'amélioration de leurs compétences en anglais professionnel.{' '}
-            <Link to="/offres-de-formation" className="text-[#F6A463] hover:underline font-medium">Découvrir les formations</Link>{' • '}
-            <Link to="/contact?sujet=anglais" className="text-[#F6A463] hover:underline font-medium">Demander un devis gratuit</Link>
-          </p>
-        </div>
-      </section>
-
-
-        {/* ===== LE CONDUCTEUR — who's at the controls (after the three routes) ===== */}
-        <section className="home-person relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-conducteur">
-          <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#CBCFE4] opacity-30" aria-hidden="true" />
-          <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#CBCFE4]" aria-hidden="true" style={{ boxShadow: '0 0 0 4px #070b22' }} />
-          <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 py-14 sm:py-20">
-            <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">Qui je suis</span>
-            <h2 id="station-conducteur" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">Votre interlocuteur</h2>
-            <div className="home-person-grid mt-8 grid lg:grid-cols-[320px_1fr] gap-10 items-start">
-              <Reveal variant="left" className="flex flex-col items-center lg:items-start">
-                <img
-                  src="/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png"
-                  alt="Antony Addy au micro lors d’une intervention"
-                  className="w-full max-w-[300px] h-auto rounded-2xl shadow-2xl border border-white/10"
-                  width="300" height="300" loading="lazy" decoding="async"
-                />
-                <p className="text-sm text-[#8b93b6] mt-3 text-center lg:text-left font-body italic">Antony Addy en intervention</p>
-              </Reveal>
-              <Reveal variant="right" className="max-w-xl">
-                <p className="text-lg text-[#CBCFE4] leading-relaxed mb-4 font-body">
-                  <strong className="text-white">Antony Addy</strong> — Britannique, certifié{' '}
-                  <a href="https://www.afpa.fr/formation-qualifiante/formateur-professionnel-d-adultes" target="_blank" rel="noopener noreferrer" className="text-[#F6A463] hover:underline">Formateur Professionnel d'Adultes</a>{' '}
-                  depuis 2017, plus de {EXPERIENCE_FLOOR} ans d'expérience — aujourd'hui aussi créateur de sites et d'outils pédagogiques, et formateur en IA générative.
-                </p>
-                <p className="text-lg text-[#CBCFE4] leading-relaxed mb-6 font-body">
-                  Le fil conducteur n'a jamais changé : faire passer les gens de l'hésitation à l'assurance — en réunion, face à un outil IA, ou au lancement d'un site.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <Link to="/qui-je-suis" className="bg-white text-[#070b22] px-6 py-3 rounded-lg font-semibold hover:bg-white/90 transition-colors font-body text-center">En savoir plus sur mon parcours</Link>
-                  <a href="https://www.linkedin.com/in/antonyaddy/" target="_blank" rel="noopener noreferrer" className="border border-white/25 text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors font-body flex items-center justify-center gap-2">
-                    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    LinkedIn
-                  </a>
-                </div>
-                <a href="/qui-je-suis#portrait-audio" className="mt-6 inline-flex items-center gap-2 font-body text-sm font-medium text-[#F6A463] underline underline-offset-4 hover:decoration-2">
-                  <Headphones className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  Écouter mon portrait audio · En français · 5 min
-                </a>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
+        {/* ===== ENGLISH PROOF — logos, testimonials and the level test sit right
+             after the English chapter so the English offer reads as one block. ===== */}
         {/* ===== LES PASSAGERS — proof, as people who rode the line (dark station) ===== */}
         <section className="home-clients relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-passagers">
           <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#CBCFE4] opacity-30" aria-hidden="true" />
@@ -712,6 +527,182 @@ const Home = () => {
           </Reveal>
         </section>
 
+        {/* ===== STATION 03 · LIGNE CRÉATIONS (amber) — links the creations. subdomain ===== */}
+        <section className="home-chapter home-chapter--web relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-creations">
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true"
+            style={{ background: 'radial-gradient(60% 70% at 92% 0%, rgba(240,151,74,.12), transparent 55%)' }} />
+          <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#F0974A] opacity-50" aria-hidden="true" />
+          <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#F0974A]" aria-hidden="true"
+            style={{ boxShadow: '0 0 0 4px #070b22, 0 0 12px rgba(240,151,74,.55)' }} />
+          <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 py-14 sm:py-20">
+            <div className="home-chapter-intro">
+              <div>
+                <div className="home-chapter-label flex items-center gap-3 flex-wrap">
+                  <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">02 · Création de sites web</span>
+                </div>
+                <h2 id="station-creations" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">
+                  Des sites web multilingues, pour une clientèle internationale
+                </h2>
+                <p className="mt-3 max-w-2xl text-[#CBCFE4] font-body leading-relaxed">
+                  Je crée des <strong className="text-white">sites web en plusieurs langues</strong> pour les entreprises qui accueillent des clients venus d'ailleurs : en français, en anglais et dans les langues de votre clientèle. Je développe aussi des <strong className="text-white">outils numériques sur mesure</strong>, avec l'IA, de la conception à la mise en ligne. Basé sur la Côte d'Azur, j'accompagne des clients partout en France et à l'étranger.
+                </p>
+              </div>
+              <img className="home-chapter-art" src="/illustrations/web-and-learning-tools.webp" alt="Illustration d'un site web et d'un outil pédagogique sur tablette, reliés par une ligne orange" width="1200" height="800" loading="lazy" decoding="async" />
+            </div>
+            <div className="home-service-facts mt-8 grid gap-3 sm:grid-cols-3 max-w-3xl">
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Sites web</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Multilingues, pensés pour convertir</h3></div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Outils métier</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Apps &amp; automatisations</h3></div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Éducation</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Outils pédagogiques sur mesure</h3></div>
+            </div>
+            <Link to="/creation-site-web-multilingue"
+               onClick={() => trackEvent('station_route_click', { formation: 'creations', target: '/creation-site-web-multilingue' })}
+               className="home-service-link mt-8 inline-flex items-center gap-2 bg-[#F0974A] text-[#1a1200] font-heading font-bold uppercase tracking-[0.12em] text-xs px-6 py-3.5 rounded-full hover:-translate-y-0.5 transition-transform">
+              Voir mes sites web <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+
+            <div className="home-showcase">
+              <div className="home-showcase-intro">
+                <div>
+                  <span className="home-showcase-kicker">Réalisations en ligne</span>
+                  <h3>Des projets que vous pouvez explorer.</h3>
+                </div>
+                <a href="https://thevitrine.fr/#work" target="_blank" rel="noopener">
+                  Voir toutes les réalisations <ArrowRight size={18} aria-hidden="true" />
+                </a>
+              </div>
+              <div className="home-showcase-grid">
+                {FEATURED_PROJECTS.slice(0, HOME_PROJECT_COUNT).map((project) => (
+                  <a key={project.name} className="home-project" href={project.url} target="_blank" rel="noopener noreferrer"
+                    onClick={() => trackEvent('home_project_click', { project: project.name, target: project.url })}>
+                    <div className="home-project-image">
+                      <img
+                        src={`${PROJECT_SCREENSHOTS_BASE}/${project.screenshot}.jpg`}
+                        srcSet={`${PROJECT_SCREENSHOTS_BASE}/responsive/${project.screenshot}-480.webp 480w, ${PROJECT_SCREENSHOTS_BASE}/responsive/${project.screenshot}-960.webp 960w, ${PROJECT_SCREENSHOTS_BASE}/${project.screenshot}.jpg 1200w`}
+                        sizes="(max-width: 640px) calc(100vw - 68px), (max-width: 1200px) calc((100vw - 120px) / 2), 540px"
+                        alt={`Capture d'écran de ${project.name}`}
+                        width="1200" height="750" loading="lazy" decoding="async"
+                      />
+                      <span aria-hidden="true"><ExternalLink size={19} /></span>
+                    </div>
+                    <div className="home-project-copy">
+                      <span>{project.type}</span>
+                      <strong>{project.name}</strong>
+                      <p><b>Le besoin</b>{project.need}</p>
+                      <p><b>La réponse</b>{project.solution}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ===== STATION 04 · LIGNE IA (violet) — links /ia ===== */}
+        <section className="home-chapter home-chapter--ai relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-ia">
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true"
+            style={{ background: 'radial-gradient(60% 70% at 92% 0%, rgba(122,98,255,.12), transparent 55%)' }} />
+          <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#7A62FF] opacity-50" aria-hidden="true" />
+          <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#7A62FF]" aria-hidden="true"
+            style={{ boxShadow: '0 0 0 4px #070b22, 0 0 12px rgba(122,98,255,.55)' }} />
+          <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 py-14 sm:py-20">
+            <div className="home-chapter-intro">
+              <div>
+                <div className="home-chapter-label flex items-center gap-3 flex-wrap">
+                  <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">03 · IA générative</span>
+                </div>
+                <h2 id="station-ia" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">
+                  L'IA générative, appliquée à votre métier
+                </h2>
+                <p className="mt-3 max-w-2xl text-[#CBCFE4] font-body leading-relaxed">
+                  Des formations concrètes à l'IA générative pour les professionnels et les équipes : ChatGPT, ingénierie de prompts et outils IA, branchés directement sur vos tâches réelles — du gain de temps dès la première session.
+                </p>
+              </div>
+              <img className="home-chapter-art" src="/illustrations/ai-workflow.webp" alt="Illustration d'une tâche transformée en document utile grâce à un parcours d'IA guidé" width="1200" height="800" loading="lazy" decoding="async" />
+            </div>
+            <div className="home-service-facts mt-8 grid gap-3 sm:grid-cols-3 max-w-3xl">
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Pour qui</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Équipes &amp; indépendants</h3></div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Format</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Atelier sur mesure</h3></div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Résultat</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Productivité réelle</h3></div>
+            </div>
+            <a href="/ia"
+               onClick={() => trackEvent('station_route_click', { formation: 'ia', target: '/ia' })}
+               className="home-service-link mt-8 inline-flex items-center gap-2 bg-[#6A4FF0] text-white font-heading font-bold uppercase tracking-[0.12em] text-xs px-6 py-3.5 rounded-full hover:-translate-y-0.5 transition-transform">
+              Découvrir les formations IA <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+
+        {/* ===== LE CONDUCTEUR — who's at the controls, with the key numbers ===== */}
+        <section className="home-person home-person--merged relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-conducteur">
+          <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#CBCFE4] opacity-30" aria-hidden="true" />
+          <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#CBCFE4]" aria-hidden="true" style={{ boxShadow: '0 0 0 4px #070b22' }} />
+          <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 py-14 sm:py-20">
+            <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">Qui je suis</span>
+            <h2 id="station-conducteur" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">Votre interlocuteur</h2>
+            <div className="home-person-grid mt-8 grid lg:grid-cols-[320px_1fr] gap-10 items-start">
+              <Reveal variant="left" className="flex flex-col items-center lg:items-start">
+                <img
+                  src="/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png"
+                  alt="Antony Addy au micro lors d’une intervention"
+                  className="w-full max-w-[300px] h-auto rounded-2xl shadow-2xl border border-white/10"
+                  width="300" height="300" loading="lazy" decoding="async"
+                />
+                <p className="text-sm text-[#8b93b6] mt-3 text-center lg:text-left font-body italic">Antony Addy en intervention</p>
+              </Reveal>
+              <Reveal variant="right" className="max-w-xl">
+                <p className="text-lg text-[#CBCFE4] leading-relaxed mb-4 font-body">
+                  <strong className="text-white">Antony Addy</strong> — Britannique, certifié{' '}
+                  <a href="https://www.afpa.fr/formation-qualifiante/formateur-professionnel-d-adultes" target="_blank" rel="noopener noreferrer" className="text-[#F6A463] hover:underline">Formateur Professionnel d'Adultes</a>{' '}
+                  depuis 2017, plus de {EXPERIENCE_FLOOR} ans d'expérience — aujourd'hui aussi créateur de sites et d'outils pédagogiques, et formateur en IA générative.
+                </p>
+                <p className="text-lg text-[#CBCFE4] leading-relaxed mb-6 font-body">
+                  Le fil conducteur n'a jamais changé : faire passer les gens de l'hésitation à l'assurance — en réunion, face à un outil IA, ou au lancement d'un site.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Link to="/qui-je-suis" className="bg-white text-[#070b22] px-6 py-3 rounded-lg font-semibold hover:bg-white/90 transition-colors font-body text-center">En savoir plus sur mon parcours</Link>
+                  <a href="https://www.linkedin.com/in/antonyaddy/" target="_blank" rel="noopener noreferrer" className="border border-white/25 text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors font-body flex items-center justify-center gap-2">
+                    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    LinkedIn
+                  </a>
+                </div>
+                <a href="/qui-je-suis#portrait-audio" className="mt-6 inline-flex items-center gap-2 font-body text-sm font-medium text-[#F6A463] underline underline-offset-4 hover:decoration-2">
+                  <Headphones className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  Écouter mon portrait audio · En français · 5 min
+                </a>
+              </Reveal>
+            </div>
+
+            {/* Metrics + crawlable summary, folded in from the old "Un formateur,
+                trois savoir-faire" station so the bio and the numbers read as one. */}
+            <RevealStagger className="home-metrics mt-9 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+              <Reveal variant="up">
+                <p className="text-3xl sm:text-4xl font-extrabold font-heading"><CountUp value={YEARS_OF_EXPERIENCE} suffix="+" /></p>
+                <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em]">Années d'expérience</p>
+              </Reveal>
+              <Reveal variant="up">
+                <p className="text-3xl sm:text-4xl font-extrabold font-heading"><CountUp value={500} suffix="+" /></p>
+                <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em]">Apprenants accompagnés</p>
+              </Reveal>
+              <Reveal variant="up">
+                <p className="text-3xl sm:text-4xl font-extrabold font-heading">FPA</p>
+                <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em]">Certifié depuis 2017</p>
+              </Reveal>
+              <Reveal variant="up">
+                <p className="text-3xl sm:text-4xl font-extrabold font-heading"><CountUp value={24} suffix=" h" /></p>
+                <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em]">Réponse en jours ouvrés</p>
+              </Reveal>
+            </RevealStagger>
+
+            <p className="home-proof-description mt-9 max-w-4xl text-sm font-body leading-relaxed">
+              Antony Addy propose des <strong className="font-semibold">formations d'anglais pour adultes</strong> adaptées aux professionnels,
+              en présentiel dans le Var et les Alpes-Maritimes (Fréjus, Saint-Raphaël, Cannes, Antibes, Nice, Monaco) ou à distance partout en France et dans le monde.
+              Britannique natif basé à Fréjus, certifié Formateur Professionnel d'Adultes depuis 2017 et fort de plus de {EXPERIENCE_FLOOR} ans d'enseignement (notamment à l'EDJ Nice), il accompagne particuliers,
+              cadres, entreprises et centres de formation dans l'amélioration de leurs compétences en anglais professionnel.{' '}
+              <Link to="/offres-de-formation" className="home-proof-link hover:underline font-medium">Découvrir les formations</Link>{' • '}
+              <Link to="/contact?sujet=anglais" className="home-proof-link hover:underline font-medium">Demander un devis gratuit</Link>
+            </p>
+          </div>
+        </section>
 
         {/* ===== PROCHAIN ARRÊT — the closing stop (dark La Ligne, WhatsApp-first) ===== */}
         <section className="home-contact relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-contact">

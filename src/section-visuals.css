@@ -132,3 +132,16 @@
 /* Homepage English chapter: real group photo, shown uncropped */
 .home-chapter--english .visual-home-photo--class .home-chapter-art { aspect-ratio:1600/913; object-position:center; }
 .visual-home-photo--class figcaption { font-size:11px; }
+
+/* Homepage relook (English first) */
+.home-tools-banner { display:block; margin-bottom:28px; overflow:hidden; border-radius:20px; box-shadow:0 18px 50px -24px rgba(17,22,49,.6); transition:transform .25s; }
+.home-tools-banner:hover { transform:translateY(-3px); }
+.home-tools-banner img { display:block; width:100%; height:auto; }
+.home-person--merged .home-metrics { margin-top:56px; padding-top:40px; border-top:1px solid hsl(var(--border)); }
+.home-person--merged .home-metrics > div { border-left-color:hsl(var(--border)); }
+.home-person--merged .home-metrics p:first-child { color:hsl(var(--brand-red)); }
+.home-person--merged .home-metrics p:last-child { color:hsl(var(--muted-foreground)); }
+.home-person--merged .home-proof-description { color:hsl(var(--muted-foreground)); font-size:.875rem; }
+.home-person--merged .home-proof-description strong { color:hsl(var(--brand-ink)); }
+.home-person--merged .home-proof-link { color:hsl(var(--brand-red)); }
+@media (max-width:640px) { .home-tools-banner { border-radius:12px; margin-bottom:20px; } }
