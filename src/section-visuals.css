@@ -127,3 +127,5 @@
   .class-photo__caption { padding:16px 16px 20px; }
   .class-photo__heading { font-size:1.2rem; }
 }
+.class-photo__link { color:#fff; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#c9bfff; }
+.class-photo__link:hover { text-decoration-thickness:2px; }

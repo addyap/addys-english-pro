@@ -33,7 +33,16 @@ export const ClassPhoto: React.FC<ClassPhotoProps> = ({
       <strong className="class-photo__heading font-heading">{heading}</strong>
       <span className="class-photo__text">
         Le groupe d'agents de la CAPG, à Grasse, le jour où ils ont terminé leur formation
-        d'anglais professionnel. Une vraie photo de groupe, pas une image d'illustration.
+        d'anglais professionnel, menée en partenariat avec{' '}
+        <a
+          href="https://www.itec06.fr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="class-photo__link"
+        >
+          l'Association ITEC
+        </a>
+        . Une vraie photo de groupe, pas une image d'illustration.
       </span>
     </figcaption>
   </Reveal>
