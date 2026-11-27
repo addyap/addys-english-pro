@@ -337,7 +337,7 @@ const Home = () => {
              The hub hero's "Anglais" card scrolls to this #anchor. Audience and
              city pages are surfaced as "served stations" (real internal links). ===== */}
         <div id="anglais" className="scroll-mt-20">
-          <section className="home-chapter home-chapter--english relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-anglais">
+          <section className="home-chapter home-chapter--english home-chapter--branded relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-anglais">
             <div className="pointer-events-none absolute inset-0" aria-hidden="true"
               style={{ background: 'radial-gradient(60% 70% at 92% 0%, rgba(232,71,59,.10), transparent 55%)' }} />
             <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#E8473B] opacity-50" aria-hidden="true" />
@@ -346,8 +346,17 @@ const Home = () => {
             <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 pt-14 sm:pt-20 pb-2">
               <div className="home-chapter-intro">
                 <div>
-                  <div className="home-chapter-label flex items-center gap-3 flex-wrap">
-                    <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">01 · Formation en anglais</span>
+                  {/* Brand lockup: the same roundel as the business card. */}
+                  <div className="home-chapter-label home-english-brand">
+                    <img
+                      src="/brand/antony-addy-formations-roundel-160.webp"
+                      srcSet="/brand/antony-addy-formations-roundel-160.webp 1x, /brand/antony-addy-formations-roundel-320.webp 2x"
+                      alt="" width={160} height={183} decoding="async"
+                    />
+                    <div>
+                      <strong className="font-heading">Antony Addy Formations</strong>
+                      <span className="font-heading">01 · Formation en anglais</span>
+                    </div>
                   </div>
                   <h2 id="station-anglais" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">
                     L'anglais qui vous met en mouvement
@@ -355,6 +364,11 @@ const Home = () => {
                   <p className="mt-3 max-w-2xl text-[#CBCFE4] font-body leading-relaxed">
                     Britannique natif, certifié Formateur Professionnel d'Adultes. Je ne vous fais pas réciter des règles — je vous mets en mouvement : réunions, présentations, emails, appels. En présentiel sur la Côte d'Azur ou à distance, et entre deux séances avec les outils que j'ai conçus pour vous.
                   </p>
+                  <ul className="home-english-facts" aria-label="En bref">
+                    <li>Présentiel &amp; distanciel</li>
+                    <li>Tous niveaux, débutant à avancé</li>
+                    <li>Certifications TOEIC, Linguaskill, Cambridge</li>
+                  </ul>
                 </div>
                 {/* A real class (CAPG, Grasse, Nov 2026), not a stock image. Kept at
                     its natural width so nobody at the edges of the group is cropped. */}
@@ -424,7 +438,7 @@ const Home = () => {
                   <div>
                     <span className="home-showcase-kicker home-tools-kicker">
                       <img src="/fluentory/fluentory-mark-160.webp" alt="" width={24} height={24} />
-                      Fluentory · Pratiquer entre deux séances
+                      Fluentory · La plateforme de mes formations
                     </span>
                     <h3>Entre deux séances, on continue.</h3>
                     <p className="home-tools-lede">

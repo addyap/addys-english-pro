@@ -145,3 +145,18 @@
 .home-person--merged .home-proof-description strong { color:hsl(var(--brand-ink)); }
 .home-person--merged .home-proof-link { color:hsl(var(--brand-red)); }
 @media (max-width:640px) { .home-tools-banner { border-radius:12px; margin-bottom:20px; } }
+
+/* English section branded like the business card: roundel lockup, Union Jack corner */
+.home-english-brand { display:flex; align-items:center; gap:16px; }
+.home-english-brand img { width:72px; height:auto; flex:none; }
+.home-english-brand div { display:grid; gap:2px; }
+.home-english-brand strong { color:hsl(var(--brand-ink)); font-size:1.0625rem; font-weight:700; letter-spacing:-.01em; }
+.home-english-brand span { color:hsl(var(--brand-red)); font-size:.6875rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; }
+.home-english-facts { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+.home-english-facts li { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border:1px solid hsl(var(--brand-ink) / .15); border-radius:999px; background:white; color:hsl(var(--brand-ink)); font:500 .8125rem/1.3 'Inter',sans-serif; }
+.home-english-facts li::before { content:''; width:7px; height:7px; border-radius:50%; background:hsl(var(--brand-red)); flex:none; }
+.home-chapter--branded::before { content:''; position:absolute; top:0; right:0; width:190px; height:120px; pointer-events:none; clip-path:polygon(0 0,100% 0,100% 100%); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30' preserveAspectRatio='none'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E") center/cover no-repeat; }
+@media (max-width:640px) {
+  .home-english-brand img { width:60px; }
+  .home-chapter--branded::before { width:110px; height:70px; }
+}
