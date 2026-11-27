@@ -5,6 +5,7 @@ import SEOHead from '@/components/SEOHead';
 import { Accordion } from '@/components/Effects';
 import { Reveal, RevealStagger } from '@/components/motion/Reveal';
 import SocialProof from '@/components/SocialProof';
+import EnglishBrandKicker from '@/components/EnglishBrandKicker';
 
 export interface AudienceFAQ { q: string; a: string }
 export interface AudiencePageProps {
@@ -50,7 +51,7 @@ export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
           <div className="aurora" aria-hidden="true" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <Reveal>
-              <span className="inner-kicker">Formation en anglais · Selon votre profil</span>
+              <EnglishBrandKicker label="Formation en anglais · Selon votre profil" />
               <h1 className="text-3xl sm:text-4xl font-bold text-primary mb-4 font-heading leading-tight">
                 {h1}
               </h1>

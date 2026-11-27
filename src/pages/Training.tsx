@@ -10,6 +10,7 @@ import { PLATFORM_COUNT } from '@/data/platforms';
 import { useScrollTracking, useTimeTracking } from '@/hooks/useScrollTracking';
 import { trackEvent } from '@/lib/analytics';
 import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
+import EnglishBrandKicker from '@/components/EnglishBrandKicker';
 
 const Training = () => {
   const whatsappLink = useWhatsAppLink('anglais');
@@ -191,7 +192,7 @@ const Training = () => {
           {/* Header */}
           <Reveal>
             <div className="inner-intro text-center mb-12">
-              <span className="inner-kicker">Formation en anglais professionnel</span>
+              <EnglishBrandKicker label="Formation en anglais professionnel" />
               <span className="visual-photo-credit">Photo d’illustration · Pexels</span>
               <h1 className="text-3xl sm:text-4xl font-bold text-primary mb-4 font-heading leading-tight">
                 Formations d'anglais professionnel
