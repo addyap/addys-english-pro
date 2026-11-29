@@ -109,6 +109,7 @@ const NavDropdown: React.FC<{
 
 const CITY_LINKS = [
   { name: 'Fréjus', href: '/cours-anglais-frejus' },
+  { name: 'Saint-Raphaël', href: '/cours-anglais-saint-raphael' },
   { name: 'Nice', href: '/cours-anglais-nice' },
   { name: 'Cannes', href: '/cours-anglais-cannes' },
   { name: 'Antibes', href: '/cours-anglais-antibes' },

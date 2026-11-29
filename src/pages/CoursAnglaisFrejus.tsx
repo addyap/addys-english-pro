@@ -3,6 +3,7 @@ import CityLandingPage from '@/components/pages/CityLandingPage';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
 
 const OTHER_CITIES = [
+  { name: 'Saint-Raphaël', path: '/cours-anglais-saint-raphael' },
   { name: 'Nice', path: '/cours-anglais-nice' },
   { name: 'Cannes', path: '/cours-anglais-cannes' },
   { name: 'Antibes', path: '/cours-anglais-antibes' },

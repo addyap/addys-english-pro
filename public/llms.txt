@@ -28,6 +28,7 @@ Ce site (antonyaddy.com) détaille l'activité de formation en anglais : formati
 ## Cours par ville
 
 - [Cours d'anglais à Fréjus](/cours-anglais-frejus): Présentiel à Fréjus et dans l'Est-Var.
+- [Cours d'anglais à Saint-Raphaël](/cours-anglais-saint-raphael): Présentiel à Saint-Raphaël, Boulouris, Agay et Valescure.
 - [Cours d'anglais à Nice](/cours-anglais-nice): Présentiel à Nice et dans la métropole niçoise.
 - [Cours d'anglais à Cannes](/cours-anglais-cannes): Présentiel à Cannes et dans le bassin cannois.
 - [Cours d'anglais à Antibes](/cours-anglais-antibes): Présentiel à Antibes et Juan-les-Pins.
