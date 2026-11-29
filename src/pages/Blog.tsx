@@ -77,7 +77,7 @@ const Blog = () => {
   return (
     <>
       <SEOHead
-        title="Blog Anglais Professionnel | Conseils & Communication"
+        title="Blog : conseils d'anglais professionnel"
         description="Conseils d'expert pour l'anglais au travail : emails, présentations, entretiens, téléphone et erreurs courantes. Articles par un formateur FPA certifié."
         canonicalUrl="https://www.antonyaddy.com/blog"
         datePublished="2024-12-19T10:00:00+01:00"

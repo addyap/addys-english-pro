@@ -77,8 +77,8 @@ const Testimonials = () => {
   return (
     <>
       <SEOHead 
-        title="Avis Clients | Formations Anglais Antony Addy"
-        description="Recommandations LinkedIn de professionnels formés par Antony Addy : cadres, étudiants, notaires, conseillers de vente. Formations d'anglais professionnel, Var et Alpes-Maritimes."
+        title="Avis clients — formations d'anglais"
+        description="Recommandations LinkedIn de cadres, étudiants, notaires et vendeurs formés à l'anglais professionnel par Antony Addy, Var et Alpes-Maritimes."
         keywords={["témoignages formation anglais", "avis Antony Addy", "retours clients", "satisfaction apprenants", "avis formation anglais"]}
         canonicalUrl="https://www.antonyaddy.com/temoignages"
         dateModified={CONTENT_LAST_REVIEWED_ISO}

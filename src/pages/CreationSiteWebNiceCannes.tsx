@@ -6,8 +6,8 @@ import LocalWebsitesPage from '@/components/pages/LocalWebsitesPage';
 const CreationSiteWebNiceCannes = () => (
   <LocalWebsitesPage
     seo={{
-      title: "Création de site web multilingue à Nice et Cannes | Antony Addy",
-      description: "Sites web multilingues pour les entreprises de Nice, Cannes, Antibes et Sophia Antipolis qui travaillent avec une clientèle internationale. Rendez-vous sur place ou à distance, devis fixe.",
+      title: "Création de site web multilingue à Nice et Cannes",
+      description: "Sites web multilingues pour les entreprises de Nice, Cannes, Antibes et Sophia Antipolis à clientèle internationale. Sur place ou à distance, devis fixe.",
       canonical: "https://www.antonyaddy.com/creation-site-web-nice-cannes",
       geoRegion: "FR-06",
       geoPlacename: "Nice, Cannes, Alpes-Maritimes, France",

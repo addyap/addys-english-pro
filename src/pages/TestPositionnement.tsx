@@ -6,6 +6,7 @@ import { Reveal } from '@/components/motion/Reveal';
 import { useScrollTracking, useTimeTracking } from '@/hooks/useScrollTracking';
 import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
 import { trackEvent } from '@/lib/analytics';
+import EnglishBrandKicker from '@/components/EnglishBrandKicker';
 import {
   CHALLENGE_URL as KAHOOT_ASSIGNMENT_URL,
   PIN as KAHOOT_PIN,
@@ -46,6 +47,14 @@ const BADGES = [
   { icon: Smartphone, label: 'Score immédiat' },
 ];
 
+// Shown while the Kahoot session is closed, so the hero never promises an
+// instant score the visitor cannot get.
+const BADGES_CLOSED = [
+  { icon: Zap, label: 'Niveaux A1 → C1' },
+  { icon: CheckCircle, label: 'Évaluation directe gratuite' },
+  { icon: Clock, label: 'Réponse sous 24 h ouvrées' },
+];
+
 const TestPositionnement = () => {
   useScrollTracking('test-de-positionnement');
   useTimeTracking('test-de-positionnement');
@@ -68,7 +77,7 @@ const TestPositionnement = () => {
     <>
       <SEOHead
         title="Test de positionnement en anglais gratuit (A1–C1)"
-        description="Testez votre niveau d'anglais gratuitement en 40 minutes : 120 questions CECRL du A1 au C1, score immédiat. Formateur britannique certifié FPA."
+        description="Situez gratuitement votre niveau d'anglais, du A1 au C1 (CECRL) : quiz de 120 questions ou évaluation directe avec un formateur britannique certifié FPA."
         canonicalUrl="https://www.antonyaddy.com/test-de-positionnement"
         enableOrgJsonLd
         enableWebSiteJsonLd
@@ -82,9 +91,7 @@ const TestPositionnement = () => {
         </div>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <Reveal>
-            <p className="text-amber-400 font-semibold text-sm uppercase tracking-wider mb-3 font-body">
-              Ressource gratuite · CECRL A1 → C1
-            </p>
+            <EnglishBrandKicker tone="dark" label="Ressource gratuite · CECRL A1 → C1" />
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-5 leading-tight">
               Test de positionnement en anglais
             </h1>
@@ -109,7 +116,7 @@ const TestPositionnement = () => {
             )}
 
             <div className="flex flex-wrap gap-2">
-              {BADGES.map((b) => (
+              {(testIsOpen ? BADGES : BADGES_CLOSED).map((b) => (
                 <span
                   key={b.label}
                   className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium font-body border border-white/20"

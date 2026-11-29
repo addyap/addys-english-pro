@@ -8,8 +8,7 @@ import AvisClients from '../components/AvisClients';
 import HubHeroLigne from '../components/HubHeroLigne';
 import './HomeVisual.css';
 import { useScrollTracking, useTimeTracking } from '@/hooks/useScrollTracking';
-import { Reveal, RevealStagger } from '@/components/motion/Reveal';
-import CountUp from '@/components/motion/CountUp';
+import { Reveal } from '@/components/motion/Reveal';
 
 import { trackEvent } from '@/lib/analytics';
 import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
@@ -328,7 +327,7 @@ const Home = () => {
             </div>
             <div className="home-early-facts">
               <div><strong>{YEARS_OF_EXPERIENCE}+</strong><span>années d’expérience</span></div>
-              <div><strong>FPA</strong><span>certifié depuis 2017</span></div>
+              <div><strong>500+</strong><span>apprenants accompagnés</span></div>
               <Link to="/temoignages">Lire les témoignages <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
           </div>
@@ -517,7 +516,7 @@ const Home = () => {
         </section>
 
         {/* Avis Clients Section - Testimonials right after trust signals */}
-        <AvisClients />
+        <AvisClients excludeName={earlyRecommendation.name} />
 
         <section className="home-assessment relative overflow-hidden lg-section py-14 sm:py-16 bg-[#0b1030] text-[#F2EDE1] border-t border-white/5">
           <Reveal className="relative z-10 max-w-4xl mx-auto px-4 text-center">
@@ -686,26 +685,8 @@ const Home = () => {
               </Reveal>
             </div>
 
-            {/* Metrics + crawlable summary, folded in from the old "Un formateur,
-                trois savoir-faire" station so the bio and the numbers read as one. */}
-            <RevealStagger className="home-metrics mt-9 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
-              <Reveal variant="up">
-                <p className="text-3xl sm:text-4xl font-extrabold font-heading"><CountUp value={YEARS_OF_EXPERIENCE} suffix="+" /></p>
-                <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em]">Années d'expérience</p>
-              </Reveal>
-              <Reveal variant="up">
-                <p className="text-3xl sm:text-4xl font-extrabold font-heading"><CountUp value={500} suffix="+" /></p>
-                <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em]">Apprenants accompagnés</p>
-              </Reveal>
-              <Reveal variant="up">
-                <p className="text-3xl sm:text-4xl font-extrabold font-heading">FPA</p>
-                <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em]">Certifié depuis 2017</p>
-              </Reveal>
-              <Reveal variant="up">
-                <p className="text-3xl sm:text-4xl font-extrabold font-heading"><CountUp value={24} suffix=" h" /></p>
-                <p className="mt-1 font-heading text-[0.62rem] uppercase tracking-[0.14em]">Réponse en jours ouvrés</p>
-              </Reveal>
-            </RevealStagger>
+            {/* The headline numbers (years, learners) live in the early-proof strip
+                under the hero; repeating them here read as filler. */}
 
             <p className="home-proof-description mt-9 max-w-4xl text-sm font-body leading-relaxed">
               Antony Addy propose des <strong className="font-semibold">formations d'anglais pour adultes</strong> adaptées aux professionnels,

@@ -35,8 +35,8 @@ const About = () => {
 
   return <>
       <SEOHead 
-        title="Antony Addy | Anglais, sites web & IA générative"
-        description={`Britannique natif certifié FPA (${EXPERIENCE_FLOOR}+ ans en formation d'anglais), également créateur de sites web et d'outils numériques, et formateur en IA générative. Côte d'Azur et à distance.`}
+        title="Qui je suis : formateur d'anglais britannique"
+        description={`Britannique natif certifié FPA, ${EXPERIENCE_FLOOR}+ ans de formation d'anglais. Aussi créateur de sites web et formateur en IA générative. Côte d'Azur et à distance.`}
         keywords={["Antony Addy", "formateur anglais", "FPA certifié", "britannique natif", "création site web IA", "formateur IA générative", "Var", "Alpes-Maritimes", "Fréjus"]}
         canonicalUrl="https://www.antonyaddy.com/qui-je-suis"
         image="https://www.antonyaddy.com/lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png"

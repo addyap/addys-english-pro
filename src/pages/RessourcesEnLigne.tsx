@@ -5,6 +5,7 @@ import SEOHead from '@/components/SEOHead';
 import { Reveal } from '@/components/motion/Reveal';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
 import { PLATFORMS, ON_SITE_PLATFORMS, onSitePath } from '@/data/platforms';
+import EnglishBrandKicker from '@/components/EnglishBrandKicker';
 
 /** The Fluentory website film, uncut (logo, the 7 platforms, Antony, sign-off).
  *  Plays once, muted, when it scrolls into view; the controls let visitors
@@ -61,8 +62,8 @@ const RessourcesEnLigne = () => {
   return (
     <>
       <SEOHead
-        title="Fluentory by Antony Addy — mes plateformes d'anglais en ligne"
-        description="Plateformes d'entraînement à l'anglais conçues par Antony Addy, formateur certifié FPA : grammaire, compréhension orale, lecture, préparation TOEIC et CLOE. Gratuit pendant le lancement."
+        title="Fluentory : mes plateformes pour pratiquer l'anglais"
+        description="Grammaire, écoute, lecture, TOEIC et CLOE : les plateformes d'anglais d'Antony Addy, formateur certifié FPA. Gratuites pendant le lancement."
         canonicalUrl="https://www.antonyaddy.com/ressources-en-ligne"
         image="/og/fluentory-og.jpg"
         imageAlt="Fluentory — English in Context : 7 plateformes gratuites pour progresser en anglais, par Antony Addy."
@@ -76,6 +77,8 @@ const RessourcesEnLigne = () => {
         <section className="fluentory-hero" aria-labelledby="fluentory-title">
           <div className="fluentory-hero-inner">
             <Reveal className="fluentory-hero-copy">
+              {/* Training brand first, then Fluentory as its platform. */}
+              <EnglishBrandKicker tone="dark" label="La plateforme de mes formations" />
               <p className="fluentory-kicker">
                 <img src="/fluentory/fluentory-mark-160.webp" alt="" width={40} height={40} />
                 Fluentory by Antony Addy

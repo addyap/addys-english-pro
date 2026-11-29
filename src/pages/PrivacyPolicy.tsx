@@ -13,7 +13,7 @@ const PrivacyPolicy = () => {
   return (
     <>
       <SEOHead
-        title="Politique de Confidentialité | antonyaddy.com"
+        title="Politique de confidentialité"
         description="Politique de confidentialité et gestion des données personnelles conformément au RGPD sur antonyaddy.com."
         canonicalUrl="https://www.antonyaddy.com/politique-confidentialite"
         keywords={["politique confidentialité", "RGPD", "données personnelles", "vie privée"]}

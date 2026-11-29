@@ -161,3 +161,6 @@
 .english-brand-kicker .inner-kicker { margin:0; }
 .english-brand-kicker .inner-kicker::before { display:none; }
 @media (max-width:640px) { .english-brand-kicker img { width:52px; } .english-brand-kicker strong { font-size:.9375rem; } }
+.english-brand-kicker--dark strong { color:#fff; }
+.english-brand-kicker--dark .inner-kicker { color:#fbbf24; }
+.fluentory-hero .english-brand-kicker { margin-bottom:18px; }

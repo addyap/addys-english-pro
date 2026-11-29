@@ -6,8 +6,8 @@ import LocalWebsitesPage from '@/components/pages/LocalWebsitesPage';
 const CreationSiteWebFrejus = () => (
   <LocalWebsitesPage
     seo={{
-      title: "Création de site web à Fréjus et Saint-Raphaël — sites multilingues | Antony Addy",
-      description: "Création de sites web pour les commerces, restaurants et indépendants de Fréjus, Saint-Raphaël et de l'Est-Var, en plusieurs langues si vos clients en ont besoin. Rendez-vous sur place, devis fixe.",
+      title: "Création de site web à Fréjus et Saint-Raphaël",
+      description: "Sites web pour commerces, restaurants et indépendants de Fréjus, Saint-Raphaël et l'Est-Var, en plusieurs langues si besoin. Rendez-vous sur place, devis fixe.",
       canonical: "https://www.antonyaddy.com/creation-site-web-frejus",
       geoRegion: "FR-83",
       geoPlacename: "Fréjus, Var, France",

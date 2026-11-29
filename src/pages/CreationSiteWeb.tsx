@@ -58,8 +58,8 @@ const PROJECT_LINKS = {
 const COPY: Record<Lang, Copy> = {
   fr: {
     seo: {
-      title: "Création de site web multilingue — Côte d'Azur et à distance | Antony Addy",
-      description: 'Sites web multilingues pour les entreprises qui accueillent une clientèle internationale : conception, versions linguistiques, mise en ligne. Devis fixe. Basé à Fréjus, clients partout.',
+      title: "Création de site web multilingue, Côte d'Azur",
+      description: 'Sites web multilingues pour les entreprises à clientèle internationale : conception, versions linguistiques, mise en ligne. Devis fixe. Basé à Fréjus.',
       canonical: FR_URL,
     },
     locale: 'fr_FR',
@@ -164,8 +164,8 @@ const COPY: Record<Lang, Copy> = {
   },
   en: {
     seo: {
-      title: 'Multilingual websites — French Riviera and remote | Antony Addy',
-      description: 'Multilingual websites for businesses with international customers: design, language versions and launch. Fixed quote. Based in Fréjus, working with clients anywhere.',
+      title: 'Multilingual websites, French Riviera and remote',
+      description: 'Multilingual websites for businesses with international customers: design, language versions and launch. Fixed quote. Based in Fréjus, clients anywhere.',
       canonical: EN_URL,
     },
     locale: 'en_GB',

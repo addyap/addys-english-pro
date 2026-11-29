@@ -5,7 +5,11 @@ import { featuredTestimonials } from '@/data/testimonials';
 import TestimonialCarousel from './TestimonialCarousel';
 import { ArrowRight } from 'lucide-react';
 
-const AvisClients = () => {
+/** `excludeName` drops a testimonial already quoted elsewhere on the page. */
+const AvisClients: React.FC<{ excludeName?: string }> = ({ excludeName }) => {
+  const testimonials = excludeName
+    ? featuredTestimonials.filter((t) => t.name !== excludeName)
+    : featuredTestimonials;
 
   return (
     <section className="home-testimonials bg-[#070b22] text-[#F2EDE1] py-16 lg-section" aria-labelledby="avis-clients-heading">
@@ -15,10 +19,10 @@ const AvisClients = () => {
             Avis clients
           </h2>
           <p className="text-base md:text-lg text-[#9aa2c0] mb-10 max-w-2xl mx-auto font-body">
-            Ils me font confiance.
+            Ce qu’en disent mes apprenants, sur LinkedIn.
           </p>
 
-          <TestimonialCarousel testimonials={featuredTestimonials} autoPlay={false} />
+          <TestimonialCarousel testimonials={testimonials} autoPlay={false} />
 
           <div className="mt-10">
             <Link

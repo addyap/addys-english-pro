@@ -80,7 +80,8 @@ const BlogArticle = () => {
   // badly. Use the wide blog card for all articles instead.
   const blogCardImage = 'https://www.antonyaddy.com/og/og-blog.png';
   const articleSEO = {
-    title: `${article.title} - Blog Antony Addy`,
+    // composeTitle() in SEOHead appends " | Antony Addy" when it fits.
+    title: article.seoTitle ?? article.title,
     description: (article.description && article.description.trim()) || fallbackDescription,
     canonicalUrl: `https://www.antonyaddy.com/blog/${id}`,
     image: blogCardImage,

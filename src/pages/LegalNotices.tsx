@@ -11,7 +11,7 @@ const LegalNotices = () => {
   return (
     <>
       <SEOHead
-        title="Mentions Légales | antonyaddy.com"
+        title="Mentions légales"
         description="Mentions légales du site antonyaddy.com : éditeur, hébergeur, organisme de formation, RGPD et protection des données personnelles."
         canonicalUrl="https://www.antonyaddy.com/mentions-legales"
         keywords={["mentions légales", "RGPD", "organisme de formation", "données personnelles"]}

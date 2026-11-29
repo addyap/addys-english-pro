@@ -21,6 +21,8 @@ export interface ArticleData {
   readTime: string;
   description: string;
   ogImage: string;
+  /** Shorter <title> when `title` would be cut off in search results (~60 chars). */
+  seoTitle?: string;
 }
 
 // Mirror of EXPERIENCE_FLOOR in src/lib/utils.ts, computed locally rather than
@@ -265,6 +267,7 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
   },
   'site-web-multilingue-entreprise': {
     title: 'Site web multilingue : faut-il traduire le site de votre entreprise ?',
+    seoTitle: 'Site web multilingue : faut-il traduire votre site ?',
     content: `
       <p>Un touriste qui cherche un restaurant pour le soir, un propriétaire étranger qui cherche un artisan, une entreprise qui compare des prestataires : de plus en plus souvent, votre futur client découvre votre activité sur votre site avant de vous parler. S'il ne comprend pas ce qu'il lit, il passe au suivant. Voici comment savoir si un site multilingue vaut la peine pour vous, et comment le faire bien.</p>
 
@@ -309,7 +312,7 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
     author: 'Antony Addy',
     category: 'Sites web',
     readTime: '5 min',
-    description: "Site web multilingue : qui en a vraiment besoin, quelles langues choisir, traduction automatique ou relue, et ce qui change techniquement pour être bien référencé.",
+    description: "Site web multilingue : qui en a besoin, quelles langues choisir, traduction automatique ou relue, et ce qui change pour le référencement.",
     ogImage: '/og/antonyaddy-hub.jpg'
   }
 };
