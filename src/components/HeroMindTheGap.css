@@ -16,7 +16,9 @@
 }
 
 /* Tunnel: rings rushing outwards behind the portrait. */
-.mtg-tunnel { position: absolute; z-index: -2; right: -14vmin; top: 46%; width: 120vmin; aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }
+/* Pinned in px from the top, not %: a % of the hero's height moved the rings
+   when fonts loaded and the hero grew, which Lighthouse counted as layout shift. */
+.mtg-tunnel { position: absolute; z-index: -2; right: -14vmin; top: 330px; width: 120vmin; aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }
 .mtg-tunnel span { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(203, 207, 228, .22); opacity: 0; animation: mtg-tunnel 8s cubic-bezier(.5, 0, .9, .6) infinite; }
 .mtg-tunnel span:nth-child(2) { animation-delay: -2s; }
 .mtg-tunnel span:nth-child(3) { animation-delay: -4s; border-color: rgba(232, 71, 59, .22); }
@@ -102,7 +104,7 @@
 /* Phone: the line runs down the page. */
 @media (max-width: 720px) {
   .mtg-inner { grid-template-columns: 1fr; gap: 36px; width: calc(100% - 40px); padding-top: 40px; }
-  .mtg-tunnel { right: -60vmin; top: 62%; width: 150vmin; }
+  .mtg-tunnel { right: -60vmin; top: 820px; width: 150vmin; }
   .mtg-driver { width: min(78%, 280px); }
   .mtg-plate { left: -6%; right: -6%; }
   .mtg-plate strong { font-size: 1.125rem; }

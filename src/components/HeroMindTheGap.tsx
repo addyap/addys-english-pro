@@ -72,9 +72,11 @@ export default function HeroMindTheGap() {
             {/* Largest element on phones: fetch it first. React 18 passes the
                 lowercase attribute through (it doesn't know fetchPriority). */}
             <img
-              src="/lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png"
+              src="/photos/antony-addy-portrait-720.webp"
+              srcSet="/photos/antony-addy-portrait-480.webp 480w, /photos/antony-addy-portrait-720.webp 720w"
+              sizes="(max-width: 720px) 240px, 320px"
               alt="Antony Addy, formateur d’anglais, à son bureau"
-              width="960" height="960" decoding="async"
+              width="720" height="720" decoding="async"
               {...{ fetchpriority: 'high' }}
             />
           </div>

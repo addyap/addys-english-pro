@@ -243,7 +243,7 @@ const Home = () => {
                   <div className="home-chapter-label home-english-brand">
                     <img
                       src="/brand/antony-addy-formations-roundel-160.webp"
-                      srcSet="/brand/antony-addy-formations-roundel-160.webp 1x, /brand/antony-addy-formations-roundel-320.webp 2x"
+                      srcSet="/brand/antony-addy-formations-roundel-160.webp 160w, /brand/antony-addy-formations-roundel-240.webp 240w" sizes="72px"
                       alt="" width={160} height={183} decoding="async"
                     />
                     <div>
@@ -269,8 +269,8 @@ const Home = () => {
                   <img
                     className="home-chapter-art"
                     src="/photos/groupe-capg-grasse-2026-1600.webp"
-                    srcSet="/photos/groupe-capg-grasse-2026-800.webp 800w, /photos/groupe-capg-grasse-2026-1600.webp 1600w"
-                    sizes="(max-width: 1023px) 100vw, 560px"
+                    srcSet="/photos/groupe-capg-grasse-2026-600.webp 600w, /photos/groupe-capg-grasse-2026-800.webp 800w, /photos/groupe-capg-grasse-2026-1600.webp 1600w"
+                    sizes="(max-width: 1023px) calc(100vw - 96px), 560px"
                     alt="Onze participants souriants posent en groupe devant une haie de palmiers, à l'issue de leur formation d'anglais professionnel à la CAPG, à Grasse."
                     width="1600" height="913" loading="lazy" decoding="async"
                   />

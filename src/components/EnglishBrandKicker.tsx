@@ -12,7 +12,8 @@ export const EnglishBrandKicker: React.FC<{
   <div className={`english-brand-kicker${tone === 'dark' ? ' english-brand-kicker--dark' : ''}`}>
     <img
       src="/brand/antony-addy-formations-roundel-160.webp"
-      srcSet="/brand/antony-addy-formations-roundel-160.webp 1x, /brand/antony-addy-formations-roundel-320.webp 2x"
+      srcSet="/brand/antony-addy-formations-roundel-160.webp 160w, /brand/antony-addy-formations-roundel-240.webp 240w"
+      sizes="64px"
       alt=""
       width={160}
       height={183}

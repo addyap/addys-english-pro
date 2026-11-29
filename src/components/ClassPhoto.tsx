@@ -19,7 +19,7 @@ export const ClassPhoto: React.FC<ClassPhotoProps> = ({
     <div className="class-photo__frame">
       <img
         src="/photos/groupe-capg-grasse-2026-1600.webp"
-        srcSet="/photos/groupe-capg-grasse-2026-800.webp 800w, /photos/groupe-capg-grasse-2026-1600.webp 1600w"
+        srcSet="/photos/groupe-capg-grasse-2026-600.webp 600w, /photos/groupe-capg-grasse-2026-800.webp 800w, /photos/groupe-capg-grasse-2026-1600.webp 1600w"
         sizes="(max-width: 1120px) 100vw, 1088px"
         width={1600}
         height={913}
