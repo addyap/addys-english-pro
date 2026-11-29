@@ -34,3 +34,11 @@ audit-report.json
 
 .vercel
 .env*
+
+# Local promo-video projects (Remotion/HyperFrames). Large, with their own
+# node_modules; they live beside the site but are not part of it.
+/promo-grammatica/
+/promo-remotion/
+/promo-video/
+# Unused logo export
+/public/brand/fluentory-logo.jpg
