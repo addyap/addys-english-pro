@@ -91,7 +91,9 @@ export default async function handler(request: Request): Promise<Response> {
     const clientIp = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
     if (clientIp && rateLimited(clientIp)) return json(429, { error: "rate_limited" });
 
-    const stripHeader = (v: string) => (v ?? "").toString().replace(/[\r\n]+/g, " ").trim();
+    // Accepts anything the JSON body holds (sujet is optional, and a script may
+    // send non-strings); always returns a single-line string.
+    const stripHeader = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
     const prenom = stripHeader(body.prenom);
     const nom = stripHeader(body.nom);
     const email = stripHeader(body.email);
