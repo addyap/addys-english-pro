@@ -72,6 +72,7 @@ export default function HeroMindTheGap() {
             {/* Largest element on phones: fetch it first. React 18 passes the
                 lowercase attribute through (it doesn't know fetchPriority). */}
             <img
+              className="mtg-photo"
               src="/photos/antony-addy-portrait-720.webp"
               srcSet="/photos/antony-addy-portrait-480.webp 480w, /photos/antony-addy-portrait-720.webp 720w"
               sizes="(max-width: 720px) 240px, 320px"
@@ -79,8 +80,17 @@ export default function HeroMindTheGap() {
               width="720" height="720" decoding="async"
               {...{ fetchpriority: 'high' }}
             />
+            {/* The real Formations logo, stamped on the portrait's corner. */}
+            <img
+              className="mtg-badge"
+              src="/brand/antony-addy-formations-roundel-320.webp"
+              srcSet="/brand/antony-addy-formations-roundel-240.webp 240w, /brand/antony-addy-formations-roundel-320.webp 320w, /brand/antony-addy-formations-roundel-640.webp 640w"
+              sizes="(max-width: 720px) 110px, 150px"
+              alt="Antony Addy Formations"
+              width="320" height="365" decoding="async"
+            />
           </div>
-          <figcaption className="mtg-plate">
+          <figcaption className="mtg-caption">
             <strong>Antony Addy</strong>
             <span>Votre formateur, du premier échange au bilan</span>
           </figcaption>
@@ -103,7 +113,7 @@ export default function HeroMindTheGap() {
           ))}
           <li className="mtg-terminus" style={{ ['--i' as string]: STATIONS.length }}>
             <a href="/contact?sujet=anglais" onClick={() => trackEvent('hub_hero_card_click', { formation: 'terminus', target: '/contact?sujet=anglais' })}>
-              <span className="mtg-roundel" aria-hidden="true"><span>Confiance</span></span>
+              <img className="mtg-roundel" src="/brand/antony-addy-formations-roundel-160.webp" alt="" width="160" height="183" decoding="async" />
               <strong>Terminus : confiance</strong>
               <span>On en parle ?</span>
             </a>

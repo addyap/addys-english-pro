@@ -69,7 +69,7 @@ body { width: 1200px; height: 630px; overflow: hidden; background: #070b22; colo
 h1 { margin-top: 14px; font: 800 60px/1.05 H, sans-serif; letter-spacing: -.025em; }
 h1.long { font-size: 48px; }
 .sub { margin-top: 22px; font: 400 26px/1.35 B, sans-serif; color: #CBCFE4; }
-.portrait { position: absolute; right: 80px; top: 155px; width: 320px; height: 320px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(242,237,225,.9); box-shadow: 0 0 0 10px rgba(232,71,59,.25), 0 24px 60px rgba(0,0,0,.5); }
+.portrait { position: absolute; right: 80px; top: 155px; width: 320px; height: 320px; border-radius: 50%; object-fit: cover; border: 8px solid rgba(242,237,225,.92); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
 .foot { margin-top: auto; font: 600 20px B, sans-serif; color: #8b93b6; letter-spacing: .04em; }
 </style></head><body>
 <div class="glow"></div><div class="line"></div><div class="node"></div>
