@@ -129,6 +129,18 @@ mkdirSync(resolve(__dirname, "../public"), { recursive: true });
 writeFileSync(resolve(__dirname, "../public/sitemap.xml"), xml);
 writeFileSync(resolve(__dirname, "../public/robots.txt"), robots);
 
+// id → short title for the blog breadcrumbs (src/components/Breadcrumbs.tsx),
+// so the slug fallback ("Anglais En Reunion") never shows. Kept tiny
+// on purpose: importing the post modules there would ship every article's
+// full text on every page. Committed, and refreshed on every build.
+const blogTitles = Object.fromEntries(
+  [...grammarBlogPosts, ...legacyPosts].map((p) => [p.id, p.seoTitle ?? p.title]),
+);
+writeFileSync(
+  resolve(__dirname, "../src/data/blogTitles.json"),
+  JSON.stringify(blogTitles, null, 2) + "\n",
+);
+
 console.log(
   `✅ sitemap.xml (${all.length} urls: ${staticRoutes.length} static + ${blogRoutes.length} blog) + robots.txt written to public/`,
 );
