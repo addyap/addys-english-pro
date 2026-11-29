@@ -21,11 +21,13 @@ export interface AudiencePageProps {
   ctaLabel?: string;
   /** Optional block shown after "Comment je travaille", e.g. a real class photo. */
   showcase?: React.ReactNode;
+  /** Extra class on the page wrapper, e.g. to swap the hero photo in section-visuals.css. */
+  pageClass?: string;
 }
 
 export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
   seo, h1, sub, pourQui, comment, benefits, faqs, closingPitch,
-  ctaHref = '/contact?sujet=anglais', ctaLabel = 'Demander un devis', showcase,
+  ctaHref = '/contact?sujet=anglais', ctaLabel = 'Demander un devis', showcase, pageClass,
 }) => {
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -45,7 +47,7 @@ export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
         canonicalUrl={seo.canonical}
         jsonLd={faqJsonLd}
       />
-      <div className="inner-page inner-page--training min-h-screen bg-background">
+      <div className={`inner-page inner-page--training min-h-screen bg-background${pageClass ? ` ${pageClass}` : ''}`}>
         {/* Hero */}
         <section className="inner-hero relative overflow-hidden bg-gradient-to-br from-primary/5 to-accent/5 py-12 sm:py-16">
           <div className="aurora" aria-hidden="true" />

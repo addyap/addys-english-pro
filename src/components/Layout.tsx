@@ -40,6 +40,7 @@ const RESOURCE_LINKS = [
 
 const FORMATION_LINKS = [
   { name: 'Toutes les formations', href: '/offres-de-formation', desc: 'Programmes, modalités et tarifs' },
+  { name: 'Cours à distance', href: '/cours-anglais-a-distance', desc: "En visio, partout en France et à l'étranger" },
 ];
 
 /**

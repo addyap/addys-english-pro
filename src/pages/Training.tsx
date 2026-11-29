@@ -378,6 +378,7 @@ const Training = () => {
                   <div>
                     <h3 className="font-semibold text-primary mb-1">En ligne</h3>
                     <p className="text-muted-foreground text-sm">toute la France et à l'international</p>
+                    <Link to="/cours-anglais-a-distance" className="text-sm font-medium text-accent hover:underline">Les cours à distance en détail →</Link>
                   </div>
                 </div>
                 

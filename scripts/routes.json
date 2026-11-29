@@ -14,6 +14,7 @@
     { "path": "/anglais-cadres", "priority": 0.9, "changefreq": "monthly", "title": "Anglais pour cadres" },
     { "path": "/anglais-particuliers", "priority": 0.9, "changefreq": "monthly", "title": "Anglais pour particuliers" },
     { "path": "/anglais-etudiants", "priority": 0.9, "changefreq": "monthly", "title": "Anglais pour étudiants" },
+    { "path": "/cours-anglais-a-distance", "priority": 0.9, "changefreq": "monthly", "title": "Cours d'anglais à distance" },
     { "path": "/cours-anglais-frejus", "priority": 0.8, "changefreq": "monthly", "title": "Cours d'anglais Fréjus" },
     { "path": "/cours-anglais-saint-raphael", "priority": 0.8, "changefreq": "monthly", "title": "Cours d'anglais Saint-Raphaël" },
     { "path": "/cours-anglais-nice", "priority": 0.8, "changefreq": "monthly", "title": "Cours d'anglais Nice" },

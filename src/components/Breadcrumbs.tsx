@@ -19,6 +19,7 @@ const routeConfig: Record<string, { label: string; section?: string; sectionPath
   '/anglais-cadres': { label: 'Cadres et dirigeants', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
   '/anglais-particuliers': { label: 'Particuliers', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
   '/anglais-etudiants': { label: 'Étudiants', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
+  '/cours-anglais-a-distance': { label: 'Cours d\'anglais à distance', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
   '/cours-anglais-frejus': { label: 'Cours d\'anglais à Fréjus', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
   '/cours-anglais-saint-raphael': { label: 'Cours d\'anglais à Saint-Raphaël', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
   '/cours-anglais-nice': { label: 'Cours d\'anglais à Nice', section: 'Offres de formation', sectionPath: '/offres-de-formation' },

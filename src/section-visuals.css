@@ -23,6 +23,8 @@
 /* Editorial image-led openings for the core marketing pages. */
 .inner-page--training { --visual-photo:url('/visuals/professional-workshop.jpg'); }
 .inner-page--testimonials { --visual-photo:url('/visuals/conversation.jpg'); }
+/* Remote-learning page: a learner at a laptop, not an office meeting. */
+.inner-page--training.inner-page--remote { --visual-photo:url('/visuals/independent-learning.jpg'); }
 .inner-page--blog, .inner-page--resources, .inner-page--city { --visual-photo:url('/visuals/independent-learning.jpg'); }
 .inner-page--contact { --visual-photo:url('/lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png'); }
 .inner-page:is(.inner-page--training,.inner-page--testimonials,.inner-page--blog,.inner-page--resources,.inner-page--contact,.inner-page--city) :is(.inner-intro,.inner-hero) { min-height:440px; padding-top:80px; padding-bottom:80px; }

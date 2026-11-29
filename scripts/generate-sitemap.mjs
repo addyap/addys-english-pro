@@ -50,6 +50,7 @@ const staticRoutes = [
   { path: "/anglais-cadres", priority: "0.9", changefreq: "monthly" },
   { path: "/anglais-particuliers", priority: "0.9", changefreq: "monthly" },
   { path: "/anglais-etudiants", priority: "0.9", changefreq: "monthly" },
+  { path: "/cours-anglais-a-distance", priority: "0.9", changefreq: "monthly" },
 
   // City landing pages
   { path: "/cours-anglais-frejus", priority: "0.8", changefreq: "monthly" },
