@@ -9,6 +9,7 @@ const AnglaisEntreprise = () => (
       title: "Formation anglais en entreprise — Var & Alpes-Maritimes",
       description: "Formations d'anglais sur-mesure pour vos équipes et cadres. Convention de formation, présentiel ou distance. Formateur natif britannique certifié FPA.",
       canonical: "https://www.antonyaddy.com/anglais-entreprise",
+      image: "/og/anglais-entreprise.jpg",
     }}
     h1="Formation d'anglais en entreprise"
     sub="Formation sur-mesure pour vos équipes, vos cadres, et votre direction. En présentiel dans le Var et les Alpes-Maritimes, ou à distance partout en France."

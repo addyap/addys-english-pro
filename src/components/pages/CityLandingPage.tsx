@@ -10,7 +10,7 @@ import EnglishBrandKicker from '@/components/EnglishBrandKicker';
 export interface CityFAQ { q: string; a: string }
 export interface CitySection { h2: string; body: string }
 export interface CityPageProps {
-  seo: { title: string; description: string; canonical: string; geoRegion?: string; geoPlacename?: string };
+  seo: { title: string; description: string; canonical: string; geoRegion?: string; geoPlacename?: string; /** Share card, e.g. /og/cours-anglais-nice.jpg (scripts/generate-og-cards.mjs). */ image?: string };
   city: string;
   h1: string;
   intro: string;
@@ -67,6 +67,7 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
         title={seo.title}
         description={seo.description}
         canonicalUrl={seo.canonical}
+        image={seo.image}
         geoRegion={seo.geoRegion}
         geoPlacename={seo.geoPlacename}
         jsonLd={[localBusinessJsonLd, faqJsonLd]}

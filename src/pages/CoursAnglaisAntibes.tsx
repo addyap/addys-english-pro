@@ -16,6 +16,7 @@ const CoursAnglaisAntibes = () => (
       title: "Cours d'anglais Antibes — Formateur natif britannique",
       description: "Cours d'anglais sur-mesure à Antibes, Juan-les-Pins et le bassin antibois. Formateur natif britannique certifié FPA. Présentiel ou distance.",
       canonical: "https://www.antonyaddy.com/cours-anglais-antibes",
+      image: "/og/cours-anglais-antibes.jpg",
       geoRegion: "FR-06",
       geoPlacename: "Antibes, Alpes-Maritimes, France",
     }}

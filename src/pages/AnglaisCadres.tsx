@@ -8,6 +8,7 @@ const AnglaisCadres = () => (
       title: "Coaching anglais pour cadres et dirigeants | Antony Addy",
       description: "Accompagnement individuel et confidentiel en anglais pour cadres, dirigeants et professions libérales. Planning adapté, présentiel ou distance.",
       canonical: "https://www.antonyaddy.com/anglais-cadres",
+      image: "/og/anglais-cadres.jpg",
     }}
     h1="Coaching d'anglais pour cadres et dirigeants"
     sub="Accompagnement individuel et confidentiel, conçu autour de vos objectifs professionnels. Présentiel ou distance, planning adapté à vos contraintes."

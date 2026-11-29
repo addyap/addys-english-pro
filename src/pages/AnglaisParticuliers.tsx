@@ -8,6 +8,7 @@ const AnglaisParticuliers = () => (
       title: "Cours d'anglais pour particuliers — Var & Alpes-Maritimes",
       description: "Cours d'anglais sur-mesure pour adultes, à votre rythme et selon vos objectifs. Présentiel ou distance, avec un formateur natif britannique.",
       canonical: "https://www.antonyaddy.com/anglais-particuliers",
+      image: "/og/anglais-particuliers.jpg",
     }}
     h1="Cours d'anglais pour particuliers"
     sub="Cours sur-mesure pour adultes, à votre rythme et selon vos objectifs personnels. En présentiel dans le Var et les Alpes-Maritimes, ou à distance."

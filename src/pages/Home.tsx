@@ -48,7 +48,7 @@ const CLIENT_LOGOS = [
 // activities on their subdomains, linked by @id. Every real fact
 // from the old markup is preserved; only duplicates are removed. Conflicts were
 // resolved to the real value: email formations@ (not the placeholder contact@),
-// logo /icon-512.png and image /og/antonyaddy-hub.jpg (the hub social card; the
+// logo /icon-512.png and image /og/antonyaddy-anglais.jpg (the hub social card; the
 // old /og/antonyaddy-card.png 404s and /assets/logo-512.png was a text stub).
 const HOME_JSONLD_GRAPH = {
   "@context": "https://schema.org",
@@ -62,7 +62,7 @@ const HOME_JSONLD_GRAPH = {
       slogan: "Formations claires, flexibles et efficaces en anglais professionnel",
       url: "https://www.antonyaddy.com",
       logo: "https://www.antonyaddy.com/brand/antony-addy-logo.png",
-      image: "https://www.antonyaddy.com/og/antonyaddy-hub.jpg",
+      image: "https://www.antonyaddy.com/og/antonyaddy-anglais.jpg",
       email: "formations@antonyaddy.com",
       priceRange: PRICE_RANGE,
       inLanguage: "fr",
@@ -124,7 +124,7 @@ const HOME_JSONLD_GRAPH = {
         "Ingénierie de prompts",
       ],
       url: "https://www.antonyaddy.com",
-      image: "https://www.antonyaddy.com/og/antonyaddy-hub.jpg",
+      image: "https://www.antonyaddy.com/og/antonyaddy-anglais.jpg",
       knowsLanguage: ["fr", "en"],
       address: { "@id": "https://www.antonyaddy.com/#address" },
       worksFor: { "@id": "https://www.antonyaddy.com/#business" },
@@ -203,7 +203,7 @@ const Home = () => {
         canonicalUrl="https://www.antonyaddy.com/"
         datePublished="2025-01-15T10:00:00+01:00"
         dateModified={CONTENT_LAST_REVIEWED_ISO}
-        image="https://www.antonyaddy.com/og/antonyaddy-hub.jpg"
+        image="https://www.antonyaddy.com/og/antonyaddy-anglais.jpg"
         imageAlt="Antony Addy — formateur d'anglais britannique, certifié FPA, sur la Côte d'Azur et à distance"
         keywords={["formateur anglais", "formation anglais professionnel", "formateur FPA", "cours anglais adultes", "Var", "Alpes-Maritimes", "Côte d'Azur", "Fréjus", "Saint-Raphaël", "Nice", "Cannes", "Antibes", "Sophia Antipolis", "Monaco", "anglais à distance", "formateur britannique", "anglais entreprises", "anglais cadres", "anglais étudiants"]}
         jsonLd={HOME_JSONLD_GRAPH}

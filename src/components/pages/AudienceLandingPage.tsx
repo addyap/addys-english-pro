@@ -9,7 +9,7 @@ import EnglishBrandKicker from '@/components/EnglishBrandKicker';
 
 export interface AudienceFAQ { q: string; a: string }
 export interface AudiencePageProps {
-  seo: { title: string; description: string; canonical: string };
+  seo: { title: string; description: string; canonical: string; /** Share card (scripts/generate-og-cards.mjs). */ image?: string };
   h1: string;
   sub: string;
   pourQui: string;
@@ -45,6 +45,7 @@ export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
         title={seo.title}
         description={seo.description}
         canonicalUrl={seo.canonical}
+        image={seo.image}
         jsonLd={faqJsonLd}
       />
       <div className={`inner-page inner-page--training min-h-screen bg-background${pageClass ? ` ${pageClass}` : ''}`}>

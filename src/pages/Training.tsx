@@ -162,7 +162,7 @@ const Training = () => {
         canonicalUrl="https://www.antonyaddy.com/offres-de-formation"
         enableOrgJsonLd
         enableWebSiteJsonLd
-        image="/og/antonyaddy-hub.jpg"
+        image="/og/antonyaddy-anglais.jpg"
         imageAlt="Formations d'anglais professionnel par Antony Addy"
         keywords={[
           "formation anglais",

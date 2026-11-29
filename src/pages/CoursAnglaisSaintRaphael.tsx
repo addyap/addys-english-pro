@@ -16,6 +16,7 @@ const CoursAnglaisSaintRaphael = () => (
       title: "Cours d'anglais Saint-Raphaël — Formateur britannique",
       description: "Cours d'anglais sur mesure à Saint-Raphaël, Boulouris, Agay et Valescure. Formateur britannique certifié FPA, basé à Fréjus. Présentiel ou distance.",
       canonical: "https://www.antonyaddy.com/cours-anglais-saint-raphael",
+      image: "/og/cours-anglais-saint-raphael.jpg",
       geoRegion: "FR-83",
       geoPlacename: "Saint-Raphaël, Var, France",
     }}

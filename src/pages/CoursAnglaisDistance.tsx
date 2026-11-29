@@ -10,6 +10,7 @@ const CoursAnglaisDistance = () => (
       title: "Cours d'anglais à distance, en visio avec un formateur",
       description: "Cours d'anglais en visio, en direct avec un formateur britannique certifié FPA. Individuel ou petit groupe, partout en France et à l'étranger, à vos horaires.",
       canonical: "https://www.antonyaddy.com/cours-anglais-a-distance",
+      image: "/og/cours-anglais-a-distance.jpg",
     }}
     h1="Cours d'anglais à distance, en direct avec votre formateur"
     sub="Des séances en visio, en tête-à-tête ou en petit groupe, avec un formateur britannique certifié. Pas une application ni des vidéos enregistrées : une vraie personne, qui vous fait parler, vous corrige et adapte chaque séance à vos objectifs. Où que vous soyez."

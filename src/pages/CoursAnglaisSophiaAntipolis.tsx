@@ -16,6 +16,7 @@ const CoursAnglaisSophiaAntipolis = () => (
       title: "Cours d'anglais Sophia Antipolis",
       description: "Formations d'anglais sur-mesure à Sophia Antipolis pour équipes tech et professionnels internationaux. Présentiel sur site ou distance.",
       canonical: "https://www.antonyaddy.com/cours-anglais-sophia-antipolis",
+      image: "/og/cours-anglais-sophia-antipolis.jpg",
       geoRegion: "FR-06",
       geoPlacename: "Sophia Antipolis, Alpes-Maritimes, France",
     }}

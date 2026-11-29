@@ -170,7 +170,7 @@ export default function SEOHead(props: SEOProps) {
   const rawImage =
     image ||
     ogImage ||
-    `${SITE_URL}/og/antonyaddy-hub.jpg`;
+    `${SITE_URL}/og/antonyaddy-anglais.jpg`;
   const finalImage = rawImage.startsWith("http") ? rawImage : `${SITE_URL}${rawImage}`;
   const finalImageAlt =
     imageAlt || "Antony Addy — formateur d'anglais britannique, certifié FPA, Côte d'Azur et à distance";

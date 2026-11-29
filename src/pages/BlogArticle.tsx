@@ -76,9 +76,9 @@ const BlogArticle = () => {
   // Generate SEO metadata for this article. Fall back to a sensible default
   // description so we never emit an empty <meta name="description">.
   const fallbackDescription = `${article.title} — article du blog d'Antony Addy, formateur d'anglais professionnel.`;
-  // Every post's ogImage is the same square logo, which LinkedIn/WhatsApp crop
-  // badly. Use the wide blog card for all articles instead.
-  const blogCardImage = 'https://www.antonyaddy.com/og/og-blog.png';
+  // One wide card per article, rendered by scripts/generate-og-cards.mjs
+  // (rerun it after adding a post, or the share image 404s).
+  const blogCardImage = `https://www.antonyaddy.com/og/blog/${id}.jpg`;
   const articleSEO = {
     // composeTitle() in SEOHead appends " | Antony Addy" when it fits.
     title: article.seoTitle ?? article.title,
@@ -86,7 +86,7 @@ const BlogArticle = () => {
     canonicalUrl: `https://www.antonyaddy.com/blog/${id}`,
     image: blogCardImage,
     imageWidth: 1200,
-    imageHeight: 640,
+    imageHeight: 630,
     imageAlt: `${article.title} — blog d'Antony Addy`,
     type: "article" as const,
     datePublished: article.date,

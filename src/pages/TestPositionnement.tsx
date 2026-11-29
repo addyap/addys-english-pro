@@ -50,6 +50,7 @@ const TestPositionnement = () => {
         title="Test de positionnement en anglais gratuit (A1–C1)"
         description={`Testez votre niveau d'anglais gratuitement en ${MINUTES} minutes : ${QUESTIONS.length} questions CECRL du A1 au C1, résultat immédiat. Par un formateur britannique certifié FPA.`}
         canonicalUrl="https://www.antonyaddy.com/test-de-positionnement"
+        image="/og/test-de-positionnement.jpg"
         enableOrgJsonLd
         enableWebSiteJsonLd
       />

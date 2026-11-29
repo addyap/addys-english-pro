@@ -16,6 +16,7 @@ const CoursAnglaisCannes = () => (
       title: "Cours d'anglais Cannes — Formateur natif britannique",
       description: "Cours d'anglais sur-mesure à Cannes, Mougins, Mandelieu et Le Cannet. Formateur natif britannique certifié FPA. Présentiel ou distance.",
       canonical: "https://www.antonyaddy.com/cours-anglais-cannes",
+      image: "/og/cours-anglais-cannes.jpg",
       geoRegion: "FR-06",
       geoPlacename: "Cannes, Alpes-Maritimes, France",
     }}
