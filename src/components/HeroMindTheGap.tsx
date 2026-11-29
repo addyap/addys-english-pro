@@ -18,8 +18,6 @@ const STATIONS = [
   { key: 'distance', label: 'À distance', detail: 'En visio, partout', href: '/cours-anglais-a-distance' },
 ] as const;
 
-const PLATFORM_WORDS = Array.from({ length: 12 }, (_, i) => i);
-
 export default function HeroMindTheGap() {
   return (
     <section className="mtg" aria-labelledby="mtg-title">
@@ -121,11 +119,12 @@ export default function HeroMindTheGap() {
         </ol>
       </nav>
 
+      {/* Platform edge: concrete lip, safety line, the warning painted on the
+          floor once, foreshortened as if seen at your feet. Decorative. */}
       <div className="mtg-platform" aria-hidden="true">
-        <div className="mtg-platform-run">
-          {PLATFORM_WORDS.map((i) => <span key={i}>Mind the gap</span>)}
-          {PLATFORM_WORDS.map((i) => <span key={`b${i}`}>Mind the gap</span>)}
-        </div>
+        <span className="mtg-edge" />
+        <span className="mtg-safety" />
+        <p className="mtg-paint">Mind the gap</p>
       </div>
     </section>
   );
