@@ -1,17 +1,4 @@
 /* Image-led sections for the main marketing site. Forwarded apps own their styles. */
-.visual-hero-portrait { position:relative; height:224px; overflow:hidden; margin:0; }
-.visual-hero-portrait img { width:100%; height:100%; object-fit:cover; object-position:50% 0%; }
-.visual-hero-portrait::after { content:''; position:absolute; inset:45% 0 0; background:linear-gradient(transparent,rgba(13,20,40,.86)); }
-.visual-hero-portrait figcaption { position:absolute; left:24px; bottom:20px; z-index:1; color:white; font:600 24px/1.2 'Bricolage Grotesque',sans-serif; }
-.visual-hero-portrait figcaption span { display:block; margin-top:6px; color:#eee5da; font:400 13px/1.5 'Inter',sans-serif; }
-.llx .llx-interchange { display:none; }
-.llx .llx-board { border-radius:24px; }
-.llx .llx-board-top { padding:20px 24px; border:0; }
-.llx .llx-routes { padding:0 24px 24px 24px; gap:8px; }
-.llx .llx-route-stop { display:none; }
-.llx .llx-route a { min-height:76px; }
-.llx .llx-board-bottom { padding:16px 24px; }
-.llx .llx-inner { gap:80px; padding-top:64px; }
 .home-chapter--english .home-chapter-art { aspect-ratio:4/3; border-radius:24px 24px 72px 24px; box-shadow:16px 16px 0 #eadaca; }
 .visual-home-photo { position:relative; margin:0; }
 .visual-home-photo figcaption { position:absolute; right:24px; bottom:16px; padding:6px 10px; border-radius:6px; background:rgba(17,22,49,.8); color:#fff; font:400 10px/1.5 'Inter',sans-serif; }
@@ -89,11 +76,8 @@
 
 @media(max-width:1100px) {
   .inner-page--about .inner-intro > .visual-about-portrait { width:36%; right:32px; }
-  .llx .llx-inner { gap:40px; }
 }
 @media(max-width:760px) {
-  .llx .llx-inner { padding-top:40px; gap:40px; }
-  .visual-hero-portrait { height:240px; }
   .home-chapter--english .home-chapter-art { box-shadow:8px 8px 0 #eadaca; border-bottom-right-radius:48px; }
   .inner-page:is(.inner-page--training,.inner-page--testimonials,.inner-page--blog,.inner-page--resources,.inner-page--contact,.inner-page--city) :is(.inner-intro,.inner-hero) { padding-top:48px; padding-bottom:280px; min-height:0; }
   .inner-page:is(.inner-page--training,.inner-page--testimonials,.inner-page--blog,.inner-page--resources,.inner-page--contact,.inner-page--city) :is(.inner-intro,.inner-hero)::after { inset:auto 0 0; height:240px; background-image:linear-gradient(180deg,var(--inner-surface),transparent 20%),var(--visual-photo); background-position:center; }

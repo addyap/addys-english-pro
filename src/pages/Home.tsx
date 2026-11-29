@@ -5,7 +5,7 @@ import { PLATFORMS, PLATFORM_COUNT, toolHref, toolOpensNewTab } from '@/data/pla
 import { Globe, BookOpen, ExternalLink, Building, GraduationCap, Target, School, University, MessageCircle, Mail, ArrowRight, Headphones } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import AvisClients from '../components/AvisClients';
-import HubHeroLigne from '../components/HubHeroLigne';
+import HeroMindTheGap from '../components/HeroMindTheGap';
 import './HomeVisual.css';
 import { useScrollTracking, useTimeTracking } from '@/hooks/useScrollTracking';
 import { Reveal } from '@/components/motion/Reveal';
@@ -211,7 +211,7 @@ const Home = () => {
       {/* Hub hero — "La Ligne" départ sequence: the three activities as one
           branching line. Keeps the keyword H1 and the three real links. */}
       <div className="home-page">
-      <HubHeroLigne />
+      <HeroMindTheGap />
         <section className="home-early-proof" aria-label="Un avis et des repères sur mon expérience">
           <div className="home-early-proof-inner">
             <div className="home-early-quote">

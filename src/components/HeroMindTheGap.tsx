@@ -1,0 +1,120 @@
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { trackEvent } from '@/lib/analytics';
+import './HeroMindTheGap.css';
+
+/*
+ * Homepage hero, "Mind the gap": the Formations roundel turned into a real
+ * Tube line. Opening sequence (CSS only, no JS needed, so it plays from the
+ * prerendered HTML): departure board flickers on → headline rises, the gap in
+ * "gap" closes → the line draws itself, stations light up → the train runs.
+ * prefers-reduced-motion shows the final frame straight away.
+ */
+
+const STATIONS = [
+  { key: 'particuliers', label: 'Particuliers', detail: 'À votre rythme', href: '/anglais-particuliers' },
+  { key: 'cadres', label: 'Cadres & dirigeants', detail: 'Coaching individuel', href: '/anglais-cadres' },
+  { key: 'entreprises', label: 'Entreprises', detail: 'Vos équipes', href: '/anglais-entreprise' },
+  { key: 'distance', label: 'À distance', detail: 'En visio, partout', href: '/cours-anglais-a-distance' },
+] as const;
+
+const PLATFORM_WORDS = Array.from({ length: 12 }, (_, i) => i);
+
+export default function HeroMindTheGap() {
+  return (
+    <section className="mtg" aria-labelledby="mtg-title">
+      <div className="mtg-tunnel" aria-hidden="true">
+        <span /><span /><span /><span />
+      </div>
+      <div className="mtg-vignette" aria-hidden="true" />
+
+      <div className="mtg-inner">
+        <div className="mtg-copy">
+          <p className="mtg-board">
+            <span className="mtg-board-dot" aria-hidden="true" />
+            Prochain arrêt : confiance
+          </p>
+
+          <h1 id="mtg-title" className="mtg-title">
+            <span className="mtg-mask"><span className="mtg-word" style={{ animationDelay: '.15s' }}>Mind</span></span>{' '}
+            <span className="mtg-mask"><span className="mtg-word" style={{ animationDelay: '.27s' }}>the</span></span>{' '}
+            <span className="mtg-mask"><span className="mtg-word mtg-gap" style={{ animationDelay: '.39s' }}>gap.</span></span>
+            <span className="mtg-title-sub">L’anglais professionnel qui vous fait avancer.</span>
+          </h1>
+
+          <p className="mtg-lead">
+            Entre l’anglais que vous parlez aujourd’hui et celui dont vous avez besoin, je
+            m’occupe du trajet. Formations sur mesure avec un formateur britannique certifié,
+            sur la Côte d’Azur ou à distance.
+          </p>
+
+          <div className="mtg-actions">
+            <Link
+              to="/contact?sujet=anglais"
+              className="mtg-primary"
+              onClick={() => trackEvent('hub_hero_primary_click', { formation: 'anglais', target: '/contact?sujet=anglais' })}
+            >
+              Parlons de votre formation <ArrowRight size={19} aria-hidden="true" />
+            </Link>
+            <Link
+              to="/test-de-positionnement"
+              className="mtg-secondary"
+              onClick={() => trackEvent('hub_hero_secondary_click', { formation: 'anglais', target: '/test-de-positionnement' })}
+            >
+              Tester mon niveau <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <p className="mtg-reassurance">Premier échange gratuit · Réponse sous 24 h ouvrées</p>
+        </div>
+
+        <figure className="mtg-driver">
+          <div className="mtg-ring">
+            {/* Largest element on phones: fetch it first. React 18 passes the
+                lowercase attribute through (it doesn't know fetchPriority). */}
+            <img
+              src="/lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png"
+              alt="Antony Addy, formateur d’anglais, à son bureau"
+              width="960" height="960" decoding="async"
+              {...{ fetchpriority: 'high' }}
+            />
+          </div>
+          <figcaption className="mtg-plate">
+            <strong>Antony Addy</strong>
+            <span>Votre formateur, du premier échange au bilan</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <nav className="mtg-line" aria-label="Choisissez votre parcours">
+        <div className="mtg-track" aria-hidden="true">
+          <span className="mtg-train" />
+        </div>
+        <ol className="mtg-stations">
+          {STATIONS.map((s, i) => (
+            <li key={s.key} style={{ ['--i' as string]: i }}>
+              <a href={s.href} onClick={() => trackEvent('hub_hero_card_click', { formation: s.key, target: s.href })}>
+                <span className="mtg-stop" aria-hidden="true" />
+                <strong>{s.label}</strong>
+                <span>{s.detail}</span>
+              </a>
+            </li>
+          ))}
+          <li className="mtg-terminus" style={{ ['--i' as string]: STATIONS.length }}>
+            <a href="/contact?sujet=anglais" onClick={() => trackEvent('hub_hero_card_click', { formation: 'terminus', target: '/contact?sujet=anglais' })}>
+              <span className="mtg-roundel" aria-hidden="true"><span>Confiance</span></span>
+              <strong>Terminus : confiance</strong>
+              <span>On en parle ?</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+
+      <div className="mtg-platform" aria-hidden="true">
+        <div className="mtg-platform-run">
+          {PLATFORM_WORDS.map((i) => <span key={i}>Mind the gap</span>)}
+          {PLATFORM_WORDS.map((i) => <span key={`b${i}`}>Mind the gap</span>)}
+        </div>
+      </div>
+    </section>
+  );
+}

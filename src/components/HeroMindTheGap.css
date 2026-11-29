@@ -1,0 +1,124 @@
+/* "Mind the gap" homepage hero. See HeroMindTheGap.tsx for the sequence. */
+.mtg {
+  --ink: #050918;
+  --paper: #F2EDE1;
+  --mist: #CBCFE4;
+  --red: #E8473B;
+  --amber: #F6A463;
+  --tube-blue: #1d2f7a;
+  --train-loop: 6s;
+  --train-start: 2.9s;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 80% 30%, #0f1a4a 0%, var(--ink) 58%);
+  color: var(--paper);
+}
+
+/* Tunnel: rings rushing outwards behind the portrait. */
+.mtg-tunnel { position: absolute; z-index: -2; right: -14vmin; top: 46%; width: 120vmin; aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }
+.mtg-tunnel span { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(203, 207, 228, .22); opacity: 0; animation: mtg-tunnel 8s cubic-bezier(.5, 0, .9, .6) infinite; }
+.mtg-tunnel span:nth-child(2) { animation-delay: -2s; }
+.mtg-tunnel span:nth-child(3) { animation-delay: -4s; border-color: rgba(232, 71, 59, .22); }
+.mtg-tunnel span:nth-child(4) { animation-delay: -6s; }
+@keyframes mtg-tunnel { 0% { transform: scale(.12); opacity: 0; } 20% { opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+.mtg-vignette { position: absolute; z-index: -1; inset: 0; background: radial-gradient(90% 70% at 30% 50%, transparent 40%, rgba(2, 4, 12, .7) 100%); pointer-events: none; }
+
+.mtg-inner { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 48px; align-items: center; width: min(100% - 64px, 1200px); margin: 0 auto; padding: 72px 0 0; }
+
+/* Departure board */
+.mtg-board { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 28px; padding: 9px 16px; border: 1px solid rgba(246, 164, 99, .3); border-radius: 6px; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .55) 0 2px, rgba(10, 8, 4, .75) 2px 4px); color: var(--amber); font: 600 .8125rem/1 ui-monospace, 'SFMono-Regular', Menlo, monospace; letter-spacing: .18em; text-transform: uppercase; text-shadow: 0 0 10px rgba(246, 164, 99, .7); animation: mtg-flicker 1.1s steps(1) .05s both; }
+.mtg-board-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); animation: mtg-blink 1.6s ease-in-out 1.2s infinite; }
+@keyframes mtg-flicker { 0% { opacity: 0; } 10% { opacity: .9; } 18% { opacity: .1; } 30% { opacity: 1; } 38% { opacity: .35; } 46%, 100% { opacity: 1; } }
+@keyframes mtg-blink { 50% { opacity: .25; } }
+
+/* Headline */
+.mtg-title { margin: 0; font: 800 clamp(3.5rem, 8.6vw, 8rem)/.92 'Bricolage Grotesque', sans-serif; letter-spacing: -.035em; }
+.mtg-mask { display: inline-block; overflow: hidden; padding-bottom: .08em; vertical-align: bottom; }
+.mtg-word { display: inline-block; animation: mtg-rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes mtg-rise { from { transform: translateY(105%); } to { transform: none; } }
+.mtg-gap { color: var(--red); animation-name: mtg-rise, mtg-close; animation-duration: .9s, 1.5s; animation-delay: .39s, .7s; animation-timing-function: cubic-bezier(.2, .8, .2, 1), cubic-bezier(.7, 0, .2, 1); }
+@keyframes mtg-close { from { letter-spacing: .42em; } to { letter-spacing: -.035em; } }
+.mtg-title-sub { display: block; margin-top: 18px; font: 600 clamp(1.125rem, 1.9vw, 1.5rem)/1.3 'Inter', sans-serif; letter-spacing: -.01em; color: var(--mist); animation: mtg-fade .8s ease-out 1s both; }
+
+.mtg-lead { max-width: 54ch; margin: 18px 0 0; font-size: 1.0625rem; line-height: 1.7; color: rgba(242, 237, 225, .78); animation: mtg-fade .8s ease-out 1.15s both; }
+.mtg-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 30px; animation: mtg-fade .8s ease-out 1.3s both; }
+.mtg-primary { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; box-shadow: 0 10px 30px rgba(232, 71, 59, .35); transition: transform .2s, box-shadow .2s; }
+.mtg-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(232, 71, 59, .5); }
+.mtg-secondary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--paper); font-weight: 600; border-bottom: 1px solid rgba(242, 237, 225, .4); }
+.mtg-secondary:hover { border-color: var(--paper); }
+.mtg-reassurance { margin: 16px 0 0; font-size: .8125rem; color: rgba(203, 207, 228, .7); animation: mtg-fade .8s ease-out 1.45s both; }
+@keyframes mtg-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Portrait in the roundel ring */
+.mtg-driver { position: relative; justify-self: center; width: min(86%, 360px); margin: 0; animation: mtg-arrive 1.2s cubic-bezier(.2, .8, .2, 1) .5s both; }
+.mtg-ring { position: relative; aspect-ratio: 1; border-radius: 50%; padding: 22px; background: var(--red); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 80px rgba(0, 0, 0, .55); animation: mtg-glow var(--train-loop) ease-in-out var(--train-start) infinite; }
+.mtg-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #10173d; }
+.mtg-plate { position: absolute; left: -7%; right: -7%; bottom: 14%; padding: 12px 18px; background: var(--tube-blue); text-align: center; box-shadow: 0 12px 30px rgba(0, 0, 0, .4); transform-origin: center; animation: mtg-plate .8s cubic-bezier(.2, .8, .2, 1) 1.2s both; }
+.mtg-plate strong { display: block; font: 800 1.375rem/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.mtg-plate span { display: block; margin-top: 4px; font-size: .75rem; color: rgba(255, 255, 255, .75); }
+@keyframes mtg-arrive { from { opacity: 0; transform: scale(.85) translateX(40px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes mtg-plate { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes mtg-glow { 0%, 80%, 100% { box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 80px rgba(0, 0, 0, .55); } 90% { box-shadow: 0 0 0 10px rgba(232, 71, 59, .25), 0 0 70px rgba(232, 71, 59, .55), 0 30px 80px rgba(0, 0, 0, .55); } }
+
+/* The line */
+.mtg-line { position: relative; width: min(100% - 64px, 1200px); margin: 64px auto 0; padding-top: 4px; }
+.mtg-track { position: absolute; left: 0; right: 0; top: 13px; height: 10px; border-radius: 5px; background: var(--red); transform-origin: left center; animation: mtg-draw 1.5s cubic-bezier(.7, 0, .2, 1) 1.1s both; }
+@keyframes mtg-draw { from { transform: scaleX(0); } to { transform: none; } }
+.mtg-train { position: absolute; top: -3px; left: -90px; width: 90px; height: 16px; border-radius: 8px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95) 80%, #fff); box-shadow: 0 0 18px 4px rgba(255, 255, 255, .35); animation: mtg-train var(--train-loop) cubic-bezier(.45, 0, .55, 1) var(--train-start) infinite; }
+@keyframes mtg-train { 0% { left: -90px; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 92%, 100% { left: 100%; opacity: 0; } }
+
+.mtg-stations { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.mtg-stations li { animation: mtg-stop .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(1.5s + var(--i) * .2s); }
+.mtg-stations a { display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px; color: var(--paper); }
+.mtg-stop { width: 30px; height: 30px; margin-bottom: 10px; border-radius: 50%; border: 6px solid var(--paper); background: var(--ink); transition: transform .2s, border-color .2s; }
+.mtg-stations strong { font: 700 1.0625rem/1.2 'Bricolage Grotesque', sans-serif; letter-spacing: -.01em; }
+.mtg-stations a > span:last-child { font-size: .8125rem; color: rgba(203, 207, 228, .75); }
+.mtg-stations a:hover .mtg-stop, .mtg-stations a:focus-visible .mtg-stop { transform: scale(1.2); border-color: var(--amber); }
+.mtg-stations a:hover strong { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+@keyframes mtg-stop { from { opacity: 0; transform: translateY(10px) scale(.6); } to { opacity: 1; transform: none; } }
+
+.mtg-terminus { justify-self: end; text-align: right; }
+.mtg-terminus a { align-items: flex-end; }
+.mtg-roundel { position: relative; display: grid; width: 46px; height: 46px; margin: -8px 0 2px; place-items: center; border-radius: 50%; border: 8px solid var(--red); background: var(--ink); }
+.mtg-roundel span { position: absolute; left: -16px; right: -16px; padding: 2px 0; background: var(--tube-blue); color: #fff; font-size: .5625rem; font-weight: 800; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+
+/* Platform edge */
+.mtg-platform { margin-top: 40px; overflow: hidden; border-top: 1px solid rgba(255, 255, 255, .08); background: var(--amber); color: var(--ink); animation: mtg-fade .8s ease-out 2.4s both; }
+.mtg-platform-run { display: flex; width: max-content; animation: mtg-marquee 40s linear infinite; }
+.mtg-platform-run span { padding: 12px 28px; font: 800 .875rem/1 'Bricolage Grotesque', sans-serif; letter-spacing: .32em; text-transform: uppercase; white-space: nowrap; }
+.mtg-platform-run span::after { content: '•'; margin-left: 56px; opacity: .45; }
+@keyframes mtg-marquee { to { transform: translateX(-50%); } }
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .mtg-inner { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 32px; }
+  .mtg-stations { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+  .mtg-terminus { justify-self: start; text-align: left; }
+  .mtg-terminus a { align-items: flex-start; }
+  .mtg-track { display: none; }
+}
+
+/* Phone: the line runs down the page. */
+@media (max-width: 720px) {
+  .mtg-inner { grid-template-columns: 1fr; gap: 36px; width: calc(100% - 40px); padding-top: 40px; }
+  .mtg-tunnel { right: -60vmin; top: 62%; width: 150vmin; }
+  .mtg-driver { width: min(78%, 280px); }
+  .mtg-plate { left: -6%; right: -6%; }
+  .mtg-plate strong { font-size: 1.125rem; }
+  .mtg-line { width: calc(100% - 40px); margin-top: 44px; padding-left: 44px; }
+  .mtg-track { display: block; left: 10px; right: auto; top: 6px; bottom: 6px; width: 10px; height: auto; transform-origin: center top; animation-name: mtg-draw-v; }
+  @keyframes mtg-draw-v { from { transform: scaleY(0); } to { transform: none; } }
+  .mtg-train { top: -90px; left: -3px; width: 16px; height: 90px; background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95) 80%, #fff); animation-name: mtg-train-v; }
+  @keyframes mtg-train-v { 0% { top: -90px; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 92%, 100% { top: 100%; opacity: 0; } }
+  .mtg-stations { grid-template-columns: 1fr; row-gap: 22px; }
+  .mtg-stations a { position: relative; }
+  .mtg-stop { position: absolute; left: -44px; top: -2px; margin: 0; }
+  .mtg-terminus a { align-items: flex-start; }
+  .mtg-roundel { position: absolute; left: -52px; top: -8px; margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mtg *, .mtg *::before, .mtg *::after { animation: none !important; }
+  .mtg-train, .mtg-tunnel { display: none; }
+}
