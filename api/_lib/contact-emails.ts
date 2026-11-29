@@ -7,12 +7,12 @@
 //
 // Underscore folder: Vercel does not turn files under api/_lib into routes.
 
-const SITE = "https://www.antonyaddy.com";
-const NOTIFY_TO = "formations@antonyaddy.com";
+export const SITE = "https://www.antonyaddy.com";
+export const NOTIFY_TO = "formations@antonyaddy.com";
 // The protected hand-off (api/whatsapp.ts): the number never appears in an email.
-const WHATSAPP = "https://www.antonyaddy.com/whatsapp";
+export const WHATSAPP = "https://www.antonyaddy.com/whatsapp";
 
-const C = {
+export const C = {
   page: "#f4f2ee",
   card: "#ffffff",
   navy: "#0b1030",
@@ -24,7 +24,7 @@ const C = {
   accent: "#c8352a",
   gold: "#f6a463",
 };
-const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+export const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
 export const esc = (s: unknown) =>
   String(s ?? "")
@@ -55,14 +55,14 @@ export const SUBJECTS: Record<string, { label: string; cta: string; url: string 
   },
 };
 
-const button = (href: string, label: string, bg = C.accent) => `
+export const button = (href: string, label: string, bg = C.accent) => `
   <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0;">
     <tr><td bgcolor="${bg}" style="border-radius:8px;">
       <a href="${href}" style="display:inline-block;padding:13px 24px;font-family:${FONT};font-size:15px;font-weight:600;line-height:1;color:#ffffff;text-decoration:none;border-radius:8px;">${label}</a>
     </td></tr>
   </table>`;
 
-function layout({ preheader, body, footer }: { preheader: string; body: string; footer: string }) {
+export function layout({ preheader, body, footer }: { preheader: string; body: string; footer: string }) {
   return `<!doctype html>
 <html lang="fr">
 <head>

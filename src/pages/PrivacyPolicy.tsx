@@ -7,7 +7,7 @@ import SEOHead from '../components/SEOHead';
  * Date of the privacy policy version currently published. Bump by hand in the
  * same commit as any change to what is collected, why, or by whom.
  */
-const PRIVACY_VERSION_DATE = '18 août 2026';
+const PRIVACY_VERSION_DATE = '29 novembre 2026';
 
 const PrivacyPolicy = () => {
   return (
@@ -56,6 +56,14 @@ const PrivacyPolicy = () => {
                   associée ni à votre message ni à votre identité, et sert exclusivement à ce
                   comptage.
                 </li>
+                <li>
+                  <strong>Test de positionnement</strong> : vos réponses restent dans votre
+                  navigateur (stockage local, pour reprendre le test plus tard) et ne me sont pas
+                  transmises. Si vous demandez votre résultat par email, votre adresse, le niveau
+                  obtenu et le score par palier servent uniquement à vous l'envoyer (via Resend) et
+                  ne sont pas conservés par le site. Ils ne me sont transmis que si vous cochez la
+                  case demandant à être recontacté.
+                </li>
                 <li><strong>Échanges directs</strong> : les informations que vous communiquez par email ou WhatsApp.</li>
               </ul>
 
@@ -93,12 +101,6 @@ const PrivacyPolicy = () => {
                   <strong>WhatsApp (Meta Platforms Ireland Ltd.)</strong> — si vous me contactez via
                   les boutons WhatsApp du site. Votre numéro de téléphone et le contenu de vos
                   messages transitent alors par Meta.
-                </li>
-                <li>
-                  <strong>Kahoot! AS</strong> (Norvège) — si vous lancez le test de positionnement
-                  gratuit, qui est hébergé sur kahoot.it. Le test se fait sans compte, avec le
-                  pseudonyme de votre choix : évitez d'y saisir votre nom complet si vous ne le
-                  souhaitez pas.
                 </li>
               </ul>
               <p className="mb-6">

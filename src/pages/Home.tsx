@@ -13,7 +13,6 @@ import { Reveal } from '@/components/motion/Reveal';
 import { trackEvent } from '@/lib/analytics';
 import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
 import { featuredTestimonials } from '@/data/testimonials';
-import { useIsPositioningTestOpen } from '@/config/positioningTest';
 
 
 
@@ -276,7 +275,6 @@ const HOME_JSONLD_GRAPH = {
 
 const Home = () => {
   const whatsappLink = useWhatsAppLink();
-  const testIsOpen = useIsPositioningTestOpen();
   const earlyRecommendation = featuredTestimonials.find((item) => item.name === 'Adrien KOWALSKI') ?? featuredTestimonials[0];
   useScrollTracking('home');
   useTimeTracking('home');
@@ -524,17 +522,15 @@ const Home = () => {
               Quel est votre niveau d'anglais aujourd'hui ?
             </h3>
             <p className="text-lg text-[#9aa2c0] mb-6 font-body">
-              {testIsOpen
-                ? "Faites le test de positionnement : des repères sur l'échelle CECRL (A1 → C1), gratuitement et sans inscription. Comptez 40 minutes maximum."
-                : "La session de quiz en ligne est en cours de renouvellement. Contactez-moi pour une évaluation directe et des repères pour progresser."}
+              Faites le test de positionnement : votre niveau sur l'échelle CECRL (A1 → C1), gratuitement, sans inscription et en 20 minutes environ.
             </p>
             <Link
-              to={testIsOpen ? '/test-de-positionnement' : '/contact'}
-              onClick={() => trackEvent('home_assessment_cta_click', { page: 'home', location: 'assessment-cta', target: testIsOpen ? '/test-de-positionnement' : '/contact' })}
+              to="/test-de-positionnement"
+              onClick={() => trackEvent('home_assessment_cta_click', { page: 'home', location: 'assessment-cta', target: '/test-de-positionnement' })}
               className="inline-flex items-center gap-2 bg-[#C8352A] text-white px-8 py-4 rounded-xl font-semibold hover:-translate-y-0.5 transition-all shadow-lg"
             >
               <Target className="h-5 w-5" aria-hidden="true" />
-              {testIsOpen ? 'Évaluer mon niveau — test gratuit' : 'Demander une évaluation'}
+              Évaluer mon niveau — test gratuit
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
           </Reveal>

@@ -82,7 +82,7 @@ const ARRIVAL_INTROS: Record<string, { title: string; lead: string }> = {
   },
   test: {
     title: 'Votre résultat au test de positionnement',
-    lead: "Indiquez votre score et le numéro de la question où vous vous êtes arrêté : je vous confirme votre niveau CECRL indicatif sous 24 h ouvrées et je vous propose un parcours adapté.",
+    lead: "Dites-moi votre objectif en quelques lignes : je vous confirme votre niveau, oral compris, et je vous propose un parcours adapté. Réponse sous 24 h ouvrées.",
   },
   sites: {
     title: 'Votre projet de site web',
@@ -155,6 +155,10 @@ const Contact = () => {
     // From the positioning test: a ready-made layout for the result, so the
     // visitor doesn't have to remember what to send.
     const fromTest = subject.key === 'anglais' && searchParams.get('test') === '1';
+    // The quiz passes the level it found; only known values reach the message.
+    const level = searchParams.get('niveau');
+    const testLevel = level && ['pre-A1', 'A1', 'A2', 'B1', 'B1+', 'B2', 'C1'].includes(level)
+      ? (level === 'pre-A1' ? 'A1 en cours' : level) : '';
     setArrivalKey(fromTest ? 'test' : subject.key);
     setFormData((prev) => ({
       ...prev,
@@ -162,7 +166,7 @@ const Contact = () => {
       message: prev.message || (training
         ? `Bonjour, je souhaite en savoir plus sur la formation « ${training} ».\n\nMon besoin : `
         : fromTest
-          ? "Bonjour, j'ai fait le test de positionnement.\n\nMon score : \nQuestion où je me suis arrêté(e) : \nMon objectif : "
+          ? `Bonjour, j'ai fait le test de positionnement.\n\nMon résultat : ${testLevel}\nMon objectif : `
           : ''),
     }));
   }, [searchParams]);
