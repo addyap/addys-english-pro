@@ -38,95 +38,6 @@ const CLIENT_LOGOS = [
   { src: "/lovable-uploads/edj-nice-logo.webp", alt: "Logo EDJ Nice, L'école du journalisme, partenaire formation anglais", name: "EDJ Nice" },
 ];
 
-// Project screenshots, copied from the old studio portfolio (now The Vitrine).
-const PROJECT_SCREENSHOTS_BASE = '/projects';
-
-/** The homepage shows a few; all of them live on /creation-site-web-multilingue. */
-const HOME_PROJECT_COUNT = 4;
-
-const FEATURED_PROJECTS = [
-  {
-    name: 'Ristorante da Lola',
-    type: 'Site web · Restaurant',
-    need: 'Présenter le restaurant à une clientèle internationale.',
-    solution: 'Menu, galerie et réservation en quatre langues.',
-    url: 'https://www.ristorantedalola.it',
-    screenshot: 'ristorante-lola',
-  },
-  {
-    name: 'Plan B Concept',
-    type: 'Site web · Immobilier',
-    need: 'Accompagner des projets immobiliers, en français comme en anglais.',
-    solution: 'Site bilingue FR/EN avec un questionnaire pour préparer le premier échange.',
-    url: 'https://www.planb-concept.com',
-    screenshot: 'planb-global-connect',
-  },
-  {
-    name: 'Wall Street Fréjus',
-    type: 'Site web · Pub-restaurant',
-    need: 'Remplir la salle les soirs de concert et de match.',
-    solution: 'Programme, menu de la semaine et réservation en ligne.',
-    url: 'https://www.wallstreetfrejus.fr',
-    screenshot: 'wall-street',
-  },
-  {
-    name: 'Cabinet Thorelle',
-    type: 'Site web · Conseil en sûreté',
-    need: 'Adresser séparément entreprises et particuliers, avec discrétion.',
-    solution: 'Deux parcours clairs et un premier échange confidentiel.',
-    url: 'https://www.thorellesurete.fr',
-    screenshot: 'cabinet-thorelle',
-  },
-  {
-    name: 'SR Bien-être',
-    type: 'Site web · Praticienne',
-    need: 'Présenter des soins variés et faciliter la prise de rendez-vous.',
-    solution: 'Une page claire par soin et la réservation en ligne.',
-    url: 'https://www.srbienetre.fr',
-    screenshot: 'stephanie',
-  },
-  {
-    name: 'Jan Stenborg',
-    type: 'Site web · Auteur',
-    need: "Prolonger en ligne l'atmosphère des romans.",
-    solution: 'Trilogie, extraits et rencontres, en suédois et en anglais.',
-    url: 'https://janstenborg.com',
-    screenshot: 'jan-stenborg',
-  },
-  {
-    name: 'So Good Diner',
-    type: 'Site web · Diner',
-    need: "Donner envie avec l'univers d'un diner américain.",
-    solution: 'Carte, spécialités maison, avis et itinéraire.',
-    url: 'https://so-good-diner.vercel.app',
-    screenshot: 'so-good-diner',
-  },
-  {
-    name: 'EM Concept',
-    type: 'Site web · Artisan',
-    need: 'Mettre en valeur un savoir-faire en électricité et audiovisuel.',
-    solution: 'Galerie de réalisations et contact direct par appel ou WhatsApp.',
-    url: 'https://emconcept.vercel.app',
-    screenshot: 'em-concept',
-  },
-  {
-    name: 'Filton Athletic FC',
-    type: 'Site web · Club sportif',
-    need: 'Rassembler les informations utiles aux supporters.',
-    solution: 'Calendrier, résultats, classements et actualités du club.',
-    url: 'https://filtonathletic.co.uk',
-    screenshot: 'filton-athletic-fc',
-  },
-  {
-    name: 'Auto-école La Tour de Mare',
-    type: 'Site web · Auto-école',
-    need: 'Aider élèves et parents à comparer les formations.',
-    solution: "Parcours, conditions d'accès et tarifs présentés clairement.",
-    url: 'https://autoecole-smoky.vercel.app',
-    screenshot: 'autoecole',
-  },
-] as const;
-
 // Single consolidated JSON-LD @graph for the homepage. Replaces the previous
 // 9 separate blocks (Organization ×2, WebSite ×2, Person ×2, ProfessionalService
 // ×2, FAQPage) that redundantly re-declared the same business, address and
@@ -251,20 +162,6 @@ const HOME_JSONLD_GRAPH = {
       ],
       availableLanguage: ["fr"],
     },
-    {
-      "@type": "Service",
-      "@id": "https://www.antonyaddy.com/#service-web",
-      name: "Création de sites web et d'outils numériques",
-      serviceType: ["Conception et développement de sites web", "Création d'outils métier et pédagogiques"],
-      description: "Création de sites web, d'outils métier et d'outils pédagogiques sur mesure pour entreprises, indépendants et acteurs de l'éducation, avec l'IA.",
-      provider: { "@id": "https://www.antonyaddy.com/#antony-addy" },
-      url: "https://www.antonyaddy.com/creation-site-web-multilingue",
-      areaServed: [
-        { "@type": "Country", name: "France" },
-        "Worldwide (remote)",
-      ],
-      availableLanguage: ["fr"],
-    },
     // No FAQPage node. The one that used to sit here declared a question and
     // answer that appear nowhere in the rendered page — Google requires FAQ
     // content to be visible, and FAQ rich results were withdrawn for sites like
@@ -301,14 +198,14 @@ const Home = () => {
 
   return <>
       <SEOHead 
-        title="Antony Addy — Anglais, sites web & IA générative"
-        description="Antony Addy : formateur d'anglais professionnel, créateur de sites web et d'outils pédagogiques, et formateur en IA générative. Côte d'Azur et à distance."
+        title="Formation anglais professionnel — Côte d'Azur et à distance"
+        description="Formations d'anglais sur mesure pour entreprises, cadres et particuliers, avec un formateur britannique certifié FPA. Sur la Côte d'Azur ou à distance."
         canonicalUrl="https://www.antonyaddy.com/"
         datePublished="2025-01-15T10:00:00+01:00"
         dateModified={CONTENT_LAST_REVIEWED_ISO}
         image="https://www.antonyaddy.com/og/antonyaddy-hub.jpg"
-        imageAlt="Antony Addy — formateur d'anglais, créateur de sites web et d'outils pédagogiques, formateur en IA générative"
-        keywords={["formateur anglais", "formation anglais professionnel", "formateur FPA", "cours anglais adultes", "formateur IA générative", "formation ChatGPT entreprise", "création site web IA", "outils pédagogiques", "Var", "Alpes-Maritimes", "Côte d'Azur", "Fréjus", "Saint-Raphaël", "Nice", "Cannes", "Antibes", "Sophia Antipolis", "Monaco", "anglais à distance", "formateur britannique", "anglais entreprises", "anglais cadres", "anglais étudiants"]}
+        imageAlt="Antony Addy — formateur d'anglais britannique, certifié FPA, sur la Côte d'Azur et à distance"
+        keywords={["formateur anglais", "formation anglais professionnel", "formateur FPA", "cours anglais adultes", "Var", "Alpes-Maritimes", "Côte d'Azur", "Fréjus", "Saint-Raphaël", "Nice", "Cannes", "Antibes", "Sophia Antipolis", "Monaco", "anglais à distance", "formateur britannique", "anglais entreprises", "anglais cadres", "anglais étudiants"]}
         jsonLd={HOME_JSONLD_GRAPH}
       />
       
@@ -352,7 +249,7 @@ const Home = () => {
                     />
                     <div>
                       <strong className="font-heading">Antony Addy Formations</strong>
-                      <span className="font-heading">01 · Formation en anglais</span>
+                      <span className="font-heading">Formation en anglais</span>
                     </div>
                   </div>
                   <h2 id="station-anglais" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">
@@ -538,111 +435,6 @@ const Home = () => {
           </Reveal>
         </section>
 
-        {/* ===== STATION 03 · LIGNE CRÉATIONS (amber) — links the creations. subdomain ===== */}
-        <section className="home-chapter home-chapter--web relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-creations">
-          <div className="pointer-events-none absolute inset-0" aria-hidden="true"
-            style={{ background: 'radial-gradient(60% 70% at 92% 0%, rgba(240,151,74,.12), transparent 55%)' }} />
-          <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#F0974A] opacity-50" aria-hidden="true" />
-          <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#F0974A]" aria-hidden="true"
-            style={{ boxShadow: '0 0 0 4px #070b22, 0 0 12px rgba(240,151,74,.55)' }} />
-          <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 py-14 sm:py-20">
-            <div className="home-chapter-intro">
-              <div>
-                <div className="home-chapter-label flex items-center gap-3 flex-wrap">
-                  <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">02 · Création de sites web</span>
-                </div>
-                <h2 id="station-creations" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">
-                  Des sites web multilingues, pour une clientèle internationale
-                </h2>
-                <p className="mt-3 max-w-2xl text-[#CBCFE4] font-body leading-relaxed">
-                  Je crée des <strong className="text-white">sites web en plusieurs langues</strong> pour les entreprises qui accueillent des clients venus d'ailleurs : en français, en anglais et dans les langues de votre clientèle. Je développe aussi des <strong className="text-white">outils numériques sur mesure</strong>, avec l'IA, de la conception à la mise en ligne. Basé sur la Côte d'Azur, j'accompagne des clients partout en France et à l'étranger.
-                </p>
-              </div>
-              <img className="home-chapter-art" src="/illustrations/web-and-learning-tools.webp" alt="Illustration d'un site web et d'un outil pédagogique sur tablette, reliés par une ligne orange" width="1200" height="800" loading="lazy" decoding="async" />
-            </div>
-            <div className="home-service-facts mt-8 grid gap-3 sm:grid-cols-3 max-w-3xl">
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Sites web</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Multilingues, pensés pour convertir</h3></div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Outils métier</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Apps &amp; automatisations</h3></div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Éducation</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Outils pédagogiques sur mesure</h3></div>
-            </div>
-            <Link to="/creation-site-web-multilingue"
-               onClick={() => trackEvent('station_route_click', { formation: 'creations', target: '/creation-site-web-multilingue' })}
-               className="home-service-link mt-8 inline-flex items-center gap-2 bg-[#F0974A] text-[#1a1200] font-heading font-bold uppercase tracking-[0.12em] text-xs px-6 py-3.5 rounded-full hover:-translate-y-0.5 transition-transform">
-              Voir mes sites web <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-
-            <div className="home-showcase">
-              <div className="home-showcase-intro">
-                <div>
-                  <span className="home-showcase-kicker">Réalisations en ligne</span>
-                  <h3>Des projets que vous pouvez explorer.</h3>
-                </div>
-                <a href="https://thevitrine.fr/#work" target="_blank" rel="noopener">
-                  Voir toutes les réalisations <ArrowRight size={18} aria-hidden="true" />
-                </a>
-              </div>
-              <div className="home-showcase-grid">
-                {FEATURED_PROJECTS.slice(0, HOME_PROJECT_COUNT).map((project) => (
-                  <a key={project.name} className="home-project" href={project.url} target="_blank" rel="noopener noreferrer"
-                    onClick={() => trackEvent('home_project_click', { project: project.name, target: project.url })}>
-                    <div className="home-project-image">
-                      <img
-                        src={`${PROJECT_SCREENSHOTS_BASE}/${project.screenshot}.jpg`}
-                        srcSet={`${PROJECT_SCREENSHOTS_BASE}/responsive/${project.screenshot}-480.webp 480w, ${PROJECT_SCREENSHOTS_BASE}/responsive/${project.screenshot}-960.webp 960w, ${PROJECT_SCREENSHOTS_BASE}/${project.screenshot}.jpg 1200w`}
-                        sizes="(max-width: 640px) calc(100vw - 68px), (max-width: 1200px) calc((100vw - 120px) / 2), 540px"
-                        alt={`Capture d'écran de ${project.name}`}
-                        width="1200" height="750" loading="lazy" decoding="async"
-                      />
-                      <span aria-hidden="true"><ExternalLink size={19} /></span>
-                    </div>
-                    <div className="home-project-copy">
-                      <span>{project.type}</span>
-                      <strong>{project.name}</strong>
-                      <p><b>Le besoin</b>{project.need}</p>
-                      <p><b>La réponse</b>{project.solution}</p>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===== STATION 04 · LIGNE IA (violet) — links /ia ===== */}
-        <section className="home-chapter home-chapter--ai relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-ia">
-          <div className="pointer-events-none absolute inset-0" aria-hidden="true"
-            style={{ background: 'radial-gradient(60% 70% at 92% 0%, rgba(122,98,255,.12), transparent 55%)' }} />
-          <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#7A62FF] opacity-50" aria-hidden="true" />
-          <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#7A62FF]" aria-hidden="true"
-            style={{ boxShadow: '0 0 0 4px #070b22, 0 0 12px rgba(122,98,255,.55)' }} />
-          <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 py-14 sm:py-20">
-            <div className="home-chapter-intro">
-              <div>
-                <div className="home-chapter-label flex items-center gap-3 flex-wrap">
-                  <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">03 · IA générative</span>
-                </div>
-                <h2 id="station-ia" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">
-                  L'IA générative, appliquée à votre métier
-                </h2>
-                <p className="mt-3 max-w-2xl text-[#CBCFE4] font-body leading-relaxed">
-                  Des formations concrètes à l'IA générative pour les professionnels et les équipes : ChatGPT, ingénierie de prompts et outils IA, branchés directement sur vos tâches réelles — du gain de temps dès la première session.
-                </p>
-              </div>
-              <img className="home-chapter-art" src="/illustrations/ai-workflow.webp" alt="Illustration d'une tâche transformée en document utile grâce à un parcours d'IA guidé" width="1200" height="800" loading="lazy" decoding="async" />
-            </div>
-            <div className="home-service-facts mt-8 grid gap-3 sm:grid-cols-3 max-w-3xl">
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Pour qui</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Équipes &amp; indépendants</h3></div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Format</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Atelier sur mesure</h3></div>
-              <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4"><p className="font-heading text-[0.6rem] uppercase tracking-[0.16em] text-[#8b93b6]">Résultat</p><h3 className="mt-1.5 font-heading font-semibold text-white text-base">Productivité réelle</h3></div>
-            </div>
-            <a href="/ia"
-               onClick={() => trackEvent('station_route_click', { formation: 'ia', target: '/ia' })}
-               className="home-service-link mt-8 inline-flex items-center gap-2 bg-[#6A4FF0] text-white font-heading font-bold uppercase tracking-[0.12em] text-xs px-6 py-3.5 rounded-full hover:-translate-y-0.5 transition-transform">
-              Découvrir les formations IA <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </section>
-
         {/* ===== LE CONDUCTEUR — who's at the controls, with the key numbers ===== */}
         <section className="home-person home-person--merged relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-conducteur">
           <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#CBCFE4] opacity-30" aria-hidden="true" />
@@ -664,10 +456,16 @@ const Home = () => {
                 <p className="text-lg text-[#CBCFE4] leading-relaxed mb-4 font-body">
                   <strong className="text-white">Antony Addy</strong> — Britannique, certifié{' '}
                   <a href="https://www.afpa.fr/formation-qualifiante/formateur-professionnel-d-adultes" target="_blank" rel="noopener noreferrer" className="text-[#F6A463] hover:underline">Formateur Professionnel d'Adultes</a>{' '}
-                  depuis 2017, plus de {EXPERIENCE_FLOOR} ans d'expérience — aujourd'hui aussi créateur de sites et d'outils pédagogiques, et formateur en IA générative.
+                  depuis 2017, plus de {EXPERIENCE_FLOOR} ans à former des adultes à l'anglais : entreprises, écoles de commerce, organismes de formation et particuliers.
                 </p>
-                <p className="text-lg text-[#CBCFE4] leading-relaxed mb-6 font-body">
-                  Le fil conducteur n'a jamais changé : faire passer les gens de l'hésitation à l'assurance — en réunion, face à un outil IA, ou au lancement d'un site.
+                <p className="text-lg text-[#CBCFE4] leading-relaxed mb-4 font-body">
+                  Mon objectif n'a jamais changé : vous faire passer de l'hésitation à l'assurance, en réunion, au téléphone ou face à un client.
+                </p>
+                <p className="text-sm text-[#8b93b6] leading-relaxed mb-6 font-body">
+                  Je crée aussi des sites web avec{' '}
+                  <a href="https://thevitrine.fr/" target="_blank" rel="noopener" className="text-[#F6A463] hover:underline">The Vitrine</a>{' '}
+                  et j'anime des{' '}
+                  <a href="/ia" className="text-[#F6A463] hover:underline">ateliers d'IA générative</a>.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Link to="/qui-je-suis" className="bg-white text-[#070b22] px-6 py-3 rounded-lg font-semibold hover:bg-white/90 transition-colors font-body text-center">En savoir plus sur mon parcours</Link>
@@ -705,7 +503,7 @@ const Home = () => {
           <div className="home-contact-inner relative max-w-3xl mx-auto pl-12 sm:pl-20 pr-4 py-16 sm:py-24">
             <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">Contact</span>
             <h2 id="station-contact" className="mt-3 font-heading font-extrabold tracking-tight text-3xl sm:text-5xl leading-[1.03]">
-              Un projet en anglais, un site, un outil ou un atelier IA ?<br /><span className="text-[#F6A463]">Parlons de votre besoin.</span>
+              Un projet en anglais ?<br /><span className="text-[#F6A463]">Parlons de vos objectifs.</span>
             </h2>
             <p className="mt-5 text-lg text-[#CBCFE4] font-body leading-relaxed max-w-xl">
               Dites-moi où vous voulez aller — je vous réponds rapidement avec une proposition adaptée. Premier échange gratuit, réponse sous 24 h ouvrées.

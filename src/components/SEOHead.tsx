@@ -173,7 +173,7 @@ export default function SEOHead(props: SEOProps) {
     `${SITE_URL}/og/antonyaddy-hub.jpg`;
   const finalImage = rawImage.startsWith("http") ? rawImage : `${SITE_URL}${rawImage}`;
   const finalImageAlt =
-    imageAlt || "Antony Addy — formateur d'anglais, créateur de sites web et formateur en IA générative";
+    imageAlt || "Antony Addy — formateur d'anglais britannique, certifié FPA, Côte d'Azur et à distance";
 
   // Build meta array — react-helmet-async v1.3.0 reliably renders meta
   // passed through props but silently drops it when passed as JSX children.

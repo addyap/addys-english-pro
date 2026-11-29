@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation, Link } from "react-router-dom";
-import { Home, BookOpen, Sparkles, Globe, Mail } from 'lucide-react';
+import { Home, BookOpen, Laptop, Target, Mail } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { Button } from '@/components/ui/button';
 import { trackEvent } from '@/lib/analytics';
@@ -25,13 +25,12 @@ const NotFound = () => {
     );
   }, [location.pathname]);
 
-  // Mirrors the five routes on the static public/404.html so both 404s send
-  // people to the same three activities, not just the English training.
+  // Mirrors the routes on the static public/404.html.
   const recoveryActions: RecoveryAction[] = [
     { href: '/', label: 'Accueil', icon: Home, variant: 'default' },
     { href: '/offres-de-formation', label: "Formations d'anglais", icon: BookOpen, variant: 'outline' },
-    { href: '/ia', label: 'Formations IA', icon: Sparkles, variant: 'outline', external: true },
-    { href: '/creation-site-web-multilingue', label: 'Sites web', icon: Globe, variant: 'outline' },
+    { href: '/cours-anglais-a-distance', label: 'Cours à distance', icon: Laptop, variant: 'outline' },
+    { href: '/test-de-positionnement', label: 'Test de niveau', icon: Target, variant: 'outline' },
     { href: '/contact', label: 'Me contacter', icon: Mail, variant: 'ghost' },
   ];
 
@@ -47,7 +46,7 @@ const NotFound = () => {
     <>
       <SEOHead
         title="Page introuvable — 404 | Antony Addy"
-        description="Cette page n'existe pas ou a été déplacée. Retrouvez les formations d'anglais, les formations IA et la création de sites web d'Antony Addy, ou contactez-le directement."
+        description="Cette page n'existe pas ou a été déplacée. Retrouvez les formations d'anglais d'Antony Addy, le test de niveau gratuit, ou contactez-le directement."
         noIndex={true}
       />
 

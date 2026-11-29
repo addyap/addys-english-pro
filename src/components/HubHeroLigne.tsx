@@ -3,10 +3,13 @@ import { Link } from 'react-router-dom';
 import { trackEvent } from '@/lib/analytics';
 import './HubHeroLigne.css';
 
+// One way in per audience. The site is English training only; websites live
+// on The Vitrine and AI workshops at /ia (both linked from the footer).
 const routes = [
-  { key: 'anglais', number: '01', label: 'Anglais professionnel', detail: 'Prenez la parole avec confiance.', href: '#anglais', external: false },
-  { key: 'creations', number: '02', label: 'Sites web multilingues', detail: 'Pour une clientèle internationale.', href: '/creation-site-web-multilingue', external: false },
-  { key: 'ia', number: '03', label: 'IA générative', detail: 'Faites travailler les outils pour vous.', href: '/ia', external: false },
+  { key: 'entreprises', number: '01', label: 'Entreprises', detail: 'Former vos équipes, sur site ou à distance.', href: '/anglais-entreprise', external: false },
+  { key: 'cadres', number: '02', label: 'Cadres & dirigeants', detail: 'Un coaching individuel et confidentiel.', href: '/anglais-cadres', external: false },
+  { key: 'particuliers', number: '03', label: 'Particuliers', detail: 'Progresser à votre rythme, pour vous.', href: '/anglais-particuliers', external: false },
+  { key: 'distance', number: '04', label: 'À distance', detail: 'En visio, partout en France et ailleurs.', href: '/cours-anglais-a-distance', external: false },
 ] as const;
 
 export default function HubHeroLigne() {
@@ -22,7 +25,7 @@ export default function HubHeroLigne() {
           </h1>
           <p className="llx-description">
             Réunions, appels, présentations, emails : des formations sur mesure pour les équipes et les
-            professionnels, sur la Côte d’Azur ou à distance. Je crée aussi des sites web multilingues.
+            particuliers, avec un formateur britannique certifié, sur la Côte d’Azur ou à distance.
           </p>
           <div className="llx-actions">
             <Link
@@ -33,11 +36,11 @@ export default function HubHeroLigne() {
               Parlons de votre formation <ArrowRight size={19} aria-hidden="true" />
             </Link>
             <Link
-              to="/creation-site-web-multilingue"
+              to="/test-de-positionnement"
               className="llx-secondary"
-              onClick={() => trackEvent('hub_hero_secondary_click', { formation: 'creations', target: '/creation-site-web-multilingue' })}
+              onClick={() => trackEvent('hub_hero_secondary_click', { formation: 'anglais', target: '/test-de-positionnement' })}
             >
-              Découvrir mes sites web <ArrowUpRight size={18} aria-hidden="true" />
+              Tester mon niveau <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
           <p className="llx-reassurance">Premier échange gratuit · Réponse sous 24 h ouvrées</p>
@@ -50,12 +53,12 @@ export default function HubHeroLigne() {
             <img src="/lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png" alt="Antony Addy à son bureau" width="960" height="960" decoding="async" {...{ fetchpriority: 'high' }} />
             <figcaption>Antony Addy <span>Votre formateur, votre interlocuteur.</span></figcaption>
           </figure>
-          <div className="llx-board-top"><span>Choisissez votre parcours</span><span>01 — 03</span></div>
+          <div className="llx-board-top"><span>Choisissez votre parcours</span><span>01 — 04</span></div>
           <div className="llx-interchange">
             <span className="llx-interchange-line" aria-hidden="true" />
             <span className="llx-interchange-node" aria-hidden="true" />
             <strong>Antony Addy</strong>
-            <small>Votre interlocuteur, du premier échange à la réalisation.</small>
+            <small>Votre formateur, du premier échange au bilan.</small>
             <img className="llx-portrait" src="/brand/antony-addy-portrait-128.webp" alt="" width="64" height="64" decoding="async" />
           </div>
           <ol className="llx-routes">
@@ -78,7 +81,7 @@ export default function HubHeroLigne() {
           <div className="llx-board-bottom"><span className="llx-board-pulse" aria-hidden="true" />Choisissez votre direction <span aria-hidden="true">→</span></div>
         </div>
       </div>
-      <div className="llx-footer" aria-hidden="true"><span>Trois activités</span><span className="llx-footer-line" /><span>Un même élan</span></div>
+      <div className="llx-footer" aria-hidden="true"><span>Sur mesure</span><span className="llx-footer-line" /><span>Présentiel ou à distance</span></div>
     </section>
   );
 }

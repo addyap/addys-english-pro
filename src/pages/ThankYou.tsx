@@ -7,7 +7,8 @@ import { useWhatsAppLink } from "@/hooks/useWhatsAppLink";
 import { Reveal } from "@/components/motion/Reveal";
 
 // An optional next step that matches the enquiry: English learners get the
-// practice tools, website and AI enquiries get their own portfolio pages.
+// practice tools, AI enquiries the workshops (website enquiries now go to The
+// Vitrine; "sites" stays for any old link carrying ?sujet=sites).
 // Nothing here is needed for the request to go through.
 const NEXT_STEPS: Record<string, { label: string; href: string; external: boolean; event: string }> = {
   anglais: { label: "En attendant, entraînez-vous avec mes outils", href: "/ressources-en-ligne", external: false, event: "thankyou_resources_click" },

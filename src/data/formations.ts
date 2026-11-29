@@ -1,10 +1,7 @@
-// Single source of truth for Antony Addy's three activities.
-// antonyaddy.com is the hub: the English formation lives on this site (root),
-// website creation on its own page here (/creation-site-web-multilingue, whose
-// studio and full portfolio are The Vitrine — thevitrine.fr) and generative-AI
-// training at /ia (a separate app that www forwards to).
-// Update links or wording here and the header switcher, homepage hub section
-// and footer all follow automatically.
+// Antony Addy's three activities. antonyaddy.com is an English-training site
+// (refocused 2026-11-29): websites are The Vitrine (thevitrine.fr, where the old
+// /creation-site-web-* pages now 301) and generative-AI training is /ia (a
+// separate app that www forwards to). Both appear only as "Aussi" footer links.
 
 export interface Formation {
   /** Stable key, also used for analytics + React keys. */
@@ -44,7 +41,7 @@ export const FORMATIONS: Formation[] = [
     title: 'Sites web avec The Vitrine',
     tagline:
       "Sites web multilingues pour les entreprises qui travaillent avec une clientèle internationale, et outils numériques sur mesure, développés avec l'IA.",
-    href: '/creation-site-web-multilingue',
+    href: 'https://thevitrine.fr/',
     external: true,
     icon: 'Code',
     cta: 'Découvrir The Vitrine',
@@ -62,9 +59,6 @@ export const FORMATIONS: Formation[] = [
   },
 ];
 
-/** Other domains open in a new tab; /ia and /creation-site-web-multilingue are on this domain, so they don't. */
+/** Other domains open in a new tab; /ia is on this domain, so it doesn't. */
 export const opensNewTab = (href: string) => href.startsWith('http');
 
-/** "antonyaddy.com/ia", "antonyaddy.com/creation-site-web-multilingue" — shown under menu labels. */
-export const displayAddress = (href: string) =>
-  href.startsWith('/') ? `antonyaddy.com${href}` : href.replace('https://', '');

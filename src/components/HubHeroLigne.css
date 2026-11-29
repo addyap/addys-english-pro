@@ -42,8 +42,6 @@
 .llx-portrait { grid-column: 3; grid-row: 1 / span 2; width: 64px; height: 64px; object-fit: cover; object-position: center 25%; border-radius: 16px; }
 .llx-routes { position: relative; list-style: none; display: grid; gap: 12px; margin: 0; padding: 0 24px 24px 56px; }
 .llx-route { position: relative; --route: hsl(var(--brand-red)); }
-.llx-route--ia { --route: hsl(var(--brand-violet)); }
-.llx-route--creations { --route: hsl(26 67% 34%); }
 .llx-route-stop { position: absolute; top: 50%; left: -27px; width: 14px; height: 14px; border: 3px solid var(--route); border-radius: 50%; background: var(--cream); transform: translateY(-50%); }
 .llx-route a { display: flex; align-items: center; gap: 16px; min-height: 88px; padding: 16px; border: 1px solid hsl(var(--brand-ink) / .1); border-radius: 12px; background: white; color: hsl(var(--brand-ink)); transition: background-color .2s, border-color .2s, transform .2s; }
 .llx-route a:hover { border-color: var(--route); background: hsl(40 33% 99%); transform: translateX(4px); }

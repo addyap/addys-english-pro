@@ -18,9 +18,10 @@ const trainingTitles = new Set([
   'Préparation aux entretiens en anglais'
 ]);
 
-// The three activities of the site (same order and wording as the menu), plus
-// a catch-all. `value` is what reaches the notification email's subject line;
-// `key` is what links use to pre-select it: /contact?sujet=anglais|ia|sites.
+// English training, AI workshops (/ia) and a catch-all. Website projects go to
+// The Vitrine (see the note under the choices). `value` is what reaches the
+// notification email's subject line; `key` is what links use to pre-select it:
+// /contact?sujet=anglais|ia.
 const SUBJECTS = [
   {
     key: 'anglais',
@@ -34,20 +35,6 @@ const SUBJECTS = [
       'Pour vous ou une équipe, en présentiel (Var, Alpes-Maritimes) ou à distance',
     ],
     placeholder: "Ex. : je dois animer des réunions en anglais d'ici trois mois. Niveau intermédiaire, à distance de préférence.",
-  },
-  {
-    key: 'sites',
-    value: 'Sites web & outils',
-    label: 'Site web ou outil',
-    detail: 'Création sur mesure',
-    training: false,
-    hints: [
-      'Le type de projet : site vitrine, refonte, outil métier ou pédagogique',
-      'Les langues dont votre site a besoin',
-      "L'échéance souhaitée",
-      'Une fourchette de budget, si vous en avez une',
-    ],
-    placeholder: 'Ex. : un site vitrine de quelques pages pour mon activité, en ligne avant le printemps.',
   },
   {
     key: 'ia',
@@ -333,8 +320,8 @@ const Contact = () => {
 
   return <>
       <SEOHead 
-        title="Contact | Anglais, sites web & IA générative"
-        description="Contactez Antony Addy pour une formation en anglais, un site web ou un outil numérique, ou un atelier d'IA générative. Réponse sous 24 h ouvrées. Devis gratuit."
+        title="Contact : formation en anglais, devis gratuit"
+        description="Formation ou cours d'anglais sur la Côte d'Azur ou à distance : contactez Antony Addy. Premier échange gratuit, réponse sous 24 h ouvrées."
         keywords={["contact formateur anglais", "devis création site web", "contact formateur IA", "devis formation", "WhatsApp", "email formations"]}
         canonicalUrl="https://www.antonyaddy.com/contact"
         image="https://www.antonyaddy.com/og/antonyaddy-hub.jpg"
@@ -510,6 +497,10 @@ const Contact = () => {
                     })}
                   </div>
                   {errors.sujet && <p id="sujet-error" className="text-red-700 text-sm mt-1">{errors.sujet}</p>}
+                  <p className="text-xs text-muted-foreground mt-2">
+                    Un projet de site web ? Il se passe sur{' '}
+                    <a href="https://thevitrine.fr/contact/" target="_blank" rel="noopener" className="underline underline-offset-2">thevitrine.fr</a>.
+                  </p>
                 </fieldset>
 
                 <div>
