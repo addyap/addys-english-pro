@@ -1,7 +1,7 @@
 import React from 'react';
 import { YEARS_OF_EXPERIENCE, EXPERIENCE_FLOOR, PRICE_RANGE, CONTENT_LAST_REVIEWED_ISO, formatMonthYearFR } from '@/lib/utils';
 import { Link } from 'react-router-dom';
-import { MY_TOOLS, PLATFORM_COUNT, toolHref, toolOpensNewTab } from '@/data/platforms';
+import { PLATFORMS, PLATFORM_COUNT, toolHref, toolOpensNewTab } from '@/data/platforms';
 import { Globe, BookOpen, ExternalLink, Building, GraduationCap, Target, School, University, MessageCircle, Mail, ArrowRight, Headphones } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import AvisClients from '../components/AvisClients';
@@ -27,7 +27,6 @@ const TRAINING_STEPS = [
 
 // The two tools shown on the homepage: speaking and listening, the skills
 // professional learners ask about most. The rest live on /ressources-en-ligne.
-const FEATURED_TOOLS = MY_TOOLS.filter((p) => ['SpeakUp AI', 'ListenUp'].includes(p.name));
 
 // Client logos (static row in the Passagers section)
 const CLIENT_LOGOS = [
@@ -316,9 +315,9 @@ const Home = () => {
                 </ol>
               </div>
 
-              {/* Two of the free tools that extend the training; the rest are one
-                  click away on the resources page. Each is a separate app forwarded
-                  under this domain (vercel.json), so plain <a>, not <Link>. */}
+              {/* All the Fluentory platforms, as compact cards (a swipeable row on
+                  narrow screens). Most are separate apps forwarded under this domain
+                  (vercel.json), so plain <a>, not <Link>. */}
               <div className="home-showcase home-tools">
                 {/* Fluentory gets its own banner so the free tools read as part of
                     the English offer, not a footnote to it. */}
@@ -346,8 +345,8 @@ const Home = () => {
                     Les {PLATFORM_COUNT} plateformes <ArrowRight size={18} aria-hidden="true" />
                   </Link>
                 </div>
-                <div className="home-showcase-grid home-tools-grid">
-                  {FEATURED_TOOLS.map((p) => (
+                <div className="home-showcase-grid home-tools-grid home-tools-grid--all">
+                  {PLATFORMS.map((p) => (
                     <a key={p.name} className="home-project" href={toolHref(p)}
                       target={toolOpensNewTab(p) ? '_blank' : undefined}
                       rel={toolOpensNewTab(p) ? 'noopener' : undefined}

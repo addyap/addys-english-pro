@@ -80,6 +80,18 @@
 @media (max-width: 1000px) { .home-steps-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 @media (max-width: 520px) { .home-steps-list { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .home-tools-grid { grid-template-columns: 1fr; } }
+/* All seven platforms: compact cards, four per row; a swipeable row below 900px. */
+.home-tools-grid--all { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.home-tools-grid--all .home-project { border-radius: 14px; }
+.home-tools-grid--all .home-project-image > span { right: 10px; bottom: 10px; width: 32px; height: 32px; }
+.home-tools-grid--all .home-project-copy { padding: 16px; }
+.home-tools-grid--all .home-project-copy > strong { margin-top: 6px; font-size: 1.0625rem; }
+.home-tools-grid--all .home-project-copy p { display: -webkit-box; margin-top: 8px; overflow: hidden; font-size: .8125rem; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+@media (max-width: 900px) {
+  /* .home-showcase-grid sets 1fr in a later mobile block; out-rank it. */
+  .home-showcase-grid.home-tools-grid--all { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(220px, 62%); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+  .home-tools-grid--all .home-project { scroll-snap-align: start; }
+}
 .home-proof { background: hsl(var(--brand-ink)); }
 .home-proof h2 { color: hsl(var(--brand-paper)); }
 .home-page .home-proof .home-section-inner > span { color: hsl(230 22% 75%); }
