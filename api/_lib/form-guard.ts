@@ -116,12 +116,26 @@ export async function verifySolution(p: unknown): Promise<PowResult> {
 // ---------- 3. Content ----------
 
 const URL_RE = /(https?:\/\/|www\.)\S+/gi;
+/** Fewer real words than this next to a link means the link is the whole point. */
+const MIN_WORDS_WITH_LINK = 15;
+/** Topics no English-lessons or website prospect writes in about. */
+const SPAM_TOPICS_RE =
+  /\b(casino|1xbet|betting|bookmaker|poker|jackpot|porn\w*|xxx|viagra|cialis|escort|onlyfans|forex|bitcoin|crypto\w*|airdrop|backlinks?|guest\s+posts?|payday\s+loans?)\b/i;
 
 /** Reason string if the submission looks like spam, else null. */
 export function spamReason(f: { prenom: string; nom: string; message: string }): string | null {
   if (/https?:|www\.|\.(com|net|ru|xyz)\b|@/i.test(`${f.prenom} ${f.nom}`)) return "url_in_name";
-  if ((f.message.match(URL_RE) ?? []).length > 3) return "too_many_links";
+  const links = f.message.match(URL_RE) ?? [];
+  if (links.length > 2) return "too_many_links";
   if (/\[url=|<a\s+href/i.test(f.message)) return "link_markup";
+  // "Discover the story behind this page-> https://…": a link with a line of
+  // bait around it. A real enquiry that includes a link (their company site,
+  // say) also explains what they need.
+  if (links.length) {
+    const words = f.message.replace(URL_RE, " ").match(/\p{L}{2,}/gu) ?? [];
+    if (words.length < MIN_WORDS_WITH_LINK) return "link_with_little_text";
+  }
+  if (SPAM_TOPICS_RE.test(`${f.message} ${links.join(" ")}`)) return "spam_topic";
   return null;
 }
 

@@ -115,8 +115,12 @@ export default async function handler(request: Request): Promise<Response> {
 
     const spam = spamReason({ prenom, nom, message });
     if (spam) {
-      console.warn("Contact form rejected as spam:", spam);
-      return json(400, { error: "rejected" });
+      // Report success but send nothing. A clear rejection only tells a spammer
+      // to reword and try again. Nothing goes to the typed address either: it is
+      // often a stranger's. The full message stays in the Vercel logs, so a
+      // real enquiry caught by mistake can still be found there.
+      console.warn("Contact form dropped as spam:", spam, JSON.stringify({ prenom, nom, email, message }));
+      return json(200, { success: true });
     }
 
     // Checked last (it is a network call). Spares Resend a bounce, which
