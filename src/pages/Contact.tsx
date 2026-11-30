@@ -110,6 +110,10 @@ const Contact = () => {
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitErrorBanner, setSubmitErrorBanner] = useState<string | null>(null);
   const lastSubmitRef = React.useRef<number>(0);
+  // How the message got there: real key presses (including mobile keyboards
+  // and IME input) or a paste/drop. Scripts usually set the value in one go,
+  // with neither. Only counts, never the keys themselves.
+  const typingRef = React.useRef({ keys: 0, pasted: false });
   const MIN_SUBMIT_INTERVAL_MS = 10000; // rate limit: 1 submission per 10s
 
   // Proof of work (see src/lib/formPow.ts): solved in the background as soon
@@ -239,7 +243,8 @@ const Contact = () => {
           sujet: stripHeaderChars(formData.sujet),
           message: formData.message.trim(),
           _gotcha: formData.honeypot,
-          pow
+          pow,
+          typing: typingRef.current
         })
       });
       const data = await res.json().catch(() => null);
@@ -516,6 +521,10 @@ const Contact = () => {
                     rows={6}
                     value={formData.message}
                     onChange={handleChange}
+                    onKeyDown={() => { typingRef.current.keys++; }}
+                    onCompositionEnd={() => { typingRef.current.keys++; }}
+                    onPaste={() => { typingRef.current.pasted = true; }}
+                    onDrop={() => { typingRef.current.pasted = true; }}
                     required
                     placeholder={selectedSubject?.placeholder ?? 'Décrivez votre besoin ou votre projet, et vos objectifs…'}
                     className={`w-full px-4 py-2 border rounded-lg transition-all focus:ring-2 focus:ring-accent focus:border-transparent resize-none ${errors.message ? 'border-red-500' : 'border-border'}`}

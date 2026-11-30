@@ -122,10 +122,41 @@ const MIN_WORDS_WITH_LINK = 15;
 const SPAM_TOPICS_RE =
   /\b(casino|1xbet|betting|bookmaker|poker|jackpot|porn\w*|xxx|viagra|cialis|escort|onlyfans|forex|bitcoin|crypto\w*|airdrop|backlinks?|guest\s+posts?|payday\s+loans?)\b/i;
 
+/** Throwaway inboxes: nobody booking lessons or a website signs up with one. */
+const DISPOSABLE_DOMAINS = new Set([
+  "mailinator.com", "guerrillamail.com", "guerrillamail.info", "sharklasers.com", "grr.la",
+  "10minutemail.com", "temp-mail.org", "tempmail.com", "tempmail.net", "tempr.email",
+  "yopmail.com", "yopmail.fr", "yopmail.net", "trashmail.com", "getnada.com", "nada.email",
+  "dispostable.com", "maildrop.cc", "mailnesia.com", "throwawaymail.com", "fakeinbox.com",
+  "emailondeck.com", "mohmal.com", "mintemail.com", "spamgourmet.com", "moakt.com",
+]);
+
+/** How the message was entered, as reported by the form (see Contact.tsx). */
+export interface TypingSignal { keys: number; pasted: boolean }
+
+export function readTyping(v: unknown): TypingSignal | null {
+  const t = v as Partial<TypingSignal> | undefined;
+  if (!t || typeof t.keys !== "number" || typeof t.pasted !== "boolean") return null;
+  return { keys: t.keys, pasted: t.pasted };
+}
+
 /** Reason string if the submission looks like spam, else null. */
-export function spamReason(f: { prenom: string; nom: string; message: string }): string | null {
+export function spamReason(f: {
+  prenom: string; nom: string; email: string; message: string; typing: TypingSignal | null;
+}): string | null {
   if (/https?:|www\.|\.(com|net|ru|xyz)\b|@/i.test(`${f.prenom} ${f.nom}`)) return "url_in_name";
+  if (DISPOSABLE_DOMAINS.has(f.email.split("@")[1]?.toLowerCase() ?? "")) return "disposable_email";
+
+  // Mostly Cyrillic, CJK, Arabic… The site and its clients write in French or
+  // English (Latin script); a whole message in another alphabet is a spam run.
+  const letters = f.message.match(/\p{L}/gu) ?? [];
+  const latin = f.message.match(/\p{Script=Latin}/gu) ?? [];
+  if (letters.length >= 20 && latin.length / letters.length < 0.5) return "foreign_script";
+
   const links = f.message.match(URL_RE) ?? [];
+  // A link in a message nobody typed or pasted: the value was set by a script.
+  // Not applied without a link, so autofill or dictation alone never trips it.
+  if (links.length && f.typing && f.typing.keys === 0 && !f.typing.pasted) return "link_not_typed";
   if (links.length > 2) return "too_many_links";
   if (/\[url=|<a\s+href/i.test(f.message)) return "link_markup";
   // "Discover the story behind this page-> https://…": a link with a line of

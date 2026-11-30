@@ -1,5 +1,5 @@
 import { SUBJECTS, confirmationEmail, notificationEmail } from "./_lib/contact-emails";
-import { allowedOrigin, corsHeaders, emailDomainAcceptsMail, spamReason, verifySolution } from "./_lib/form-guard";
+import { allowedOrigin, corsHeaders, emailDomainAcceptsMail, readTyping, spamReason, verifySolution } from "./_lib/form-guard";
 
 export const config = { runtime: "edge" };
 
@@ -44,6 +44,8 @@ interface ContactEmailRequest {
   _gotcha?: string;
   /** Proof-of-work solution: the challenge from /api/form-challenge plus the found number. */
   pow?: unknown;
+  /** Key/paste counts on the message box (TypingSignal). */
+  typing?: unknown;
 }
 
 async function sendEmail(payload: Record<string, unknown>) {
@@ -75,7 +77,9 @@ export default async function handler(request: Request): Promise<Response> {
   try {
     const body: ContactEmailRequest = await request.json();
 
-    if (body._gotcha) return json(400, { error: "rejected" });
+    // Hidden field filled: a bot. A fake success, like the content filter below,
+    // so it has nothing to learn from.
+    if (body._gotcha) return json(200, { success: true });
 
     // Proof of work also enforces the minimum fill time, with a timestamp the
     // server signed — the old client-sent renderedAt could simply be faked.
@@ -113,7 +117,7 @@ export default async function handler(request: Request): Promise<Response> {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) return json(400, { error: "invalid_email" });
 
-    const spam = spamReason({ prenom, nom, message });
+    const spam = spamReason({ prenom, nom, email, message, typing: readTyping(body.typing) });
     if (spam) {
       // Report success but send nothing. A clear rejection only tells a spammer
       // to reword and try again. Nothing goes to the typed address either: it is
