@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { trackEvent } from '@/lib/analytics';
 import './HeroMindTheGap.css';
@@ -42,8 +42,8 @@ export default function HeroMindTheGap() {
 
           <p className="mtg-lead">
             Entre l’anglais que vous parlez aujourd’hui et celui dont vous avez besoin, je
-            m’occupe du trajet. Formations sur mesure avec un formateur britannique certifié,
-            sur la Côte d’Azur ou à distance.
+            m’occupe du trajet. Formations sur mesure avec un formateur britannique certifié
+            basé à Fréjus : en présentiel dans le Var et les Alpes-Maritimes, ou à distance.
           </p>
 
           <div className="mtg-actions">
@@ -91,6 +91,10 @@ export default function HeroMindTheGap() {
           <figcaption className="mtg-caption">
             <strong>Antony Addy</strong>
             <span>Votre formateur, du premier échange au bilan</span>
+            <span className="mtg-where">
+              <MapPin size={14} aria-hidden="true" />
+              Basé à Fréjus · Var
+            </span>
           </figcaption>
         </figure>
       </div>
