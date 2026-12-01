@@ -87,8 +87,7 @@ const AUDIT_TARGETS = [
     urlPattern: null,
     indexPages: [
       "src/pages/Testimonials.tsx",
-      "src/components/TestimonialCarousel.tsx",
-      "src/components/AvisClients.tsx",
+      "src/components/site/Quotes.tsx",
     ],
     wiring: "iterated",
   },

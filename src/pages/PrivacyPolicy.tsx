@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import LegalShell from '@/components/site/LegalShell';
 import SEOHead from '../components/SEOHead';
 
 /**
@@ -19,17 +20,8 @@ const PrivacyPolicy = () => {
         keywords={["politique confidentialité", "RGPD", "données personnelles", "vie privée"]}
       />
       
-      <div className="min-h-screen bg-muted py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-lg shadow-lg p-8">
-            <h1 className="text-3xl font-bold text-foreground mb-2">
-              Politique de confidentialité
-            </h1>
-            <p className="text-sm text-muted-foreground mb-8">
-              Version du {PRIVACY_VERSION_DATE}.
-            </p>
-
-            <div className="prose max-w-none text-muted-foreground">
+      <LegalShell title="Politique de confidentialité" version={<>Version du {PRIVACY_VERSION_DATE}.</>}>
+            <div>
               <p className="text-lg mb-6">
                 La présente politique décrit les données personnelles que ce site collecte, pourquoi,
                 comment elles sont traitées et les droits dont vous disposez.
@@ -149,16 +141,14 @@ const PrivacyPolicy = () => {
                   Explorer le site
                 </h2>
                 <div className="flex flex-wrap gap-4 text-sm">
-                  <Link to="/" className="text-accent underline underline-offset-2 hover:decoration-2">Accueil</Link>
-                  <Link to="/contact" className="text-accent underline underline-offset-2 hover:decoration-2">Contact</Link>
-                  <Link to="/mentions-legales" className="text-accent underline underline-offset-2 hover:decoration-2">Mentions légales</Link>
-                  <Link to="/offres-de-formation" className="text-accent underline underline-offset-2 hover:decoration-2">Formations</Link>
+                  <Link to="/" className="underline underline-offset-2">Accueil</Link>
+                  <Link to="/contact" className="underline underline-offset-2">Contact</Link>
+                  <Link to="/mentions-legales" className="underline underline-offset-2">Mentions légales</Link>
+                  <Link to="/offres-de-formation" className="underline underline-offset-2">Formations</Link>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
+      </LegalShell>
     </>
   );
 };

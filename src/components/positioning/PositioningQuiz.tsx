@@ -156,7 +156,7 @@ const PositioningQuiz: React.FC = () => {
   );
 };
 
-const card = 'bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm';
+const card = 'card p-6 sm:p-8';
 
 const Intro: React.FC<{ onStart: () => void; resumable: Saved | null; onResume: (s: Saved) => void }> = ({ onStart, resumable, onResume }) => (
   <div className={`${card} text-center`}>
@@ -281,7 +281,7 @@ const Result: React.FC<{ answers: Record<string, number>; onRestart: () => void 
             <li key={l} className="flex items-center gap-3 text-sm font-body">
               <span className="w-10 font-semibold text-primary">{l}</span>
               <span className="flex-1 h-2.5 rounded-full bg-muted overflow-hidden">
-                <span className={`block h-full ${s !== null && s >= 7 ? 'bg-emerald-500' : 'bg-accent/70'}`}
+                <span className={`block h-full ${s !== null && s >= 7 ? 'bg-ink' : 'bg-accent/60'}`}
                   style={{ width: `${((s ?? 0) / QUESTIONS_PER_LEVEL) * 100}%` }} />
               </span>
               <span className="w-24 text-right text-muted-foreground">

@@ -1,4 +1,4 @@
-const VERSION = 'v2.2.6';
+const VERSION = 'v2.3.0';
 const CACHE_NAME = `antonyaddy-${VERSION}`;
 const STATIC_CACHE = `${CACHE_NAME}-static`;
 const PAGES_CACHE = `${CACHE_NAME}-pages`;

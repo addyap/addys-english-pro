@@ -38,17 +38,15 @@ const ThankYou: React.FC = () => {
         noindex
       />
 
-      <div className="min-h-screen bg-muted py-16 px-4">
-        <Reveal as="div" variant="scale" className="max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-8 md:p-12 text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 mb-6">
-            <CheckCircle2 className="w-9 h-9 text-green-600" aria-hidden="true" />
+      <section className="tone-sand section">
+        <Reveal as="div" variant="scale" className="card mx-auto max-w-2xl p-8 text-center md:p-12">
+          <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-full bg-signal/10">
+            <CheckCircle2 className="h-9 w-9 text-red" aria-hidden="true" />
           </div>
 
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Message envoyé ✅
-          </h1>
+          <h1 className="h1 mb-4">Message envoyé</h1>
 
-          <p className="text-lg text-muted-foreground mb-2">
+          <p className="lede mb-2">
             Merci de votre message. Il est bien arrivé : vous n'avez rien d'autre à faire.
           </p>
           <p className="text-sm text-muted-foreground mb-8">
@@ -61,7 +59,7 @@ const ThankYou: React.FC = () => {
                 <a
                   href={next.href}
                   onClick={() => trackEvent(next.event, { page: 'ThankYou', target: next.href })}
-                  className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                  className="btn btn-dark"
                 >
                   <ArrowUpRight className="w-5 h-5" aria-hidden="true" />
                   {next.label}
@@ -70,7 +68,7 @@ const ThankYou: React.FC = () => {
                 <Link
                   to={next.href}
                   onClick={() => trackEvent(next.event, { page: 'ThankYou', target: next.href })}
-                  className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                  className="btn btn-dark"
                 >
                   <Sparkles className="w-5 h-5" aria-hidden="true" />
                   {next.label}
@@ -105,7 +103,7 @@ const ThankYou: React.FC = () => {
             </Link>
           </div>
         </Reveal>
-      </div>
+      </section>
     </>
   );
 };

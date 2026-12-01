@@ -1,16 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { t } from '@/i18n';
-import { MessageSquare, Menu, X, ChevronDown, ExternalLink, Mail, MapPin } from 'lucide-react';
+import { MessageCircle, Menu, X, ChevronDown, ExternalLink, Mail, MapPin, ArrowRight } from 'lucide-react';
 import { FORMATIONS, opensNewTab } from '@/data/formations';
 import { MY_TOOLS, toolHref, toolOpensNewTab } from '@/data/platforms';
-
-
-import { ScrollProgressBar } from "@/components/Effects";
-import RemembranceBanner from "@/components/RemembranceBanner";
-import './Layout.css';
+import { ScrollProgressBar } from '@/components/Effects';
+import RemembranceBanner from '@/components/RemembranceBanner';
 import Breadcrumbs from '@/components/Breadcrumbs';
-
 import { trackEvent } from '@/lib/analytics';
 import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
@@ -21,6 +17,11 @@ interface LayoutProps {
   breadcrumbSection?: { label: string; path: string };
 }
 
+const FORMATION_LINKS = [
+  { name: 'Toutes les formations', href: '/offres-de-formation', desc: 'Programmes, modalités et tarifs' },
+  { name: 'Cours à distance', href: '/cours-anglais-a-distance', desc: "En visio, partout en France et à l'étranger" },
+];
+
 const AUDIENCE_LINKS = [
   { name: 'Entreprises', href: '/anglais-entreprise' },
   { name: 'Cadres & dirigeants', href: '/anglais-cadres' },
@@ -28,44 +29,41 @@ const AUDIENCE_LINKS = [
   { name: 'Étudiants', href: '/anglais-etudiants' },
 ];
 
-// Free content, grouped so it stops competing with the commercial pages for
-// space in the bar. The positioning test was previously reachable only from the
-// hero and the footer despite being the main lead magnet.
 const RESOURCE_LINKS = [
-  { name: 'Test de positionnement', href: '/test-de-positionnement', desc: 'Évaluez votre niveau · A1 → C1' },
-  { name: "Ressources pour pratiquer l'anglais", href: '/ressources-en-ligne', desc: "Les plateformes Fluentory, en accès libre" },
-  { name: 'Blog', href: '/blog', desc: "Conseils et points de grammaire" },
+  { name: 'Test de positionnement', href: '/test-de-positionnement', desc: 'Votre niveau, de A1 à C1, en 20 minutes' },
+  { name: 'Plateformes Fluentory', href: '/ressources-en-ligne', desc: "Pour pratiquer entre deux séances" },
+  { name: 'Blog', href: '/blog', desc: 'Conseils et anglais professionnel' },
 ];
 
-const FORMATION_LINKS = [
-  { name: 'Toutes les formations', href: '/offres-de-formation', desc: 'Programmes, modalités et tarifs' },
-  { name: 'Cours à distance', href: '/cours-anglais-a-distance', desc: "En visio, partout en France et à l'étranger" },
+const CITY_LINKS = [
+  { name: 'Fréjus', href: '/cours-anglais-frejus' },
+  { name: 'Saint-Raphaël', href: '/cours-anglais-saint-raphael' },
+  { name: 'Cannes', href: '/cours-anglais-cannes' },
+  { name: 'Antibes', href: '/cours-anglais-antibes' },
+  { name: 'Nice', href: '/cours-anglais-nice' },
+  { name: 'Sophia Antipolis', href: '/cours-anglais-sophia-antipolis' },
 ];
+
+const navItemClass = (active: boolean) =>
+  `relative inline-flex min-h-[44px] items-center gap-1 rounded-full px-3.5 text-[.9375rem] font-medium transition-colors ${
+    active ? 'text-ink after:absolute after:inset-x-3.5 after:bottom-1.5 after:h-[2px] after:rounded-full after:bg-[hsl(var(--red))]' : 'text-ink/80 hover:text-ink hover:bg-[hsl(var(--ink)/.05)]'
+  }`;
 
 /**
- * Desktop nav dropdown.
- *
- * Click to toggle; closes on Escape, on outside click, and on selecting an item.
- *
- * Deliberately not hover-to-open. The previous menus did both, which cancel each
- * other out on a mouse: moving onto the button opened the menu, and the click
- * that followed toggled it straight back shut. Hover-open also fires menus by
- * accident as the pointer crosses the bar, and gives touch users no way to
- * dismiss. Click alone behaves identically for mouse, touch and keyboard.
+ * Desktop nav dropdown. Click to toggle (works the same for mouse, touch and
+ * keyboard); closes on Escape, outside click and on choosing an item.
  */
 const NavDropdown: React.FC<{
   label: string;
   active?: boolean;
-  align?: 'left' | 'right';
-  width?: string;
   children: (close: () => void) => React.ReactNode;
-}> = ({ label, active = false, align = 'left', width = 'w-64', children }) => {
+}> = ({ label, active = false, children }) => {
   const [open, setOpen] = useState(false);
-  const ref = React.useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const panelId = React.useId();
   const close = React.useCallback(() => setOpen(false), []);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -85,21 +83,19 @@ const NavDropdown: React.FC<{
   }, [open]);
 
   return (
-    <div ref={ref} className="site-nav-dropdown relative">
+    <div ref={ref} className="relative">
       <button
         type="button"
-        onClick={() => setOpen(o => !o)}
+        onClick={() => setOpen((o) => !o)}
         aria-controls={panelId}
         aria-expanded={open}
-        className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors font-body inline-flex items-center gap-1 ${
-          active ? 'bg-accent text-accent-foreground' : 'text-primary hover:bg-muted'
-        }`}
+        className={`${navItemClass(active)} ${open ? 'bg-[hsl(var(--ink)/.05)]' : ''}`}
       >
         {label}
-        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {open && (
-        <div id={panelId} className={`site-nav-panel absolute ${align === 'right' ? 'right-0' : 'left-0'} top-full mt-1 ${width} bg-white border border-border rounded-lg shadow-lg py-2 z-50`}>
+        <div id={panelId} className="card absolute left-0 top-full z-dropdown mt-2 w-80 p-2 shadow-[var(--shadow-floating)]">
           {children(close)}
         </div>
       )}
@@ -107,315 +103,257 @@ const NavDropdown: React.FC<{
   );
 };
 
-const CITY_LINKS = [
-  { name: 'Fréjus', href: '/cours-anglais-frejus' },
-  { name: 'Saint-Raphaël', href: '/cours-anglais-saint-raphael' },
-  { name: 'Nice', href: '/cours-anglais-nice' },
-  { name: 'Cannes', href: '/cours-anglais-cannes' },
-  { name: 'Antibes', href: '/cours-anglais-antibes' },
-  { name: 'Sophia Antipolis', href: '/cours-anglais-sophia-antipolis' },
-];
+const PanelLink: React.FC<{ to: string; title: string; desc?: string; active: boolean; onClick: () => void }> = ({ to, title, desc, active, onClick }) => (
+  <Link
+    to={to}
+    onClick={onClick}
+    aria-current={active ? 'page' : undefined}
+    className={`block rounded-xl px-3.5 py-2.5 transition-colors ${active ? 'bg-sand' : 'hover:bg-sand'}`}
+  >
+    <span className="block text-[.9375rem] font-semibold text-ink">{title}</span>
+    {desc && <span className="mt-0.5 block text-[.8125rem] leading-snug body-muted">{desc}</span>}
+  </Link>
+);
 
 const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) => {
   const location = useLocation();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const whatsappLink = useWhatsAppLink();
+  const year = new Date().getFullYear();
+
+  useEffect(() => { setMenuOpen(false); }, [location.pathname]);
 
   useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if (!isMobileMenuOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsMobileMenuOpen(false);
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
         menuButtonRef.current?.focus();
       }
     };
-    document.addEventListener('keydown', closeOnEscape);
-    return () => document.removeEventListener('keydown', closeOnEscape);
-  }, [isMobileMenuOpen]);
-  const year = new Date().getFullYear();
-  const whatsappLink = useWhatsAppLink();
-  const trackWA = (loc: string) => trackEvent('whatsapp_cta_click', { page: 'Layout', target: whatsappLink, location: loc, prefilled: true });
-  const handleWhatsAppClick = (loc: string) => () => trackWA(loc);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
-  // Two dropdown groups, two plain links, then the CTAs. The bar previously
-  // carried nine top-level items, two of which — "Offres de formation" and
-  // "Mes formations" — sat next to each other with near-identical labels and
-  // entirely different destinations (this site's offer vs. a switcher to the
-  // IA and website-creation subdomains).
+  const trackWA = (loc: string) => () =>
+    trackEvent('whatsapp_cta_click', { page: 'Layout', target: whatsappLink, location: loc, prefilled: true });
+
   const isOn = (href: string) => location.pathname === href;
   const formationsActive =
-    isOn('/offres-de-formation') || AUDIENCE_LINKS.some(a => isOn(a.href));
-  const resourcesActive = RESOURCE_LINKS.some(r => location.pathname.startsWith(r.href));
-
-  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
-
+    FORMATION_LINKS.some((f) => isOn(f.href)) || AUDIENCE_LINKS.some((a) => isOn(a.href)) || CITY_LINKS.some((c) => isOn(c.href));
+  const resourcesActive = RESOURCE_LINKS.some((r) => location.pathname.startsWith(r.href));
 
   return (
     <div className="min-h-screen bg-background font-body">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:text-primary focus:px-4 focus:py-2 focus:rounded focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-toast focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold focus:text-ink focus:shadow-lg"
       >
         Aller au contenu principal
       </a>
       <ScrollProgressBar />
-
-      {/* Remembrance strip — shows 8–11 Nov, then removes itself (client-gated) */}
       <RemembranceBanner />
 
-      {/* Header */}
-      <header className="site-header sticky top-0 z-50">
-        <div className="site-header-inner">
-          <div className="site-header-row">
-            <div className="flex items-center">
-              {/* The brand logo (public/brand/), with the three activities beside it. */}
-              <Link to="/" className="site-wordmark" aria-label="Antony Addy — Accueil">
-                <img className="site-logo" src="/brand/antony-addy-logo.svg" alt="Antony Addy" width="86" height="44" />
-                <small className="site-logo-tagline">Formations en anglais</small>
-              </Link>
-            </div>
+      <header className="sticky top-0 z-header border-b border-[hsl(var(--ink)/.08)] bg-[hsl(var(--paper)/.92)] backdrop-blur-md">
+        <div className="container-site flex min-h-[72px] items-center justify-between gap-6 lg:min-h-[80px]">
+          <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="Antony Addy — Accueil">
+            <img src="/brand/antony-addy-logo.svg" alt="Antony Addy" width="86" height="44" className="h-10 w-auto lg:h-11" />
+            <span className="hidden border-l border-[hsl(var(--ink)/.15)] pl-3 text-[.75rem] font-medium leading-tight tracking-wide body-muted sm:block">
+              Formations<br />en anglais
+            </span>
+          </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="site-desktop-nav hidden nav:flex items-center gap-0.5" aria-label="Navigation principale">
-              <NavDropdown label="Anglais" active={formationsActive} width="w-72">
-                {close => (
-                  <>
-                    {FORMATION_LINKS.map(f => (
-                      <Link
-                        key={f.href}
-                        to={f.href}
-                        onClick={close}
-                        className={`block px-4 py-2.5 transition-colors ${isOn(f.href) ? 'bg-accent/10' : 'hover:bg-muted'}`}
-                      >
-                        <span className="block text-sm font-medium text-primary">{f.name}</span>
-                        <span className="block text-xs text-muted-foreground">{f.desc}</span>
-                      </Link>
+          <nav className="hidden items-center gap-1 nav:flex" aria-label="Navigation principale">
+            <NavDropdown label="Formations" active={formationsActive}>
+              {(close) => (
+                <>
+                  {FORMATION_LINKS.map((f) => (
+                    <PanelLink key={f.href} to={f.href} title={f.name} desc={f.desc} active={isOn(f.href)} onClick={close} />
+                  ))}
+                  <p className="mt-2 border-t border-[hsl(var(--ink)/.08)] px-3.5 pb-1 pt-3 text-[.6875rem] font-semibold uppercase tracking-[.12em] body-muted">
+                    Pour qui
+                  </p>
+                  <div className="grid grid-cols-2">
+                    {AUDIENCE_LINKS.map((a) => (
+                      <PanelLink key={a.href} to={a.href} title={a.name} active={isOn(a.href)} onClick={close} />
                     ))}
-                    <p className="px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground border-t border-border mt-2">
-                      Pour qui
-                    </p>
-                    {AUDIENCE_LINKS.map(a => (
-                      <Link
-                        key={a.href}
-                        to={a.href}
-                        onClick={close}
-                        className={`block px-4 py-2 text-sm font-body transition-colors ${
-                          isOn(a.href) ? 'bg-accent text-accent-foreground' : 'text-primary hover:bg-muted'
-                        }`}
-                      >
-                        {a.name}
-                      </Link>
+                  </div>
+                </>
+              )}
+            </NavDropdown>
+            <NavDropdown label="Ressources" active={resourcesActive}>
+              {(close) => (
+                <>
+                  {RESOURCE_LINKS.map((r) => (
+                    <PanelLink key={r.href} to={r.href} title={r.name} desc={r.desc} active={location.pathname.startsWith(r.href)} onClick={close} />
+                  ))}
+                </>
+              )}
+            </NavDropdown>
+            <Link to="/qui-je-suis" className={navItemClass(isOn('/qui-je-suis'))} aria-current={isOn('/qui-je-suis') ? 'page' : undefined}>
+              {t('nav.about')}
+            </Link>
+            <Link to="/temoignages" className={navItemClass(isOn('/temoignages'))} aria-current={isOn('/temoignages') ? 'page' : undefined}>
+              {t('nav.testimonials')}
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={trackWA('header')}
+              className="btn btn-outline btn-sm !px-3 sm:!px-4"
+              aria-label="WhatsApp (nouvel onglet)"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden sm:inline">WhatsApp</span>
+            </a>
+            <Link
+              to="/contact"
+              className="btn btn-primary btn-sm hidden sm:inline-flex"
+              aria-current={isOn('/contact') ? 'page' : undefined}
+            >
+              {t('nav.contact')}
+            </Link>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[hsl(var(--ink)/.2)] text-ink hover:bg-[hsl(var(--ink)/.05)] nav:hidden"
+            >
+              {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
+
+        {menuOpen && (
+          <div
+            id="mobile-navigation"
+            className="max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-[hsl(var(--ink)/.08)] bg-paper nav:hidden"
+          >
+            <nav className="container-site grid gap-6 py-6 sm:grid-cols-2" aria-label="Navigation principale">
+              {[
+                { heading: 'Formations', links: [...FORMATION_LINKS, ...AUDIENCE_LINKS] },
+                { heading: 'Ressources', links: RESOURCE_LINKS },
+                { heading: 'À propos', links: [{ name: t('nav.home'), href: '/' }, { name: t('nav.about'), href: '/qui-je-suis' }, { name: t('nav.testimonials'), href: '/temoignages' }, { name: t('nav.contact'), href: '/contact' }] },
+              ].map((group) => (
+                <div key={group.heading}>
+                  <p className="eyebrow mb-2">{group.heading}</p>
+                  <ul>
+                    {group.links.map((l) => (
+                      <li key={l.href}>
+                        <Link
+                          to={l.href}
+                          onClick={() => setMenuOpen(false)}
+                          aria-current={isOn(l.href) ? 'page' : undefined}
+                          className={`flex min-h-[48px] items-center border-b border-[hsl(var(--ink)/.06)] text-[1.0625rem] font-medium ${isOn(l.href) ? 'text-red' : 'text-ink'}`}
+                        >
+                          {l.name}
+                        </Link>
+                      </li>
                     ))}
-                  </>
-                )}
-              </NavDropdown>
-
-
-              <NavDropdown label="Ressources" active={resourcesActive} width="w-72">
-                {close => (
-                  <>
-                    <p className="px-4 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Gratuit pendant le lancement
-                    </p>
-                    {RESOURCE_LINKS.map(r => (
-                      <Link
-                        key={r.href}
-                        to={r.href}
-                        onClick={close}
-                        className={`block px-4 py-2.5 transition-colors ${
-                          location.pathname.startsWith(r.href) ? 'bg-accent/10' : 'hover:bg-muted'
-                        }`}
-                      >
-                        <span className="block text-sm font-medium text-primary">{r.name}</span>
-                        <span className="block text-xs text-muted-foreground">{r.desc}</span>
-                      </Link>
-                    ))}
-                  </>
-                )}
-              </NavDropdown>
-
-              <Link
-                to="/qui-je-suis"
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors font-body ${
-                  isOn('/qui-je-suis') ? 'bg-accent text-accent-foreground' : 'text-primary hover:bg-muted'
-                }`}
-              >
-                {t('nav.about')}
-              </Link>
-              <Link
-                to="/temoignages"
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors font-body ${
-                  isOn('/temoignages') ? 'bg-accent text-accent-foreground' : 'text-primary hover:bg-muted'
-                }`}
-              >
-                {t('nav.testimonials')}
+                  </ul>
+                </div>
+              ))}
+              <Link to="/contact" className="btn btn-primary btn-lg sm:col-span-2" onClick={() => setMenuOpen(false)}>
+                Parler de ma formation <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </nav>
-
-            {/* Mobile menu button + WhatsApp */}
-            <div className="nav:hidden flex items-center gap-2">
-              <a
-                href={whatsappLink}
-                className="site-mobile-contact"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleWhatsAppClick('header-mobile')}
-                aria-label="WhatsApp"
-              >
-                <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                <span className="sr-only">WhatsApp</span>
-              </a>
-              <button
-                ref={menuButtonRef}
-                type="button"
-                onClick={toggleMobileMenu}
-                aria-label={isMobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
-                aria-expanded={isMobileMenuOpen}
-                aria-controls="mobile-navigation"
-                className="site-menu-button"
-              >
-                {isMobileMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
-              </button>
-            </div>
-
-            {/* CTAs, separated from the nav proper: these start a conversation
-                rather than moving around within the site. */}
-            <div className="site-header-actions hidden nav:flex items-center gap-3">
-              <Link
-                to="/contact"
-                className="site-contact-button"
-                aria-current={isOn('/contact') ? 'page' : undefined}
-              >
-                {t('nav.contact')}
-              </Link>
-              <a
-                href={whatsappLink}
-                className="site-whatsapp-button"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleWhatsAppClick('header-desktop')}
-              >
-                <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                WhatsApp
-              </a>
-            </div>
           </div>
-
-          {/* Mobile Navigation Menu — same grouping as desktop, as a flat
-              accordion-free list so nothing is hidden behind a second tap.
-              Commercial routes first (English, then websites & AI, then
-              contact); free resources last, with the individual tools left to
-              the resources hub rather than listed here. */}
-          {isMobileMenuOpen && (
-            <div id="mobile-navigation" className="site-mobile-navigation nav:hidden">
-              <nav className="flex flex-col" aria-label="Navigation principale">
-                {(() => {
-                  const item = (href: string, name: string, key?: string) => (
-                    <Link
-                      key={key ?? href}
-                      to={href}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={`flex items-center min-h-[44px] px-4 py-3 rounded-lg text-base font-medium transition-colors font-body active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                        isOn(href) ? 'text-accent-foreground bg-accent' : 'text-primary hover:bg-muted'
-                      }`}
-                    >
-                      {name}
-                    </Link>
-                  );
-                  const heading = (label: string) => (
-                    <p className="px-4 pt-4 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      {label}
-                    </p>
-                  );
-                  return (
-                    <>
-                      {item('/', t('nav.home'))}
-
-                      {heading('Anglais')}
-                      {FORMATION_LINKS.map(f => item(f.href, f.name))}
-                      {AUDIENCE_LINKS.map(a => item(a.href, a.name))}
-
-
-                      {heading('À propos')}
-                      {item('/qui-je-suis', t('nav.about'))}
-                      {item('/temoignages', t('nav.testimonials'))}
-                      {item('/contact', t('nav.contact'))}
-
-                      {heading('Ressources')}
-                      {RESOURCE_LINKS.map(r => item(r.href, r.name))}
-                    </>
-                  );
-                })()}
-              </nav>
-            </div>
-          )}
-        </div>
+        )}
       </header>
 
       <Breadcrumbs customTitle={breadcrumbTitle} customSection={breadcrumbSection} />
 
-      <main id="main-content" className="site-main">{children}</main>
+      <main id="main-content" className="min-w-0 overflow-x-clip">{children}</main>
 
-      {/* Footer */}
-      <footer className="site-footer px-4 py-12 text-sm text-white">
-        <div className="mx-auto max-w-6xl">
-          {/* overflow-wrap: the email address and longer link labels may break
-              rather than push past their column when text is enlarged. */}
-          <div className="grid gap-10 border-b border-white/15 pb-10 md:grid-cols-3 [overflow-wrap:anywhere] [&>*]:min-w-0">
-            <div>
-              <Link to="/" className="site-wordmark mb-5" aria-label="Antony Addy — Accueil">
-                <img className="site-logo site-logo--footer" src="/brand/antony-addy-logo-white.svg" alt="Antony Addy" width="125" height="64" loading="lazy" />
+      <footer className="bg-[hsl(230_52%_9%)] text-sm text-white/70">
+        <div className="container-site py-14 sm:py-16">
+          <div className="grid gap-10 [overflow-wrap:anywhere] md:grid-cols-12 [&>*]:min-w-0">
+            <div className="md:col-span-4">
+              <Link to="/" aria-label="Antony Addy — Accueil" className="inline-block">
+                <img src="/brand/antony-addy-logo-white.svg" alt="Antony Addy" width="125" height="64" loading="lazy" className="h-14 w-auto" />
               </Link>
-              <p className="max-w-sm leading-relaxed text-gray-300">{t('footer.tagline', { years: EXPERIENCE_FLOOR })}</p>
-              <p className="mt-4 flex items-start gap-2 text-gray-300"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />Var &amp; Alpes-Maritimes · À distance partout</p>
+              <p className="mt-5 max-w-sm leading-relaxed">{t('footer.tagline', { years: EXPERIENCE_FLOOR })}</p>
+              <p className="mt-4 flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--red-bright))]" aria-hidden="true" />Fréjus · Var &amp; Alpes-Maritimes · À distance partout</p>
             </div>
 
-            <nav aria-label="Explorer le site">
-              <h3 className="mb-4 font-semibold text-white">Explorer</h3>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-gray-300">
-                <li><Link to="/offres-de-formation" className="hover:text-white">Formations</Link></li>
-                <li><Link to="/qui-je-suis" className="hover:text-white">Qui je suis</Link></li>
-                <li><Link to="/test-de-positionnement" className="hover:text-white">Test de niveau</Link></li>
-                <li><Link to="/temoignages" className="hover:text-white">Témoignages</Link></li>
-                <li><Link to="/ressources-en-ligne" className="hover:text-white">Ressources</Link></li>
-                <li><Link to="/blog" className="hover:text-white">Blog</Link></li>
+            <nav className="md:col-span-2" aria-label="Formations">
+              <h3 className="mb-4 font-heading text-base font-semibold text-white">Formations</h3>
+              <ul className="space-y-2.5">
+                <li><Link to="/offres-de-formation" className="hover:text-white">Toutes les formations</Link></li>
+                {AUDIENCE_LINKS.map((a) => <li key={a.href}><Link to={a.href} className="hover:text-white">{a.name}</Link></li>)}
+                <li><Link to="/cours-anglais-a-distance" className="hover:text-white">À distance</Link></li>
               </ul>
-              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/10 pt-4">
-                <span className="text-gray-400">Aussi :</span>
-                {FORMATIONS.filter((f) => f.external).map((f) => (
-                  <a key={f.key} href={f.href} target={opensNewTab(f.href) ? '_blank' : undefined} rel={opensNewTab(f.href) ? 'noopener' : undefined} onClick={() => trackEvent('footer_formation_click', { formation: f.key, target: f.href })} className="inline-flex items-center gap-1 text-gray-300 hover:text-white">
-                    {f.navLabel}{opensNewTab(f.href) && <ExternalLink className="h-3 w-3" aria-hidden="true" />}
-                  </a>
-                ))}
-              </div>
-              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
-                {MY_TOOLS.map((p) => (
-                  <a key={p.name} href={toolHref(p)} target={toolOpensNewTab(p) ? '_blank' : undefined} rel={toolOpensNewTab(p) ? 'noopener' : undefined} onClick={() => trackEvent('footer_platform_click', { platform: p.name })} className="text-gray-300 hover:text-white">
-                    {p.name}
-                  </a>
-                ))}
-              </div>
             </nav>
 
-            <div>
-              <h3 className="mb-4 font-semibold text-white">Parlons de votre projet</h3>
-              <p className="mb-4 leading-relaxed text-gray-300">Premier échange gratuit · Réponse sous 24 h ouvrées</p>
-              <Link to="/contact" className="mb-5 inline-flex rounded-lg bg-accent px-5 py-3 font-semibold text-white hover:bg-accent/90">Prendre contact</Link>
-              <a href="mailto:formations@antonyaddy.com" className="flex items-center gap-2 text-gray-300 hover:text-white"><Mail className="h-4 w-4" aria-hidden="true" />formations@antonyaddy.com</a>
-              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" onClick={handleWhatsAppClick('footer-contact')} className="mt-3 flex items-center gap-2 text-gray-300 hover:text-white"><MessageSquare className="h-4 w-4" aria-hidden="true" />WhatsApp</a>
-              <a href="https://linkedin.com/in/antonyaddy" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-gray-300 hover:text-white">LinkedIn ↗</a>
+            <nav className="md:col-span-2" aria-label="Près de chez vous">
+              <h3 className="mb-4 font-heading text-base font-semibold text-white">Près de chez vous</h3>
+              <ul className="space-y-2.5">
+                {CITY_LINKS.map((c) => <li key={c.href}><Link to={c.href} className="hover:text-white">{c.name}</Link></li>)}
+              </ul>
+            </nav>
+
+            <nav className="md:col-span-2" aria-label="Ressources">
+              <h3 className="mb-4 font-heading text-base font-semibold text-white">Ressources</h3>
+              <ul className="space-y-2.5">
+                <li><Link to="/test-de-positionnement" className="hover:text-white">Test de niveau</Link></li>
+                <li><Link to="/ressources-en-ligne" className="hover:text-white">Fluentory</Link></li>
+                <li><Link to="/blog" className="hover:text-white">Blog</Link></li>
+                <li><Link to="/qui-je-suis" className="hover:text-white">Qui je suis</Link></li>
+                <li><Link to="/temoignages" className="hover:text-white">Témoignages</Link></li>
+              </ul>
+            </nav>
+
+            <div className="md:col-span-2">
+              <h3 className="mb-4 font-heading text-base font-semibold text-white">Contact</h3>
+              <ul className="space-y-2.5">
+                <li><a href="mailto:formations@antonyaddy.com" className="inline-flex items-center gap-2 hover:text-white"><Mail className="h-4 w-4 shrink-0" aria-hidden="true" />Email</a></li>
+                <li><a href={whatsappLink} target="_blank" rel="noopener noreferrer" onClick={trackWA('footer')} className="inline-flex items-center gap-2 hover:text-white"><MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />WhatsApp</a></li>
+                <li><a href="https://linkedin.com/in/antonyaddy" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">LinkedIn <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a></li>
+                <li><Link to="/contact" className="inline-flex items-center gap-1 font-semibold text-white hover:underline">Formulaire <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link></li>
+              </ul>
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 pt-6 text-xs leading-relaxed text-gray-300 md:flex-row md:justify-between">
-            <div>
+          <div className="mt-12 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-6 text-[.8125rem]">
+            <span className="text-white/50">Aussi&nbsp;:</span>
+            {FORMATIONS.filter((f) => f.external).map((f) => (
+              <a
+                key={f.key}
+                href={f.href}
+                target={opensNewTab(f.href) ? '_blank' : undefined}
+                rel={opensNewTab(f.href) ? 'noopener' : undefined}
+                onClick={() => trackEvent('footer_formation_click', { formation: f.key, target: f.href })}
+                className="inline-flex items-center gap-1 hover:text-white"
+              >
+                {f.navLabel}{opensNewTab(f.href) && <ExternalLink className="h-3 w-3" aria-hidden="true" />}
+              </a>
+            ))}
+            {MY_TOOLS.map((p) => (
+              <a
+                key={p.name}
+                href={toolHref(p)}
+                target={toolOpensNewTab(p) ? '_blank' : undefined}
+                rel={toolOpensNewTab(p) ? 'noopener' : undefined}
+                onClick={() => trackEvent('footer_platform_click', { platform: p.name })}
+                className="hover:text-white"
+              >
+                {p.name}
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-col gap-4 text-xs leading-relaxed text-white/55 md:flex-row md:justify-between">
+            <div className="max-w-3xl space-y-1.5">
               <p>© {year} Antony Addy · Déclaration d'activité n° 93830738883 auprès de la DREETS PACA. Cet enregistrement ne vaut pas agrément de l'État.</p>
-              <p className="mt-2">Hébergeur : Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis · <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">vercel.com</a></p>
-              <p className="mt-2">Site réalisé par <a href="https://thevitrine.fr/" target="_blank" rel="noopener" className="underline hover:text-white">The Vitrine</a></p>
+              <p>Hébergeur : Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis · <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">vercel.com</a> · Site réalisé par <a href="https://thevitrine.fr/" target="_blank" rel="noopener" className="underline hover:text-white">The Vitrine</a></p>
             </div>
             <nav aria-label="Informations légales" className="flex shrink-0 flex-wrap gap-x-4 gap-y-2">
               <Link to="/mentions-legales" className="hover:text-white">Mentions légales</Link>

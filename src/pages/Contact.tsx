@@ -6,7 +6,7 @@ import SEOHead from '../components/SEOHead';
 import { trackFormSubmission, trackFormError, trackWhatsAppClick, trackEmailClick, trackEvent } from '@/lib/analytics';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
 import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
-import { Reveal } from '@/components/motion/Reveal';
+import { PageHero } from '@/components/site/PageHero';
 import { solveFormChallenge, type PowSolution } from '@/lib/formPow';
 
 const trainingTitles = new Set([
@@ -346,17 +346,24 @@ const Contact = () => {
         }]}
       />
       
-      <div className="inner-page inner-page--contact min-h-screen bg-muted py-12">
-        <div className="max-w-6xl mx-auto px-4">
+      <PageHero
+        eyebrow="Contact · Premier échange gratuit"
+        title={arrivalKey && ARRIVAL_INTROS[arrivalKey] ? ARRIVAL_INTROS[arrivalKey].title : 'Prenons contact'}
+        lede={arrivalKey && ARRIVAL_INTROS[arrivalKey]
+          ? ARRIVAL_INTROS[arrivalKey].lead
+          : "Premier échange gratuit et sans engagement pour parler d'anglais, d'un outil sur mesure ou d'IA. Je vous réponds sous 24 h ouvrées."}
+      />
+      <section className="section-sm tone-sand">
+        <div className="container-site">
 
           {/* Persistent top banners (success / error) */}
           {submitSuccess && (
             <div
               role="status"
               aria-live="polite"
-              className="mb-6 p-4 bg-green-50 border border-green-300 rounded-lg text-green-800 flex items-center gap-3 shadow-sm animate-fade-in"
+              className="mb-6 flex items-center gap-3 rounded-xl border border-green-300 bg-green-50 p-4 text-green-900"
             >
-              <CheckCircle2 className="h-6 w-6 text-green-600 shrink-0" aria-hidden="true" />
+              <CheckCircle2 className="h-6 w-6 shrink-0 text-green-700" aria-hidden="true" />
               <span className="font-medium">
                 ✅ Message bien reçu ! Je vous réponds sous 24 h ouvrées.
               </span>
@@ -367,35 +374,21 @@ const Contact = () => {
             <div
               role="alert"
               aria-live="assertive"
-              className="mb-6 p-4 bg-red-50 border border-red-300 rounded-lg text-red-800 flex items-center gap-3 shadow-sm animate-fade-in"
+              className="mb-6 flex items-center gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-destructive"
             >
-              <AlertCircle className="h-6 w-6 text-red-600 shrink-0" aria-hidden="true" />
+              <AlertCircle className="h-6 w-6 shrink-0" aria-hidden="true" />
               <span className="font-medium">{submitErrorBanner}</span>
             </div>
           )}
 
-          {/* Header */}
-          <Reveal as="header" className="inner-intro text-center mb-12">
-            <span className="inner-kicker">Contact · Premier échange gratuit</span>
-            <h1 className="text-3xl sm:text-4xl font-bold text-primary mb-4 font-heading leading-tight">
-              {arrivalKey && ARRIVAL_INTROS[arrivalKey] ? ARRIVAL_INTROS[arrivalKey].title : 'Prenons contact'}
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              {arrivalKey && ARRIVAL_INTROS[arrivalKey]
-                ? ARRIVAL_INTROS[arrivalKey].lead
-                : "Premier échange gratuit et sans engagement pour parler d'anglais, d'un site web, d'un outil sur mesure ou d'IA"}
-            </p>
-            <span className="heading-rule" aria-hidden="true" />
-          </Reveal>
-
-          <div className="contact-grid grid lg:grid-cols-2 gap-12">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10">
             
             {/* Contact Form */}
-            <div className="contact-form-card bg-white rounded-lg shadow-lg p-8">
-              <h2 className="text-2xl font-bold text-foreground mb-2">
+            <div className="card card-pad">
+              <h2 className="h3 mb-1">
                 Envoyez-moi un message
               </h2>
-              <p className="text-sm text-muted-foreground mb-6">Tous les champs sont obligatoires ; quelques lignes suffisent.</p>
+              <p className="text-sm body-muted mb-6">Tous les champs sont obligatoires ; quelques lignes suffisent.</p>
               
               <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                 {/* Honeypot field - hidden from real users */}
@@ -412,7 +405,7 @@ const Contact = () => {
 
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="prenom" className="block text-sm font-medium text-muted-foreground mb-2">
+                    <label htmlFor="prenom" className="field-label">
                       Prénom *
                     </label>
                     <input 
@@ -426,13 +419,13 @@ const Contact = () => {
                       value={formData.prenom} 
                       onChange={handleChange} 
                       required 
-                      className={`w-full px-4 py-2 border rounded-lg transition-all focus:ring-2 focus:ring-accent focus:border-transparent ${errors.prenom ? 'border-red-500' : 'border-border'}`}
+                      className={`field ${errors.prenom ? '!border-destructive' : ''}`}
                     />
-                    {errors.prenom && <p id="prenom-error" className="text-red-700 text-sm mt-1">{errors.prenom}</p>}
+                    {errors.prenom && <p id="prenom-error" className="text-destructive text-sm mt-1.5">{errors.prenom}</p>}
                   </div>
                   
                   <div>
-                    <label htmlFor="nom" className="block text-sm font-medium text-muted-foreground mb-2">
+                    <label htmlFor="nom" className="field-label">
                       Nom *
                     </label>
                     <input 
@@ -446,14 +439,14 @@ const Contact = () => {
                       value={formData.nom} 
                       onChange={handleChange} 
                       required 
-                      className={`w-full px-4 py-2 border rounded-lg transition-all focus:ring-2 focus:ring-accent focus:border-transparent ${errors.nom ? 'border-red-500' : 'border-border'}`}
+                      className={`field ${errors.nom ? '!border-destructive' : ''}`}
                     />
-                    {errors.nom && <p id="nom-error" className="text-red-700 text-sm mt-1">{errors.nom}</p>}
+                    {errors.nom && <p id="nom-error" className="text-destructive text-sm mt-1.5">{errors.nom}</p>}
                   </div>
                 </div>
                 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-muted-foreground mb-2">
+                  <label htmlFor="email" className="field-label">
                     Email *
                   </label>
                   <input 
@@ -467,13 +460,13 @@ const Contact = () => {
                     value={formData.email} 
                     onChange={handleChange} 
                     required 
-                    className={`w-full px-4 py-2 border rounded-lg transition-all focus:ring-2 focus:ring-accent focus:border-transparent ${errors.email ? 'border-red-500' : 'border-border'}`}
+                    className={`field ${errors.email ? '!border-destructive' : ''}`}
                   />
-                  {errors.email && <p id="email-error" className="text-red-700 text-sm mt-1">{errors.email}</p>}
+                  {errors.email && <p id="email-error" className="text-destructive text-sm mt-1.5">{errors.email}</p>}
                 </div>
 
                 <fieldset aria-describedby={errors.sujet ? 'sujet-error' : undefined}>
-                  <legend className="block text-sm font-medium text-muted-foreground mb-2">
+                  <legend className="field-label">
                     Votre demande concerne *
                   </legend>
                   <div className="grid grid-cols-2 gap-3">
@@ -482,7 +475,7 @@ const Contact = () => {
                       return (
                         <label
                           key={subject.key}
-                          className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-3 transition-colors focus-within:ring-2 focus-within:ring-accent ${checked ? 'border-primary bg-primary/5' : errors.sujet ? 'border-red-500' : 'border-border hover:border-primary/40'}`}
+                          className={`flex min-h-[56px] cursor-pointer items-start gap-2.5 rounded-xl border p-3 transition-colors focus-within:ring-2 focus-within:ring-signal ${checked ? 'border-ink bg-sand' : errors.sujet ? 'border-destructive' : 'border-ink/15 hover:border-ink/40'}`}
                         >
                           <input
                             type="radio"
@@ -491,17 +484,17 @@ const Contact = () => {
                             value={subject.value}
                             checked={checked}
                             onChange={handleChange}
-                            className="mt-1 accent-[hsl(var(--primary))]"
+                            className="mt-1 accent-[hsl(var(--red))]"
                           />
                           <span className="flex flex-col leading-tight">
-                            <span className="font-semibold text-foreground">{subject.label}</span>
+                            <span className="font-semibold text-ink">{subject.label}</span>
                             <span className="text-xs text-muted-foreground mt-0.5">{subject.detail}</span>
                           </span>
                         </label>
                       );
                     })}
                   </div>
-                  {errors.sujet && <p id="sujet-error" className="text-red-700 text-sm mt-1">{errors.sujet}</p>}
+                  {errors.sujet && <p id="sujet-error" className="text-destructive text-sm mt-1.5">{errors.sujet}</p>}
                   <p className="text-xs text-muted-foreground mt-2">
                     Un projet de site web ? Il se passe sur{' '}
                     <a href="https://thevitrine.fr/contact/" target="_blank" rel="noopener" className="underline underline-offset-2">thevitrine.fr</a>.
@@ -509,7 +502,7 @@ const Contact = () => {
                 </fieldset>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-muted-foreground mb-2">
+                  <label htmlFor="message" className="field-label">
                     Message *
                   </label>
                   <textarea
@@ -527,12 +520,12 @@ const Contact = () => {
                     onDrop={() => { typingRef.current.pasted = true; }}
                     required
                     placeholder={selectedSubject?.placeholder ?? 'Décrivez votre besoin ou votre projet, et vos objectifs…'}
-                    className={`w-full px-4 py-2 border rounded-lg transition-all focus:ring-2 focus:ring-accent focus:border-transparent resize-none ${errors.message ? 'border-red-500' : 'border-border'}`}
+                    className={`field resize-y ${errors.message ? '!border-destructive' : ''}`}
                   />
-                  {errors.message && <p id="message-error" className="text-red-700 text-sm mt-1">{errors.message}</p>}
+                  {errors.message && <p id="message-error" className="text-destructive text-sm mt-1.5">{errors.message}</p>}
                   {selectedSubject && selectedSubject.hints.length > 0 && (
-                    <div id="message-hints" className="mt-3 rounded-lg bg-muted/60 px-4 py-3 text-sm text-muted-foreground">
-                      <p className="font-medium text-foreground">Pour une réponse précise, indiquez si possible :</p>
+                    <div id="message-hints" className="mt-3 rounded-xl bg-sand px-4 py-3 text-sm body-muted">
+                      <p className="font-medium text-ink">Pour une réponse précise, indiquez si possible :</p>
                       <ul className="mt-1.5 list-disc space-y-0.5 pl-5">
                         {selectedSubject.hints.map((hint) => <li key={hint}>{hint}</li>)}
                       </ul>
@@ -553,18 +546,18 @@ const Contact = () => {
                   cédées, et sont conservées au maximum 3 ans après notre dernier contact. Vous
                   disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de
                   portabilité, que vous pouvez exercer à{' '}
-                  <a href="mailto:formations@antonyaddy.com" className="text-accent underline underline-offset-2 hover:decoration-2">
+                  <a href="mailto:formations@antonyaddy.com" className="text-ink underline underline-offset-2">
                     formations@antonyaddy.com
                   </a>
                   . Détails dans la{' '}
-                  <Link to="/politique-confidentialite" className="text-accent underline underline-offset-2 hover:decoration-2">
+                  <Link to="/politique-confidentialite" className="text-ink underline underline-offset-2">
                     politique de confidentialité
                   </Link>
                   .
                 </p>
 
                 {errors.submit && (
-                  <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+                  <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
                     {errors.submit}
                   </div>
                 )}
@@ -577,7 +570,7 @@ const Contact = () => {
                 <button
                   type="submit" 
                   disabled={isSubmitting}
-                  className="w-full bg-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold hover:bg-primary/90 transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed text-lg" 
+                  className="btn btn-primary btn-lg w-full disabled:cursor-not-allowed disabled:opacity-50" 
                 >
                   {isSubmitting ? (
                     <span className="inline-flex items-center justify-center gap-2">
@@ -590,28 +583,28 @@ const Contact = () => {
                 </button>
               </form>
               
-              <p className="text-sm text-muted-foreground mt-4 text-center">
+              <p className="text-sm body-muted mt-4 text-center">
                 Réponse sous 24 h ouvrées • Présentiel Var & Alpes-Maritimes • Distanciel France entière et international
               </p>
             </div>
 
             {/* Contact Info */}
-            <div className="contact-details space-y-8">
+            <div className="space-y-6">
               
               {/* WhatsApp CTA */}
-              <div className="contact-whatsapp-card bg-white border border-border rounded-lg p-6 shadow-sm">
-                <div className="flex items-center mb-4">
-                  <MessageSquare className="h-7 w-7 text-accent mr-3" />
-                  <h3 className="text-xl font-semibold text-primary">
+              <div className="card card-pad tone-ink !bg-ink">
+                <div className="flex items-center gap-3 mb-3">
+                  <MessageSquare className="h-6 w-6 text-[hsl(var(--red-bright))]" aria-hidden="true" />
+                  <h3 className="h3">
                     Contact rapide via WhatsApp
                   </h3>
                 </div>
-                <p className="text-muted-foreground mb-4">
+                <p className="body-muted mb-5">
                   Écrivez-moi directement sur WhatsApp. Réponse sous 24 h ouvrées.
                 </p>
                 <a
                   href={whatsappLink}
-                  className="inline-flex items-center border border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary/5 transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                  className="btn btn-light"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Ouvrir WhatsApp pour me contacter (nouvel onglet)"
@@ -619,25 +612,25 @@ const Contact = () => {
                     trackWhatsAppClick();
                   }}
                 >
-                  <MessageSquare className="h-5 w-5 mr-2" aria-hidden="true" />
+                  <MessageSquare className="h-5 w-5" aria-hidden="true" />
                   Ouvrir WhatsApp
                 </a>
               </div>
 
               {/* Contact Details */}
-              <div className="bg-white rounded-lg shadow-lg p-6">
-                <h3 className="text-xl font-semibold text-foreground mb-6">
+              <div className="card card-pad">
+                <h3 className="h3 mb-5">
                   Informations de contact
                 </h3>
                 
                 <div className="space-y-4">
-                  <div className="flex items-center">
-                    <Mail className="h-5 w-5 text-accent mr-3" />
+                  <div className="flex items-start">
+                    <Mail className="h-5 w-5 shrink-0 text-red mr-3 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-foreground">Email</p>
+                      <p className="font-semibold text-ink">Email</p>
                       <a
                         href="mailto:formations@antonyaddy.com"
-                        className="text-accent hover:text-accent/80 transition-colors"
+                        className="text-link text-ink [overflow-wrap:anywhere]"
                         onClick={trackEmailClick}
                       >
                         formations@antonyaddy.com
@@ -645,30 +638,30 @@ const Contact = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center">
-                    <Phone className="h-5 w-5 text-accent mr-3" />
+                  <div className="flex items-start">
+                    <Phone className="h-5 w-5 shrink-0 text-red mr-3 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-foreground">Téléphone</p>
-                      <PhoneNumber className="text-accent hover:text-accent/80 transition-colors" />
+                      <p className="font-semibold text-ink">Téléphone</p>
+                      <PhoneNumber className="text-link text-ink" />
                     </div>
                   </div>
 
-                  <div className="flex items-center">
-                    <MapPin className="h-5 w-5 text-accent mr-3" />
+                  <div className="flex items-start">
+                    <MapPin className="h-5 w-5 shrink-0 text-red mr-3 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-foreground">Zone d'intervention</p>
-                      <p className="text-muted-foreground">
+                      <p className="font-semibold text-ink">Zone d'intervention</p>
+                      <p className="body-muted">
                         Présentiel : Var & Alpes-Maritimes (basé à Fréjus)<br />
                         Distanciel : France entière et international
                       </p>
                     </div>
                   </div>
                   
-                  <div className="flex items-center">
-                    <Clock className="h-5 w-5 text-accent mr-3" />
+                  <div className="flex items-start">
+                    <Clock className="h-5 w-5 shrink-0 text-red mr-3 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-foreground">Horaires</p>
-                      <p className="text-muted-foreground">
+                      <p className="font-semibold text-ink">Horaires</p>
+                      <p className="body-muted">
                         Lun-Ven : 9h-18h<br />
                         Réponse sous 24 h ouvrées
                       </p>
@@ -683,16 +676,16 @@ const Contact = () => {
                   "Loan Mirmont — Student / Professional learner" that exists nowhere
                   else on the site or in his actual recommendation, alongside a
                   5-star graphic that LinkedIn recommendations do not carry. */}
-              <figure className="bg-white p-5 rounded-lg border-l-4 border-accent bg-accent/5 rounded-r-md px-4 py-3">
-                <blockquote className="text-sm md:text-base text-muted-foreground italic leading-relaxed">
+              <figure className="border-l-[3px] border-signal pl-5">
+                <blockquote className="font-heading text-lg leading-snug text-ink">
                   «&nbsp;Antony est un super professeur. À l'écoute, dans l'échange et très
                   pédagogue, il s'adapte à nos besoins (anglais travail, anglais courant). Je
                   recommande vivement.&nbsp;»
                 </blockquote>
-                <figcaption className="mt-2 text-xs text-muted-foreground">
-                  <span className="font-semibold text-primary">Loan MIRMONT</span> — Préparateur
+                <figcaption className="mt-3 text-sm body-muted">
+                  <span className="font-semibold text-ink">Loan MIRMONT</span> — Préparateur
                   physique, gérant de PPR-Formance ·{' '}
-                  <Link to="/temoignages" className="text-accent hover:underline">
+                  <Link to="/temoignages" className="text-link text-ink">
                     voir les autres recommandations
                   </Link>
                 </figcaption>
@@ -701,7 +694,7 @@ const Contact = () => {
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </>;
 };
 

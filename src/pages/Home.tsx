@@ -2,19 +2,16 @@ import React from 'react';
 import { YEARS_OF_EXPERIENCE, EXPERIENCE_FLOOR, PRICE_RANGE, CONTENT_LAST_REVIEWED_ISO, formatMonthYearFR } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 import { PLATFORMS, PLATFORM_COUNT, toolHref, toolOpensNewTab } from '@/data/platforms';
-import { Globe, BookOpen, ExternalLink, Building, GraduationCap, Target, School, University, MessageCircle, Mail, ArrowRight, Headphones } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Headphones, Target } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import AvisClients from '../components/AvisClients';
 import HeroMindTheGap from '../components/HeroMindTheGap';
-import './HomeVisual.css';
 import { useScrollTracking, useTimeTracking } from '@/hooks/useScrollTracking';
-import { Reveal } from '@/components/motion/Reveal';
-
+import { Reveal, RevealStagger } from '@/components/motion/Reveal';
+import { Section, SectionHeader, ArrowLink, Eyebrow } from '@/components/site/primitives';
+import { QuoteCard } from '@/components/site/Quotes';
+import CtaBand from '@/components/site/CtaBand';
 import { trackEvent } from '@/lib/analytics';
-import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
 import { featuredTestimonials } from '@/data/testimonials';
-
-
 
 // The training process, in the order it actually happens.
 const TRAINING_STEPS = [
@@ -169,34 +166,36 @@ const HOME_JSONLD_GRAPH = {
   ],
 };
 
+const AUDIENCES = [
+  { title: 'Entreprises', body: 'Des programmes pour vos équipes, avec convention de formation.', href: '/anglais-entreprise' },
+  { title: 'Cadres & dirigeants', body: 'Un coaching individuel, confidentiel, calé sur votre agenda.', href: '/anglais-cadres' },
+  { title: 'Particuliers', body: 'Reprendre l’anglais à votre rythme, pour le travail ou le voyage.', href: '/anglais-particuliers' },
+  { title: 'Étudiants', body: 'BTS, Bachelor, Master : examens, stages et certifications.', href: '/anglais-etudiants' },
+];
+
+const PLACES = [
+  { name: 'Fréjus', href: '/cours-anglais-frejus' },
+  { name: 'Saint-Raphaël', href: '/cours-anglais-saint-raphael' },
+  { name: 'Cannes', href: '/cours-anglais-cannes' },
+  { name: 'Antibes', href: '/cours-anglais-antibes' },
+  { name: 'Nice', href: '/cours-anglais-nice' },
+  { name: 'Sophia Antipolis', href: '/cours-anglais-sophia-antipolis' },
+  { name: 'À distance, partout', href: '/cours-anglais-a-distance' },
+];
+
 const Home = () => {
-  const whatsappLink = useWhatsAppLink();
-  const earlyRecommendation = featuredTestimonials.find((item) => item.name === 'Adrien KOWALSKI') ?? featuredTestimonials[0];
+  const lead = featuredTestimonials.find((item) => item.name === 'Adrien KOWALSKI') ?? featuredTestimonials[0];
+  const quotes = featuredTestimonials
+    .filter((t) => t.name !== lead.name)
+    .slice()
+    .sort((a, b) => a.quote.length - b.quote.length)
+    .slice(0, 3);
   useScrollTracking('home');
   useTimeTracking('home');
 
-  const clientCategories = [{
-    icon: Building,
-    title: 'Entreprises'
-  }, {
-    icon: GraduationCap,
-    title: 'Organismes de formation'
-  }, {
-    icon: School,
-    title: 'Écoles de Commerce'
-  }, {
-    icon: BookOpen,
-    title: 'Écoles privées spécialisées'
-  }, {
-    icon: University,
-    title: 'Universités'
-  }, {
-    icon: Globe,
-    title: 'Écoles de langues'
-  }];
-
-  return <>
-      <SEOHead 
+  return (
+    <>
+      <SEOHead
         title="Formation anglais professionnel — Côte d'Azur et à distance"
         description="Formations d'anglais sur mesure pour entreprises, cadres et particuliers, avec un formateur britannique certifié FPA. Sur la Côte d'Azur ou à distance."
         canonicalUrl="https://www.antonyaddy.com/"
@@ -207,356 +206,284 @@ const Home = () => {
         keywords={["formateur anglais", "formation anglais professionnel", "formateur FPA", "cours anglais adultes", "Var", "Alpes-Maritimes", "Côte d'Azur", "Fréjus", "Saint-Raphaël", "Nice", "Cannes", "Antibes", "Sophia Antipolis", "Monaco", "anglais à distance", "formateur britannique", "anglais entreprises", "anglais cadres", "anglais étudiants"]}
         jsonLd={HOME_JSONLD_GRAPH}
       />
-      
-      {/* Hub hero — "La Ligne" départ sequence: the three activities as one
-          branching line. Keeps the keyword H1 and the three real links. */}
-      <div className="home-page">
+
       <HeroMindTheGap />
-        <section className="home-early-proof" aria-label="Un avis et des repères sur mon expérience">
-          <div className="home-early-proof-inner">
-            <div className="home-early-quote">
-              <span>Recommandation LinkedIn</span>
-              <blockquote>« {earlyRecommendation.quote} »</blockquote>
-              <p>{earlyRecommendation.name} · {earlyRecommendation.role}</p>
-            </div>
-            <div className="home-early-facts">
-              <div><strong>{YEARS_OF_EXPERIENCE}+</strong><span>années d’expérience</span></div>
-              <div><strong>500+</strong><span>apprenants accompagnés</span></div>
-              <Link to="/temoignages">Lire les témoignages <ArrowRight size={17} aria-hidden="true" /></Link>
-            </div>
-          </div>
-        </section>
-        {/* ===== STATION 02 · LIGNE ANGLAIS — the English chapter opens here.
-             The hub hero's "Anglais" card scrolls to this #anchor. Audience and
-             city pages are surfaced as "served stations" (real internal links). ===== */}
-        <div id="anglais" className="scroll-mt-20">
-          <section className="home-chapter home-chapter--english home-chapter--branded relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-anglais">
-            <div className="pointer-events-none absolute inset-0" aria-hidden="true"
-              style={{ background: 'radial-gradient(60% 70% at 92% 0%, rgba(232,71,59,.10), transparent 55%)' }} />
-            <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#E8473B] opacity-50" aria-hidden="true" />
-            <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#E8473B]" aria-hidden="true"
-              style={{ boxShadow: '0 0 0 4px #070b22, 0 0 12px rgba(232,71,59,.55)' }} />
-            <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 pt-14 sm:pt-20 pb-2">
-              <div className="home-chapter-intro">
-                <div>
-                  {/* Brand lockup: the same roundel as the business card. */}
-                  <div className="home-chapter-label home-english-brand">
-                    <img
-                      src="/brand/antony-addy-formations-roundel-160.webp"
-                      srcSet="/brand/antony-addy-formations-roundel-160.webp 160w, /brand/antony-addy-formations-roundel-240.webp 240w" sizes="72px"
-                      alt="" width={160} height={183} decoding="async"
-                    />
-                    <div>
-                      <strong className="font-heading">Antony Addy Formations</strong>
-                      <span className="font-heading">Formation en anglais</span>
-                    </div>
-                  </div>
-                  <h2 id="station-anglais" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">
-                    L'anglais qui vous met en mouvement
-                  </h2>
-                  <p className="mt-3 max-w-2xl text-[#CBCFE4] font-body leading-relaxed">
-                    Britannique natif, certifié Formateur Professionnel d'Adultes. Je ne vous fais pas réciter des règles — je vous mets en mouvement : réunions, présentations, emails, appels. En présentiel sur la Côte d'Azur ou à distance, et entre deux séances avec les outils que j'ai conçus pour vous.
-                  </p>
-                  <ul className="home-english-facts" aria-label="En bref">
-                    <li>Présentiel &amp; distanciel</li>
-                    <li>Tous niveaux, débutant à avancé</li>
-                    <li>Certifications TOEIC, Linguaskill, Cambridge</li>
-                  </ul>
-                </div>
-                {/* A real class (CAPG, Grasse, Nov 2026), not a stock image. Kept at
-                    its natural width so nobody at the edges of the group is cropped. */}
-                <figure className="visual-home-photo visual-home-photo--class">
-                  <img
-                    className="home-chapter-art"
-                    src="/photos/groupe-capg-grasse-2026-1600.webp"
-                    srcSet="/photos/groupe-capg-grasse-2026-600.webp 600w, /photos/groupe-capg-grasse-2026-800.webp 800w, /photos/groupe-capg-grasse-2026-1600.webp 1600w"
-                    sizes="(max-width: 1023px) calc(100vw - 96px), 560px"
-                    alt="Onze participants souriants posent en groupe devant une haie de palmiers, à l'issue de leur formation d'anglais professionnel à la CAPG, à Grasse."
-                    width="1600" height="913" loading="lazy" decoding="async"
-                  />
-                  <figcaption>Fin de formation · CAPG, Grasse · novembre 2026</figcaption>
-                </figure>
-              </div>
 
-              <p className="home-stations-label mt-7 font-heading text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#8b93b6]">À qui s’adressent les formations</p>
-              <div className="home-station-links mt-3 flex flex-wrap gap-2">
-                <Link to="/anglais-entreprise" className="font-heading text-xs uppercase tracking-[0.08em] text-[#CBCFE4] border border-[#E8473B]/30 rounded-full px-3.5 py-2 hover:border-[#E8473B] hover:text-white transition-colors">Entreprises</Link>
-                <Link to="/anglais-cadres" className="font-heading text-xs uppercase tracking-[0.08em] text-[#CBCFE4] border border-[#E8473B]/30 rounded-full px-3.5 py-2 hover:border-[#E8473B] hover:text-white transition-colors">Cadres &amp; dirigeants</Link>
-                <Link to="/anglais-particuliers" className="font-heading text-xs uppercase tracking-[0.08em] text-[#CBCFE4] border border-[#E8473B]/30 rounded-full px-3.5 py-2 hover:border-[#E8473B] hover:text-white transition-colors">Particuliers</Link>
-                <Link to="/anglais-etudiants" className="font-heading text-xs uppercase tracking-[0.08em] text-[#CBCFE4] border border-[#E8473B]/30 rounded-full px-3.5 py-2 hover:border-[#E8473B] hover:text-white transition-colors">Étudiants</Link>
-              </div>
-              <p className="home-stations-label mt-6 font-heading text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[#8b93b6]">En présentiel près de chez vous, ou à distance partout</p>
-              <div className="home-station-links mt-3 flex flex-wrap gap-2">
-                <Link to="/cours-anglais-frejus" className="font-heading text-xs uppercase tracking-[0.08em] text-[#9aa2c0] border border-white/10 rounded-full px-3.5 py-2 hover:border-white/40 hover:text-white transition-colors">Fréjus</Link>
-                <Link to="/cours-anglais-saint-raphael" className="font-heading text-xs uppercase tracking-[0.08em] text-[#9aa2c0] border border-white/10 rounded-full px-3.5 py-2 hover:border-white/40 hover:text-white transition-colors">Saint-Raphaël</Link>
-                <Link to="/cours-anglais-nice" className="font-heading text-xs uppercase tracking-[0.08em] text-[#9aa2c0] border border-white/10 rounded-full px-3.5 py-2 hover:border-white/40 hover:text-white transition-colors">Nice</Link>
-                <Link to="/cours-anglais-cannes" className="font-heading text-xs uppercase tracking-[0.08em] text-[#9aa2c0] border border-white/10 rounded-full px-3.5 py-2 hover:border-white/40 hover:text-white transition-colors">Cannes</Link>
-                <Link to="/cours-anglais-antibes" className="font-heading text-xs uppercase tracking-[0.08em] text-[#9aa2c0] border border-white/10 rounded-full px-3.5 py-2 hover:border-white/40 hover:text-white transition-colors">Antibes</Link>
-                <Link to="/cours-anglais-sophia-antipolis" className="font-heading text-xs uppercase tracking-[0.08em] text-[#9aa2c0] border border-white/10 rounded-full px-3.5 py-2 hover:border-white/40 hover:text-white transition-colors">Sophia Antipolis</Link>
-                <Link to="/cours-anglais-a-distance" className="font-heading text-xs uppercase tracking-[0.08em] text-[#9aa2c0] border border-white/10 rounded-full px-3.5 py-2 hover:border-white/40 hover:text-white transition-colors">À distance, partout</Link>
-              </div>
-              <div className="home-chapter-actions mt-7 flex flex-wrap gap-3">
-                <Link to="/offres-de-formation" className="inline-flex items-center gap-2 rounded-lg bg-[#E8473B] px-5 py-3 font-semibold text-white hover:bg-[#c9362b] transition-colors">
-                  Voir les formations <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-
-              {/* How a training runs, so buyers see the process before the tools. */}
-              <div className="home-steps">
-                <span className="home-showcase-kicker">Comment se déroule une formation</span>
-                <ol className="home-steps-list">
-                  {TRAINING_STEPS.map((step, i) => (
-                    <li key={step.title}>
-                      <span className="home-steps-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                      <strong>{step.title}</strong>
-                      <p>{step.body}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              {/* All the Fluentory platforms, as compact cards (a swipeable row on
-                  narrow screens). Most are separate apps forwarded under this domain
-                  (vercel.json), so plain <a>, not <Link>. */}
-              <div className="home-showcase home-tools">
-                {/* Fluentory gets its own banner so the free tools read as part of
-                    the English offer, not a footnote to it. */}
-                <Link to="/ressources-en-ligne" className="home-tools-banner"
-                  onClick={() => trackEvent('home_fluentory_banner_click', { target: '/ressources-en-ligne' })}>
-                  <img
-                    src="/fluentory/fluentory-banner.webp"
-                    alt={`Fluentory, English in Context : ${PLATFORM_COUNT} plateformes gratuites pour progresser en anglais`}
-                    width={1640} height={624} loading="lazy" decoding="async"
-                  />
-                </Link>
-                <div className="home-showcase-intro">
-                  <div>
-                    <span className="home-showcase-kicker home-tools-kicker">
-                      <img src="/fluentory/fluentory-mark-160.webp" alt="" width={24} height={24} />
-                      Fluentory · La plateforme de mes formations
-                    </span>
-                    <h3>Entre deux séances, on continue.</h3>
-                    <p className="home-tools-lede">
-                      J'ai conçu ces outils pour que mes apprenants progressent aussi en dehors du cours :
-                      gratuits pendant leur lancement, à leur rythme, dans la langue de chacun.
-                    </p>
-                  </div>
-                  <Link to="/ressources-en-ligne">
-                    Les {PLATFORM_COUNT} plateformes <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
-                </div>
-                <div className="home-showcase-grid home-tools-grid home-tools-grid--all">
-                  {PLATFORMS.map((p) => (
-                    <a key={p.name} className="home-project" href={toolHref(p)}
-                      target={toolOpensNewTab(p) ? '_blank' : undefined}
-                      rel={toolOpensNewTab(p) ? 'noopener' : undefined}
-                      onClick={() => trackEvent('home_tool_click', { platform: p.name })}>
-                      <div className="home-project-image">
-                        <img src={p.image} alt={`Page d'accueil de ${p.name}`} width="960" height="600" loading="lazy" decoding="async" />
-                        <span aria-hidden="true">{toolOpensNewTab(p) ? <ExternalLink size={19} /> : <ArrowRight size={19} />}</span>
-                      </div>
-                      <div className="home-project-copy">
-                        <span>{p.tag}</span>
-                        <strong>{p.name}</strong>
-                        <p>{p.raison}</p>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        {/* ===== ENGLISH PROOF — logos, testimonials and the level test sit right
-             after the English chapter so the English offer reads as one block. ===== */}
-        {/* ===== LES PASSAGERS — proof, as people who rode the line (dark station) ===== */}
-        <section className="home-clients relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-passagers">
-          <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#CBCFE4] opacity-30" aria-hidden="true" />
-          <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#CBCFE4]" aria-hidden="true" style={{ boxShadow: '0 0 0 4px #070b22' }} />
-          <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 py-14 sm:py-20">
-            <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">Références</span>
-            <h2 id="station-passagers" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">Ils me font confiance</h2>
-
-            {/* Client categories — served stations */}
-            <div className="home-client-categories mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {clientCategories.map((category, index) => (
-                <div key={index} className="flex items-center gap-2 p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-                  <category.icon className="h-5 w-5 text-[#E8473B]" />
-                  <span className="font-heading font-medium text-white text-sm">{category.title}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Client logos on a light plate so the marks stay legible on navy.
-                A static row, not a carousel: five logos fit, they are in the
-                prerendered HTML, and nothing auto-moves (WCAG 2.2.2) — the old
-                Swiper autoplay shipped ~80 KB and had no pause control. */}
-            <ul className="home-client-logos mt-8 rounded-2xl bg-white/95 px-6 py-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-6 items-center" role="list">
-              {CLIENT_LOGOS.map((logo) => (
-                <li key={logo.name} className="flex flex-col items-center">
-                  <img
-                    src={logo.src}
-                    alt={logo.alt}
-                    className="h-16 sm:h-20 w-auto object-contain mb-2"
-                    width="96"
-                    height="96"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <p className="text-xs sm:text-sm font-medium text-primary text-center" aria-hidden="true">{logo.name}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Avis Clients Section - Testimonials right after trust signals */}
-        <AvisClients excludeName={earlyRecommendation.name} />
-
-        <section className="home-assessment relative overflow-hidden lg-section py-14 sm:py-16 bg-[#0b1030] text-[#F2EDE1] border-t border-white/5">
-          <Reveal className="relative z-10 max-w-4xl mx-auto px-4 text-center">
-            <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-4 font-heading tracking-tight">
-              Quel est votre niveau d'anglais aujourd'hui ?
-            </h3>
-            <p className="text-lg text-[#9aa2c0] mb-6 font-body">
-              Faites le test de positionnement : votre niveau sur l'échelle CECRL (A1 → C1), gratuitement, sans inscription et en 20 minutes environ.
-            </p>
-            <Link
-              to="/test-de-positionnement"
-              onClick={() => trackEvent('home_assessment_cta_click', { page: 'home', location: 'assessment-cta', target: '/test-de-positionnement' })}
-              className="inline-flex items-center gap-2 bg-[#C8352A] text-white px-8 py-4 rounded-xl font-semibold hover:-translate-y-0.5 transition-all shadow-lg"
-            >
-              <Target className="h-5 w-5" aria-hidden="true" />
-              Évaluer mon niveau — test gratuit
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Link>
+      {/* Proof first: one recommendation, the two numbers, the logos. */}
+      <Section tone="white" size="sm" aria-label="Références et expérience">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-center">
+          <Reveal as="figure">
+            <Eyebrow>Recommandation LinkedIn</Eyebrow>
+            <blockquote className="mt-4 font-heading text-[clamp(1.35rem,2.4vw,1.75rem)] font-semibold leading-snug tracking-tight text-ink">
+              « {lead.quote} »
+            </blockquote>
+            <figcaption className="mt-4 text-sm body-muted">{lead.name} · {lead.role}</figcaption>
           </Reveal>
-        </section>
-
-        {/* ===== LE CONDUCTEUR — who's at the controls, with the key numbers ===== */}
-        <section className="home-person home-person--merged relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-conducteur">
-          <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#CBCFE4] opacity-30" aria-hidden="true" />
-          <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#CBCFE4]" aria-hidden="true" style={{ boxShadow: '0 0 0 4px #070b22' }} />
-          <div className="home-section-inner relative max-w-6xl mx-auto pl-12 sm:pl-20 pr-4 py-14 sm:py-20">
-            <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">Qui je suis</span>
-            <h2 id="station-conducteur" className="mt-3 font-heading font-extrabold tracking-tight text-2xl sm:text-4xl leading-tight">Votre interlocuteur</h2>
-            <div className="home-person-grid mt-8 grid lg:grid-cols-[320px_1fr] gap-10 items-start">
-              <Reveal variant="left" className="flex flex-col items-center lg:items-start">
-                <img
-                  src="/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png"
-                  alt="Antony Addy au micro lors d’une intervention"
-                  className="w-full max-w-[300px] h-auto rounded-2xl shadow-2xl border border-white/10"
-                  width="300" height="300" loading="lazy" decoding="async"
-                />
-                <p className="text-sm text-[#8b93b6] mt-3 text-center lg:text-left font-body italic">Antony Addy en intervention</p>
-              </Reveal>
-              <Reveal variant="right" className="max-w-xl">
-                <p className="text-lg text-[#CBCFE4] leading-relaxed mb-4 font-body">
-                  <strong className="text-white">Antony Addy</strong> — Britannique, certifié{' '}
-                  <a href="https://www.afpa.fr/formation-qualifiante/formateur-professionnel-d-adultes" target="_blank" rel="noopener noreferrer" className="text-[#F6A463] hover:underline">Formateur Professionnel d'Adultes</a>{' '}
-                  depuis 2017, plus de {EXPERIENCE_FLOOR} ans à former des adultes à l'anglais : entreprises, écoles de commerce, organismes de formation et particuliers.
-                </p>
-                <p className="text-lg text-[#CBCFE4] leading-relaxed mb-4 font-body">
-                  Mon objectif n'a jamais changé : vous faire passer de l'hésitation à l'assurance, en réunion, au téléphone ou face à un client.
-                </p>
-                <p className="text-sm text-[#8b93b6] leading-relaxed mb-6 font-body">
-                  Je crée aussi des sites web avec{' '}
-                  <a href="https://thevitrine.fr/" target="_blank" rel="noopener" className="text-[#F6A463] hover:underline">The Vitrine</a>{' '}
-                  et j'anime des{' '}
-                  <a href="/ia" className="text-[#F6A463] hover:underline">ateliers d'IA générative</a>.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <Link to="/qui-je-suis" className="bg-white text-[#070b22] px-6 py-3 rounded-lg font-semibold hover:bg-white/90 transition-colors font-body text-center">En savoir plus sur mon parcours</Link>
-                  <a href="https://www.linkedin.com/in/antonyaddy/" target="_blank" rel="noopener noreferrer" className="border border-white/25 text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors font-body flex items-center justify-center gap-2">
-                    <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    LinkedIn
-                  </a>
-                </div>
-                <a href="/qui-je-suis#portrait-audio" className="mt-6 inline-flex items-center gap-2 font-body text-sm font-medium text-[#F6A463] underline underline-offset-4 hover:decoration-2">
-                  <Headphones className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  Écouter mon portrait audio · En français · 5 min
-                </a>
-              </Reveal>
+          <Reveal className="grid grid-cols-2 gap-6 border-t border-ink/10 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <div>
+              <p className="font-heading text-5xl font-bold tracking-tight text-ink">{YEARS_OF_EXPERIENCE}+</p>
+              <p className="mt-1 text-sm body-muted">années à former des adultes</p>
             </div>
+            <div>
+              <p className="font-heading text-5xl font-bold tracking-tight text-ink">500+</p>
+              <p className="mt-1 text-sm body-muted">apprenants accompagnés</p>
+            </div>
+          </Reveal>
+        </div>
+        <div className="mt-10 border-t border-ink/10 pt-8">
+          <p className="text-center text-xs font-semibold uppercase tracking-[.14em] body-muted">
+            Entreprises, écoles de commerce, organismes de formation, universités et écoles de langues
+          </p>
+          {/* A static row: five logos fit, they're in the prerendered HTML, and nothing auto-moves (WCAG 2.2.2). */}
+          <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-5" role="list">
+            {CLIENT_LOGOS.map((logo) => (
+              <li key={logo.name} className="flex flex-col items-center gap-2">
+                <img src={logo.src} alt={logo.alt} className="h-14 w-auto object-contain sm:h-16" width="96" height="96" loading="lazy" decoding="async" />
+                <span className="text-xs font-medium body-muted" aria-hidden="true">{logo.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
 
-            {/* The headline numbers (years, learners) live in the early-proof strip
-                under the hero; repeating them here read as filler. */}
-
-            <p className="home-proof-description mt-9 max-w-4xl text-sm font-body leading-relaxed">
-              Antony Addy propose des <strong className="font-semibold">formations d'anglais pour adultes</strong> adaptées aux professionnels,
-              en présentiel dans le Var et les Alpes-Maritimes (Fréjus, Saint-Raphaël, Cannes, Antibes, Nice, Monaco) ou à distance partout en France et dans le monde.
-              Britannique natif basé à Fréjus, certifié Formateur Professionnel d'Adultes depuis 2017 et fort de plus de {EXPERIENCE_FLOOR} ans d'enseignement (notamment à l'EDJ Nice), il accompagne particuliers,
-              cadres, entreprises et centres de formation dans l'amélioration de leurs compétences en anglais professionnel.{' '}
-              <Link to="/offres-de-formation" className="home-proof-link hover:underline font-medium">Découvrir les formations</Link>{' • '}
-              <Link to="/contact?sujet=anglais" className="home-proof-link hover:underline font-medium">Demander un devis gratuit</Link>
+      {/* The approach, with the real class photo. */}
+      <Section id="anglais" aria-labelledby="home-approach">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <Reveal>
+            <Eyebrow>Antony Addy Formations</Eyebrow>
+            <h2 id="home-approach" className="h2 mt-3">L’anglais qui vous met en mouvement</h2>
+            <p className="lede mt-5">
+              Britannique natif, certifié Formateur Professionnel d’Adultes. Je ne vous fais pas réciter des règles : je vous mets en
+              situation. Réunions, présentations, emails, appels. En présentiel sur la Côte d’Azur ou à distance, et entre deux
+              séances avec les outils que j’ai conçus pour vous.
             </p>
-          </div>
-        </section>
-
-        {/* ===== PROCHAIN ARRÊT — the closing stop (dark La Ligne, WhatsApp-first) ===== */}
-        <section className="home-contact relative overflow-hidden bg-[#070b22] text-[#F2EDE1]" aria-labelledby="station-contact">
-          <div className="pointer-events-none absolute inset-0" aria-hidden="true" style={{ background: 'radial-gradient(70% 120% at 50% 120%, rgba(246,164,99,.16), transparent 60%)' }} />
-          <span className="pointer-events-none absolute top-0 bottom-0 lg-x w-px bg-[#F6A463] opacity-50" aria-hidden="true" />
-          <span className="pointer-events-none absolute lg-x -ml-[6px] top-[72px] w-3 h-3 rounded-full bg-[#070b22] border-2 border-[#F6A463]" aria-hidden="true" style={{ boxShadow: '0 0 0 4px #070b22, 0 0 12px rgba(246,164,99,.6)' }} />
-          <div className="home-contact-inner relative max-w-3xl mx-auto pl-12 sm:pl-20 pr-4 py-16 sm:py-24">
-            <span className="font-heading text-xs font-semibold uppercase tracking-[0.2em] text-[#8b93b6]">Contact</span>
-            <h2 id="station-contact" className="mt-3 font-heading font-extrabold tracking-tight text-3xl sm:text-5xl leading-[1.03]">
-              Un projet en anglais ?<br /><span className="text-[#F6A463]">Parlons de vos objectifs.</span>
-            </h2>
-            <p className="mt-5 text-lg text-[#CBCFE4] font-body leading-relaxed max-w-xl">
-              Dites-moi où vous voulez aller — je vous réponds rapidement avec une proposition adaptée. Premier échange gratuit, réponse sous 24 h ouvrées.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <a
-                href={whatsappLink}
-                onClick={() => trackEvent('whatsapp_cta_click', { page: 'Home', location: 'final-cta', prefilled: true })}
-                className="bg-[#C8352A] text-white px-7 py-4 rounded-xl font-bold text-base sm:text-lg hover:-translate-y-0.5 transition-transform flex items-center justify-center gap-2 font-heading shadow-xl"
-                target="_blank" rel="noopener noreferrer"
-                aria-label="Contact WhatsApp avec Antony Addy (message pré-rempli, nouvel onglet)"
-              >
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />Contact WhatsApp
-              </a>
-              <Link to="/contact" className="border border-white/25 text-white px-7 py-4 rounded-xl font-semibold text-base hover:bg-white/10 transition-colors flex items-center justify-center gap-2 font-heading" aria-label="Aller au formulaire de contact">
-                <Mail className="h-5 w-5" aria-hidden="true" />Formulaire de contact
+            <ul className="mt-6 flex flex-wrap gap-2">
+              <li className="chip chip-static">Présentiel &amp; distanciel</li>
+              <li className="chip chip-static">Tous niveaux, A1 à C1</li>
+              <li className="chip chip-static">TOEIC, Linguaskill, Cambridge</li>
+            </ul>
+            <div className="mt-8">
+              <Link to="/offres-de-formation" className="btn btn-dark">
+                Voir les formations <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <p className="mt-5 text-sm text-[#8b93b6] font-body">Premier échange gratuit · Sans engagement · Réponse sous 24 h ouvrées</p>
-          </div>
-        </section>
-        
-        {/* Footer Authority Links - E-E-A-T Signals */}
-        <section className="home-authority py-8 bg-muted/50 border-t">
-          <div className="max-w-6xl mx-auto px-4">
-            <div className="grid md:grid-cols-3 gap-8 text-sm">
-              <div>
-                <h3 className="font-semibold text-foreground mb-3">Références officielles</h3>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li><a href="https://www.coe.int/en/web/common-european-framework-reference-languages" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Cadre Européen CECRL ↗</a></li>
-                  <li><a href="https://dictionary.cambridge.org/grammar/british-grammar/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Cambridge Grammar ↗</a></li>
-                  <li><a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">British Council ↗</a></li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="font-semibold text-foreground mb-3">Certifications reconnues</h3>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li><a href="https://www.cambridgeenglish.org/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Cambridge English ↗</a></li>
-                  <li><a href="https://www.ets.org/toeic.html" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">TOEIC ↗</a></li>
-                  <li><a href="https://www.cambridgeenglish.org/exams-and-tests/linguaskill/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Linguaskill ↗</a></li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="font-semibold text-foreground mb-3">Dernière mise à jour</h3>
-                <p className="text-muted-foreground">{formatMonthYearFR()}</p>
-                <p className="text-xs text-muted-foreground mt-2">
-                  Contenu créé par <a href="https://www.linkedin.com/in/antonyaddy/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Antony Addy</a>, formateur certifié FPA.
-                </p>
-              </div>
+          </Reveal>
+          {/* A real class (CAPG, Grasse, Nov 2026), not a stock image. */}
+          <Reveal as="figure" variant="scale">
+            <div className="photo aspect-[1600/913] shadow-[var(--shadow-floating)]">
+              <img
+                src="/photos/groupe-capg-grasse-2026-1600.webp"
+                srcSet="/photos/groupe-capg-grasse-2026-600.webp 600w, /photos/groupe-capg-grasse-2026-800.webp 800w, /photos/groupe-capg-grasse-2026-1600.webp 1600w"
+                sizes="(max-width: 1023px) 92vw, 540px"
+                alt="Onze participants souriants posent en groupe devant une haie de palmiers, à l'issue de leur formation d'anglais professionnel à la CAPG, à Grasse."
+                width="1600" height="913" loading="lazy" decoding="async"
+              />
+            </div>
+            <figcaption className="photo-caption">Fin de formation · CAPG, Grasse · novembre 2026</figcaption>
+          </Reveal>
+        </div>
+      </Section>
+
+      {/* How a training runs: the line, station by station. */}
+      <Section tone="sand" aria-labelledby="home-steps">
+        <SectionHeader
+          id="home-steps"
+          eyebrow="Comment se déroule une formation"
+          title="Du premier appel au bilan, cinq arrêts"
+          lede="Le même trajet pour tout le monde ; le contenu, lui, est construit autour de vos situations réelles."
+        />
+        <ol className="line-steps line-steps--row">
+          {TRAINING_STEPS.map((step, i) => (
+            <li key={step.title}>
+              <span className="step-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="h3 mt-2">{step.title}</h3>
+              <p className="mt-2 text-[.9375rem] leading-relaxed body-muted">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* Who it's for, and where. */}
+      <Section aria-labelledby="home-audiences">
+        <SectionHeader
+          id="home-audiences"
+          eyebrow="Pour qui"
+          title="Une formation à votre mesure"
+          action={<ArrowLink to="/offres-de-formation">Toutes les formations</ArrowLink>}
+        />
+        <RevealStagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {AUDIENCES.map((a) => (
+            <Reveal key={a.href} as={Link} to={a.href} className="card card-pad card-link group flex flex-col">
+              <h3 className="h3">{a.title}</h3>
+              <p className="mt-2 flex-1 text-[.9375rem] leading-relaxed body-muted">{a.body}</p>
+              <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-red">
+                En savoir plus <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+            </Reveal>
+          ))}
+        </RevealStagger>
+        <div className="mt-10">
+          <p className="text-sm font-semibold text-ink">En présentiel près de chez vous, ou à distance partout</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {PLACES.map((p) => (
+              <li key={p.href}><Link to={p.href} className="chip">{p.name}</Link></li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      {/* Fluentory: the tools between sessions. Most are separate apps forwarded
+          under this domain (vercel.json), so plain <a>, not <Link>. */}
+      <Section tone="white" aria-labelledby="home-tools">
+        <SectionHeader
+          id="home-tools"
+          eyebrow="Fluentory · Entre deux séances"
+          title="On continue, même sans moi"
+          lede="J’ai conçu ces plateformes pour que mes apprenants progressent aussi en dehors du cours : gratuites pendant leur lancement, à leur rythme, dans la langue de chacun."
+          action={<ArrowLink to="/ressources-en-ligne">Les {PLATFORM_COUNT} plateformes</ArrowLink>}
+        />
+        <Link
+          to="/ressources-en-ligne"
+          className="photo block aspect-[1640/624] shadow-[var(--shadow-card)]"
+          onClick={() => trackEvent('home_fluentory_banner_click', { target: '/ressources-en-ligne' })}
+        >
+          <img src="/fluentory/fluentory-banner.webp" alt={`Fluentory, English in Context : ${PLATFORM_COUNT} plateformes gratuites pour progresser en anglais`} width={1640} height={624} loading="lazy" decoding="async" />
+        </Link>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {PLATFORMS.map((p) => (
+            <li key={p.name}>
+              <a
+                href={toolHref(p)}
+                target={toolOpensNewTab(p) ? '_blank' : undefined}
+                rel={toolOpensNewTab(p) ? 'noopener' : undefined}
+                onClick={() => trackEvent('home_tool_click', { platform: p.name })}
+                className="card card-link group flex h-full flex-col overflow-hidden"
+              >
+                <div className="aspect-[16/10] overflow-hidden border-b border-ink/10 bg-sand">
+                  <img src={p.image} alt={`Page d'accueil de ${p.name}`} width="960" height="600" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                </div>
+                <div className="flex flex-1 flex-col p-4">
+                  <span className="text-[.6875rem] font-semibold uppercase tracking-[.12em] text-red">{p.tag}</span>
+                  <strong className="mt-1 inline-flex items-center gap-1 font-heading text-[1.0625rem] text-ink">
+                    {p.name}
+                    {toolOpensNewTab(p) && <ArrowUpRight className="h-4 w-4 body-muted" aria-hidden="true" />}
+                  </strong>
+                  <p className="mt-1 line-clamp-2 text-sm body-muted">{p.raison}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* What learners say. */}
+      <Section tone="sand" aria-labelledby="home-quotes">
+        <SectionHeader
+          id="home-quotes"
+          eyebrow="Avis clients"
+          title="Ce qu’en disent mes apprenants"
+          action={<ArrowLink to="/temoignages">Tous les témoignages</ArrowLink>}
+        />
+        <RevealStagger className="grid gap-5 md:grid-cols-3">
+          {quotes.map((t) => <Reveal key={t.name} className="h-full"><QuoteCard t={t} /></Reveal>)}
+        </RevealStagger>
+
+        {/* Level test, the free first step. */}
+        <Reveal className="card mt-10 flex flex-col gap-6 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-signal/10 text-red"><Target className="h-6 w-6" aria-hidden="true" /></span>
+            <div>
+              <h2 className="h3">Quel est votre niveau d’anglais aujourd’hui ?</h2>
+              <p className="mt-1 body-muted">Le test de positionnement situe votre niveau sur l’échelle CECRL (A1 → C1). Gratuit, sans inscription, 20 minutes environ.</p>
             </div>
           </div>
-        </section>
-      </div>
-    </>;
+          <Link
+            to="/test-de-positionnement"
+            onClick={() => trackEvent('home_assessment_cta_click', { page: 'home', location: 'assessment-cta', target: '/test-de-positionnement' })}
+            className="btn btn-dark shrink-0"
+          >
+            Faire le test <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </Reveal>
+      </Section>
+
+      {/* Who you'll work with. */}
+      <Section aria-labelledby="home-person">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:items-center">
+          <Reveal variant="left" as="figure" className="mx-auto w-full max-w-sm">
+            <div className="photo aspect-square shadow-[var(--shadow-floating)]">
+              <img
+                src="/photos/antony-addy-micro-480.webp"
+                alt="Antony Addy au micro lors d’une intervention"
+                width="480" height="480" loading="lazy" decoding="async"
+              />
+            </div>
+            <figcaption className="photo-caption">Antony Addy en intervention</figcaption>
+          </Reveal>
+          <Reveal variant="right">
+            <Eyebrow>Qui je suis</Eyebrow>
+            <h2 id="home-person" className="h2 mt-3">Votre interlocuteur, du début à la fin</h2>
+            <p className="lede mt-5">
+              Britannique, certifié{' '}
+              <a href="https://www.afpa.fr/formation-qualifiante/formateur-professionnel-d-adultes" target="_blank" rel="noopener noreferrer" className="text-ink">Formateur Professionnel d’Adultes</a>{' '}
+              depuis 2017, plus de {EXPERIENCE_FLOOR} ans à former des adultes à l’anglais : entreprises, écoles de commerce,
+              organismes de formation et particuliers. Mon objectif n’a jamais changé : vous faire passer de l’hésitation à
+              l’assurance, en réunion, au téléphone ou face à un client.
+            </p>
+            <p className="mt-4 body-muted">
+              Je crée aussi des sites web avec <a href="https://thevitrine.fr/" target="_blank" rel="noopener" className="text-ink">The Vitrine</a> et
+              j’anime des <a href="/ia" className="text-ink">ateliers d’IA générative</a>.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link to="/qui-je-suis" className="btn btn-dark">Mon parcours</Link>
+              <a href="/qui-je-suis#portrait-audio" className="link-arrow">
+                <Headphones className="h-4 w-4" aria-hidden="true" /> Écouter mon portrait audio · 5 min
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+
+      {/* E-E-A-T: summary, references and freshness. */}
+      <Section tone="sand" size="sm" aria-label="À propos de ce site">
+        <p className="max-w-4xl text-sm leading-relaxed body-muted">
+          Antony Addy propose des <strong className="font-semibold text-ink">formations d’anglais pour adultes</strong> adaptées aux professionnels,
+          en présentiel dans le Var et les Alpes-Maritimes (Fréjus, Saint-Raphaël, Cannes, Antibes, Nice, Monaco) ou à distance partout en France et dans le monde.
+          Britannique natif basé à Fréjus, certifié Formateur Professionnel d’Adultes depuis 2017 et fort de plus de {EXPERIENCE_FLOOR} ans d’enseignement (notamment à l’EDJ Nice), il accompagne particuliers,
+          cadres, entreprises et centres de formation dans l’amélioration de leurs compétences en anglais professionnel.{' '}
+          <Link to="/offres-de-formation" className="text-link text-ink">Découvrir les formations</Link>{' · '}
+          <Link to="/contact?sujet=anglais" className="text-link text-ink">Demander un devis gratuit</Link>
+        </p>
+        <div className="mt-8 grid gap-6 border-t border-ink/10 pt-6 text-sm sm:grid-cols-3">
+          <div>
+            <h3 className="font-heading font-semibold">Références officielles</h3>
+            <ul className="mt-2 space-y-1.5 body-muted">
+              <li><a href="https://www.coe.int/en/web/common-european-framework-reference-languages" target="_blank" rel="noopener noreferrer" className="hover:text-ink">Cadre européen CECRL ↗</a></li>
+              <li><a href="https://dictionary.cambridge.org/grammar/british-grammar/" target="_blank" rel="noopener noreferrer" className="hover:text-ink">Cambridge Grammar ↗</a></li>
+              <li><a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener noreferrer" className="hover:text-ink">British Council ↗</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-heading font-semibold">Certifications reconnues</h3>
+            <ul className="mt-2 space-y-1.5 body-muted">
+              <li><a href="https://www.cambridgeenglish.org/" target="_blank" rel="noopener noreferrer" className="hover:text-ink">Cambridge English ↗</a></li>
+              <li><a href="https://www.ets.org/toeic.html" target="_blank" rel="noopener noreferrer" className="hover:text-ink">TOEIC ↗</a></li>
+              <li><a href="https://www.cambridgeenglish.org/exams-and-tests/linguaskill/" target="_blank" rel="noopener noreferrer" className="hover:text-ink">Linguaskill ↗</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-heading font-semibold">Dernière mise à jour</h3>
+            <p className="mt-2 body-muted">{formatMonthYearFR()}</p>
+            <p className="mt-1 text-xs body-muted">
+              Contenu créé par <a href="https://www.linkedin.com/in/antonyaddy/" target="_blank" rel="noopener noreferrer" className="text-ink">Antony Addy</a>, formateur certifié FPA.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <CtaBand page="home" />
+    </>
+  );
 };
 
 export default Home;

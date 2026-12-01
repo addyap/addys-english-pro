@@ -172,10 +172,10 @@ export default function Breadcrumbs({ customTitle, customSection }: BreadcrumbsP
       {/* Visual breadcrumbs */}
       <nav 
         aria-label="Fil d'Ariane" 
-        className="site-breadcrumbs"
+        className="tone-paper border-b border-[hsl(var(--ink)/.08)]"
       >
-        <div className="max-w-7xl mx-auto">
-          <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+        <div className="container-site py-3">
+          <ol className="flex flex-wrap items-center gap-1 text-[.8125rem] text-muted-foreground">
             {crumbs.map((crumb, index) => {
               const isLast = index === crumbs.length - 1;
               const isFirst = index === 0;

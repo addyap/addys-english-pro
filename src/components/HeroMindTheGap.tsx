@@ -1,14 +1,15 @@
-import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { trackEvent } from '@/lib/analytics';
+import { Eyebrow } from '@/components/site/primitives';
+import { TrainerCard } from '@/components/site/PageHero';
 import './HeroMindTheGap.css';
 
 /*
- * Homepage hero, "Mind the gap": the Formations roundel turned into a real
- * Tube line. Opening sequence (CSS only, no JS needed, so it plays from the
- * prerendered HTML): departure board flickers on → headline rises, the gap in
- * "gap" closes → the line draws itself, stations light up → the train runs.
- * prefers-reduced-motion shows the final frame straight away.
+ * Homepage hero, "Mind the gap". The headline is the promise; the line under it
+ * is the route picker — the same red line and station dots used across the
+ * site for steps and eyebrows. CSS-only motion (plays from the prerendered
+ * HTML), removed entirely under prefers-reduced-motion.
  */
 
 const STATIONS = [
@@ -20,116 +21,69 @@ const STATIONS = [
 
 export default function HeroMindTheGap() {
   return (
-    <section className="mtg" aria-labelledby="mtg-title">
-      <div className="mtg-tunnel" aria-hidden="true">
-        <span /><span /><span /><span />
-      </div>
-      <div className="mtg-vignette" aria-hidden="true" />
+    <section className="mtg tone-paper relative overflow-hidden border-b border-ink/10" aria-labelledby="mtg-title">
+      <div className="container-site grid items-center gap-12 pb-12 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16 lg:pb-16 lg:pt-20">
+        <div className="min-w-0">
+          <Eyebrow>Formateur d’anglais britannique · Fréjus</Eyebrow>
 
-      <div className="mtg-inner">
-        <div className="mtg-copy">
-          <p className="mtg-board">
-            <span className="mtg-board-dot" aria-hidden="true" />
-            Prochain arrêt : confiance
-          </p>
-
-          <h1 id="mtg-title" className="mtg-title">
-            <span className="mtg-mask"><span className="mtg-word" style={{ animationDelay: '.15s' }}>Mind</span></span>{' '}
-            <span className="mtg-mask"><span className="mtg-word" style={{ animationDelay: '.27s' }}>the</span></span>{' '}
-            <span className="mtg-mask"><span className="mtg-word mtg-gap" style={{ animationDelay: '.39s' }}>gap.</span></span>
-            <span className="mtg-title-sub">L’anglais professionnel qui vous fait avancer.</span>
+          <h1 id="mtg-title" className="mt-5">
+            <span className="display block text-ink">
+              Mind the <span className="mtg-gap text-red">gap.</span>
+            </span>
+            <span className="mt-4 block font-heading text-[clamp(1.35rem,2.6vw,1.9rem)] font-semibold leading-tight tracking-tight text-ink">
+              L’anglais professionnel qui vous fait avancer.
+            </span>
           </h1>
 
-          <p className="mtg-lead">
+          <p className="lede mt-5 max-w-xl">
             Entre l’anglais que vous parlez aujourd’hui et celui dont vous avez besoin, je
             m’occupe du trajet. Formations sur mesure avec un formateur britannique certifié
             basé à Fréjus : en présentiel dans le Var et les Alpes-Maritimes, ou à distance.
           </p>
 
-          <div className="mtg-actions">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               to="/contact?sujet=anglais"
-              className="mtg-primary"
+              className="btn btn-primary btn-lg"
               onClick={() => trackEvent('hub_hero_primary_click', { formation: 'anglais', target: '/contact?sujet=anglais' })}
             >
-              Parlons de votre formation <ArrowRight size={19} aria-hidden="true" />
+              Parlons de votre formation <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               to="/test-de-positionnement"
-              className="mtg-secondary"
+              className="btn btn-outline btn-lg"
               onClick={() => trackEvent('hub_hero_secondary_click', { formation: 'anglais', target: '/test-de-positionnement' })}
             >
-              Tester mon niveau <ArrowUpRight size={18} aria-hidden="true" />
+              Tester mon niveau <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <p className="mtg-reassurance">Premier échange gratuit · Réponse sous 24 h ouvrées</p>
+          <p className="mt-4 text-sm body-muted">Premier échange gratuit · Réponse sous 24 h ouvrées</p>
         </div>
 
-        <figure className="mtg-driver">
-          <div className="mtg-ring">
-            {/* Largest element on phones: fetch it first. React 18 passes the
-                lowercase attribute through (it doesn't know fetchPriority). */}
-            <img
-              className="mtg-photo"
-              src="/photos/antony-addy-portrait-720.webp"
-              srcSet="/photos/antony-addy-portrait-480.webp 480w, /photos/antony-addy-portrait-720.webp 720w"
-              sizes="(max-width: 720px) 240px, 320px"
-              alt="Antony Addy, formateur d’anglais, à son bureau"
-              width="720" height="720" decoding="async"
-              {...{ fetchpriority: 'high' }}
-            />
-            {/* The real Formations logo, stamped on the portrait's corner. */}
-            <img
-              className="mtg-badge"
-              src="/brand/antony-addy-formations-roundel-320.webp"
-              srcSet="/brand/antony-addy-formations-roundel-240.webp 240w, /brand/antony-addy-formations-roundel-320.webp 320w, /brand/antony-addy-formations-roundel-640.webp 640w"
-              sizes="(max-width: 720px) 110px, 150px"
-              alt="Antony Addy Formations"
-              width="320" height="365" decoding="async"
-            />
-          </div>
-          <figcaption className="mtg-caption">
-            <strong>Antony Addy</strong>
-            <span>Votre formateur, du premier échange au bilan</span>
-            <span className="mtg-where">
-              <MapPin size={14} aria-hidden="true" />
-              Basé à Fréjus · Var
-            </span>
-          </figcaption>
-        </figure>
+        <TrainerCard photo="portrait" priority caption="Votre formateur, du premier échange au bilan" />
       </div>
 
-      <nav className="mtg-line" aria-label="Choisissez votre parcours">
-        <div className="mtg-track" aria-hidden="true">
-          <span className="mtg-train" />
-        </div>
-        <ol className="mtg-stations">
+      {/* The line: choose your route. Real links, readable without CSS. */}
+      <nav className="container-site pb-12 lg:pb-16" aria-label="Choisissez votre parcours">
+        <ol className="mtg-line">
           {STATIONS.map((s, i) => (
             <li key={s.key} style={{ ['--i' as string]: i }}>
-              <a href={s.href} onClick={() => trackEvent('hub_hero_card_click', { formation: s.key, target: s.href })}>
+              <Link to={s.href} onClick={() => trackEvent('hub_hero_card_click', { formation: s.key, target: s.href })}>
                 <span className="mtg-stop" aria-hidden="true" />
                 <strong>{s.label}</strong>
                 <span>{s.detail}</span>
-              </a>
+              </Link>
             </li>
           ))}
           <li className="mtg-terminus" style={{ ['--i' as string]: STATIONS.length }}>
-            <a href="/contact?sujet=anglais" onClick={() => trackEvent('hub_hero_card_click', { formation: 'terminus', target: '/contact?sujet=anglais' })}>
-              <img className="mtg-roundel" src="/brand/antony-addy-formations-roundel-160.webp" alt="" width="160" height="183" decoding="async" />
+            <Link to="/contact?sujet=anglais" onClick={() => trackEvent('hub_hero_card_click', { formation: 'terminus', target: '/contact?sujet=anglais' })}>
+              <span className="mtg-stop" aria-hidden="true" />
               <strong>Terminus : confiance</strong>
               <span>On en parle ?</span>
-            </a>
+            </Link>
           </li>
         </ol>
       </nav>
-
-      {/* Platform edge: concrete lip, safety line, the warning painted on the
-          floor once, foreshortened as if seen at your feet. Decorative. */}
-      <div className="mtg-platform" aria-hidden="true">
-        <span className="mtg-edge" />
-        <span className="mtg-safety" />
-        <p className="mtg-paint">Mind the gap</p>
-      </div>
     </section>
   );
 }

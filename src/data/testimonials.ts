@@ -8,8 +8,8 @@ export interface Testimonial {
  * Every recommendation Antony has received on LinkedIn, in one place.
  *
  * Single source of truth. The /temoignages page used to hardcode its own array
- * of 15 while this module held a different subset of 6 that AvisClients and
- * SocialProof rendered — two lists of the same thing, already drifting apart.
+ * of 15 while this module held a different subset of 6 for the homepage
+ * carousel — two lists of the same thing, already drifting apart.
  *
  * These are LinkedIn recommendations: they carry no star rating, and nothing
  * that renders them should imply one. See the note in src/pages/Testimonials.tsx.

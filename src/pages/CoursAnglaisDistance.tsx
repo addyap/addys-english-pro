@@ -39,7 +39,7 @@ const CoursAnglaisDistance = () => (
     closingPitch="Vous voulez progresser en anglais sans contrainte de lieu, avec un vrai formateur ? Parlons de vos objectifs lors d'un premier échange gratuit en visio."
     ctaHref="/contact?sujet=anglais"
     ctaLabel="Réserver mon premier échange gratuit"
-    pageClass="inner-page--remote"
+    eyebrow="Cours à distance · En visio, partout"
   />
 );
 

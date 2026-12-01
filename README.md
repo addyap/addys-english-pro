@@ -14,6 +14,17 @@ Static site: every route is prerendered at build time and served as HTML, so sea
 - **Vercel edge functions** — contact form (`api/send-contact-email.ts`, emails via Resend) and the WhatsApp link (`api/whatsapp.ts`). No database.
 - Deployed on **Vercel**
 
+## Design system
+
+One palette, one type pairing, one set of components. Keep it that way: the site drifted into seven looks once pages started restyling each other through global CSS.
+
+- **Tokens and component classes** live in `src/index.css`: `ink` (navy), `paper`, `sand`, and one `red` from the Formations roundel, used for the primary action and the "line" accent only. Classes: `.btn` (+ `-primary`, `-dark`, `-outline`, `-light`, `-outline-light`), `.card`, `.chip`, `.eyebrow`, `.faq`, `.line-steps`, `.prose-site`, `.tone-*`.
+- **Layout primitives** live in `src/components/site/`: `PageHero` + `TrainerCard` (every page opening), `Section` / `SectionHeader`, `CheckList`, `FaqList`, `FactGrid`, `QuoteCard` / `QuoteRow`, `CtaBand` (the closing band on every commercial page) and `LegalShell`.
+- **Fonts**: Bricolage Grotesque for headings, Inter for text, both self-hosted.
+- **The motif**: the red line and its station dots, from the "Mind the gap" hero. It is reused for eyebrows, ordered steps and the CECRL scale.
+
+Don't add page-specific global stylesheets or restyle Tailwind markup from outside. If a page needs a new pattern, add a named class or primitive here.
+
 ## Requirements
 
 **Node.js 22.18 or newer.** The `prebuild` step imports a TypeScript data module directly, which relies on Node's native type stripping. Node 20 fails with `ERR_UNKNOWN_FILE_EXTENSION` before the build starts.
