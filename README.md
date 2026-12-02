@@ -11,7 +11,7 @@ Static site: every route is prerendered at build time and served as HTML, so sea
 - **Tailwind CSS** + **shadcn/ui** (Radix primitives)
 - **react-helmet-async** — per-page title, meta description, canonical, Open Graph
 - **i18next** — French/English copy
-- **Vercel edge functions** — contact form (`api/send-contact-email.ts`, emails via Resend) and the WhatsApp link (`api/whatsapp.ts`). No database.
+- **Vercel edge functions** — contact form (`api/send-contact-email.ts`, emails via Resend) the WhatsApp link (`api/whatsapp.ts`) and the Fluentory Instagram feed (`api/instagram.ts`, token renewed weekly by `api/instagram-refresh.ts`). No database.
 - Deployed on **Vercel**
 
 ## Design system
@@ -37,7 +37,7 @@ cp .env.example .env   # optional locally — see below
 npm run dev            # http://localhost:8080
 ```
 
-The site runs locally with no env vars. In Vercel, set `RESEND_API_KEY` (server-only) or the contact form cannot send. The `api/` functions only run on Vercel (or `vercel dev`), not under `npm run dev`.
+The site runs locally with no env vars. In Vercel, set `RESEND_API_KEY` (server-only) or the contact form cannot send. For the Instagram feed, set `INSTAGRAM_ACCESS_TOKEN` and `CRON_SECRET` (see `.env.example`); without them the Instagram sections show a follow card. The `api/` functions only run on Vercel (or `vercel dev`), not under `npm run dev`.
 
 ## Scripts
 
