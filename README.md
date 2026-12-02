@@ -39,8 +39,6 @@ npm run dev            # http://localhost:8080
 
 The site runs locally with no env vars. In Vercel, set `RESEND_API_KEY` (server-only) or the contact form cannot send. The `api/` functions only run on Vercel (or `vercel dev`), not under `npm run dev`.
 
-The `supabase/` folder is a leftover from the original Lovable scaffold; nothing deployed uses it.
-
 ## Scripts
 
 | Command | Purpose |
@@ -79,6 +77,10 @@ node scripts/serve-dist.mjs &
 LH_URL=http://localhost:4173 npm run lighthouse
 LH_STRICT=0 npm run lighthouse    # report scores without failing on threshold miss
 ```
+
+Lighthouse is advisory: it isn't part of CI. Its performance scores depend heavily on the machine running it, so compare against a baseline run on the same machine rather than reading the thresholds as absolute.
+
+Share images (`public/og/`) are rendered by `scripts/generate-og-cards.mjs` in the site's design system. Rerun it after adding a page or a blog post, and commit the JPEGs. Where Playwright's own Chromium isn't installed, point it at another one with `CHROMIUM_PATH=/path/to/chromium`.
 
 ## Routing and redirects
 

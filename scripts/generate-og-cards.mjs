@@ -52,38 +52,46 @@ for (const a of articles) {
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
+// Same system as the site (src/index.css): paper ground, ink type, one red
+// for the station-dot eyebrow and the line. Keep the two in step.
 const html = (c) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
 @font-face { font-family: H; src: url(data:font/woff2;base64,${FONT_HEAD}) format('woff2'); font-weight: 600 800; }
 @font-face { font-family: B; src: url(data:font/woff2;base64,${FONT_BODY}) format('woff2'); font-weight: 400 700; }
 * { margin: 0; box-sizing: border-box; }
-body { width: 1200px; height: 630px; overflow: hidden; background: #070b22; color: #F2EDE1; font-family: B, sans-serif; position: relative; }
-.glow { position: absolute; inset: 0; background: radial-gradient(60% 80% at 95% 0%, rgba(232,71,59,.22), transparent 60%), radial-gradient(50% 60% at 0% 100%, rgba(246,164,99,.12), transparent 60%); }
-.line { position: absolute; left: 96px; top: 0; bottom: 0; width: 3px; background: #E8473B; opacity: .7; }
-.node { position: absolute; left: 88px; top: 212px; width: 19px; height: 19px; border-radius: 50%; background: #070b22; border: 3px solid #E8473B; box-shadow: 0 0 18px rgba(232,71,59,.7); }
-.wrap { position: absolute; left: 150px; right: 430px; top: 70px; bottom: 60px; display: flex; flex-direction: column; }
-.brand { display: flex; align-items: center; gap: 18px; }
-.brand img { width: 74px; height: auto; }
-.brand strong { font: 700 26px H, sans-serif; letter-spacing: -.01em; }
-.brand span { display: block; font: 600 15px B, sans-serif; color: #F6A463; letter-spacing: .14em; text-transform: uppercase; margin-top: 2px; }
-.kicker { margin-top: 56px; font: 700 20px B, sans-serif; color: #E8473B; letter-spacing: .16em; text-transform: uppercase; }
-h1 { margin-top: 14px; font: 800 60px/1.05 H, sans-serif; letter-spacing: -.025em; }
-h1.long { font-size: 48px; }
-.sub { margin-top: 22px; font: 400 26px/1.35 B, sans-serif; color: #CBCFE4; }
-.portrait { position: absolute; right: 80px; top: 155px; width: 320px; height: 320px; border-radius: 50%; object-fit: cover; border: 8px solid rgba(242,237,225,.92); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
-.foot { margin-top: auto; font: 600 20px B, sans-serif; color: #8b93b6; letter-spacing: .04em; }
+body { width: 1200px; height: 630px; overflow: hidden; background: #faf8f4; color: #111631; font-family: B, sans-serif; position: relative; }
+.wrap { position: absolute; left: 80px; right: 470px; top: 64px; bottom: 112px; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 14px; font: 700 22px H, sans-serif; letter-spacing: -.01em; }
+.brand span { padding-left: 14px; border-left: 2px solid rgba(17,22,49,.15); font: 500 17px B, sans-serif; color: #4a4f6a; letter-spacing: .02em; }
+.kicker { display: flex; align-items: center; gap: 14px; margin-top: auto; font: 600 19px B, sans-serif; color: #b8382c; letter-spacing: .14em; text-transform: uppercase; }
+.kicker::before { content: ''; width: 18px; height: 18px; border-radius: 50%; border: 4px solid currentColor; flex: none; }
+h1 { margin-top: 18px; font: 800 62px/1.02 H, sans-serif; letter-spacing: -.035em; }
+h1.long { font-size: 50px; }
+.sub { margin-top: 20px; font: 400 25px/1.4 B, sans-serif; color: #4a4f6a; }
+.photo { position: absolute; right: 80px; top: 64px; width: 330px; height: 390px; border-radius: 28px; overflow: hidden; box-shadow: 0 24px 56px rgba(17,22,49,.18); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.roundel { position: absolute; right: 360px; top: 40px; width: 96px; filter: drop-shadow(0 8px 16px rgba(17,22,49,.25)); }
+.rail { position: absolute; left: 80px; right: 80px; bottom: 56px; height: 5px; border-radius: 9px; background: #b8382c; }
+.stop { position: absolute; bottom: 47px; width: 23px; height: 23px; border-radius: 50%; border: 5px solid #b8382c; background: #faf8f4; }
+.stop.end { width: 27px; height: 27px; bottom: 45px; background: #b8382c; box-shadow: 0 0 0 4px #faf8f4, 0 0 0 7px #b8382c; }
+.url { position: absolute; right: 80px; bottom: 76px; font: 600 18px B, sans-serif; color: #4a4f6a; letter-spacing: .02em; }
 </style></head><body>
-<div class="glow"></div><div class="line"></div><div class="node"></div>
-<img class="portrait" src="data:image/png;base64,${PORTRAIT}" alt="">
+<div class="photo"><img src="data:image/png;base64,${PORTRAIT}" alt=""></div>
+<img class="roundel" src="data:image/webp;base64,${ROUNDEL}" alt="">
 <div class="wrap">
-  <div class="brand"><img src="data:image/webp;base64,${ROUNDEL}" alt=""><div><strong>Antony Addy Formations</strong><span>Formation en anglais</span></div></div>
+  <div class="brand">Antony Addy <span>Formations en anglais</span></div>
   <div class="kicker">${esc(c.kicker)}</div>
   <h1${c.title.length > 40 ? ' class="long"' : ''}>${esc(c.title)}</h1>
   <div class="sub">${esc(c.sub)}</div>
-  <div class="foot">antonyaddy.com</div>
-</div></body></html>`;
+</div>
+<div class="url">antonyaddy.com</div>
+<div class="rail"></div>
+${[0, 1, 2, 3].map((i) => `<span class="stop" style="left:${80 + i * 260}px"></span>`).join("")}
+<span class="stop end" style="left:1093px"></span>
+</body></html>`;
 
 mkdirSync(resolve(OUT, "blog"), { recursive: true });
-const browser = await chromium.launch();
+// CHROMIUM_PATH lets it run where Playwright's own browser isn't installed.
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const c of CARDS) {
   await page.setContent(html(c), { waitUntil: "load" });
