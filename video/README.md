@@ -1,0 +1,52 @@
+# antonyaddy.com — films and animations
+
+Everything here is rendered from the site's own data and assets, so the films
+say what the site says. The site does not depend on this folder at build time;
+it only serves the files rendered into `../public/video/`.
+
+## What's here
+
+| Output | Made with | Where it goes |
+|---|---|---|
+| Five-step training film (`formation-5-etapes`) | Remotion, `src/training/` | Web version + poster in `../public/video/` (home page and Formations page); 16:9, 1:1 and 9:16 versions in `out/formation/` for LinkedIn and Instagram |
+| One 9:16 clip per blog post and city page | Remotion, `src/social/` | `out/social/` |
+| 3D Formations roundel loop | Blender, `blender/` | `../public/video/roundel-3d.{mp4,webp}` (closing band on every commercial page) |
+
+The steps come from `../src/data/trainingSteps.ts` (also used by the home
+page), the articles from `../src/data/*BlogPosts.ts`, the cities from
+`../src/pages/CoursAnglais*.tsx`. Fonts, photos and the roundel come from
+`../public/` (`remotion.config.ts` points Remotion at it).
+
+## Remotion
+
+Node 22.18+.
+
+```sh
+npm install
+npm run dev                 # Remotion Studio: preview and tweak
+npm run render              # everything below
+npm run render -- film      # training film only
+npm run render -- social    # blog + city clips
+npm run render -- cities    # city clips only
+```
+
+Add a blog post or change a step, rerun `npm run render`, commit the files
+under `../public/video/` (the `out/` folder is not committed: post those files
+directly).
+
+`REMOTION_BROWSER=/path/to/chrome npm run render` uses an existing Chrome or
+Chromium instead of downloading one.
+
+## Blender roundel
+
+Needs Blender 4, potrace, Python 3 with Pillow and numpy, and ffmpeg.
+
+```sh
+cd blender
+python3 trace.py                                   # roundel PNG → colour layers → traced/*.svg
+blender -b -P build_roundel.py -- --still 0 a.png  # one frame, to check the look
+blender -b -P build_roundel.py -- --frames frames  # 120-frame loop (~20 min on 4 CPU cores)
+./make-video.sh                                    # → ../public/video/roundel-3d.{mp4,webp}
+```
+
+`traced/` is committed so the scene can be rebuilt without re-tracing.

@@ -12,6 +12,8 @@ import { trackEvent } from '@/lib/analytics';
 import { PageHero, TrainerCard } from '@/components/site/PageHero';
 import { Section, SectionHeader, FactGrid, Eyebrow } from '@/components/site/primitives';
 import CtaBand from '@/components/site/CtaBand';
+import LazyVideo from '@/components/site/LazyVideo';
+import { TRAINING_STEPS } from '@/data/trainingSteps';
 
 const Training = () => {
   useScrollTracking('training');
@@ -209,7 +211,34 @@ const Training = () => {
         <FactGrid items={summary.map((i) => ({ label: i.label, value: i.value }))} className="mt-6" />
       </Section>
 
-      <Section id="formations" aria-labelledby="training-overview-title">
+      <Section aria-labelledby="training-film-title">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+          <div>
+            <Eyebrow>En vidéo</Eyebrow>
+            <h2 id="training-film-title" className="h2 mt-3">Le trajet d'une formation, en 26 secondes</h2>
+            <ol className="mt-6 space-y-2 text-ink">
+              {TRAINING_STEPS.map((step, i) => (
+                <li key={step.title} className="flex gap-3">
+                  <span className="font-heading font-semibold text-red">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{step.title}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="photo aspect-video shadow-[var(--shadow-floating)]">
+            <LazyVideo
+              src="/video/formation-5-etapes.mp4"
+              poster="/video/formation-5-etapes.webp"
+              width={1280}
+              height={720}
+              label="Film de 26 secondes : les cinq étapes d'une formation, du premier appel au bilan"
+              className="h-full w-full"
+            />
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="sand" id="formations" aria-labelledby="training-overview-title">
         <SectionHeader
           id="training-overview-title"
           eyebrow="Six parcours, un programme adapté à vous"

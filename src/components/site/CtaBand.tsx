@@ -4,6 +4,7 @@ import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Eyebrow } from './primitives';
 import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
 import { trackEvent } from '@/lib/analytics';
+import LazyVideo from './LazyVideo';
 
 /*
  * The closing band on every page that sells something: same words, same two
@@ -62,16 +63,15 @@ export const CtaBand: React.FC<{
             )}
           </p>
         </div>
-        <img
-          src="/brand/antony-addy-formations-roundel-320.webp"
-          srcSet="/brand/antony-addy-formations-roundel-240.webp 240w, /brand/antony-addy-formations-roundel-320.webp 320w"
-          sizes="200px"
-          alt=""
-          width={320}
-          height={365}
-          loading="lazy"
-          decoding="async"
-          className="hidden w-44 opacity-95 lg:block"
+        {/* The 3D roundel (video/blender/): a slow sway on the band's own ink. */}
+        <LazyVideo
+          src="/video/roundel-3d.mp4"
+          poster="/video/roundel-3d.webp"
+          width={352}
+          height={402}
+          loop
+          controls={false}
+          className="edge-feather hidden w-48 lg:block"
         />
       </div>
     </section>

@@ -10,17 +10,11 @@ import { Reveal, RevealStagger } from '@/components/motion/Reveal';
 import { Section, SectionHeader, ArrowLink, Eyebrow } from '@/components/site/primitives';
 import { QuoteCard } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
+import LazyVideo from '@/components/site/LazyVideo';
 import { trackEvent } from '@/lib/analytics';
 import { featuredTestimonials } from '@/data/testimonials';
+import { TRAINING_STEPS } from '@/data/trainingSteps';
 
-// The training process, in the order it actually happens.
-const TRAINING_STEPS = [
-  { title: 'On échange', body: 'Un premier appel gratuit sur votre contexte, vos objectifs et vos contraintes.' },
-  { title: 'J’évalue votre niveau', body: 'Un test de positionnement et un court entretien en anglais.' },
-  { title: 'Je vous propose un programme', body: 'Objectifs, format, rythme et devis, adaptés à vos situations réelles.' },
-  { title: 'Vous pratiquez', body: 'Des séances centrées sur vos réunions, appels, emails et présentations, avec mes outils entre deux.' },
-  { title: 'On mesure vos progrès', body: 'Des points réguliers et un bilan en fin de formation.' },
-];
 
 // The two tools shown on the homepage: speaking and listening, the skills
 // professional learners ask about most. The rest live on /ressources-en-ligne.
@@ -301,6 +295,20 @@ const Home = () => {
             </li>
           ))}
         </ol>
+        {/* The same five steps as a short film (rendered from src/data/trainingSteps.ts in video/). */}
+        <Reveal as="figure" className="mx-auto mt-14 max-w-4xl">
+          <div className="photo aspect-video shadow-[var(--shadow-floating)]">
+            <LazyVideo
+              src="/video/formation-5-etapes.mp4"
+              poster="/video/formation-5-etapes.webp"
+              width={1280}
+              height={720}
+              label="Film de 26 secondes : les cinq étapes d'une formation, du premier appel au bilan"
+              className="h-full w-full"
+            />
+          </div>
+          <figcaption className="photo-caption">Le trajet en 26 secondes</figcaption>
+        </Reveal>
       </Section>
 
       {/* Who it's for, and where. */}

@@ -25,6 +25,10 @@ One palette, one type pairing, one set of components. Keep it that way: the site
 
 Don't add page-specific global stylesheets or restyle Tailwind markup from outside. If a page needs a new pattern, add a named class or primitive here.
 
+## Films and animations
+
+`video/` holds the Remotion project (the five-step training film, one social clip per blog post and city page) and the Blender scene for the 3D roundel. It has its own `package.json` and is not part of the site build: it renders into `public/video/`, which the site serves. See `video/README.md`. The film's steps come from `src/data/trainingSteps.ts`, the same file the home page uses.
+
 ## Requirements
 
 **Node.js 22.18 or newer.** The `prebuild` step imports a TypeScript data module directly, which relies on Node's native type stripping. Node 20 fails with `ERR_UNKNOWN_FILE_EXTENSION` before the build starts.
