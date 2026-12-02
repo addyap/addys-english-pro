@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import PhoneNumber from '@/components/PhoneNumber';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
-import { MessageSquare, Mail, Phone, MapPin, Clock, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { MessageSquare, Mail, Phone, MapPin, Clock, CheckCircle2, AlertCircle, Loader2, Instagram } from 'lucide-react';
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '@/data/instagram';
 import SEOHead from '../components/SEOHead';
 import { trackFormSubmission, trackFormError, trackWhatsAppClick, trackEmailClick, trackEvent } from '@/lib/analytics';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
@@ -643,6 +644,22 @@ const Contact = () => {
                     <div>
                       <p className="font-semibold text-ink">Téléphone</p>
                       <PhoneNumber className="text-link text-ink" />
+                    </div>
+                  </div>
+
+                  <div className="flex items-start">
+                    <Instagram className="h-5 w-5 shrink-0 text-red mr-3 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold text-ink">Instagram</p>
+                      <a
+                        href={INSTAGRAM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-link text-ink [overflow-wrap:anywhere]"
+                        onClick={() => trackEvent('instagram_follow_click', { page: 'contact', location: 'contact-details' })}
+                      >
+                        @{INSTAGRAM_HANDLE}<span className="sr-only"> (nouvel onglet)</span>
+                      </a>
                     </div>
                   </div>
 

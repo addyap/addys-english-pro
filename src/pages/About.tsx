@@ -7,6 +7,7 @@ import { Reveal } from '@/components/motion/Reveal';
 import { PageHero } from '@/components/site/PageHero';
 import { Section, SectionHeader, CheckList, Eyebrow } from '@/components/site/primitives';
 import CtaBand from '@/components/site/CtaBand';
+import InstagramSection from '@/components/site/InstagramSection';
 
 const About = () => {
   const aboutJsonLd = {
@@ -205,6 +206,8 @@ const About = () => {
           <strong className="font-semibold text-ink">Pour vous entraîner en autonomie</strong>, j'ai créé une plateforme dédiée d'exercices interactifs : <a href="https://www.anglaisadistance.fr/" target="_blank" rel="noopener noreferrer" className="font-semibold text-ink">anglaisadistance.fr</a>. Accès libre, sans inscription. Comme <Link to="/ressources-en-ligne" className="font-semibold text-ink">tous mes outils</Link>, je la conçois et la finance moi-même, sans publicité.
         </p>
       </Section>
+
+      <InstagramSection page="about" tone="white" />
 
       <CtaBand
         page="about"
