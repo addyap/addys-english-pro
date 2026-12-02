@@ -8,6 +8,7 @@ import { Section, SectionHeader } from '@/components/site/primitives';
 import CtaBand from '@/components/site/CtaBand';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
 import { PLATFORMS, ON_SITE_PLATFORMS, onSitePath } from '@/data/platforms';
+import { FLUENTORY_BRAND_JSONLD } from '@/lib/seo/fluentoryBrand';
 
 /** The Fluentory website film, uncut (logo, the 7 platforms, Antony, sign-off).
  *  Plays once, muted, when it scrolls into view; the controls let visitors
@@ -52,6 +53,7 @@ const RessourcesEnLigne = () => {
     description:
       "Fluentory by Antony Addy : la suite de plateformes d'entraînement à l'anglais conçues par Antony Addy, formateur professionnel d'adultes certifié FPA.",
     url: 'https://www.antonyaddy.com/ressources-en-ligne',
+    about: FLUENTORY_BRAND_JSONLD,
     hasPart: PLATFORMS.map((p) => ({
       '@type': p.app ? 'WebApplication' : 'WebSite',
       name: p.name,
