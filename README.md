@@ -78,7 +78,9 @@ LH_URL=http://localhost:4173 npm run lighthouse
 LH_STRICT=0 npm run lighthouse    # report scores without failing on threshold miss
 ```
 
-Lighthouse is advisory: it isn't part of CI. Its performance scores depend heavily on the machine running it, so compare against a baseline run on the same machine rather than reading the thresholds as absolute.
+Lighthouse is advisory: it isn't part of CI. `serve-dist.mjs` compresses responses the way Vercel does; without that, Lighthouse measures files at 3–5× their real transfer size and reports performance far below production. Scores still vary with the machine, so compare against a baseline run on the same machine.
+
+The web fonts in `public/fonts/` are trimmed to the weights the site uses (Inter 400–700, Bricolage Grotesque 600–800). If a design needs another weight, re-export the font from the original variable file rather than stretching these.
 
 Share images (`public/og/`) are rendered by `scripts/generate-og-cards.mjs` in the site's design system. Rerun it after adding a page or a blog post, and commit the JPEGs. Where Playwright's own Chromium isn't installed, point it at another one with `CHROMIUM_PATH=/path/to/chromium`.
 

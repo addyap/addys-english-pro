@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { trackEvent } from '@/lib/analytics';
 import { Eyebrow } from '@/components/site/primitives';
 import { TrainerCard } from '@/components/site/PageHero';
-import './HeroMindTheGap.css';
 
 /*
  * Homepage hero, "Mind the gap". The headline is the promise; the line under it

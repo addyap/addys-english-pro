@@ -11,12 +11,17 @@
  *   redirects[]          applied before the filesystem, as Vercel does
  *   cleanUrls: true      /contact resolves to contact.html
  *   trailingSlash: false /contact/ redirects to /contact
+ *   compression          text responses are brotli/gzip-encoded, as Vercel
+ *                        serves them. Without it, Lighthouse measured files
+ *                        at 3-5x their real transfer size and reported
+ *                        performance scores far below production.
  *
  * Usage:
  *   node scripts/serve-dist.mjs            # port 4173
  *   PORT=8080 node scripts/serve-dist.mjs
  */
 import http from "node:http";
+import zlib from "node:zlib";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -112,10 +117,16 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  const body = fs.readFileSync(file);
+  const accept = String(req.headers["accept-encoding"] ?? "");
+  const compressible = /\.(html|js|mjs|css|svg|json|txt|xml|webmanifest)$/.test(file);
+  const encoding = !compressible ? null : /\bbr\b/.test(accept) ? "br" : /\bgzip\b/.test(accept) ? "gzip" : null;
   res.writeHead(200, {
     "content-type": MIME[path.extname(file)] ?? "application/octet-stream",
+    vary: "accept-encoding",
+    ...(encoding ? { "content-encoding": encoding } : {}),
   });
-  res.end(fs.readFileSync(file));
+  res.end(encoding === "br" ? zlib.brotliCompressSync(body) : encoding === "gzip" ? zlib.gzipSync(body) : body);
 });
 
 server.listen(PORT, () => {
