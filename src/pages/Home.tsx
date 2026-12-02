@@ -11,6 +11,8 @@ import { Section, SectionHeader, ArrowLink, Eyebrow } from '@/components/site/pr
 import { QuoteCard } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
 import LazyVideo from '@/components/site/LazyVideo';
+import InstagramSection from '@/components/site/InstagramSection';
+import { FLUENTORY_BRAND_ID, FLUENTORY_BRAND_JSONLD } from '@/lib/seo/fluentoryBrand';
 import { trackEvent } from '@/lib/analytics';
 import { featuredTestimonials } from '@/data/testimonials';
 import { TRAINING_STEPS } from '@/data/trainingSteps';
@@ -82,12 +84,15 @@ const HOME_JSONLD_GRAPH = {
         { "@type": "ServiceChannel", serviceType: "À distance", availableLanguage: ["fr", "en"] },
       ],
       founder: { "@id": "https://www.antonyaddy.com/#antony-addy" },
+      // Fluentory's Instagram is on the Brand node below, not here.
+      brand: { "@id": FLUENTORY_BRAND_ID },
       // LinkedIn only. The twitter.com/antonyaddy entry that used to sit here
       // pointed at an account that is not Antony's — a `sameAs` is an identity
       // assertion, so pointing it at someone else's profile actively misleads
       // the entity resolution it exists to help.
       sameAs: ["https://www.linkedin.com/in/antonyaddy"],
     },
+    FLUENTORY_BRAND_JSONLD,
     {
       "@type": "Person",
       "@id": "https://www.antonyaddy.com/#antony-addy",
@@ -451,6 +456,9 @@ const Home = () => {
           </Reveal>
         </div>
       </Section>
+
+      {/* Fluentory on Instagram: curated posts, served from this site. */}
+      <InstagramSection page="home" tone="white" />
 
       {/* E-E-A-T: summary, references and freshness. */}
       <Section tone="sand" size="sm" aria-label="À propos de ce site">

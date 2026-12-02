@@ -10,6 +10,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import { trackEvent } from '@/lib/analytics';
 import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
+import { INSTAGRAM_URL } from '@/data/instagram';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -317,6 +318,7 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
                 <li><a href="mailto:formations@antonyaddy.com" className="inline-flex items-center gap-2 hover:text-white"><Mail className="h-4 w-4 shrink-0" aria-hidden="true" />Email</a></li>
                 <li><a href={whatsappLink} target="_blank" rel="noopener noreferrer" onClick={trackWA('footer')} className="inline-flex items-center gap-2 hover:text-white"><MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />WhatsApp</a></li>
                 <li><a href="https://linkedin.com/in/antonyaddy" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">LinkedIn <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a></li>
+                <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('instagram_follow_click', { page: 'footer', location: 'footer' })} className="inline-flex items-center gap-2 hover:text-white">Instagram <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a></li>
                 <li><Link to="/contact" className="inline-flex items-center gap-1 font-semibold text-white hover:underline">Formulaire <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link></li>
               </ul>
             </div>
