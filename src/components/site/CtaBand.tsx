@@ -67,8 +67,8 @@ export const CtaBand: React.FC<{
         <LazyVideo
           src="/video/roundel-3d.mp4"
           poster="/video/roundel-3d.webp"
-          width={352}
-          height={402}
+          width={392}
+          height={448}
           loop
           controls={false}
           className="edge-feather hidden w-48 lg:block"
