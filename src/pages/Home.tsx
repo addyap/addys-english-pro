@@ -10,6 +10,7 @@ import { Reveal, RevealStagger } from '@/components/motion/Reveal';
 import { Section, SectionHeader, ArrowLink, Eyebrow } from '@/components/site/primitives';
 import { QuoteCard } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
+import InstagramSection from '@/components/site/InstagramSection';
 import { trackEvent } from '@/lib/analytics';
 import { featuredTestimonials } from '@/data/testimonials';
 
@@ -443,6 +444,9 @@ const Home = () => {
           </Reveal>
         </div>
       </Section>
+
+      {/* Fluentory on Instagram: curated posts, served from this site. */}
+      <InstagramSection page="home" tone="white" />
 
       {/* E-E-A-T: summary, references and freshness. */}
       <Section tone="sand" size="sm" aria-label="À propos de ce site">
