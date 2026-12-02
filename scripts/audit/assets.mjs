@@ -24,6 +24,14 @@ const CODE_EXTS = new Set([".tsx", ".ts", ".jsx", ".js", ".html", ".css", ".md"]
 // stubs also accumulate in public/images and public/og.
 const ASSET_SUBDIRS = ["assets", "images", "og"];
 
+// Deliberately kept although nothing on the site references them any more.
+// Say why, so the entry can be dropped when the reason expires.
+const KEEP = new Map([
+  // The hub's share image before the English refocus: posts shared before
+  // then still point at this URL in social networks' caches.
+  ["public/og/antonyaddy-hub.jpg", "cached by social networks for older shared posts"],
+]);
+
 function scanDir(dir, extSet) {
   const out = [];
   if (!existsSync(dir)) return out;
@@ -93,17 +101,22 @@ export async function runAssetsAudit() {
   }
 
   const assets = assetDirs.flatMap((d) => scanDir(d, ASSET_EXTS));
+  // The prerendered HTML in dist/ (when a build exists) holds the resolved
+  // URLs that source only builds at runtime, e.g. each article's
+  // `/og/blog/${id}.jpg` share image. Without it those read as unused.
+  const distDir = join(ROOT, "dist");
   const codeFiles = [
     ...scanDir(srcDir, CODE_EXTS),
     ...scanDir(publicDir, CODE_EXTS),
     ...(existsSync(rootHtml) ? [rootHtml] : []),
+    ...scanDir(distDir, new Set([".html"])),
   ];
 
   const refs = findReferences(assets, codeFiles);
   const unused = [];
   const used = [];
   for (const [asset, refList] of Object.entries(refs)) {
-    if (refList.length > 0) used.push(asset);
+    if (refList.length > 0 || KEEP.has(asset)) used.push(asset);
     else unused.push(asset);
   }
 
