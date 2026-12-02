@@ -1,12 +1,12 @@
 /**
  * Instagram: @fluentoryenglish, the Fluentory account.
  *
- * Curated, not live: each post is copied onto the site (image in
- * public/instagram/) and linked to the original. That keeps Meta's embed
- * script and cookies off the site (no consent banner under CNIL rules), adds
- * no third-party request, and prerenders like every other page.
+ * The section shows the live feed from /api/instagram (api/instagram.ts),
+ * whose images are served from this domain: no Meta script, no cookies, no
+ * third-party request. The posts below are the fallback, shown while the feed
+ * loads or when it is empty (no token set, `npm run dev`, Instagram down).
  *
- * To add a post:
+ * To add a fallback post:
  *   1. Save its image as a square WebP, about 640×640, in public/instagram/
  *      (e.g. public/instagram/phrasal-verbs.webp).
  *   2. Add an entry below, newest first. `alt` describes what the image shows
