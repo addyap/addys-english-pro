@@ -163,7 +163,7 @@ export const Mark: React.FC = () => {
           <Stamp at={124} size={84 * u} />
         </div>
         <Line at={136} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 34 * u, color: "rgba(255,255,255,.72)", marginTop: 18 * u }}>
-          Saint-Raphaël · Fréjus · à distance
+          Fréjus · Saint-Raphaël
         </Line>
         <Line at={148} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 36 * u, color: C.white, marginTop: 34 * u }}>
           Premier échange offert

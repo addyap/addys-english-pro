@@ -18,7 +18,6 @@ import canal from "../../assets/lieux/port-frejus-canal.jpg";
  * across a mosaic of every photo, and lands on the mark.
  */
 const PORTRAIT = "lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png";
-const GROUP = "photos/groupe-capg-grasse-2026-1600.webp";
 
 const S = {
   stRaphael: [0, 300],
@@ -26,10 +25,10 @@ const S = {
   cards: [470, 190],
   dive: [650, 130],
   antony: [780, 240],
-  mosaic: [1010, 190],
-  mark: [1190, 245],
+  mosaic: [1010, 120],
+  mark: [1120, 245],
 } as const;
-export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1435 ≈ 48 s
+export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1365 = 45.5 s
 
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 const pop = Easing.bezier(0.34, 1.4, 0.64, 1);
@@ -51,31 +50,27 @@ const Fade: React.FC<{ at: number; out?: number; style?: React.CSSProperties; ch
 };
 
 /**
- * The sales line on a photo: the place as a small tag, the offer as the
- * headline, so the places sell the training rather than the scenery.
+ * The sales line on a photo, centred and large: the offer is the subject,
+ * the place is the backdrop. A dark wash behind keeps it readable.
  */
-const Pitch: React.FC<{ at: number; out?: number; place: string; kicker: string; title: React.ReactNode; sub: string }> = ({ at, out, place, kicker, title, sub }) => {
+const Pitch: React.FC<{ at: number; out?: number; kicker: string; title: React.ReactNode; sub: string }> = ({ at, out, kicker, title, sub }) => {
   const u = useUnit();
   const f = useCurrentFrame();
   const shade = Math.min(interpolate(f, [at - 6, at + 14], [0, 1], clamp), out !== undefined ? interpolate(f, [out, out + 16], [1, 0], clamp) : 1);
   return (
     <>
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,15,0) 40%, rgba(5,7,15,.55) 62%, rgba(5,7,15,.92) 100%)", opacity: shade }} />
-      <div style={{ position: "absolute", left: 70 * u, right: 70 * u, bottom: 210 * u }}>
-        <Fade at={at} out={out} style={{ display: "flex", alignItems: "center", gap: 14 * u, ...caps(u, 24), letterSpacing: "0.2em", color: "rgba(255,255,255,.78)" }}>
-          <span style={{ width: 16 * u, height: 16 * u, borderRadius: "50%", background: C.redBright, boxShadow: `0 0 ${14 * u}px ${C.redBright}` }} />
-          {place}
-        </Fade>
-        <Fade at={at + 6} out={out} style={{ ...caps(u, 30), color: C.redBright, marginTop: 30 * u, letterSpacing: "0.22em" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(90% 45% at 50% 50%, rgba(5,7,15,.78) 0%, rgba(5,7,15,.55) 60%, rgba(5,7,15,.35) 100%)", opacity: shade }} />
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center", padding: `0 ${60 * u}px` }}>
+        <Fade at={at + 4} out={out} style={{ ...caps(u, 34), color: C.redBright, letterSpacing: "0.24em" }}>
           {kicker}
         </Fade>
-        <Fade at={at + 10} out={out} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 104 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: C.white, marginTop: 14 * u, textShadow: "0 4px 30px rgba(0,0,0,.5)" }}>
+        <Fade at={at + 8} out={out} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 132 * u, lineHeight: 1.0, letterSpacing: "-0.035em", color: C.white, marginTop: 22 * u, textShadow: "0 6px 40px rgba(0,0,0,.6)" }}>
           {title}
         </Fade>
-        <Fade at={at + 18} out={out} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 38 * u, lineHeight: 1.35, color: "rgba(255,255,255,.88)", marginTop: 20 * u }}>
+        <Fade at={at + 16} out={out} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 44 * u, lineHeight: 1.3, color: C.white, marginTop: 30 * u, textShadow: "0 3px 20px rgba(0,0,0,.6)" }}>
           {sub}
         </Fade>
-      </div>
+      </AbsoluteFill>
     </>
   );
 };
@@ -184,10 +179,9 @@ const SceneStRaphael: React.FC = () => {
       {/* Through the ring: Saint-Raphaël, and the first offer. */}
       <Pitch
         at={OPEN_AT + 34}
-        place="Saint-Raphaël · Le Vieux-Port"
         kicker="Nouveau"
         title={<>Anglais<br />en groupe</>}
-        sub="Petits groupes à Saint-Raphaël et Fréjus"
+        sub="Petits groupes à Fréjus et Saint-Raphaël"
       />
     </AbsoluteFill>
   );
@@ -230,10 +224,9 @@ const SceneStrips: React.FC = () => {
       <Pitch
         at={34}
         out={dur - 44}
-        place="Fréjus · Port-Fréjus"
         kicker="Entreprises"
         title={<>Formation<br />en entreprise</>}
-        sub="Sur mesure pour vos équipes, dans vos locaux"
+        sub="Sur mesure, dans vos locaux"
       />
     </AbsoluteFill>
   );
@@ -363,10 +356,9 @@ const SceneDive: React.FC = () => {
       <Pitch
         at={8}
         out={72}
-        place="Fréjus · Les canaux"
-        kicker="Présentiel ou visio"
-        title={<>Où vous voulez,<br />quand vous voulez</>}
-        sub="Chez vous, dans vos locaux ou à distance"
+        kicker="En présentiel"
+        title={<>Près de<br />chez vous</>}
+        sub="À Fréjus et Saint-Raphaël"
       />
     </AbsoluteFill>
   );
@@ -451,84 +443,20 @@ const SceneAntony: React.FC = () => {
   );
 };
 
-/** Pull back from Antony across a mosaic of every photo. */
+/** The promise, on its own: text only. */
 const SceneMosaic: React.FC = () => {
-  const f = useCurrentFrame();
   const u = useUnit();
-  const { width, height } = useVideoConfig();
-  const dur = S.mosaic[1];
-  const g = 14 * u;
-  const cols = 2;
-  const rows = 3;
-  const tw = (width - g * (cols + 1)) / cols;
-  const th = (height - g * (rows + 1)) / rows;
-  const tiles: { src: string; pos: string; label: string }[] = [
-    { src: vieuxPort, pos: "18% 50%", label: "Saint-Raphaël" },
-    { src: canal, pos: "50% 50%", label: "Fréjus" },
-    { src: staticFile(PORTRAIT), pos: "50% 0%", label: "" },
-    { src: staticFile(GROUP), pos: "60% 40%", label: "En groupe" },
-    { src: bassin, pos: "40% 50%", label: "Port-Fréjus" },
-    { src: quai, pos: "35% 50%", label: "Sur place" },
-  ];
-  // Start zoomed into the Antony tile (index 2: row 1, col 0), pull back.
-  const ax = g + tw / 2;
-  const ay = g * 2 + th + th / 2;
-  const zoom = interpolate(f, [0, 70], [(height / th) * 0.62, 1], { ...clamp, easing: Easing.bezier(0.6, 0, 0.2, 1) });
-  const settle = interpolate(f, [0, 70], [0, 1], { ...clamp, easing: Easing.bezier(0.6, 0, 0.2, 1) });
-  const ox = (width / 2 - ax) * (1 - settle);
-  const oy = (height / 2 - ay) * (1 - settle);
-  const dim = interpolate(f, [dur - 40, dur], [0, 0.85], clamp);
+  const lines: [string, string?][] = [["Votre anglais."], ["Votre rythme."], ["Vos objectifs.", C.redBright]];
   return (
-    <AbsoluteFill style={{ background: "#05070f" }}>
-      <AbsoluteFill style={{ transform: `translate(${ox}px, ${oy}px) scale(${zoom})`, transformOrigin: `${ax}px ${ay}px` }}>
-        {tiles.map((t, i) => {
-          const c = i % cols;
-          const r = Math.floor(i / cols);
-          return (
-            <div
-              key={i}
-              style={{
-                position: "absolute",
-                left: g + c * (tw + g),
-                top: g + r * (th + g),
-                width: tw,
-                height: th,
-                borderRadius: 22 * u,
-                overflow: "hidden",
-                outline: i === 2 ? `${3 * u}px solid rgba(231,106,93,.85)` : undefined,
-              }}
-            >
-              <Img
-                src={t.src}
-                style={{
-                  width: "100%",
-                  // The portrait: face and shoulders only, no laptop.
-                  height: i === 2 ? "165%" : "100%",
-                  objectFit: "cover",
-                  objectPosition: t.pos,
-                  transformOrigin: i === 2 ? "50% 20%" : undefined,
-                  scale: 1.06 + 0.06 * Math.sin((f + i * 23) / 50),
-                }}
-              />
-              {t.label && (
-                <div style={{ position: "absolute", left: 22 * u, bottom: 20 * u, ...caps(u, 22), letterSpacing: "0.2em", opacity: interpolate(f, [70 + i * 5, 90 + i * 5], [0, 1], clamp) }}>
-                  {t.label}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </AbsoluteFill>
-      <AbsoluteFill style={{ background: "#05070f", opacity: dim }} />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center" }}>
-        <Fade at={96} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 96 * u, lineHeight: 1.05, letterSpacing: "-0.035em", color: C.white, textShadow: "0 6px 40px rgba(0,0,0,.7)", padding: `${30 * u}px ${50 * u}px`, background: "rgba(5,7,15,.55)", borderRadius: 30 * u }}>
-          Votre anglais.
-          <br />
-          Votre rythme.
-          <br />
-          <span style={{ color: C.redBright }}>Vos objectifs.</span>
-        </Fade>
-      </AbsoluteFill>
+    <AbsoluteFill style={{ background: "#05070f", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(60% 40% at 50% 50%, rgba(42,48,82,.8), transparent 75%)" }} />
+      <div style={{ position: "relative" }}>
+        {lines.map(([t, color], i) => (
+          <Fade key={t} at={8 + i * 12} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 132 * u, lineHeight: 1.05, letterSpacing: "-0.035em", color: color ?? C.white }}>
+            {t}
+          </Fade>
+        ))}
+      </div>
     </AbsoluteFill>
   );
 };
