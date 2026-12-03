@@ -5,6 +5,7 @@
 //   npm run render -- social  # only the blog/city clips
 //   npm run render -- cities  # only the city clips
 //   npm run render -- promo   # promo intro, 4 variants (not part of the default run)
+//   npm run render -- reel    # Instagram reel: cinematic intro + Saint-Raphaël & Fréjus
 //
 // Outputs:
 //   ../public/video/formation-5-etapes.{mp4,webp}   web film + poster (committed, served by the site)
@@ -92,5 +93,10 @@ if (only === "promo") {
       await render(`Intro-${look}-${flag}`, resolve(ROOT, `out/promo/intro-${look.toLowerCase()}-${flag.toLowerCase()}.mp4`), { crf: 17 });
     }
   }
+}
+if (only === "reel") {
+  console.log("Promo reel");
+  mkdirSync(resolve(ROOT, "out/promo"), { recursive: true });
+  await render("Promo-Reel", resolve(ROOT, "out/promo/reel-saint-raphael-frejus.mp4"), { crf: 17, audioCodec: "aac", audioBitrate: "256k" });
 }
 console.log("Done.");

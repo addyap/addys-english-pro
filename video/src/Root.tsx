@@ -1,8 +1,9 @@
 import React from "react";
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Series } from "remotion";
 import { fontsReady } from "./brand";
 import data from "./data.json";
-import { PromoIntro, promoIntroFrames, promoIntroSchema } from "./promo/PromoIntro";
+import { LIEUX_FRAMES, Lieux } from "./promo/Lieux";
+import { PromoIntro, PromoIntroProps, promoIntroFrames, promoIntroSchema } from "./promo/PromoIntro";
 import { SOCIAL_FRAMES, SocialClip, socialClipSchema } from "./social/SocialClip";
 import { Intro } from "./training/Intro";
 import { Outro } from "./training/Outro";
@@ -18,6 +19,27 @@ const FORMATS = [
 ] as const;
 
 const firstArticle = data.articles[0];
+
+const REEL_INTRO: PromoIntroProps = {
+  look: "cinema",
+  flag: "union",
+  title: "Formations d’Anglais",
+  url: "antonyaddy.com",
+  name: "Antony Addy",
+  credentials: ["Natif britannique · 26 ans en France", "Certifié Formateur Professionnel d’Adultes"],
+};
+
+/** The Instagram reel: the cinematic intro, then Saint-Raphaël & Fréjus. */
+const PromoReel: React.FC = () => (
+  <Series>
+    <Series.Sequence durationInFrames={promoIntroFrames("cinema")}>
+      <PromoIntro {...REEL_INTRO} />
+    </Series.Sequence>
+    <Series.Sequence durationInFrames={LIEUX_FRAMES}>
+      <Lieux />
+    </Series.Sequence>
+  </Series>
+);
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -56,6 +78,8 @@ export const RemotionRoot: React.FC = () => (
           />
         )),
       )}
+      <Composition id="Promo-Lieux" component={Lieux} width={1080} height={1920} fps={30} durationInFrames={LIEUX_FRAMES} />
+      <Composition id="Promo-Reel" component={PromoReel} width={1080} height={1920} fps={30} durationInFrames={promoIntroFrames("cinema") + LIEUX_FRAMES} />
     </Folder>
 
     {/* One 9:16 clip per blog post / city page; scripts/render-social.mjs renders them all. */}
