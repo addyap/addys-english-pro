@@ -292,7 +292,7 @@ const Benefits: React.FC = () => {
     { t: "Sur mesure", d: "Vos situations réelles, le vocabulaire de votre métier" },
     { t: "Chez vous ou à distance", d: "En présentiel dans l’Est-Var, en visio partout en France" },
     { t: "Pour tous les profils", d: "Entreprises, cadres, particuliers, étudiants" },
-    { t: "Financé par l’entreprise", d: "Organisme de formation déclaré : convention fournie" },
+    { t: "Finançable par l’entreprise", d: "Organisme de formation déclaré : convention fournie" },
   ];
   const top = 600 * u;
   const gapY = 270 * u;
