@@ -18,7 +18,6 @@ import canal from "../../assets/lieux/port-frejus-canal.jpg";
  * across a mosaic of every photo, and lands on the mark.
  */
 const PORTRAIT = "lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png";
-const GROUP = "photos/groupe-capg-grasse-2026-1600.webp";
 
 const S = {
   stRaphael: [0, 400],
@@ -26,10 +25,10 @@ const S = {
   cards: [645, 300],
   dive: [930, 200],
   antony: [1130, 380],
-  mosaic: [1486, 260],
-  mark: [1716, 300],
+  mosaic: [1486, 170],
+  mark: [1626, 300],
 } as const;
-export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 2016 ≈ 67 s
+export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1926 ≈ 64 s
 
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 const pop = Easing.bezier(0.34, 1.4, 0.64, 1);
@@ -118,7 +117,7 @@ const SceneStRaphael: React.FC = () => {
   const lw = 760 * u;
   const k = lw / HOLE.w;
   const cx = width / 2;
-  const cy = 820 * u;
+  const cy = 880 * u;
   const left = cx - HOLE.x * k;
   const top = cy - HOLE.y * k;
   // Fly-through: the logo scales up around the ring's centre until the ring
@@ -159,13 +158,14 @@ const SceneStRaphael: React.FC = () => {
         </div>
       )}
       {/* Formations, from the first second. */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 170 * u, textAlign: "center", opacity: titleOut }}>
-        <Fade at={6} style={caps(u, 30)}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 120 * u, display: "flex", flexDirection: "column", alignItems: "center", opacity: titleOut }}>
+        <Fade at={4} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 150 * u, lineHeight: 1, letterSpacing: "-0.04em", color: C.white, textShadow: "0 6px 40px rgba(0,0,0,.6)" }}>
           Antony Addy
         </Fade>
+        <div style={{ marginTop: 18 * u, height: 10 * u, borderRadius: 99, background: C.red, boxShadow: `0 0 ${30 * u}px rgba(231,106,93,.6)`, width: interpolate(f, [16, 46], [0, 420], { ...clamp, easing: EASE_OUT }) * u }} />
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1240 * u, textAlign: "center", opacity: titleOut }}>
-        <Fade at={10} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 112 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: C.white }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1300 * u, textAlign: "center", opacity: titleOut }}>
+        <Fade at={14} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 104 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: C.white }}>
           Formations
           <br />
           d’Anglais
@@ -298,7 +298,7 @@ const SceneCards: React.FC = () => {
           sur mesure
         </Fade>
         <div style={{ marginTop: 60 * u, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 20 * u }}>
-          {["Cours individuels", "Cadres & dirigeants", "Particuliers", "Étudiants", "TOEIC · Cambridge"].map((c, i) => {
+          {["Cours individuels", "Cadres & dirigeants", "Particuliers", "Étudiants", "Certifications : TOEIC · CLOE · IELTS"].map((c, i) => {
             const a = 60 + i * 12;
             const p = interpolate(f, [a, a + 22], [0, 1], { ...clamp, easing: pop });
             const o = Math.min(p, interpolate(f, [dur - 80, dur - 54], [1, 0], clamp));
@@ -444,83 +444,20 @@ const SceneAntony: React.FC = () => {
   );
 };
 
-/** Pull back from Antony across a mosaic of every photo. */
+/** The promise, on its own: text only. */
 const SceneMosaic: React.FC = () => {
-  const f = useCurrentFrame();
   const u = useUnit();
-  const { width, height } = useVideoConfig();
-  const g = 14 * u;
-  const cols = 2;
-  const rows = 3;
-  const tw = (width - g * (cols + 1)) / cols;
-  const th = (height - g * (rows + 1)) / rows;
-  const tiles: { src: string; pos: string; label: string }[] = [
-    { src: vieuxPort, pos: "18% 50%", label: "Saint-Raphaël" },
-    { src: canal, pos: "50% 50%", label: "Fréjus" },
-    { src: staticFile(PORTRAIT), pos: "50% 0%", label: "" },
-    { src: staticFile(GROUP), pos: "60% 40%", label: "En groupe" },
-    { src: bassin, pos: "40% 50%", label: "Port-Fréjus" },
-    { src: quai, pos: "35% 50%", label: "Sur place" },
-  ];
-  // Start zoomed into the Antony tile (index 2: row 1, col 0), pull back.
-  const ax = g + tw / 2;
-  const ay = g * 2 + th + th / 2;
-  const zoom = interpolate(f, [0, 110], [(height / th) * 0.62, 1], { ...clamp, easing: Easing.bezier(0.6, 0, 0.2, 1) });
-  const settle = interpolate(f, [0, 110], [0, 1], { ...clamp, easing: Easing.bezier(0.6, 0, 0.2, 1) });
-  const ox = (width / 2 - ax) * (1 - settle);
-  const oy = (height / 2 - ay) * (1 - settle);
-  const dim = interpolate(f, [120, 170], [0, 0.85], clamp);
+  const lines: [string, string?][] = [["Votre anglais."], ["Votre rythme."], ["Vos objectifs.", C.redBright]];
   return (
-    <AbsoluteFill style={{ background: "#05070f" }}>
-      <AbsoluteFill style={{ transform: `translate(${ox}px, ${oy}px) scale(${zoom})`, transformOrigin: `${ax}px ${ay}px` }}>
-        {tiles.map((t, i) => {
-          const c = i % cols;
-          const r = Math.floor(i / cols);
-          return (
-            <div
-              key={i}
-              style={{
-                position: "absolute",
-                left: g + c * (tw + g),
-                top: g + r * (th + g),
-                width: tw,
-                height: th,
-                borderRadius: 22 * u,
-                overflow: "hidden",
-                outline: i === 2 ? `${3 * u}px solid rgba(231,106,93,.85)` : undefined,
-              }}
-            >
-              <Img
-                src={t.src}
-                style={{
-                  width: "100%",
-                  // The portrait: face and shoulders only, no laptop.
-                  height: i === 2 ? "165%" : "100%",
-                  objectFit: "cover",
-                  objectPosition: t.pos,
-                  transformOrigin: i === 2 ? "50% 20%" : undefined,
-                  scale: 1.06 + 0.06 * Math.sin((f + i * 23) / 50),
-                }}
-              />
-              {t.label && (
-                <div style={{ position: "absolute", left: 22 * u, bottom: 20 * u, ...caps(u, 22), letterSpacing: "0.2em", opacity: interpolate(f, [100 + i * 6, 130 + i * 6], [0, 1], clamp) * interpolate(f, [120, 160], [1, 0], clamp) }}>
-                  {t.label}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </AbsoluteFill>
-      <AbsoluteFill style={{ background: "#05070f", opacity: dim }} />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center" }}>
-        <Fade at={140} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 132 * u, lineHeight: 1.05, letterSpacing: "-0.035em", color: C.white, textShadow: "0 6px 40px rgba(0,0,0,.7)", padding: `${30 * u}px ${50 * u}px`, background: "rgba(5,7,15,.55)", borderRadius: 30 * u }}>
-          Votre anglais.
-          <br />
-          Votre rythme.
-          <br />
-          <span style={{ color: C.redBright }}>Vos objectifs.</span>
-        </Fade>
-      </AbsoluteFill>
+    <AbsoluteFill style={{ background: "#05070f", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(60% 40% at 50% 50%, rgba(42,48,82,.8), transparent 75%)" }} />
+      <div style={{ position: "relative" }}>
+        {lines.map(([t, color], i) => (
+          <Fade key={t} at={14 + i * 18} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 140 * u, lineHeight: 1.05, letterSpacing: "-0.04em", color: color ?? C.white }}>
+            {t}
+          </Fade>
+        ))}
+      </div>
     </AbsoluteFill>
   );
 };
