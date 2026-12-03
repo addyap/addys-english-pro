@@ -1,5 +1,13 @@
 import React from "react";
-import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  Img,
+  Sequence,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { z } from "zod";
 import { BODY, C, EASE_OUT, HEAD, Station, clamp, useUnit } from "../brand";
 import { ClothFlag, clothHeight } from "./ClothFlag";
@@ -34,7 +42,8 @@ export const CINEMA = {
   url: 326, // antonyaddy.com + underline
   end: 404, // ~13.5 s, holding from ~374
 };
-export const promoIntroFrames = (look: "site" | "cinema") => (look === "cinema" ? CINEMA.end : PROMO_INTRO_FRAMES);
+export const promoIntroFrames = (look: "site" | "cinema") =>
+  look === "cinema" ? CINEMA.end : PROMO_INTRO_FRAMES;
 
 const PHOTO = "lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png"; // 960×960, smiling at the desk
 
@@ -42,7 +51,11 @@ export const PromoIntro: React.FC<PromoIntroProps> = (props) =>
   props.look === "site" ? <SiteIntro {...props} /> : <CinemaIntro {...props} />;
 
 /** Title words rising in one after another. */
-const RisingWords: React.FC<{ text: string; start: number; style: React.CSSProperties }> = ({ text, start, style }) => {
+const RisingWords: React.FC<{
+  text: string;
+  start: number;
+  style: React.CSSProperties;
+}> = ({ text, start, style }) => {
   const frame = useCurrentFrame();
   return (
     <div style={style}>
@@ -55,7 +68,12 @@ const RisingWords: React.FC<{ text: string; start: number; style: React.CSSPrope
               display: "inline-block",
               marginRight: "0.25em",
               opacity: interpolate(frame, [s, s + 12], [0, 1], clamp),
-              translate: interpolate(frame, [s, s + 22], ["0px 0.55em", "0px 0em"], { ...clamp, easing: EASE_OUT }),
+              translate: interpolate(
+                frame,
+                [s, s + 22],
+                ["0px 0.55em", "0px 0em"],
+                { ...clamp, easing: EASE_OUT },
+              ),
             }}
           >
             {w}
@@ -78,19 +96,25 @@ const SiteIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
   // Both flags take the same height (St George's 3:5 is taller than the Union
   // Jack's 1:2), so the photo, title and address sit in the same place.
   const maxW = width - pad * 2;
-  const flagW = maxW * Math.min(1, clothHeight("union", maxW) / clothHeight(flag, maxW));
+  const flagW =
+    maxW * Math.min(1, clothHeight("union", maxW) / clothHeight(flag, maxW));
   const flagH = clothHeight(flag, flagW);
   const flagTop = 150 * u;
   const railY = height * 0.885;
   const railW = width - pad * 2;
-  const draw = interpolate(frame, [0, 40], [0, 1], { ...clamp, easing: EASE_OUT });
+  const draw = interpolate(frame, [0, 40], [0, 1], {
+    ...clamp,
+    easing: EASE_OUT,
+  });
   const photoTop = flagTop + flagH - 110 * u;
   const photoW = 640 * u;
   const photoH = 700 * u;
   const ROUNDEL_AT = 62;
 
   return (
-    <AbsoluteFill style={{ background: C.paper, fontFamily: BODY, color: C.ink }}>
+    <AbsoluteFill
+      style={{ background: C.paper, fontFamily: BODY, color: C.ink }}
+    >
       {/* Flag, revealed left to right like a curtain. */}
       <div
         style={{
@@ -118,7 +142,10 @@ const SiteIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
           overflow: "hidden",
           boxShadow: "0 40px 90px rgba(17,22,49,.28)",
           opacity: interpolate(frame, [34, 52], [0, 1], clamp),
-          translate: interpolate(frame, [34, 70], ["0px 120px", "0px 0px"], { ...clamp, easing: EASE_OUT }),
+          translate: interpolate(frame, [34, 70], ["0px 120px", "0px 0px"], {
+            ...clamp,
+            easing: EASE_OUT,
+          }),
         }}
       >
         <Img
@@ -137,7 +164,11 @@ const SiteIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
       <Sequence from={ROUNDEL_AT} layout="none">
         <Roundel3D
           width={560 * u}
-          style={{ left: width - pad - 440 * u, top: photoTop - 150 * u, filter: "drop-shadow(0 26px 34px rgba(17,22,49,.35))" }}
+          style={{
+            left: width - pad - 440 * u,
+            top: photoTop - 150 * u,
+            filter: "drop-shadow(0 26px 34px rgba(17,22,49,.35))",
+          }}
         />
       </Sequence>
 
@@ -170,14 +201,27 @@ const SiteIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
           fontSize: 46 * u,
           color: C.red,
           opacity: interpolate(frame, [150, 166], [0, 1], clamp),
-          translate: interpolate(frame, [150, 172], ["0px 20px", "0px 0px"], { ...clamp, easing: EASE_OUT }),
+          translate: interpolate(frame, [150, 172], ["0px 20px", "0px 0px"], {
+            ...clamp,
+            easing: EASE_OUT,
+          }),
         }}
       >
         {url}
       </div>
 
       {/* The line: draws in first, stations light up, terminus fills at the end. */}
-      <div style={{ position: "absolute", left: pad, top: railY, width: railW * draw, height: 10 * u, borderRadius: 99, background: C.red }} />
+      <div
+        style={{
+          position: "absolute",
+          left: pad,
+          top: railY,
+          width: railW * draw,
+          height: 10 * u,
+          borderRadius: 99,
+          background: C.red,
+        }}
+      />
       {[0, 1, 2, 3, 4].map((i) => {
         const pop = interpolate(draw, [i / 4 - 0.06, i / 4], [0, 1], clamp);
         const end = i === 4 && frame > 160;
@@ -188,7 +232,11 @@ const SiteIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
             y={railY + 5 * u}
             size={(i === 4 ? 52 : 42) * u}
             filled={end}
-            scale={end ? interpolate(frame, [160, 168, 176], [1, 1.3, 1.1], clamp) : pop}
+            scale={
+              end
+                ? interpolate(frame, [160, 168, 176], [1, 1.3, 1.1], clamp)
+                : pop
+            }
           />
         );
       })}
@@ -199,32 +247,58 @@ const SiteIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
 /* ------------------------------------------------------------------ */
 /* B. Cinematic: dark, deep, slow.                                     */
 /* ------------------------------------------------------------------ */
-const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, credentials = [] }) => {
+const CinemaIntro: React.FC<PromoIntroProps> = ({
+  flag,
+  title,
+  url,
+  name,
+  credentials = [],
+}) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const u = useUnit();
   const T = CINEMA;
   const ROUNDEL_AT = T.roundelAt;
-  const lift = interpolate(frame, [T.lift, T.lift + 60], [0, 1], { ...clamp, easing: EASE_OUT }); // roundel moves up, photo appears
+  const lift = interpolate(frame, [T.lift, T.lift + 60], [0, 1], {
+    ...clamp,
+    easing: EASE_OUT,
+  }); // roundel moves up, photo appears
 
   // A big banner across the upper half: wider than the frame but whole enough
   // to read as the flag, fading into the ink below.
   const flagW = width * 1.55;
 
   const roundelW = interpolate(lift, [0, 1], [820, 470]) * u;
-  const roundelTop = interpolate(lift, [0, 1], [height * 0.25, height * 0.1]);
+  const roundelTop = interpolate(lift, [0, 1], [height * 0.25, height * 0.075]);
+  // Final layout, top to bottom: badge, the address on its line, photo, title.
+  const photoTop = height * 0.455;
+  const badgeBottom = height * 0.075 + 470 * u * 1.02; // visible bottom of the landed badge
 
   return (
-    <AbsoluteFill style={{ background: "#05070f", fontFamily: BODY, color: C.white, overflow: "hidden" }}>
+    <AbsoluteFill
+      style={{
+        background: "#05070f",
+        fontFamily: BODY,
+        color: C.white,
+        overflow: "hidden",
+      }}
+    >
       {/* The flag: slow push-in, dims and softens as the badge takes the stage. */}
       <AbsoluteFill
         style={{
           alignItems: "center",
           justifyContent: "flex-start",
           paddingTop: height * 0.05,
-          WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 38%, transparent 66%)",
-          maskImage: "linear-gradient(180deg, #000 0%, #000 38%, transparent 66%)",
-          opacity: interpolate(frame, [0, 40, 110, 200], [0, 0.85, 0.6, 0.38], clamp),
+          WebkitMaskImage:
+            "linear-gradient(180deg, #000 0%, #000 38%, transparent 66%)",
+          maskImage:
+            "linear-gradient(180deg, #000 0%, #000 38%, transparent 66%)",
+          opacity: interpolate(
+            frame,
+            [0, 40, 110, 200],
+            [0, 0.85, 0.6, 0.38],
+            clamp,
+          ),
           scale: interpolate(frame, [0, T.end], [1.18, 1.0], clamp),
           filter: `blur(${interpolate(frame, [80, 190], [0, 7], clamp)}px) saturate(1.1)`,
         }}
@@ -232,7 +306,12 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
         <ClothFlag kind={flag} width={flagW} />
       </AbsoluteFill>
       {/* Ink grade over the flag, darker at the bottom where the text sits. */}
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(10,13,32,.25) 0%, rgba(10,13,32,.45) 45%, rgba(10,13,32,.0) 100%)" }} />
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(10,13,32,.25) 0%, rgba(10,13,32,.45) 45%, rgba(10,13,32,.0) 100%)",
+        }}
+      />
 
       {/* A soft pool of light behind the badge. */}
       <div
@@ -243,15 +322,25 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
           width: 1040 * u,
           height: 1040 * u,
           borderRadius: "50%",
-          background: "radial-gradient(closest-side, rgba(231,106,93,.28), rgba(231,106,93,0) 70%)",
-          opacity: interpolate(frame, [ROUNDEL_AT + 45, ROUNDEL_AT + ROUNDEL_LANDED], [0, 1], clamp),
+          background:
+            "radial-gradient(closest-side, rgba(231,106,93,.28), rgba(231,106,93,0) 70%)",
+          opacity: interpolate(
+            frame,
+            [ROUNDEL_AT + 45, ROUNDEL_AT + ROUNDEL_LANDED],
+            [0, 1],
+            clamp,
+          ),
         }}
       />
 
       <Sequence from={ROUNDEL_AT} layout="none">
         <Roundel3D
           width={roundelW}
-          style={{ left: width / 2 - roundelW / 2, top: roundelTop, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }}
+          style={{
+            left: width / 2 - roundelW / 2,
+            top: roundelTop,
+            filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))",
+          }}
         />
       </Sequence>
 
@@ -260,7 +349,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
         style={{
           position: "absolute",
           left: width / 2 - 350 * u,
-          top: height * 0.42,
+          top: photoTop,
           width: 700 * u,
           height: 760 * u,
           borderRadius: 48 * u,
@@ -272,7 +361,13 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
       >
         <Img
           src={staticFile(PHOTO)}
-          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%", scale: interpolate(frame, [T.lift, T.end], [1.15, 1.02], clamp) }}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center 25%",
+            scale: interpolate(frame, [T.lift, T.end], [1.15, 1.02], clamp),
+          }}
         />
         {/* Lower-third: name and credentials over a soft gradient, with the red bar. */}
         {name && (
@@ -284,7 +379,8 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
                 right: 0,
                 bottom: 0,
                 height: 420 * u,
-                background: "linear-gradient(180deg, rgba(5,7,15,0) 0%, rgba(5,7,15,.75) 40%, rgba(5,7,15,.96) 100%)",
+                background:
+                  "linear-gradient(180deg, rgba(5,7,15,0) 0%, rgba(5,7,15,.75) 40%, rgba(5,7,15,.96) 100%)",
                 // Always on: part of the photo, so the laptop logo never shows.
               }}
             />
@@ -308,7 +404,14 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
                   height:
                     interpolate(
                       frame,
-                      [T.name, T.name + 26, T.credits, T.credits + 30 + 14 * Math.max(0, credentials.length - 1)],
+                      [
+                        T.name,
+                        T.name + 26,
+                        T.credits,
+                        T.credits +
+                          30 +
+                          14 * Math.max(0, credentials.length - 1),
+                      ],
                       [0, 70, 70, 74 + 41 * credentials.length],
                       { ...clamp, easing: EASE_OUT },
                     ) * u,
@@ -327,7 +430,12 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
                       letterSpacing: "-0.03em",
                       color: C.white,
                       textShadow: "0 2px 18px rgba(0,0,0,.45)",
-                      translate: interpolate(frame, [T.name + 8, T.name + 40], ["-105% 0px", "0% 0px"], { ...clamp, easing: EASE_OUT }),
+                      translate: interpolate(
+                        frame,
+                        [T.name + 8, T.name + 40],
+                        ["-105% 0px", "0% 0px"],
+                        { ...clamp, easing: EASE_OUT },
+                      ),
                     }}
                   >
                     {name}
@@ -347,8 +455,18 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
                         whiteSpace: "nowrap",
                         color: "rgba(255,255,255,.88)",
                         textShadow: "0 2px 12px rgba(0,0,0,.5)",
-                        opacity: interpolate(frame, [s0, s0 + 16], [0, 1], clamp),
-                        translate: interpolate(frame, [s0, s0 + 24], ["0px 14px", "0px 0px"], { ...clamp, easing: EASE_OUT }),
+                        opacity: interpolate(
+                          frame,
+                          [s0, s0 + 16],
+                          [0, 1],
+                          clamp,
+                        ),
+                        translate: interpolate(
+                          frame,
+                          [s0, s0 + 24],
+                          ["0px 14px", "0px 0px"],
+                          { ...clamp, easing: EASE_OUT },
+                        ),
                       }}
                     >
                       {line}
@@ -368,7 +486,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
           position: "absolute",
           left: 0,
           right: 0,
-          top: height * 0.42 + 760 * u + 70 * u,
+          top: photoTop + 760 * u + 70 * u,
           display: "flex",
           justifyContent: "center",
           gap: "0.26em",
@@ -383,11 +501,23 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
         {title.split(" ").map((word, i) => {
           const s = T.title + i * 9;
           return (
-            <span key={i} style={{ display: "inline-block", overflow: "hidden", paddingBottom: "0.08em" }}>
+            <span
+              key={i}
+              style={{
+                display: "inline-block",
+                overflow: "hidden",
+                paddingBottom: "0.08em",
+              }}
+            >
               <span
                 style={{
                   display: "inline-block",
-                  translate: interpolate(frame, [s, s + 34], ["0px 105%", "0px 0%"], { ...clamp, easing: EASE_OUT }),
+                  translate: interpolate(
+                    frame,
+                    [s, s + 34],
+                    ["0px 105%", "0px 0%"],
+                    { ...clamp, easing: EASE_OUT },
+                  ),
                   filter: `blur(${interpolate(frame, [s, s + 26], [6, 0], clamp) * u}px)`,
                   opacity: interpolate(frame, [s, s + 14], [0, 1], clamp),
                 }}
@@ -398,32 +528,199 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
           );
         })}
       </div>
+      <AddressStation
+        url={url}
+        start={T.url}
+        top={badgeBottom}
+        bottom={photoTop}
+      />
+
+      <Grain />
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * The address as a station on the red line between the badge and the photo:
+ * the line draws down from the badge, the pill opens out from its dot, the
+ * letters rise in, a light sweeps across, and the dot keeps pulsing.
+ */
+const AddressStation: React.FC<{
+  url: string;
+  start: number;
+  top: number;
+  bottom: number;
+}> = ({ url, start, top, bottom }) => {
+  const frame = useCurrentFrame();
+  const { width } = useVideoConfig();
+  const u = useUnit();
+  const f = frame - start;
+  const pillH = 116 * u;
+  const mid = (top + bottom) / 2;
+  const pillTop = mid - pillH / 2;
+  const gap = 10 * u;
+  const lineIn = interpolate(f, [0, 16], [0, 1], {
+    ...clamp,
+    easing: EASE_OUT,
+  });
+  const lineOut = interpolate(f, [14, 30], [0, 1], {
+    ...clamp,
+    easing: EASE_OUT,
+  });
+  const open = interpolate(f, [10, 34], [0, 1], { ...clamp, easing: EASE_OUT });
+  const dot = interpolate(f, [6, 14], [0, 1], { ...clamp, easing: EASE_OUT });
+  const sweep = interpolate(f, [34, 62], [-0.4, 1.4], clamp);
+  const dotIdx = url.lastIndexOf(".");
+  const chars = [...url];
+  const line = (y0: number, len: number): React.CSSProperties => ({
+    position: "absolute",
+    left: width / 2 - 3 * u,
+    top: y0,
+    width: 6 * u,
+    height: Math.max(0, len),
+    borderRadius: 99,
+    background: `linear-gradient(180deg, ${C.red}, ${C.redBright})`,
+    boxShadow: "0 0 18px rgba(231,106,93,.55)",
+  });
+  // Pulse rings from the dot, every second once it has landed.
+  const pulse = f > 14 ? ((f - 14) % 30) / 30 : -1;
+
+  return (
+    <>
+      <div style={line(top + gap, (pillTop - gap - (top + gap)) * lineIn)} />
+      <div
+        style={{
+          ...line(
+            pillTop + pillH + gap,
+            (bottom - gap - (pillTop + pillH + gap)) * lineOut,
+          ),
+        }}
+      />
       <div
         style={{
           position: "absolute",
           left: 0,
           right: 0,
-          top: height * 0.42 + 760 * u + 200 * u,
+          top: pillTop,
+          height: pillH,
           display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 22 * u,
-          opacity: interpolate(frame, [T.url, T.url + 20], [0, 1], clamp),
+          justifyContent: "center",
         }}
       >
-        <div style={{ fontFamily: BODY, fontWeight: 600, fontSize: 46 * u, color: C.redBright, letterSpacing: "0.02em" }}>{url}</div>
+        {/* Opens out from the centre (clipped here, so the border clips with it). */}
         <div
           style={{
-            height: 6 * u,
-            borderRadius: 99,
-            background: C.red,
-            width: interpolate(frame, [T.url + 8, T.url + 48], [0, 420], { ...clamp, easing: EASE_OUT }) * u,
+            clipPath: open < 1 ? `inset(0 ${(1 - open) * 50}% 0 ${(1 - open) * 50}% round ${pillH / 2}px)` : "none",
+            opacity: interpolate(f, [10, 18], [0, 1], clamp),
           }}
-        />
+        >
+          <div
+            style={{
+              position: "relative",
+              height: pillH,
+              display: "flex",
+              alignItems: "center",
+              gap: 26 * u,
+              padding: `0 ${52 * u}px 0 ${36 * u}px`,
+              borderRadius: 99,
+              background:
+                "linear-gradient(180deg, rgba(30,36,70,.85), rgba(12,15,34,.85))",
+              border: `${2 * u}px solid rgba(231,106,93,${0.35 + 0.5 * open})`,
+              boxShadow: `0 20px 60px rgba(0,0,0,.5), 0 0 ${60 * open}px rgba(231,106,93,.30), inset 0 1px 0 rgba(255,255,255,.12)`,
+              overflow: "hidden",
+              boxSizing: "border-box",
+            }}
+          >
+            {/* Station dot with a pulse. */}
+            <div
+              style={{
+                position: "relative",
+                width: 32 * u,
+                height: 32 * u,
+                flex: "none",
+                scale: dot,
+              }}
+            >
+              {pulse >= 0 && (
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    borderRadius: "50%",
+                    border: `${3 * u}px solid ${C.redBright}`,
+                    scale: 1 + pulse * 1.6,
+                    opacity: 0.8 * (1 - pulse),
+                  }}
+                />
+              )}
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  borderRadius: "50%",
+                  background: C.white,
+                  border: `${8 * u}px solid ${C.red}`,
+                }}
+              />
+            </div>
+            <div
+              style={{
+                display: "flex",
+                fontFamily: BODY,
+                fontWeight: 600,
+                fontSize: 56 * u,
+                letterSpacing: "0.005em",
+                whiteSpace: "pre",
+              }}
+            >
+              {chars.map((ch, i) => {
+                const s0 = 16 + i * 1.3;
+                return (
+                  <span
+                    key={i}
+                    style={{
+                      display: "inline-block",
+                      overflow: "hidden",
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: "inline-block",
+                        color:
+                          dotIdx >= 0 && i >= dotIdx ? C.redBright : C.white,
+                        translate: interpolate(
+                          f,
+                          [s0, s0 + 16],
+                          ["0px 110%", "0px 0%"],
+                          { ...clamp, easing: EASE_OUT },
+                        ),
+                        opacity: interpolate(f, [s0, s0 + 8], [0, 1], clamp),
+                      }}
+                    >
+                      {ch}
+                    </span>
+                  </span>
+                );
+              })}
+            </div>
+            {/* Light sweep across the glass. */}
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                bottom: 0,
+                left: `${sweep * 100}%`,
+                width: "30%",
+                translate: "-50% 0",
+                background:
+                  "linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.28) 50%, rgba(255,255,255,0) 100%)",
+                pointerEvents: "none",
+              }}
+            />
+          </div>
+        </div>
       </div>
-
-      <Grain />
-
-    </AbsoluteFill>
+    </>
   );
 };
