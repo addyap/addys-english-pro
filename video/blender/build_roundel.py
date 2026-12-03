@@ -4,6 +4,7 @@ sway loop (or a single still).
 
     blender -b -P build_roundel.py -- --still 0 out.png
     blender -b -P build_roundel.py -- --frames frames/
+    blender -b -P build_roundel.py -- --intro --frames intro-frames/   (promo intro)
 
 Input: traced/*.svg (colour layers traced from public/brand/antony-addy-
 formations-roundel.png by trace.py). Renders transparent PNGs; make-video.sh
@@ -18,6 +19,7 @@ import bpy
 HERE = os.path.dirname(os.path.abspath(__file__))
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 LOOP = 120  # frames: 4 s at 30 fps
+INTRO = "--intro" in ARGS  # promo intro: entrance animation, larger frames
 
 # Layer: (svg, front-face height, thickness, material). Heights in scene units;
 # the roundel is normalised to 2.0 units tall.
@@ -113,11 +115,18 @@ def build():
         d.materials.append(mat)
         obj.parent = pivot
 
-    # Sway, seamless over LOOP frames. Simple expressions need no Python auto-exec.
-    for axis, expr in ((1, f"radians(15)*sin(2*pi*frame/{LOOP})"), (0, f"radians(4)*cos(2*pi*frame/{LOOP})")):
-        fc = pivot.driver_add("rotation_euler", axis)
-        fc.driver.type = "SCRIPTED"
-        fc.driver.expression = expr
+    if INTRO:
+        # Promo intro: turns in from edge-on, overshoots a little, lands
+        # face-on, then drifts very gently.
+        for frame, deg in ((0, -100), (44, 7), (58, -2.5), (70, 0), (119, 5)):
+            pivot.rotation_euler = (0, math.radians(deg), 0)
+            pivot.keyframe_insert("rotation_euler", index=1, frame=frame)
+    else:
+        # Sway, seamless over LOOP frames. Simple expressions need no Python auto-exec.
+        for axis, expr in ((1, f"radians(15)*sin(2*pi*frame/{LOOP})"), (0, f"radians(4)*cos(2*pi*frame/{LOOP})")):
+            fc = pivot.driver_add("rotation_euler", axis)
+            fc.driver.type = "SCRIPTED"
+            fc.driver.expression = expr
 
     # Camera looking down -Z at the badge.
     cam_data = bpy.data.cameras.new("Camera")
@@ -142,6 +151,15 @@ def build():
         return lo
 
     light("Key", "AREA", (-3.5, 4.0, 6.0), 380, 5.0)
+    if INTRO:
+        # A narrow strip light sweeps across as the badge lands: a glint
+        # travels over the enamel.
+        sweep = light("Sweep", "AREA", (-6.0, 0.5, 4.0), 520, 0.4)
+        sweep.data.shape = "RECTANGLE"
+        sweep.data.size, sweep.data.size_y = 0.3, 8.0
+        for frame, x in ((26, -6.0), (82, 6.0)):
+            sweep.location.x = x
+            sweep.keyframe_insert("location", index=0, frame=frame)
     light("Rim", "AREA", (4.5, 1.5, 3.0), 380, 2.5, (1.0, 0.92, 0.88))
     light("Fill", "AREA", (0.5, -4.5, 5.0), 140, 4.0, (0.85, 0.9, 1.0))
 
@@ -153,7 +171,7 @@ def build():
 
     r = scene.render
     r.engine = "CYCLES"
-    r.resolution_x, r.resolution_y = 560, 640
+    r.resolution_x, r.resolution_y = (900, 1028) if INTRO else (560, 640)
     r.film_transparent = True
     r.image_settings.file_format = "PNG"
     r.image_settings.color_mode = "RGBA"

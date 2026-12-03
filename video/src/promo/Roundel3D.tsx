@@ -1,0 +1,28 @@
+import React from "react";
+import { Img, OffthreadVideo, Sequence } from "remotion";
+import last from "../../blender/roundel-intro-last.png";
+import clip from "../../blender/roundel-intro.webm";
+
+/** Frames in the Blender entrance render (build_roundel.py --intro). */
+export const ROUNDEL_FRAMES = 120;
+/** The badge has landed face-on by this frame of the clip. */
+export const ROUNDEL_LANDED = 70;
+
+/**
+ * The 3D Formations roundel turning in (rendered in video/blender/ with a
+ * transparent background), then holding on its last frame. Size and placement
+ * come from the parent; the clip's own frame is 900×1028.
+ */
+export const Roundel3D: React.FC<{ width: number; style?: React.CSSProperties }> = ({ width, style }) => {
+  const height = (width * 1028) / 900;
+  return (
+    <div style={{ position: "absolute", width, height, ...style }}>
+      <Sequence durationInFrames={ROUNDEL_FRAMES} layout="none">
+        <OffthreadVideo src={clip} transparent muted style={{ width, height }} />
+      </Sequence>
+      <Sequence from={ROUNDEL_FRAMES} layout="none">
+        <Img src={last} style={{ width, height }} />
+      </Sequence>
+    </div>
+  );
+};

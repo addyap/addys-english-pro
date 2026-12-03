@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, Folder } from "remotion";
 import { fontsReady } from "./brand";
 import data from "./data.json";
+import { PROMO_INTRO_FRAMES, PromoIntro, promoIntroSchema } from "./promo/PromoIntro";
 import { SOCIAL_FRAMES, SocialClip, socialClipSchema } from "./social/SocialClip";
 import { Intro } from "./training/Intro";
 import { Outro } from "./training/Outro";
@@ -36,6 +37,25 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Formation-Intro" component={Intro} width={1920} height={1080} fps={30} durationInFrames={INTRO_FRAMES} />
       <Composition id="Formation-Steps" component={Steps} width={1920} height={1080} fps={30} durationInFrames={STEPS_FRAMES} />
       <Composition id="Formation-Terminus" component={Outro} width={1920} height={1080} fps={30} durationInFrames={OUTRO_FRAMES} />
+    </Folder>
+
+    {/* Promo intro, 9:16 for Instagram: two looks × two flags, to compare. */}
+    <Folder name="Promo-Intro">
+      {(["site", "cinema"] as const).flatMap((look) =>
+        (["england", "union"] as const).map((flag) => (
+          <Composition
+            key={`${look}-${flag}`}
+            id={`Intro-${look === "site" ? "Site" : "Cinema"}-${flag === "union" ? "UnionJack" : "StGeorge"}`}
+            component={PromoIntro}
+            schema={promoIntroSchema}
+            width={1080}
+            height={1920}
+            fps={30}
+            durationInFrames={PROMO_INTRO_FRAMES}
+            defaultProps={{ look, flag, title: "Formations d’Anglais", url: "antonyaddy.com" }}
+          />
+        )),
+      )}
     </Folder>
 
     {/* One 9:16 clip per blog post / city page; scripts/render-social.mjs renders them all. */}
