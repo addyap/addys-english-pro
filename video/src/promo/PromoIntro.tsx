@@ -1,7 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import music from "../../audio/intro-music.wav";
-import sfx from "../../audio/intro-sfx.wav";
+import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { BODY, C, EASE_OUT, HEAD, Station, clamp, useUnit } from "../brand";
 import { ClothFlag, clothHeight } from "./ClothFlag";
@@ -426,9 +424,6 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, creden
 
       <Grain />
 
-      {/* Sound (audio/make_intro_audio.py, timed to CINEMA): music bed under the effects. */}
-      <Audio src={music} volume={0.55} />
-      <Audio src={sfx} volume={0.95} />
     </AbsoluteFill>
   );
 };
