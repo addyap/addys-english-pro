@@ -157,13 +157,18 @@ export const Mark: React.FC = () => {
           avec assurance.
         </Line>
         <Line at={124} style={{ ...caps(u), marginTop: 40 * u }}>
-          Formations d’anglais · <span style={{ color: C.redBright }}>2027</span>
+          Formations d’anglais
+          <br />
+          <span style={{ color: C.redBright, display: "inline-block", marginTop: 12 * u }}>Dès janvier 2027</span>
         </Line>
         <Line at={136} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 34 * u, color: "rgba(255,255,255,.72)", marginTop: 18 * u }}>
           Saint-Raphaël · Fréjus · à distance
         </Line>
         <Line at={148} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 36 * u, color: C.white, marginTop: 34 * u }}>
           Premier échange offert
+        </Line>
+        <Line at={160} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 30 * u, color: "rgba(255,255,255,.7)", marginTop: 12 * u }}>
+          Financement entreprise : on en parle
         </Line>
       </div>
       <AddressStation url="antonyaddy.com" start={150} top={1380 * u} bottom={1600 * u} />

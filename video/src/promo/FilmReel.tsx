@@ -25,17 +25,14 @@ const S = {
   strips: [290, 190],
   cards: [470, 190],
   dive: [650, 130],
-  antony: [780, 200],
-  mosaic: [970, 190],
-  mark: [1150, 245],
+  antony: [780, 240],
+  mosaic: [1010, 190],
+  mark: [1190, 245],
 } as const;
-export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1395 = 46.5 s
+export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1435 ≈ 48 s
 
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 const pop = Easing.bezier(0.34, 1.4, 0.64, 1);
-// The logo's own enamel colours (sampled from the 3D render).
-const RING = "#da0d10";
-const BAR = "#0b0f80";
 
 const caps = (u: number, size = 30): React.CSSProperties => ({
   fontFamily: BODY,
@@ -51,6 +48,36 @@ const Fade: React.FC<{ at: number; out?: number; style?: React.CSSProperties; ch
   const f = useCurrentFrame();
   const o = Math.min(interpolate(f, [at, at + 22], [0, 1], clamp), out !== undefined ? interpolate(f, [out, out + 16], [1, 0], clamp) : 1);
   return <div style={{ ...style, opacity: o, translate: `0px ${interpolate(f, [at, at + 36], [20, 0], { ...clamp, easing: EASE_OUT })}px` }}>{children}</div>;
+};
+
+/**
+ * The sales line on a photo: the place as a small tag, the offer as the
+ * headline, so the places sell the training rather than the scenery.
+ */
+const Pitch: React.FC<{ at: number; out?: number; place: string; kicker: string; title: React.ReactNode; sub: string }> = ({ at, out, place, kicker, title, sub }) => {
+  const u = useUnit();
+  const f = useCurrentFrame();
+  const shade = Math.min(interpolate(f, [at - 6, at + 14], [0, 1], clamp), out !== undefined ? interpolate(f, [out, out + 16], [1, 0], clamp) : 1);
+  return (
+    <>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,15,0) 40%, rgba(5,7,15,.55) 62%, rgba(5,7,15,.92) 100%)", opacity: shade }} />
+      <div style={{ position: "absolute", left: 70 * u, right: 70 * u, bottom: 210 * u }}>
+        <Fade at={at} out={out} style={{ display: "flex", alignItems: "center", gap: 14 * u, ...caps(u, 24), letterSpacing: "0.2em", color: "rgba(255,255,255,.78)" }}>
+          <span style={{ width: 16 * u, height: 16 * u, borderRadius: "50%", background: C.redBright, boxShadow: `0 0 ${14 * u}px ${C.redBright}` }} />
+          {place}
+        </Fade>
+        <Fade at={at + 6} out={out} style={{ ...caps(u, 30), color: C.redBright, marginTop: 30 * u, letterSpacing: "0.22em" }}>
+          {kicker}
+        </Fade>
+        <Fade at={at + 10} out={out} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 104 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: C.white, marginTop: 14 * u, textShadow: "0 4px 30px rgba(0,0,0,.5)" }}>
+          {title}
+        </Fade>
+        <Fade at={at + 18} out={out} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 38 * u, lineHeight: 1.35, color: "rgba(255,255,255,.88)", marginTop: 20 * u }}>
+          {sub}
+        </Fade>
+      </div>
+    </>
+  );
 };
 
 /** A full-bleed photo with a slow camera move. */
@@ -72,91 +99,6 @@ const Pan: React.FC<{ src: string; pan: [number, number]; zoom: [number, number]
         ...style,
       }}
     />
-  );
-};
-
-/**
- * The station: a roundel lands with a name on its bar, the photo seen through
- * the ring; at `open` the ring expands past the frame and the place fills it.
- */
-const Station: React.FC<{ children: React.ReactNode; name: string; open?: number; cy?: number; r0?: number; drop?: number }> = ({ children, name, open, cy = 0.46, r0 = 300, drop }) => {
-  const f = useCurrentFrame();
-  const u = useUnit();
-  const { width, height } = useVideoConfig();
-  const cx = width / 2;
-  const y = height * cy;
-  const land = interpolate(f, [14, 40], [0, 1], { ...clamp, easing: pop });
-  const grow = open === undefined ? 0 : interpolate(f, [open, open + 40], [0, 1], { ...clamp, easing: Easing.bezier(0.7, 0, 0.2, 1) });
-  const r = (r0 * land + grow * 1700) * u;
-  const ring = 0.2 * r0 * u * (1 - grow * 0.6);
-  const inner = Math.max(0, r - ring);
-  const barO = open === undefined ? 1 : interpolate(f, [open, open + 10], [1, 0], clamp);
-  // Optionally the bar drops below the ring, a nameplate, uncovering the photo.
-  const barY = drop === undefined ? 0 : interpolate(f, [drop, drop + 26], [0, r0 * 1.22], { ...clamp, easing: Easing.bezier(0.5, 0, 0.2, 1) }) * u;
-  // The red line runs in from the left to the station before it lands.
-  const line = interpolate(f, [0, 22], [0, 1], { ...clamp, easing: inOut });
-  return (
-    <AbsoluteFill style={{ background: "#05070f" }}>
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: y - 5 * u,
-          height: 10 * u,
-          width: `${line * 100}%`,
-          background: `linear-gradient(90deg, transparent, ${C.red} 20%, ${C.redBright})`,
-          boxShadow: "0 0 24px rgba(231,106,93,.6)",
-          opacity: 1 - grow,
-        }}
-      />
-      <AbsoluteFill style={{ clipPath: `circle(${inner}px at ${cx}px ${y}px)` }}>{children}</AbsoluteFill>
-      {/* Ring */}
-      <div
-        style={{
-          position: "absolute",
-          left: cx - r,
-          top: y - r,
-          width: 2 * r,
-          height: 2 * r,
-          borderRadius: "50%",
-          border: `${ring}px solid ${RING}`,
-          boxSizing: "border-box",
-          boxShadow: `0 30px 80px rgba(0,0,0,.5), inset 0 0 0 ${2 * u}px rgba(255,255,255,.15)`,
-          opacity: 1 - grow * 0.9,
-        }}
-      />
-      {/* Bar with the name */}
-      <div
-        style={{
-          position: "absolute",
-          left: cx - r0 * 1.28 * u * land,
-          width: r0 * 2.56 * u * land,
-          top: y - r0 * 0.21 * u + barY,
-          height: r0 * 0.42 * u,
-          background: BAR,
-          boxShadow: "0 10px 30px rgba(0,0,0,.4)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          overflow: "hidden",
-          opacity: barO,
-        }}
-      >
-        <div
-          style={{
-            fontFamily: HEAD,
-            fontWeight: 800,
-            fontSize: r0 * 0.25 * u,
-            letterSpacing: "0.04em",
-            color: C.white,
-            whiteSpace: "nowrap",
-            opacity: interpolate(f, [30, 42], [0, 1], clamp),
-          }}
-        >
-          {name}
-        </div>
-      </div>
-    </AbsoluteFill>
   );
 };
 
@@ -233,18 +175,19 @@ const SceneStRaphael: React.FC = () => {
           d’Anglais
         </Fade>
         <Fade at={26} style={{ ...caps(u, 30), marginTop: 34 * u }}>
-          Saint-Raphaël · Fréjus · <span style={{ color: C.redBright }}>2027</span>
+          Saint-Raphaël · Fréjus
+          <br />
+          <span style={{ color: C.redBright, display: "inline-block", marginTop: 14 * u }}>Dès janvier 2027</span>
         </Fade>
       </div>
-      {/* Through the ring: Saint-Raphaël. */}
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 250 * u, textAlign: "center" }}>
-        <Fade at={OPEN_AT + 40} style={caps(u)}>
-          Le Vieux-Port
-        </Fade>
-        <Fade at={OPEN_AT + 48} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 108 * u, letterSpacing: "-0.03em", color: C.white, marginTop: 12 * u, textShadow: "0 4px 30px rgba(0,0,0,.5)" }}>
-          Saint-Raphaël
-        </Fade>
-      </div>
+      {/* Through the ring: Saint-Raphaël, and the first offer. */}
+      <Pitch
+        at={OPEN_AT + 34}
+        place="Saint-Raphaël · Le Vieux-Port"
+        kicker="Dès janvier 2027"
+        title={<>Anglais<br />en groupe</>}
+        sub="Petits groupes à Saint-Raphaël et Fréjus"
+      />
     </AbsoluteFill>
   );
 };
@@ -252,7 +195,6 @@ const SceneStRaphael: React.FC = () => {
 /** The quay assembles from five vertical strips, then breaks away. */
 const SceneStrips: React.FC = () => {
   const f = useCurrentFrame();
-  const u = useUnit();
   const { width } = useVideoConfig();
   const dur = S.strips[1];
   const N = 5;
@@ -284,15 +226,14 @@ const SceneStrips: React.FC = () => {
           </div>
         );
       })}
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,15,0) 55%, rgba(5,7,15,.7) 100%)", opacity: interpolate(f, [30, 50, dur - 34, dur - 20], [0, 1, 1, 0], clamp) }} />
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 250 * u, textAlign: "center" }}>
-        <Fade at={40} out={dur - 40} style={caps(u)}>
-          Le port
-        </Fade>
-        <Fade at={48} out={dur - 40} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 108 * u, letterSpacing: "-0.03em", color: C.white, marginTop: 12 * u, textShadow: "0 4px 30px rgba(0,0,0,.5)" }}>
-          Port-Fréjus
-        </Fade>
-      </div>
+      <Pitch
+        at={34}
+        out={dur - 44}
+        place="Fréjus · Port-Fréjus"
+        kicker="Entreprises"
+        title={<>Formation<br />en entreprise</>}
+        sub="Sur mesure pour vos équipes, dans vos locaux"
+      />
     </AbsoluteFill>
   );
 };
@@ -340,7 +281,8 @@ const SceneCards: React.FC = () => {
                   opacity: interpolate(f, [i * 8, i * 8 + 20], [0, 1], clamp),
                 }}
               >
-                <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                {/* The bassin photo has a hand and phone in its bottom-right corner: crop it out. */}
+                <Img src={src} style={{ width: "100%", height: "100%", objectFit: "cover", ...(src === bassin ? { scale: 1.22, transformOrigin: "0% 0%" } : {}) }} />
               </div>
             );
           })}
@@ -350,10 +292,43 @@ const SceneCards: React.FC = () => {
       <AbsoluteFill style={{ opacity: interpolate(f, [dur - 24, dur - 4], [0, 1], clamp) }}>
         <Pan src={bassin} pan={[40, 40]} zoom={[1, 1]} dur={dur} />
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 230 * u, textAlign: "center" }}>
-        <Fade at={20} out={dur - 50} style={caps(u, 32)}>
-          Entre mer et Estérel
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,15,.92) 0%, rgba(5,7,15,.6) 26%, rgba(5,7,15,0) 40%, rgba(5,7,15,0) 70%, rgba(5,7,15,.75) 100%)", opacity: interpolate(f, [8, 24, dur - 46, dur - 30], [0, 1, 1, 0], clamp) }} />
+      <div style={{ position: "absolute", left: 70 * u, right: 70 * u, top: 200 * u, textAlign: "center" }}>
+        <Fade at={14} out={dur - 46} style={{ ...caps(u, 30), color: C.redBright, letterSpacing: "0.22em" }}>
+          Pour chaque profil
         </Fade>
+        <Fade at={20} out={dur - 46} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 96 * u, lineHeight: 1.04, letterSpacing: "-0.035em", color: C.white, marginTop: 16 * u, textShadow: "0 4px 30px rgba(0,0,0,.6)" }}>
+          Une formation
+          <br />
+          sur mesure
+        </Fade>
+      </div>
+      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, bottom: 230 * u, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 18 * u }}>
+        {["Cours individuels", "Cadres & dirigeants", "Particuliers", "Étudiants", "TOEIC · Cambridge"].map((c, i) => {
+          const a = 40 + i * 9;
+          const p = interpolate(f, [a, a + 14], [0, 1], { ...clamp, easing: pop });
+          const o = Math.min(p, interpolate(f, [dur - 46, dur - 30], [1, 0], clamp));
+          return (
+            <div
+              key={c}
+              style={{
+                fontFamily: BODY,
+                fontWeight: 600,
+                fontSize: 38 * u,
+                color: C.white,
+                padding: `${18 * u}px ${32 * u}px`,
+                borderRadius: 99,
+                border: `${2 * u}px solid rgba(231,106,93,.75)`,
+                background: "rgba(16,20,44,.85)",
+                boxShadow: "0 16px 40px rgba(0,0,0,.4)",
+                opacity: o,
+                scale: 0.7 + 0.3 * p,
+              }}
+            >
+              {c}
+            </div>
+          );
+        })}
       </div>
     </AbsoluteFill>
   );
@@ -362,7 +337,6 @@ const SceneCards: React.FC = () => {
 /** Down the canal, under the bridge, into the dark. */
 const SceneDive: React.FC = () => {
   const f = useCurrentFrame();
-  const u = useUnit();
   const dur = S.dive[1];
   const z = interpolate(f, [0, 50, dur], [1.0, 1.25, 7.5], { ...clamp, easing: Easing.bezier(0.5, 0, 0.9, 0.6) });
   const bassinOut = interpolate(f, [0, 22], [1, 0], clamp);
@@ -385,53 +359,91 @@ const SceneDive: React.FC = () => {
       <AbsoluteFill style={{ opacity: bassinOut }}>
         <Pan src={bassin} pan={[40, 40]} zoom={[1, 1]} dur={dur} />
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 260 * u, textAlign: "center" }}>
-        <Fade at={14} out={64} style={caps(u)}>
-          Les canaux
-        </Fade>
-        <Fade at={20} out={64} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 108 * u, letterSpacing: "-0.03em", color: C.white, marginTop: 12 * u, textShadow: "0 4px 30px rgba(0,0,0,.5)" }}>
-          Fréjus
-        </Fade>
-      </div>
+      <Pitch
+        at={8}
+        out={72}
+        place="Fréjus · Les canaux"
+        kicker="Présentiel ou visio"
+        title={<>Où vous voulez,<br />quand vous voulez</>}
+        sub="Chez vous, dans vos locaux ou à distance"
+      />
     </AbsoluteFill>
   );
 };
 
-/** Out of the dark: the next station is Antony. */
+/**
+ * Out of the dark: the Formations roundel turns in and lands, then lifts as
+ * Antony's photo rises beneath it (the intro's move).
+ */
 const SceneAntony: React.FC = () => {
   const f = useCurrentFrame();
   const u = useUnit();
+  const { width } = useVideoConfig();
   const dur = S.antony[1];
+  const lift = interpolate(f, [ROUNDEL_LANDED + 4, ROUNDEL_LANDED + 50], [0, 1], { ...clamp, easing: EASE_OUT });
+  const rw = interpolate(lift, [0, 1], [700, 380]) * u;
+  const rTop = interpolate(lift, [0, 1], [520, 90]) * u;
+  const photoIn = interpolate(f, [ROUNDEL_LANDED + 14, ROUNDEL_LANDED + 54], [0, 1], { ...clamp, easing: EASE_OUT });
+  const cardTop = 560 * u;
+  const cardH = 740 * u;
   return (
-    <AbsoluteFill>
-      <Station name="ANTONY ADDY" cy={0.38} r0={380} drop={58}>
-        <Img
-          src={staticFile(PORTRAIT)}
-          style={{
-            position: "absolute",
-            // Face above the bar, the laptop below the ring.
-            left: "50%",
-            top: 380 * u,
-            width: 1300 * u,
-            height: 1300 * u,
-            translate: "-50% 0%",
-            objectFit: "cover",
-            transformOrigin: "50% 25%",
-            scale: interpolate(f, [0, dur], [1.15, 1.0], clamp),
-          }}
-        />
-      </Station>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1360 * u, textAlign: "center" }}>
-        <Fade at={70} style={{ ...caps(u), color: C.redBright }}>
-          Formateur d’anglais
+    <AbsoluteFill style={{ background: "#05070f" }}>
+      <div
+        style={{
+          position: "absolute",
+          left: width / 2 - 560 * u,
+          top: rTop + rw * 0.6 - 560 * u,
+          width: 1120 * u,
+          height: 1120 * u,
+          borderRadius: "50%",
+          background: "radial-gradient(closest-side, rgba(231,106,93,.22), rgba(231,106,93,0) 70%)",
+          opacity: interpolate(f, [40, 100], [0, 1], clamp),
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: width / 2 - 340 * u,
+          top: cardTop,
+          width: 680 * u,
+          height: cardH,
+          borderRadius: 44 * u,
+          overflow: "hidden",
+          opacity: photoIn,
+          translate: `0px ${(1 - photoIn) * 90 * u}px`,
+          boxShadow: `0 0 0 ${4 * u}px rgba(231,106,93,.85), 0 50px 120px rgba(0,0,0,.6), 0 0 140px rgba(231,106,93,.25)`,
+        }}
+      >
+        <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%", scale: interpolate(f, [ROUNDEL_LANDED, dur], [1.15, 1.02], clamp) }} />
+        {/* Always on: hides the laptop's logo and carries the name. */}
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 380 * u, background: "linear-gradient(180deg, rgba(5,7,15,0) 0%, rgba(5,7,15,.78) 42%, rgba(5,7,15,.97) 100%)" }} />
+        <div style={{ position: "absolute", left: 36 * u, right: 24 * u, bottom: 40 * u, display: "flex", gap: 16 * u }}>
+          <div style={{ flex: "none", width: 8 * u, alignSelf: "flex-start", borderRadius: 99, background: C.red, height: interpolate(f, [ROUNDEL_LANDED + 40, ROUNDEL_LANDED + 64], [0, 150], { ...clamp, easing: EASE_OUT }) * u }} />
+          <div>
+            <div style={{ overflow: "hidden" }}>
+              <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 70 * u, lineHeight: 1.1, letterSpacing: "-0.03em", color: C.white, translate: `${interpolate(f, [ROUNDEL_LANDED + 44, ROUNDEL_LANDED + 74], [-105, 0], { ...clamp, easing: EASE_OUT })}% 0px` }}>
+                Antony Addy
+              </div>
+            </div>
+            <Fade at={ROUNDEL_LANDED + 62} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 28 * u, lineHeight: 1.35, color: "rgba(255,255,255,.9)", marginTop: 8 * u, whiteSpace: "nowrap" }}>
+              Natif britannique · 26 ans en France
+              <br />
+              Certifié Formateur Professionnel d’Adultes
+            </Fade>
+          </div>
+        </div>
+      </div>
+      <Roundel3D width={rw} style={{ left: width / 2 - rw / 2, top: rTop, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1390 * u, textAlign: "center" }}>
+        <Fade at={8} out={ROUNDEL_LANDED - 4} style={{ ...caps(u, 30), color: C.redBright }}>
+          Votre formateur
         </Fade>
-        <Fade at={82} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 64 * u, lineHeight: 1.15, letterSpacing: "-0.02em", color: C.white, marginTop: 24 * u }}>
-          Natif britannique
+      </div>
+      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: cardTop + cardH + 60 * u, textAlign: "center" }}>
+        <Fade at={ROUNDEL_LANDED + 80} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 56 * u, lineHeight: 1.15, letterSpacing: "-0.02em", color: C.white }}>
+          Votre formateur d’anglais
           <br />
-          26 ans en France
-        </Fade>
-        <Fade at={100} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 34 * u, color: "rgba(255,255,255,.75)", marginTop: 24 * u }}>
-          Certifié Formateur Professionnel d’Adultes
+          <span style={{ color: C.redBright }}>à Saint-Raphaël et Fréjus</span>
         </Fade>
       </div>
     </AbsoluteFill>
@@ -509,11 +521,11 @@ const SceneMosaic: React.FC = () => {
       <AbsoluteFill style={{ background: "#05070f", opacity: dim }} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center" }}>
         <Fade at={96} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 96 * u, lineHeight: 1.05, letterSpacing: "-0.035em", color: C.white, textShadow: "0 6px 40px rgba(0,0,0,.7)", padding: `${30 * u}px ${50 * u}px`, background: "rgba(5,7,15,.55)", borderRadius: 30 * u }}>
-          Chez vous,
+          Votre anglais.
           <br />
-          dans vos locaux
+          Votre rythme.
           <br />
-          <span style={{ color: C.redBright }}>ou à distance.</span>
+          <span style={{ color: C.redBright }}>Vos objectifs.</span>
         </Fade>
       </AbsoluteFill>
     </AbsoluteFill>
