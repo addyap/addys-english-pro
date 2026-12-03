@@ -6,6 +6,7 @@
 //   npm run render -- cities  # only the city clips
 //   npm run render -- promo   # promo intro, 4 variants (not part of the default run)
 //   npm run render -- reel    # Instagram reel: cinematic intro + Saint-Raphaël & Fréjus
+//   (Promo-Marketing: the 37 s ad reel, rendered like the others with remotion render)
 //
 // Outputs:
 //   ../public/video/formation-5-etapes.{mp4,webp}   web film + poster (committed, served by the site)

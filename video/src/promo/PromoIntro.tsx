@@ -548,7 +548,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({
  * the line draws down from the badge, the pill opens out from its dot, the
  * letters rise in, a light sweeps across, and the dot keeps pulsing.
  */
-const AddressStation: React.FC<{
+export const AddressStation: React.FC<{
   url: string;
   start: number;
   top: number;

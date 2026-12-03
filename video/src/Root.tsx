@@ -3,6 +3,7 @@ import { Composition, Folder, Series } from "remotion";
 import { fontsReady } from "./brand";
 import data from "./data.json";
 import { LIEUX_FRAMES, Lieux } from "./promo/Lieux";
+import { MARKETING_FRAMES, MarketingReel } from "./promo/MarketingReel";
 import { PromoIntro, PromoIntroProps, promoIntroFrames, promoIntroSchema } from "./promo/PromoIntro";
 import { SOCIAL_FRAMES, SocialClip, socialClipSchema } from "./social/SocialClip";
 import { Intro } from "./training/Intro";
@@ -78,6 +79,7 @@ export const RemotionRoot: React.FC = () => (
           />
         )),
       )}
+      <Composition id="Promo-Marketing" component={MarketingReel} width={1080} height={1920} fps={30} durationInFrames={MARKETING_FRAMES} />
       <Composition id="Promo-Lieux" component={Lieux} width={1080} height={1920} fps={30} durationInFrames={LIEUX_FRAMES} />
       <Composition id="Promo-Reel" component={PromoReel} width={1080} height={1920} fps={30} durationInFrames={promoIntroFrames("cinema") + LIEUX_FRAMES} />
     </Folder>

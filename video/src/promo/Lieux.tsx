@@ -129,7 +129,7 @@ const Caption: React.FC<{ i: number }> = ({ i }) => {
 };
 
 /** One digit of the year, rolling from `from` to `to` like an odometer. */
-const RollingDigit: React.FC<{ from: number; to: number; start: number; size: number }> = ({ from, to, start, size }) => {
+export const RollingDigit: React.FC<{ from: number; to: number; start: number; size: number }> = ({ from, to, start, size }) => {
   const frame = useCurrentFrame();
   const p = interpolate(frame, [start, start + 30], [0, 1], { ...clamp, easing: EASE_OUT });
   const digits = [from, to];
