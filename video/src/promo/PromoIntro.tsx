@@ -1,5 +1,7 @@
 import React from "react";
-import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import music from "../../audio/intro-music.wav";
+import sfx from "../../audio/intro-sfx.wav";
 import { z } from "zod";
 import { BODY, C, EASE_OUT, HEAD, Station, clamp, useUnit } from "../brand";
 import { ClothFlag, clothHeight } from "./ClothFlag";
@@ -12,6 +14,8 @@ export const promoIntroSchema = z.object({
   title: z.string(),
   /** Shown as a lower-third on the photo (cinematic look). */
   name: z.string().optional(),
+  /** Smaller lines under the name, one after another. */
+  credentials: z.array(z.string()).optional(),
   url: z.string(),
 });
 export type PromoIntroProps = z.infer<typeof promoIntroSchema>;
@@ -27,9 +31,10 @@ export const CINEMA = {
   roundelAt: 40, // badge starts turning in (lands ROUNDEL_LANDED frames later)
   lift: 160, // badge rises, photo revealed (2 s)
   name: 200, // name lower-third
-  title: 236, // "Formations d'Anglais"
-  url: 272, // antonyaddy.com + underline
-  end: 350, // ~11.7 s, holding from ~320
+  credits: 234, // credential lines under the name
+  title: 290, // "Formations d'Anglais"
+  url: 326, // antonyaddy.com + underline
+  end: 404, // ~13.5 s, holding from ~374
 };
 export const promoIntroFrames = (look: "site" | "cinema") => (look === "cinema" ? CINEMA.end : PROMO_INTRO_FRAMES);
 
@@ -196,7 +201,7 @@ const SiteIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
 /* ------------------------------------------------------------------ */
 /* B. Cinematic: dark, deep, slow.                                     */
 /* ------------------------------------------------------------------ */
-const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
+const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name, credentials = [] }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const u = useUnit();
@@ -271,7 +276,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
           src={staticFile(PHOTO)}
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%", scale: interpolate(frame, [T.lift, T.end], [1.15, 1.02], clamp) }}
         />
-        {/* Lower-third: his name over a soft gradient, with the red bar. */}
+        {/* Lower-third: name and credentials over a soft gradient, with the red bar. */}
         {name && (
           <>
             <div
@@ -280,44 +285,78 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
                 left: 0,
                 right: 0,
                 bottom: 0,
-                height: 340 * u,
-                background: "linear-gradient(180deg, rgba(5,7,15,0) 0%, rgba(5,7,15,.72) 42%, rgba(5,7,15,.95) 100%)",
+                height: 420 * u,
+                background: "linear-gradient(180deg, rgba(5,7,15,0) 0%, rgba(5,7,15,.75) 40%, rgba(5,7,15,.96) 100%)",
                 // Always on: part of the photo, so the laptop logo never shows.
               }}
             />
             <div
               style={{
                 position: "absolute",
-                left: 44 * u,
-                bottom: 40 * u,
+                left: 36 * u,
+                right: 18 * u,
+                bottom: 36 * u,
                 display: "flex",
-                alignItems: "center",
-                gap: 20 * u,
+                alignItems: "stretch",
+                gap: 16 * u,
               }}
             >
+              {/* The red bar grows to span the name, then the credentials. */}
               <div
                 style={{
+                  flex: "none",
                   width: 8 * u,
-                  height: interpolate(frame, [T.name, T.name + 26], [0, 70], { ...clamp, easing: EASE_OUT }) * u,
+                  alignSelf: "flex-start",
+                  height:
+                    interpolate(
+                      frame,
+                      [T.name, T.name + 26, T.credits, T.credits + 30 + 14 * Math.max(0, credentials.length - 1)],
+                      [0, 70, 70, 74 + 41 * credentials.length],
+                      { ...clamp, easing: EASE_OUT },
+                    ) * u,
                   borderRadius: 99,
                   background: C.red,
                 }}
               />
-              <div style={{ overflow: "hidden" }}>
-                <div
-                  style={{
-                    fontFamily: HEAD,
-                    fontWeight: 800,
-                    fontSize: 72 * u,
-                    lineHeight: 1.1,
-                    letterSpacing: "-0.03em",
-                    color: C.white,
-                    textShadow: "0 2px 18px rgba(0,0,0,.45)",
-                    translate: interpolate(frame, [T.name + 8, T.name + 40], ["-105% 0px", "0% 0px"], { ...clamp, easing: EASE_OUT }),
-                  }}
-                >
-                  {name}
+              <div>
+                <div style={{ overflow: "hidden" }}>
+                  <div
+                    style={{
+                      fontFamily: HEAD,
+                      fontWeight: 800,
+                      fontSize: 72 * u,
+                      lineHeight: 1.1,
+                      letterSpacing: "-0.03em",
+                      color: C.white,
+                      textShadow: "0 2px 18px rgba(0,0,0,.45)",
+                      translate: interpolate(frame, [T.name + 8, T.name + 40], ["-105% 0px", "0% 0px"], { ...clamp, easing: EASE_OUT }),
+                    }}
+                  >
+                    {name}
+                  </div>
                 </div>
+                {credentials.map((line, i) => {
+                  const s0 = T.credits + i * 14;
+                  return (
+                    <div
+                      key={line}
+                      style={{
+                        marginTop: (i === 0 ? 8 : 4) * u,
+                        fontFamily: BODY,
+                        fontWeight: 500,
+                        fontSize: 28 * u,
+                        lineHeight: 1.3,
+                        whiteSpace: "nowrap",
+                        color: "rgba(255,255,255,.88)",
+                        textShadow: "0 2px 12px rgba(0,0,0,.5)",
+                        opacity: interpolate(frame, [s0, s0 + 16], [0, 1], clamp),
+                        translate: interpolate(frame, [s0, s0 + 24], ["0px 14px", "0px 0px"], { ...clamp, easing: EASE_OUT }),
+                      }}
+                    >
+                      {line}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </>
@@ -386,6 +425,10 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
       </div>
 
       <Grain />
+
+      {/* Sound (audio/make_intro_audio.py, timed to CINEMA): music bed under the effects. */}
+      <Audio src={music} volume={0.55} />
+      <Audio src={sfx} volume={0.95} />
     </AbsoluteFill>
   );
 };

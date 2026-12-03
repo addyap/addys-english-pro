@@ -52,7 +52,7 @@ export const RemotionRoot: React.FC = () => (
             height={1920}
             fps={30}
             durationInFrames={promoIntroFrames(look)}
-            defaultProps={{ look, flag, title: "Formations d’Anglais", url: "antonyaddy.com", name: "Antony Addy" }}
+            defaultProps={{ look, flag, title: "Formations d’Anglais", url: "antonyaddy.com", name: "Antony Addy", credentials: ["Natif britannique · 26 ans en France", "Certifié Formateur Professionnel d’Adultes"] }}
           />
         )),
       )}
