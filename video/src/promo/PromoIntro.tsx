@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { BODY, C, EASE_OUT, HEAD, Station, clamp, useUnit } from "../brand";
-import { WavingFlag } from "./Flag";
+import { ClothFlag, clothHeight } from "./ClothFlag";
 import { Grain } from "./Grain";
 import { ROUNDEL_LANDED, Roundel3D } from "./Roundel3D";
 
@@ -17,7 +17,6 @@ export type PromoIntroProps = z.infer<typeof promoIntroSchema>;
 export const PROMO_INTRO_FRAMES = 210; // 7 s at 30 fps
 
 const PHOTO = "lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png"; // 960×960, smiling at the desk
-const flagRatio = (flag: PromoIntroProps["flag"]) => (flag === "union" ? 0.5 : 0.6);
 
 export const PromoIntro: React.FC<PromoIntroProps> = (props) =>
   props.look === "site" ? <SiteIntro {...props} /> : <CinemaIntro {...props} />;
@@ -56,9 +55,12 @@ const SiteIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
   const u = useUnit();
   const pad = 90 * u;
 
-  const flagW = width - pad * 2;
-  const flagH = flagW * flagRatio(flag);
-  const flagTop = 170 * u;
+  // Both flags take the same height (St George's 3:5 is taller than the Union
+  // Jack's 1:2), so the photo, title and address sit in the same place.
+  const maxW = width - pad * 2;
+  const flagW = maxW * Math.min(1, clothHeight("union", maxW) / clothHeight(flag, maxW));
+  const flagH = clothHeight(flag, flagW);
+  const flagTop = 150 * u;
   const railY = height * 0.885;
   const railW = width - pad * 2;
   const draw = interpolate(frame, [0, 40], [0, 1], { ...clamp, easing: EASE_OUT });
@@ -81,7 +83,7 @@ const SiteIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
           filter: "drop-shadow(0 24px 40px rgba(17,22,49,.18))",
         }}
       >
-        <WavingFlag kind={flag} width={flagW} height={flagH} amplitude={0.05} />
+        <ClothFlag kind={flag} width={flagW} />
       </div>
 
       {/* Antony. */}
@@ -187,7 +189,6 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
   // A big banner across the upper half: wider than the frame but whole enough
   // to read as the flag, fading into the ink below.
   const flagW = width * 1.55;
-  const flagH = flagW * flagRatio(flag);
 
   const roundelW = interpolate(lift, [0, 1], [820, 470]) * u;
   const roundelTop = interpolate(lift, [0, 1], [height * 0.25, height * 0.1]);
@@ -207,7 +208,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
           filter: `blur(${interpolate(frame, [50, 110], [0, 7], clamp)}px) saturate(1.1)`,
         }}
       >
-        <WavingFlag kind={flag} width={flagW} height={flagH} amplitude={0.035} waves={1.2} speed={0.35} strips={220} shading={1.2} />
+        <ClothFlag kind={flag} width={flagW} />
       </AbsoluteFill>
       {/* Ink grade over the flag, darker at the bottom where the text sits. */}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(10,13,32,.25) 0%, rgba(10,13,32,.45) 45%, rgba(10,13,32,.0) 100%)" }} />

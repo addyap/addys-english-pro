@@ -4,6 +4,7 @@
 //   npm run render -- film    # only the five-step film
 //   npm run render -- social  # only the blog/city clips
 //   npm run render -- cities  # only the city clips
+//   npm run render -- promo   # promo intro, 4 variants (not part of the default run)
 //
 // Outputs:
 //   ../public/video/formation-5-etapes.{mp4,webp}   web film + poster (committed, served by the site)
@@ -79,6 +80,17 @@ if (!only || only === "social" || only === "cities") {
       crf: 20,
       inputProps: { kicker: `Cours d’anglais · ${c.city}`, title: c.title, cta: "Premier échange gratuit", url: "antonyaddy.com" },
     });
+  }
+}
+if (only === "promo") {
+  // Promo intro (9:16): two looks × two flags. Needs the Blender clips first:
+  // blender/make-intro-video.sh and blender/render-flags.sh.
+  console.log("Promo intro");
+  mkdirSync(resolve(ROOT, "out/promo"), { recursive: true });
+  for (const look of ["Site", "Cinema"]) {
+    for (const flag of ["StGeorge", "UnionJack"]) {
+      await render(`Intro-${look}-${flag}`, resolve(ROOT, `out/promo/intro-${look.toLowerCase()}-${flag.toLowerCase()}.mp4`), { crf: 17 });
+    }
   }
 }
 console.log("Done.");
