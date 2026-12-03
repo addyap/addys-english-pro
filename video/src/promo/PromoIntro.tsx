@@ -282,7 +282,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
                 bottom: 0,
                 height: 340 * u,
                 background: "linear-gradient(180deg, rgba(5,7,15,0) 0%, rgba(5,7,15,.72) 42%, rgba(5,7,15,.95) 100%)",
-                opacity: interpolate(frame, [T.lift, T.lift + 35], [0, 1], clamp), // with the photo, so the laptop logo never shows
+                // Always on: part of the photo, so the laptop logo never shows.
               }}
             />
             <div
