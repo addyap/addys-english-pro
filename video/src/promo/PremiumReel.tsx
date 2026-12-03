@@ -129,55 +129,57 @@ const Portrait: React.FC = () => {
   );
 };
 
+/**
+ * The end card. Everything sits between y ≈ 200 and 1500 (of 1920) so the
+ * Instagram Reels header and the caption/buttons overlay never cover it.
+ */
 export const Mark: React.FC = () => {
   const f = useCurrentFrame();
   const u = useUnit();
   const { width } = useVideoConfig();
-  const rw = 500 * u;
+  const rw = 360 * u;
+  const rTop = 200 * u;
   return (
     <AbsoluteFill style={{ background: "#05070f" }}>
       <AbsoluteFill style={{ background: "radial-gradient(60% 40% at 50% 30%, rgba(42,48,82,.85), transparent 75%)" }} />
       <div
         style={{
           position: "absolute",
-          left: width / 2 - 520 * u,
-          top: 120 * u + rw * 0.55 - 520 * u,
-          width: 1040 * u,
-          height: 1040 * u,
+          left: width / 2 - 420 * u,
+          top: rTop + rw * 0.6 - 420 * u,
+          width: 840 * u,
+          height: 840 * u,
           borderRadius: "50%",
           background: "radial-gradient(closest-side, rgba(231,106,93,.22), rgba(231,106,93,0) 70%)",
           opacity: interpolate(f, [60, 110], [0, 1], clamp),
         }}
       />
-      <Roundel3D width={rw} style={{ left: width / 2 - rw / 2, top: 120 * u, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
-      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: 720 * u, textAlign: "center" }}>
-        <Line at={100} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 84 * u, lineHeight: 1.1, letterSpacing: "-0.03em", color: C.white }}>
+      <Roundel3D width={rw} style={{ left: width / 2 - rw / 2, top: rTop, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
+      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: 640 * u, textAlign: "center" }}>
+        <Line at={100} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 80 * u, lineHeight: 1.05, letterSpacing: "-0.03em", color: C.white }}>
           Parlez anglais
           <br />
           avec assurance.
         </Line>
-        <Line at={118} style={{ ...caps(u), marginTop: 34 * u }}>
-          Formations d’anglais
-        </Line>
         <div style={{ marginTop: 26 * u }}>
-          <Stamp at={124} size={84 * u} />
+          <Stamp at={118} size={76 * u} />
         </div>
-        <Line at={136} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 42 * u, color: "rgba(255,255,255,.85)", marginTop: 20 * u }}>
-          Fréjus · Saint-Raphaël
+        <Line at={130} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 40 * u, color: "rgba(255,255,255,.88)", marginTop: 22 * u }}>
+          Formations d’anglais · Fréjus · Saint-Raphaël
         </Line>
-        <Line at={148} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 48 * u, color: C.white, marginTop: 30 * u }}>
+        <Line at={140} style={{ fontFamily: BODY, fontWeight: 700, fontSize: 46 * u, color: C.white, marginTop: 18 * u }}>
           Premier échange offert
         </Line>
-        <Line at={160} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 38 * u, color: "rgba(255,255,255,.82)", marginTop: 12 * u }}>
+        <Line at={150} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 36 * u, color: "rgba(255,255,255,.8)", marginTop: 6 * u }}>
           Financement entreprise : on en parle
         </Line>
       </div>
-      <AddressStation url="antonyaddy.com" start={150} top={1450 * u} bottom={1680 * u} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1705 * u, textAlign: "center" }}>
-        <Line at={196} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 64 * u, color: C.white, letterSpacing: "0.01em" }}>
-          06 49 82 98 26
+      <AddressStation url="antonyaddy.com" start={150} top={1150 * u} bottom={1310 * u} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1330 * u, textAlign: "center" }}>
+        <Line at={196} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 66 * u, color: C.white, letterSpacing: "0.01em" }}>
+          {"06\u00a049\u00a082\u00a098\u00a026"}
         </Line>
-        <Line at={208} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 46 * u, color: C.white, letterSpacing: "0.01em", marginTop: 10 * u }}>
+        <Line at={208} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 44 * u, color: C.white, letterSpacing: "0.01em", marginTop: 4 * u }}>
           formations<span style={{ color: C.redBright }}>@</span>antonyaddy.com
         </Line>
       </div>

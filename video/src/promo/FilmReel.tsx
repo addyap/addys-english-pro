@@ -4,6 +4,7 @@ import { BODY, C, EASE_OUT, HEAD, clamp, useUnit } from "../brand";
 import { Grain } from "./Grain";
 import { Mark, Stamp } from "./PremiumReel";
 import { ROUNDEL_LANDED, Roundel3D } from "./Roundel3D";
+import roundelLast from "../../blender/roundel-intro-last.png";
 import vieuxPort from "../../assets/lieux/saint-raphael-vieux-port.jpg";
 import quai from "../../assets/lieux/port-frejus-quai.jpg";
 import bassin from "../../assets/lieux/port-frejus-bassin.jpg";
@@ -25,10 +26,11 @@ const S = {
   cards: [645, 300],
   dive: [930, 200],
   antony: [1130, 380],
-  mosaic: [1486, 170],
-  mark: [1626, 300],
+  quotes: [1486, 300],
+  mosaic: [1766, 170],
+  mark: [1906, 300],
 } as const;
-export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1926 ≈ 64 s
+export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 2206 ≈ 74 s
 
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 const pop = Easing.bezier(0.34, 1.4, 0.64, 1);
@@ -114,10 +116,10 @@ const SceneStRaphael: React.FC = () => {
   const u = useUnit();
   const { width } = useVideoConfig();
   const dur = S.stRaphael[1];
-  const lw = 760 * u;
+  const lw = 620 * u;
   const k = lw / HOLE.w;
   const cx = width / 2;
-  const cy = 880 * u;
+  const cy = 560 * u + 639 * (620 / 900) * u; // ring centre; the badge's top sits at y = 560
   const left = cx - HOLE.x * k;
   const top = cy - HOLE.y * k;
   // Fly-through: the logo scales up around the ring's centre until the ring
@@ -158,24 +160,24 @@ const SceneStRaphael: React.FC = () => {
         </div>
       )}
       {/* Formations, from the first second. */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 120 * u, display: "flex", flexDirection: "column", alignItems: "center", opacity: titleOut }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 215 * u, display: "flex", flexDirection: "column", alignItems: "center", opacity: titleOut }}>
         <Fade at={4} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 150 * u, lineHeight: 1, letterSpacing: "-0.04em", color: C.white, textShadow: "0 6px 40px rgba(0,0,0,.6)" }}>
           Antony Addy
         </Fade>
         <div style={{ marginTop: 18 * u, height: 10 * u, borderRadius: 99, background: C.red, boxShadow: `0 0 ${30 * u}px rgba(231,106,93,.6)`, width: interpolate(f, [16, 46], [0, 420], { ...clamp, easing: EASE_OUT }) * u }} />
+        <div style={{ marginTop: 34 * u }}>
+          <Stamp at={30} size={68 * u} />
+        </div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1300 * u, textAlign: "center", opacity: titleOut }}>
-        <Fade at={14} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 104 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: C.white }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1265 * u, textAlign: "center", opacity: titleOut }}>
+        <Fade at={14} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 92 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: C.white }}>
           Formations
           <br />
           d’Anglais
         </Fade>
-        <Fade at={22} style={{ ...caps(u, 30), marginTop: 30 * u }}>
+        <Fade at={22} style={{ ...caps(u, 30), marginTop: 22 * u }}>
           Saint-Raphaël · Fréjus
         </Fade>
-        <div style={{ marginTop: 40 * u }}>
-          <Stamp at={36} size={92 * u} />
-        </div>
       </div>
       {/* Through the ring: Saint-Raphaël, and the first offer. */}
       <Pitch
@@ -375,11 +377,11 @@ const SceneAntony: React.FC = () => {
   const { width } = useVideoConfig();
   const dur = S.antony[1];
   const lift = interpolate(f, [ROUNDEL_LANDED + 10, ROUNDEL_LANDED + 70], [0, 1], { ...clamp, easing: EASE_OUT });
-  const rw = interpolate(lift, [0, 1], [700, 300]) * u;
-  const rTop = interpolate(lift, [0, 1], [520, 70]) * u;
+  const rw = interpolate(lift, [0, 1], [640, 250]) * u;
+  const rTop = interpolate(lift, [0, 1], [500, 150]) * u;
   const photoIn = interpolate(f, [ROUNDEL_LANDED + 20, ROUNDEL_LANDED + 80], [0, 1], { ...clamp, easing: EASE_OUT });
-  const cardTop = 440 * u;
-  const cardH = 1000 * u;
+  const cardTop = 450 * u;
+  const cardH = 880 * u;
   return (
     <AbsoluteFill style={{ background: "#05070f" }}>
       <div
@@ -397,9 +399,9 @@ const SceneAntony: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          left: width / 2 - 440 * u,
+          left: width / 2 - 410 * u,
           top: cardTop,
-          width: 880 * u,
+          width: 820 * u,
           height: cardH,
           borderRadius: 44 * u,
           overflow: "hidden",
@@ -433,12 +435,71 @@ const SceneAntony: React.FC = () => {
           Votre formateur
         </Fade>
       </div>
-      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: cardTop + cardH + 44 * u, textAlign: "center" }}>
-        <Fade at={ROUNDEL_LANDED + 130} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 64 * u, lineHeight: 1.15, letterSpacing: "-0.02em", color: C.white }}>
+      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: cardTop + cardH + 30 * u, textAlign: "center" }}>
+        <Fade at={ROUNDEL_LANDED + 130} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 58 * u, lineHeight: 1.15, letterSpacing: "-0.02em", color: C.white }}>
           Votre formateur d’anglais
           <br />
           <span style={{ color: C.redBright }}>à Saint-Raphaël et Fréjus</span>
         </Fade>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Two LinkedIn recommendations, quoted word for word from
+ * src/data/testimonials.ts (the site's single source); the second is an
+ * excerpt of a longer one.
+ */
+const QUOTES = [
+  {
+    text: "Je recommande vivement Mr Addy pour son professionnalisme, son enthousiasme, sa capacité à s’adapter à différents niveaux.",
+    name: "Adrien Kowalski",
+    role: "Expert produit · Automobile",
+  },
+  {
+    text: "Grâce à son soutien constant et à son encouragement, nous avons tous obtenu de bons résultats au TOEIC.",
+    name: "Nathalie Le Ménach",
+    role: "Conseillère en formation continue",
+  },
+];
+const SceneQuotes: React.FC = () => {
+  const f = useCurrentFrame();
+  const u = useUnit();
+  const each = S.quotes[1] / QUOTES.length;
+  return (
+    <AbsoluteFill style={{ background: "#05070f" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 50%, rgba(42,48,82,.8), transparent 75%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 300 * u, textAlign: "center" }}>
+        <Fade at={6} style={{ ...caps(u, 34), color: C.redBright, letterSpacing: "0.22em" }}>
+          Ils recommandent Antony
+        </Fade>
+      </div>
+      {QUOTES.map((q, i) => {
+        const a = i * each;
+        const last = i === QUOTES.length - 1;
+        return (
+          <AbsoluteFill key={q.name} style={{ alignItems: "center", justifyContent: "center", textAlign: "center", padding: `0 ${80 * u}px` }}>
+            <Fade at={a + 10} out={last ? undefined : a + each - 26} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 200 * u, lineHeight: 0.6, color: C.redBright, height: 90 * u }}>
+              “
+            </Fade>
+            <Fade at={a + 16} out={last ? undefined : a + each - 26} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 64 * u, lineHeight: 1.2, letterSpacing: "-0.02em", color: C.white, marginTop: 20 * u }}>
+              {q.text}
+            </Fade>
+            <Fade at={a + 34} out={last ? undefined : a + each - 26} style={{ marginTop: 44 * u }}>
+              <div style={{ fontFamily: BODY, fontWeight: 700, fontSize: 42 * u, color: C.white }}>{q.name}</div>
+              <div style={{ fontFamily: BODY, fontWeight: 500, fontSize: 32 * u, color: "rgba(255,255,255,.75)", marginTop: 6 * u }}>
+                {q.role}
+              </div>
+              <div style={{ ...caps(u, 24), letterSpacing: "0.2em", color: C.redBright, marginTop: 12 * u }}>Recommandation LinkedIn</div>
+            </Fade>
+          </AbsoluteFill>
+        );
+      })}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1440 * u, display: "flex", justifyContent: "center", gap: 14 * u }}>
+        {QUOTES.map((_, i) => (
+          <div key={i} style={{ width: 14 * u, height: 14 * u, borderRadius: 99, background: Math.floor(f / each) === i ? C.redBright : "rgba(255,255,255,.3)" }} />
+        ))}
       </div>
     </AbsoluteFill>
   );
@@ -491,6 +552,11 @@ export const FilmReel: React.FC = () => (
         <SceneAntony />
       </Cross>
     </Sequence>
+    <Sequence from={S.quotes[0]} durationInFrames={S.quotes[1]}>
+      <Cross dur={S.quotes[1]} inF={24}>
+        <SceneQuotes />
+      </Cross>
+    </Sequence>
     <Sequence from={S.mosaic[0]} durationInFrames={S.mosaic[1]}>
       <Cross dur={S.mosaic[1]} inF={24}>
         <SceneMosaic />
@@ -515,8 +581,37 @@ export const FilmReel: React.FC = () => (
 const TopTag: React.FC = () => {
   const u = useUnit();
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 84 * u, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 220 * u, display: "flex", justifyContent: "center" }}>
       <Stamp at={0} size={50 * u} tilt={-2} />
     </div>
+  );
+};
+
+/**
+ * The Reel's cover (1080×1920 still). Everything sits inside the centre
+ * 1080×1440, the part the Instagram profile grid shows.
+ */
+export const FilmCover: React.FC = () => {
+  const u = useUnit();
+  const { width } = useVideoConfig();
+  const rw = 560 * u;
+  return (
+    <AbsoluteFill style={{ background: "#05070f" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 52%, rgba(42,48,82,.9), transparent 75%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 300 * u, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 150 * u, lineHeight: 1, letterSpacing: "-0.04em", color: C.white }}>Antony Addy</div>
+        <div style={{ marginTop: 18 * u, height: 10 * u, width: 420 * u, borderRadius: 99, background: C.red, boxShadow: `0 0 ${30 * u}px rgba(231,106,93,.6)` }} />
+      </div>
+      <div style={{ position: "absolute", left: width / 2 - 450 * u, top: 560 * u, width: 900 * u, height: 900 * u, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(231,106,93,.25), rgba(231,106,93,0) 70%)" }} />
+      <Img src={roundelLast} style={{ position: "absolute", left: width / 2 - rw / 2, top: 520 * u, width: rw, height: (rw * 1028) / 900, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1190 * u, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 96 * u, lineHeight: 1, letterSpacing: "-0.035em", color: C.white }}>Formations d’Anglais</div>
+        <div style={{ ...caps(u, 30), marginTop: 22 * u }}>Fréjus · Saint-Raphaël</div>
+        <div style={{ marginTop: 34 * u }}>
+          <Stamp at={-60} size={84 * u} />
+        </div>
+      </div>
+      <Grain opacity={0.05} vignette={0.45} />
+    </AbsoluteFill>
   );
 };
