@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { BODY, C, EASE_OUT, HEAD, clamp, useUnit } from "../brand";
 import { Grain } from "./Grain";
-import { Mark } from "./PremiumReel";
+import { Mark, Stamp } from "./PremiumReel";
 import { ROUNDEL_LANDED, Roundel3D } from "./Roundel3D";
 import vieuxPort from "../../assets/lieux/saint-raphael-vieux-port.jpg";
 import quai from "../../assets/lieux/port-frejus-quai.jpg";
@@ -168,23 +168,24 @@ const SceneStRaphael: React.FC = () => {
           Antony Addy
         </Fade>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1300 * u, textAlign: "center", opacity: titleOut }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1240 * u, textAlign: "center", opacity: titleOut }}>
         <Fade at={10} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 112 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: C.white }}>
           Formations
           <br />
           d’Anglais
         </Fade>
-        <Fade at={26} style={{ ...caps(u, 30), marginTop: 34 * u }}>
+        <Fade at={22} style={{ ...caps(u, 30), marginTop: 30 * u }}>
           Saint-Raphaël · Fréjus
-          <br />
-          <span style={{ color: C.redBright, display: "inline-block", marginTop: 14 * u }}>Dès janvier 2027</span>
         </Fade>
+        <div style={{ marginTop: 40 * u }}>
+          <Stamp at={36} size={92 * u} />
+        </div>
       </div>
       {/* Through the ring: Saint-Raphaël, and the first offer. */}
       <Pitch
         at={OPEN_AT + 34}
         place="Saint-Raphaël · Le Vieux-Port"
-        kicker="Dès janvier 2027"
+        kicker="Nouveau"
         title={<>Anglais<br />en groupe</>}
         sub="Petits groupes à Saint-Raphaël et Fréjus"
       />
@@ -293,7 +294,7 @@ const SceneCards: React.FC = () => {
         <Pan src={bassin} pan={[40, 40]} zoom={[1, 1]} dur={dur} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,15,.92) 0%, rgba(5,7,15,.6) 26%, rgba(5,7,15,0) 40%, rgba(5,7,15,0) 70%, rgba(5,7,15,.75) 100%)", opacity: interpolate(f, [8, 24, dur - 46, dur - 30], [0, 1, 1, 0], clamp) }} />
-      <div style={{ position: "absolute", left: 70 * u, right: 70 * u, top: 200 * u, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 70 * u, right: 70 * u, top: 250 * u, textAlign: "center" }}>
         <Fade at={14} out={dur - 46} style={{ ...caps(u, 30), color: C.redBright, letterSpacing: "0.22em" }}>
           Pour chaque profil
         </Fade>
@@ -571,6 +572,22 @@ export const FilmReel: React.FC = () => (
         <Mark />
       </Cross>
     </Sequence>
+    {/* Dès janvier 2027, pinned at the top through the photo scenes. */}
+    <Sequence from={OPEN_AT + 52} durationInFrames={S.antony[0] - OPEN_AT - 52}>
+      <TopTag />
+    </Sequence>
+    <Sequence from={S.mosaic[0]} durationInFrames={S.mosaic[1]}>
+      <TopTag />
+    </Sequence>
     <Grain opacity={0.06} vignette={0.45} />
   </AbsoluteFill>
 );
+
+const TopTag: React.FC = () => {
+  const u = useUnit();
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 84 * u, display: "flex", justifyContent: "center" }}>
+      <Stamp at={0} size={50 * u} tilt={-2} />
+    </div>
+  );
+};

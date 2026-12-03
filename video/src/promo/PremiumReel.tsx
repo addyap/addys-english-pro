@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { BODY, C, EASE_OUT, HEAD, clamp, useUnit } from "../brand";
 import { ClothFlag } from "./ClothFlag";
 import { Grain } from "./Grain";
@@ -150,17 +150,18 @@ export const Mark: React.FC = () => {
         }}
       />
       <Roundel3D width={rw} style={{ left: width / 2 - rw / 2, top: 120 * u, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
-      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: 860 * u, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: 790 * u, textAlign: "center" }}>
         <Line at={100} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 84 * u, lineHeight: 1.1, letterSpacing: "-0.03em", color: C.white }}>
           Parlez anglais
           <br />
           avec assurance.
         </Line>
-        <Line at={124} style={{ ...caps(u), marginTop: 40 * u }}>
+        <Line at={118} style={{ ...caps(u), marginTop: 34 * u }}>
           Formations d’anglais
-          <br />
-          <span style={{ color: C.redBright, display: "inline-block", marginTop: 12 * u }}>Dès janvier 2027</span>
         </Line>
+        <div style={{ marginTop: 26 * u }}>
+          <Stamp at={124} size={84 * u} />
+        </div>
         <Line at={136} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 34 * u, color: "rgba(255,255,255,.72)", marginTop: 18 * u }}>
           Saint-Raphaël · Fréjus · à distance
         </Line>
@@ -171,7 +172,7 @@ export const Mark: React.FC = () => {
           Financement entreprise : on en parle
         </Line>
       </div>
-      <AddressStation url="antonyaddy.com" start={150} top={1380 * u} bottom={1600 * u} />
+      <AddressStation url="antonyaddy.com" start={150} top={1450 * u} bottom={1680 * u} />
     </AbsoluteFill>
   );
 };
@@ -201,3 +202,37 @@ export const PremiumReel: React.FC = () => (
     <Grain opacity={0.06} vignette={0.5} />
   </AbsoluteFill>
 );
+
+/**
+ * "Dès janvier 2027" as a red sticker: pops in with a little overshoot and
+ * tilt, then glows gently. `at` is the frame it appears (scene-relative).
+ */
+export const Stamp: React.FC<{ at: number; size: number; text?: string; tilt?: number }> = ({ at, size, text = "Dès janvier 2027", tilt = -3 }) => {
+  const f = useCurrentFrame();
+  const u = useUnit();
+  const p = interpolate(f, [at, at + 14], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.7, 0.64, 1) });
+  const glow = 0.35 + 0.15 * Math.sin((f - at) / 9);
+  return (
+    <div
+      style={{
+        display: "inline-block",
+        padding: `${size * 0.28}px ${size * 0.6}px`,
+        borderRadius: size * 0.36,
+        background: `linear-gradient(180deg, ${C.redBright}, ${C.red})`,
+        fontFamily: HEAD,
+        fontWeight: 800,
+        fontSize: size,
+        lineHeight: 1,
+        letterSpacing: "-0.02em",
+        color: C.white,
+        whiteSpace: "nowrap",
+        boxShadow: `0 ${18 * u}px ${44 * u}px rgba(0,0,0,.45), 0 0 ${70 * u}px rgba(231,106,93,${glow}), inset 0 ${2 * u}px 0 rgba(255,255,255,.25)`,
+        opacity: interpolate(f, [at, at + 4], [0, 1], clamp),
+        scale: 0.4 + 0.6 * p,
+        rotate: `${tilt + (1 - p) * -8}deg`,
+      }}
+    >
+      {text}
+    </div>
+  );
+};
