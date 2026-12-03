@@ -2,7 +2,7 @@ import React from "react";
 import { Composition, Folder } from "remotion";
 import { fontsReady } from "./brand";
 import data from "./data.json";
-import { PROMO_INTRO_FRAMES, PromoIntro, promoIntroSchema } from "./promo/PromoIntro";
+import { PromoIntro, promoIntroFrames, promoIntroSchema } from "./promo/PromoIntro";
 import { SOCIAL_FRAMES, SocialClip, socialClipSchema } from "./social/SocialClip";
 import { Intro } from "./training/Intro";
 import { Outro } from "./training/Outro";
@@ -51,7 +51,7 @@ export const RemotionRoot: React.FC = () => (
             width={1080}
             height={1920}
             fps={30}
-            durationInFrames={PROMO_INTRO_FRAMES}
+            durationInFrames={promoIntroFrames(look)}
             defaultProps={{ look, flag, title: "Formations d’Anglais", url: "antonyaddy.com", name: "Antony Addy" }}
           />
         )),

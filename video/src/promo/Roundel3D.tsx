@@ -4,9 +4,9 @@ import last from "../../blender/roundel-intro-last.png";
 import clip from "../../blender/roundel-intro.webm";
 
 /** Frames in the Blender entrance render (build_roundel.py --intro). */
-export const ROUNDEL_FRAMES = 120;
+export const ROUNDEL_FRAMES = 180;
 /** The badge has landed face-on by this frame of the clip. */
-export const ROUNDEL_LANDED = 70;
+export const ROUNDEL_LANDED = 105;
 
 /**
  * The 3D Formations roundel turning in (rendered in video/blender/ with a

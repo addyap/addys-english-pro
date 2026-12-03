@@ -16,7 +16,22 @@ export const promoIntroSchema = z.object({
 });
 export type PromoIntroProps = z.infer<typeof promoIntroSchema>;
 
-export const PROMO_INTRO_FRAMES = 210; // 7 s at 30 fps
+export const PROMO_INTRO_FRAMES = 210; // site look: 7 s at 30 fps
+
+/**
+ * Cinematic timeline (frames at 30 fps). One beat at a time, each with room:
+ * the flag establishes, the roundel turns in slowly and lands, then lifts as
+ * the photo appears; name, title and address follow; a full second's hold.
+ */
+export const CINEMA = {
+  roundelAt: 40, // badge starts turning in (lands ROUNDEL_LANDED frames later)
+  lift: 160, // badge rises, photo revealed (2 s)
+  name: 200, // name lower-third
+  title: 236, // "Formations d'Anglais"
+  url: 272, // antonyaddy.com + underline
+  end: 350, // ~11.7 s, holding from ~320
+};
+export const promoIntroFrames = (look: "site" | "cinema") => (look === "cinema" ? CINEMA.end : PROMO_INTRO_FRAMES);
 
 const PHOTO = "lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png"; // 960×960, smiling at the desk
 
@@ -185,8 +200,9 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const u = useUnit();
-  const ROUNDEL_AT = 26;
-  const lift = interpolate(frame, [104, 140], [0, 1], { ...clamp, easing: EASE_OUT }); // roundel moves up, photo appears
+  const T = CINEMA;
+  const ROUNDEL_AT = T.roundelAt;
+  const lift = interpolate(frame, [T.lift, T.lift + 60], [0, 1], { ...clamp, easing: EASE_OUT }); // roundel moves up, photo appears
 
   // A big banner across the upper half: wider than the frame but whole enough
   // to read as the flag, fading into the ink below.
@@ -205,9 +221,9 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
           paddingTop: height * 0.05,
           WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 38%, transparent 66%)",
           maskImage: "linear-gradient(180deg, #000 0%, #000 38%, transparent 66%)",
-          opacity: interpolate(frame, [0, 30, 70, 120], [0, 0.85, 0.6, 0.38], clamp),
-          scale: interpolate(frame, [0, 210], [1.18, 1.0], clamp),
-          filter: `blur(${interpolate(frame, [50, 110], [0, 7], clamp)}px) saturate(1.1)`,
+          opacity: interpolate(frame, [0, 40, 110, 200], [0, 0.85, 0.6, 0.38], clamp),
+          scale: interpolate(frame, [0, T.end], [1.18, 1.0], clamp),
+          filter: `blur(${interpolate(frame, [80, 190], [0, 7], clamp)}px) saturate(1.1)`,
         }}
       >
         <ClothFlag kind={flag} width={flagW} />
@@ -225,7 +241,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
           height: 1040 * u,
           borderRadius: "50%",
           background: "radial-gradient(closest-side, rgba(231,106,93,.28), rgba(231,106,93,0) 70%)",
-          opacity: interpolate(frame, [ROUNDEL_AT + 30, ROUNDEL_AT + 70], [0, 1], clamp),
+          opacity: interpolate(frame, [ROUNDEL_AT + 45, ROUNDEL_AT + ROUNDEL_LANDED], [0, 1], clamp),
         }}
       />
 
@@ -253,7 +269,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
       >
         <Img
           src={staticFile(PHOTO)}
-          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%", scale: interpolate(frame, [104, 210], [1.15, 1.02], clamp) }}
+          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%", scale: interpolate(frame, [T.lift, T.end], [1.15, 1.02], clamp) }}
         />
         {/* Lower-third: his name over a soft gradient, with the red bar. */}
         {name && (
@@ -266,7 +282,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
                 bottom: 0,
                 height: 340 * u,
                 background: "linear-gradient(180deg, rgba(5,7,15,0) 0%, rgba(5,7,15,.72) 42%, rgba(5,7,15,.95) 100%)",
-                opacity: interpolate(frame, [104, 126], [0, 1], clamp), // with the photo, so the laptop logo never shows
+                opacity: interpolate(frame, [T.lift, T.lift + 35], [0, 1], clamp), // with the photo, so the laptop logo never shows
               }}
             />
             <div
@@ -282,7 +298,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
               <div
                 style={{
                   width: 8 * u,
-                  height: interpolate(frame, [128, 146], [0, 70], { ...clamp, easing: EASE_OUT }) * u,
+                  height: interpolate(frame, [T.name, T.name + 26], [0, 70], { ...clamp, easing: EASE_OUT }) * u,
                   borderRadius: 99,
                   background: C.red,
                 }}
@@ -297,7 +313,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
                     letterSpacing: "-0.03em",
                     color: C.white,
                     textShadow: "0 2px 18px rgba(0,0,0,.45)",
-                    translate: interpolate(frame, [134, 156], ["-105% 0px", "0% 0px"], { ...clamp, easing: EASE_OUT }),
+                    translate: interpolate(frame, [T.name + 8, T.name + 40], ["-105% 0px", "0% 0px"], { ...clamp, easing: EASE_OUT }),
                   }}
                 >
                   {name}
@@ -320,8 +336,8 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
           fontWeight: 800,
           fontSize: 96 * u,
           lineHeight: 1.0,
-          letterSpacing: `${interpolate(frame, [138, 190], [0.18, -0.035], { ...clamp, easing: EASE_OUT })}em`,
-          opacity: interpolate(frame, [138, 158], [0, 1], clamp),
+          letterSpacing: `${interpolate(frame, [T.title, T.title + 64], [0.18, -0.035], { ...clamp, easing: EASE_OUT })}em`,
+          opacity: interpolate(frame, [T.title, T.title + 26], [0, 1], clamp),
         }}
       >
         {title}
@@ -336,7 +352,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
           flexDirection: "column",
           alignItems: "center",
           gap: 22 * u,
-          opacity: interpolate(frame, [160, 176], [0, 1], clamp),
+          opacity: interpolate(frame, [T.url, T.url + 20], [0, 1], clamp),
         }}
       >
         <div style={{ fontFamily: BODY, fontWeight: 600, fontSize: 46 * u, color: C.redBright, letterSpacing: "0.02em" }}>{url}</div>
@@ -345,7 +361,7 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
             height: 6 * u,
             borderRadius: 99,
             background: C.red,
-            width: interpolate(frame, [166, 196], [0, 420], { ...clamp, easing: EASE_OUT }) * u,
+            width: interpolate(frame, [T.url + 8, T.url + 48], [0, 420], { ...clamp, easing: EASE_OUT }) * u,
           }}
         />
       </div>

@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 LOOP = 120  # frames: 4 s at 30 fps
 INTRO = "--intro" in ARGS  # promo intro: entrance animation, larger frames
+INTRO_FRAMES = 180  # 6 s: a slow, unhurried turn-in
 
 # Layer: (svg, front-face height, thickness, material). Heights in scene units;
 # the roundel is normalised to 2.0 units tall.
@@ -118,7 +119,7 @@ def build():
     if INTRO:
         # Promo intro: turns in from edge-on, overshoots a little, lands
         # face-on, then drifts very gently.
-        for frame, deg in ((0, -100), (44, 7), (58, -2.5), (70, 0), (119, 5)):
+        for frame, deg in ((0, -100), (66, 7), (87, -2.5), (105, 0), (INTRO_FRAMES - 1, 5)):
             pivot.rotation_euler = (0, math.radians(deg), 0)
             pivot.keyframe_insert("rotation_euler", index=1, frame=frame)
     else:
@@ -157,7 +158,7 @@ def build():
         sweep = light("Sweep", "AREA", (-6.0, 0.5, 4.0), 520, 0.4)
         sweep.data.shape = "RECTANGLE"
         sweep.data.size, sweep.data.size_y = 0.3, 8.0
-        for frame, x in ((26, -6.0), (82, 6.0)):
+        for frame, x in ((39, -6.0), (123, 6.0)):
             sweep.location.x = x
             sweep.keyframe_insert("location", index=0, frame=frame)
     light("Rim", "AREA", (4.5, 1.5, 3.0), 380, 2.5, (1.0, 0.92, 0.88))
@@ -184,7 +185,7 @@ def build():
     scene.cycles.sample_clamp_indirect = 1.5
     scene.cycles.sample_clamp_direct = 6.0
     scene.cycles.max_bounces = 6
-    scene.frame_start, scene.frame_end = 0, LOOP - 1
+    scene.frame_start, scene.frame_end = 0, (INTRO_FRAMES if INTRO else LOOP) - 1
     scene.render.fps = 30
     return scene
 
