@@ -1,5 +1,5 @@
 # Sound effects
 
-- `click.wav`: a recorded mouse-button click (press, then release ~100 ms
-  later): `sounds/button_tiny` from the npm package `ion-sound` (MIT,
-  © Denis Ineshin), trimmed to the press and normalised.
+- `click.wav`: a real mouse click, recorded (Asus mouse, button down then
+  up 90 ms later). From `assets/asus-mouse.mp3` in the npm package
+  `button-sounds` by Josh W. Comeau (MIT), samples down1 + up1.
