@@ -10,6 +10,8 @@ export const promoIntroSchema = z.object({
   look: z.enum(["site", "cinema"]),
   flag: z.enum(["union", "england"]),
   title: z.string(),
+  /** Shown as a lower-third on the photo (cinematic look). */
+  name: z.string().optional(),
   url: z.string(),
 });
 export type PromoIntroProps = z.infer<typeof promoIntroSchema>;
@@ -179,7 +181,7 @@ const SiteIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
 /* ------------------------------------------------------------------ */
 /* B. Cinematic: dark, deep, slow.                                     */
 /* ------------------------------------------------------------------ */
-const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
+const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const u = useUnit();
@@ -253,6 +255,57 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url }) => {
           src={staticFile(PHOTO)}
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%", scale: interpolate(frame, [104, 210], [1.15, 1.02], clamp) }}
         />
+        {/* Lower-third: his name over a soft gradient, with the red bar. */}
+        {name && (
+          <>
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 340 * u,
+                background: "linear-gradient(180deg, rgba(5,7,15,0) 0%, rgba(5,7,15,.72) 42%, rgba(5,7,15,.95) 100%)",
+                opacity: interpolate(frame, [104, 126], [0, 1], clamp), // with the photo, so the laptop logo never shows
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                left: 44 * u,
+                bottom: 40 * u,
+                display: "flex",
+                alignItems: "center",
+                gap: 20 * u,
+              }}
+            >
+              <div
+                style={{
+                  width: 8 * u,
+                  height: interpolate(frame, [128, 146], [0, 70], { ...clamp, easing: EASE_OUT }) * u,
+                  borderRadius: 99,
+                  background: C.red,
+                }}
+              />
+              <div style={{ overflow: "hidden" }}>
+                <div
+                  style={{
+                    fontFamily: HEAD,
+                    fontWeight: 800,
+                    fontSize: 72 * u,
+                    lineHeight: 1.1,
+                    letterSpacing: "-0.03em",
+                    color: C.white,
+                    textShadow: "0 2px 18px rgba(0,0,0,.45)",
+                    translate: interpolate(frame, [134, 156], ["-105% 0px", "0% 0px"], { ...clamp, easing: EASE_OUT }),
+                  }}
+                >
+                  {name}
+                </div>
+              </div>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Title: letter-spacing tightens as it resolves. */}
