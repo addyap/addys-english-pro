@@ -3,6 +3,7 @@ import { AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurren
 import { BODY, C, EASE_OUT, HEAD, clamp, useUnit } from "../brand";
 import { Grain } from "./Grain";
 import { Mark } from "./PremiumReel";
+import { ROUNDEL_LANDED, Roundel3D } from "./Roundel3D";
 import vieuxPort from "../../assets/lieux/saint-raphael-vieux-port.jpg";
 import quai from "../../assets/lieux/port-frejus-quai.jpg";
 import bassin from "../../assets/lieux/port-frejus-bassin.jpg";
@@ -20,20 +21,21 @@ const PORTRAIT = "lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png";
 const GROUP = "photos/groupe-capg-grasse-2026-1600.webp";
 
 const S = {
-  stRaphael: [0, 210],
-  strips: [200, 190],
-  cards: [380, 190],
-  dive: [560, 130],
-  antony: [690, 200],
-  mosaic: [880, 190],
-  mark: [1060, 245],
+  stRaphael: [0, 300],
+  strips: [290, 190],
+  cards: [470, 190],
+  dive: [650, 130],
+  antony: [780, 200],
+  mosaic: [970, 190],
+  mark: [1150, 245],
 } as const;
-export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1305 ≈ 43.5 s
+export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1395 = 46.5 s
 
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 const pop = Easing.bezier(0.34, 1.4, 0.64, 1);
-const RING = "#c8102e";
-const BAR = "#10218b";
+// The logo's own enamel colours (sampled from the 3D render).
+const RING = "#da0d10";
+const BAR = "#0b0f80";
 
 const caps = (u: number, size = 30): React.CSSProperties => ({
   fontFamily: BODY,
@@ -160,20 +162,86 @@ const Station: React.FC<{ children: React.ReactNode; name: string; open?: number
 
 /* ------------------------------------------------------------------ scenes */
 
+/**
+ * The opening: the Formations roundel turns in and lands, with the title from
+ * the first second; the Vieux-Port appears through its ring, then the camera
+ * flies through the ring into Saint-Raphaël.
+ *
+ * Ring geometry in the 900×1028 render (blender/roundel-intro-last.png):
+ * centre (457, 639), inner radius 177 px; the inside is transparent.
+ */
+const HOLE = { x: 457, y: 639, r: 177, w: 900, h: 1028 };
+const OPEN_AT = 170; // fly-through starts
 const SceneStRaphael: React.FC = () => {
+  const f = useCurrentFrame();
   const u = useUnit();
+  const { width } = useVideoConfig();
   const dur = S.stRaphael[1];
+  const lw = 760 * u;
+  const k = lw / HOLE.w;
+  const cx = width / 2;
+  const cy = 820 * u;
+  const left = cx - HOLE.x * k;
+  const top = cy - HOLE.y * k;
+  // Fly-through: the logo scales up around the ring's centre until the ring
+  // has passed the edges of the frame.
+  const fly = interpolate(f, [OPEN_AT, OPEN_AT + 46], [0, 1], { ...clamp, easing: Easing.bezier(0.55, 0, 0.85, 0.35) });
+  const zoom = Math.pow(20, fly);
+  const holeR = (HOLE.r + 3) * k * zoom;
+  // Fly into the open gap below the bar (y ≈ 760 in the render), not the
+  // middle of the ring, which the bar and tower cover.
+  const oy = cy + (760 - HOLE.y) * k;
+  const holeY = oy + (cy - oy) * zoom;
+  const seen = interpolate(f, [ROUNDEL_LANDED - 8, ROUNDEL_LANDED + 26], [0, 1], clamp);
+  const full = fly >= 0.999;
+  const titleOut = interpolate(f, [OPEN_AT - 6, OPEN_AT + 10], [1, 0], clamp);
   return (
-    <AbsoluteFill>
-      <Station name="SAINT-RAPHAËL" open={96}>
-        <Pan src={vieuxPort} pan={[8, 60]} zoom={[1.15, 1.0]} dur={dur} />
-        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,15,0) 55%, rgba(5,7,15,.7) 100%)" }} />
-      </Station>
+    <AbsoluteFill style={{ background: "#05070f" }}>
+      {/* A soft pool of light behind the badge. */}
+      <div
+        style={{
+          position: "absolute",
+          left: cx - 560 * u,
+          top: cy - 560 * u,
+          width: 1120 * u,
+          height: 1120 * u,
+          borderRadius: "50%",
+          background: "radial-gradient(closest-side, rgba(231,106,93,.22), rgba(231,106,93,0) 70%)",
+          opacity: interpolate(f, [40, 100], [0, 1], clamp) * (1 - fly),
+        }}
+      />
+      {/* The place, seen through the ring (then the whole frame). */}
+      <AbsoluteFill style={{ clipPath: full ? undefined : `circle(${holeR}px at ${cx}px ${holeY}px)`, opacity: seen }}>
+        <Pan src={vieuxPort} pan={[14, 60]} zoom={[1.5 - 0.4 * fly, 1.0]} dur={dur} />
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,15,0) 55%, rgba(5,7,15,.7) 100%)", opacity: fly }} />
+      </AbsoluteFill>
+      {!full && (
+        <div style={{ position: "absolute", inset: 0, transform: `scale(${zoom})`, transformOrigin: `${cx}px ${oy}px` }}>
+          <Roundel3D width={lw} style={{ left, top, filter: `drop-shadow(0 40px 60px rgba(0,0,0,${0.55 * (1 - fly)}))` }} />
+        </div>
+      )}
+      {/* Formations, from the first second. */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 170 * u, textAlign: "center", opacity: titleOut }}>
+        <Fade at={6} style={caps(u, 30)}>
+          Antony Addy
+        </Fade>
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1300 * u, textAlign: "center", opacity: titleOut }}>
+        <Fade at={10} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 112 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: C.white }}>
+          Formations
+          <br />
+          d’Anglais
+        </Fade>
+        <Fade at={26} style={{ ...caps(u, 30), marginTop: 34 * u }}>
+          Saint-Raphaël · Fréjus · <span style={{ color: C.redBright }}>2027</span>
+        </Fade>
+      </div>
+      {/* Through the ring: Saint-Raphaël. */}
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 250 * u, textAlign: "center" }}>
-        <Fade at={140} style={caps(u)}>
+        <Fade at={OPEN_AT + 40} style={caps(u)}>
           Le Vieux-Port
         </Fade>
-        <Fade at={148} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 108 * u, letterSpacing: "-0.03em", color: C.white, marginTop: 12 * u, textShadow: "0 4px 30px rgba(0,0,0,.5)" }}>
+        <Fade at={OPEN_AT + 48} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 108 * u, letterSpacing: "-0.03em", color: C.white, marginTop: 12 * u, textShadow: "0 4px 30px rgba(0,0,0,.5)" }}>
           Saint-Raphaël
         </Fade>
       </div>
