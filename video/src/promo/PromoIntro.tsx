@@ -807,7 +807,7 @@ const AddressStation: React.FC<{
         />
       </svg>
       <Sequence from={start + CLICK} layout="none">
-        <Audio src={click} volume={0.9} />
+        <Audio src={click} volume={1} />
       </Sequence>
     </>
   );
