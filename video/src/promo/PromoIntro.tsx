@@ -1,6 +1,8 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Audio,
+  Easing,
   Img,
   Sequence,
   interpolate,
@@ -13,6 +15,7 @@ import { BODY, C, EASE_OUT, HEAD, Station, clamp, useUnit } from "../brand";
 import { ClothFlag, clothHeight } from "./ClothFlag";
 import { Grain } from "./Grain";
 import { ROUNDEL_LANDED, Roundel3D } from "./Roundel3D";
+import click from "../../sfx/click.wav";
 
 export const promoIntroSchema = z.object({
   look: z.enum(["site", "cinema"]),
@@ -40,7 +43,7 @@ export const CINEMA = {
   credits: 234, // credential lines under the name
   title: 290, // "Formations d'Anglais"
   url: 326, // antonyaddy.com + underline
-  end: 404, // ~13.5 s, holding from ~374
+  end: 430, // ~14.3 s: the address is clicked at url + 66, then a hold
 };
 export const promoIntroFrames = (look: "site" | "cinema") =>
   look === "cinema" ? CINEMA.end : PROMO_INTRO_FRAMES;
@@ -569,7 +572,43 @@ const AddressStation: React.FC<{
   });
   const open = interpolate(f, [10, 34], [0, 1], { ...clamp, easing: EASE_OUT });
   const dot = interpolate(f, [6, 14], [0, 1], { ...clamp, easing: EASE_OUT });
-  const sweep = interpolate(f, [34, 62], [-0.4, 1.4], clamp);
+  // The cursor glides in and clicks; the click sets off the light sweep.
+  const CLICK = 66;
+  const sweep = interpolate(f, [CLICK + 2, CLICK + 30], [-0.4, 1.4], clamp);
+  const press = interpolate(
+    f,
+    [CLICK - 1, CLICK + 2, CLICK + 14],
+    [1, 0.95, 1],
+    {
+      ...clamp,
+      easing: EASE_OUT,
+    },
+  );
+  const flash = interpolate(
+    f,
+    [CLICK, CLICK + 3, CLICK + 30],
+    [0, 1, 0],
+    clamp,
+  );
+  const glide = interpolate(f, [38, CLICK - 3], [0, 1], {
+    ...clamp,
+    easing: Easing.bezier(0.45, 0, 0.2, 1),
+  });
+  const tipX = width / 2 + 150 * u;
+  const tipY = mid + 34 * u;
+  const curX = tipX + (1 - glide) * 330 * u;
+  const curY =
+    tipY + (1 - glide) * 560 * u - Math.sin(Math.PI * glide) * 70 * u;
+  const curScale = interpolate(
+    f,
+    [CLICK - 1, CLICK + 2, CLICK + 9],
+    [1, 0.84, 1],
+    clamp,
+  );
+  const ripple = interpolate(f, [CLICK, CLICK + 22], [0, 1], {
+    ...clamp,
+    easing: EASE_OUT,
+  });
   const dotIdx = url.lastIndexOf(".");
   const chars = [...url];
   const line = (y0: number, len: number): React.CSSProperties => ({
@@ -610,7 +649,10 @@ const AddressStation: React.FC<{
         {/* Opens out from the centre (clipped here, so the border clips with it). */}
         <div
           style={{
-            clipPath: open < 1 ? `inset(0 ${(1 - open) * 50}% 0 ${(1 - open) * 50}% round ${pillH / 2}px)` : "none",
+            clipPath:
+              open < 1
+                ? `inset(0 ${(1 - open) * 50}% 0 ${(1 - open) * 50}% round ${pillH / 2}px)`
+                : "none",
             opacity: interpolate(f, [10, 18], [0, 1], clamp),
           }}
         >
@@ -625,8 +667,9 @@ const AddressStation: React.FC<{
               borderRadius: 99,
               background:
                 "linear-gradient(180deg, rgba(30,36,70,.85), rgba(12,15,34,.85))",
-              border: `${2 * u}px solid rgba(231,106,93,${0.35 + 0.5 * open})`,
-              boxShadow: `0 20px 60px rgba(0,0,0,.5), 0 0 ${60 * open}px rgba(231,106,93,.30), inset 0 1px 0 rgba(255,255,255,.12)`,
+              border: `${2 * u}px solid rgba(231,106,93,${0.35 + 0.5 * open + 0.15 * flash})`,
+              boxShadow: `0 20px 60px rgba(0,0,0,.5), 0 0 ${60 * open + 70 * flash}px rgba(231,106,93,${0.3 + 0.35 * flash}), inset 0 1px 0 rgba(255,255,255,.12)`,
+              scale: press,
               overflow: "hidden",
               boxSizing: "border-box",
             }}
@@ -721,6 +764,51 @@ const AddressStation: React.FC<{
           </div>
         </div>
       </div>
+
+      {/* Click ripple. */}
+      {f >= CLICK && ripple < 1 && (
+        <div
+          style={{
+            position: "absolute",
+            left: tipX - 60 * u,
+            top: tipY - 60 * u,
+            width: 120 * u,
+            height: 120 * u,
+            borderRadius: "50%",
+            border: `${4 * u}px solid ${C.redBright}`,
+            background: "rgba(231,106,93,.18)",
+            scale: 0.2 + ripple * 1.6,
+            opacity: 0.9 * (1 - ripple),
+          }}
+        />
+      )}
+      {/* The pointer (its tip is the hotspot). */}
+      <svg
+        viewBox="0 0 24 24"
+        style={{
+          position: "absolute",
+          left: curX - 4 * u,
+          top: curY - 2 * u,
+          width: 72 * u,
+          height: 72 * u,
+          overflow: "visible",
+          opacity: interpolate(f, [38, 46], [0, 1], clamp),
+          scale: curScale,
+          transformOrigin: "6% 3%",
+          filter: "drop-shadow(0 6px 10px rgba(0,0,0,.55))",
+        }}
+      >
+        <path
+          d="M2 1 L2 19.5 L6.6 15.2 L9.6 22 L12.8 20.6 L9.9 13.9 L16.2 13.9 Z"
+          fill="#fff"
+          stroke="#111"
+          strokeWidth={1.3}
+          strokeLinejoin="round"
+        />
+      </svg>
+      <Sequence from={start + CLICK} layout="none">
+        <Audio src={click} volume={0.9} />
+      </Sequence>
     </>
   );
 };
