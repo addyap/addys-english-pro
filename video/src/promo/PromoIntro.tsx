@@ -324,23 +324,42 @@ const CinemaIntro: React.FC<PromoIntroProps> = ({ flag, title, url, name }) => {
         )}
       </div>
 
-      {/* Title: letter-spacing tightens as it resolves. */}
+      {/* Title: locked to one line at its final spacing (nothing can reflow);
+          each word rises out of a mask, sharpening as it settles. */}
       <div
         style={{
           position: "absolute",
-          left: 70 * u,
-          right: 70 * u,
+          left: 0,
+          right: 0,
           top: height * 0.42 + 760 * u + 70 * u,
-          textAlign: "center",
+          display: "flex",
+          justifyContent: "center",
+          gap: "0.26em",
+          whiteSpace: "nowrap",
           fontFamily: HEAD,
           fontWeight: 800,
           fontSize: 96 * u,
-          lineHeight: 1.0,
-          letterSpacing: `${interpolate(frame, [T.title, T.title + 64], [0.18, -0.035], { ...clamp, easing: EASE_OUT })}em`,
-          opacity: interpolate(frame, [T.title, T.title + 26], [0, 1], clamp),
+          lineHeight: 1.15,
+          letterSpacing: "-0.035em",
         }}
       >
-        {title}
+        {title.split(" ").map((word, i) => {
+          const s = T.title + i * 9;
+          return (
+            <span key={i} style={{ display: "inline-block", overflow: "hidden", paddingBottom: "0.08em" }}>
+              <span
+                style={{
+                  display: "inline-block",
+                  translate: interpolate(frame, [s, s + 34], ["0px 105%", "0px 0%"], { ...clamp, easing: EASE_OUT }),
+                  filter: `blur(${interpolate(frame, [s, s + 26], [6, 0], clamp) * u}px)`,
+                  opacity: interpolate(frame, [s, s + 14], [0, 1], clamp),
+                }}
+              >
+                {word}
+              </span>
+            </span>
+          );
+        })}
       </div>
       <div
         style={{
