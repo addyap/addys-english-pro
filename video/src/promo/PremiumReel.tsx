@@ -173,8 +173,11 @@ export const Mark: React.FC = () => {
         </Line>
       </div>
       <AddressStation url="antonyaddy.com" start={150} top={1450 * u} bottom={1680 * u} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1720 * u, textAlign: "center" }}>
-        <Line at={200} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 46 * u, color: C.white, letterSpacing: "0.01em" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1705 * u, textAlign: "center" }}>
+        <Line at={196} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 64 * u, color: C.white, letterSpacing: "0.01em" }}>
+          06 49 82 98 26
+        </Line>
+        <Line at={208} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 46 * u, color: C.white, letterSpacing: "0.01em", marginTop: 10 * u }}>
           formations<span style={{ color: C.redBright }}>@</span>antonyaddy.com
         </Line>
       </div>
