@@ -133,7 +133,7 @@ export const Mark: React.FC = () => {
   const f = useCurrentFrame();
   const u = useUnit();
   const { width } = useVideoConfig();
-  const rw = 560 * u;
+  const rw = 500 * u;
   return (
     <AbsoluteFill style={{ background: "#05070f" }}>
       <AbsoluteFill style={{ background: "radial-gradient(60% 40% at 50% 30%, rgba(42,48,82,.85), transparent 75%)" }} />
@@ -150,7 +150,7 @@ export const Mark: React.FC = () => {
         }}
       />
       <Roundel3D width={rw} style={{ left: width / 2 - rw / 2, top: 120 * u, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
-      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: 790 * u, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: 720 * u, textAlign: "center" }}>
         <Line at={100} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 84 * u, lineHeight: 1.1, letterSpacing: "-0.03em", color: C.white }}>
           Parlez anglais
           <br />
@@ -162,17 +162,22 @@ export const Mark: React.FC = () => {
         <div style={{ marginTop: 26 * u }}>
           <Stamp at={124} size={84 * u} />
         </div>
-        <Line at={136} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 34 * u, color: "rgba(255,255,255,.72)", marginTop: 18 * u }}>
-          Saint-Raphaël · Fréjus · à distance
+        <Line at={136} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 42 * u, color: "rgba(255,255,255,.85)", marginTop: 20 * u }}>
+          Fréjus · Saint-Raphaël
         </Line>
-        <Line at={148} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 36 * u, color: C.white, marginTop: 34 * u }}>
+        <Line at={148} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 48 * u, color: C.white, marginTop: 30 * u }}>
           Premier échange offert
         </Line>
-        <Line at={160} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 30 * u, color: "rgba(255,255,255,.7)", marginTop: 12 * u }}>
+        <Line at={160} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 38 * u, color: "rgba(255,255,255,.82)", marginTop: 12 * u }}>
           Financement entreprise : on en parle
         </Line>
       </div>
       <AddressStation url="antonyaddy.com" start={150} top={1450 * u} bottom={1680 * u} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1720 * u, textAlign: "center" }}>
+        <Line at={200} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 46 * u, color: C.white, letterSpacing: "0.01em" }}>
+          formations<span style={{ color: C.redBright }}>@</span>antonyaddy.com
+        </Line>
+      </div>
     </AbsoluteFill>
   );
 };
