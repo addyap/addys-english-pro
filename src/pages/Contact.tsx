@@ -348,6 +348,7 @@ const Contact = () => {
       />
       
       <PageHero
+        roundel
         eyebrow="Contact · Premier échange gratuit"
         title={arrivalKey && ARRIVAL_INTROS[arrivalKey] ? ARRIVAL_INTROS[arrivalKey].title : 'Prenons contact'}
         lede={arrivalKey && ARRIVAL_INTROS[arrivalKey]

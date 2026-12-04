@@ -19,12 +19,23 @@ export const PageHero: React.FC<{
   aside?: React.ReactNode;
   children?: React.ReactNode;
   titleClassName?: string;
-}> = ({ eyebrow, title, lede, actions, note, aside, children, titleClassName = 'h1' }) => (
+  /** No aside: the 3D Formations roundel turns in on the right (top right on phones). */
+  roundel?: boolean;
+}> = ({ eyebrow, title, lede, actions, note, aside, children, titleClassName = 'h1', roundel = false }) => {
+  const side = aside ?? (roundel ? (
+    <div className="hidden justify-center lg:flex">
+      <RoundelBadge3D alt="" className="w-40 drop-shadow-xl" />
+    </div>
+  ) : null);
+  return (
   <section className="relative overflow-hidden border-b border-[hsl(var(--ink)/.08)] tone-paper">
     <div
-      className={`container-site grid items-center gap-10 py-12 sm:py-16 lg:py-20 ${aside ? 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16' : ''}`}
+      className={`container-site relative grid items-center gap-10 py-12 sm:py-16 lg:py-20 ${aside ? 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16' : side ? 'lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16' : ''}`}
     >
-      <div className="min-w-0 max-w-3xl">
+      {roundel && !aside && (
+        <RoundelBadge3D alt="" className="absolute right-4 top-8 w-14 drop-shadow-xl sm:right-6 sm:w-20 lg:hidden" />
+      )}
+      <div className={`min-w-0 max-w-3xl ${roundel && !aside ? 'pr-16 sm:pr-24 lg:pr-0' : ''}`}>
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <h1 className={`${titleClassName} ${eyebrow ? 'mt-4' : ''}`}>{title}</h1>
         {lede && <p className="lede mt-5 max-w-2xl">{lede}</p>}
@@ -32,10 +43,11 @@ export const PageHero: React.FC<{
         {note && <p className="mt-4 text-sm body-muted">{note}</p>}
         {children}
       </div>
-      {aside && <div className="min-w-0">{aside}</div>}
+      {side && <div className="min-w-0">{side}</div>}
     </div>
   </section>
-);
+  );
+};
 
 /**
  * Who you'll work with: the real portrait, the Formations roundel, and the

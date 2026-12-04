@@ -56,6 +56,7 @@ const TestPositionnement = () => {
       />
 
       <PageHero
+        roundel
         eyebrow="Ressource gratuite · CECRL A1 → C1"
         title="Test de positionnement en anglais"
         lede={<>Situez votre niveau d'anglais en {MINUTES} minutes environ, gratuitement et sans inscription : {QUESTIONS.length} questions de grammaire et de vocabulaire, de plus en plus difficiles, du niveau débutant (A1) au niveau avancé (C1).</>}

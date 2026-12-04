@@ -83,6 +83,7 @@ const Testimonials = () => {
       />
       
       <PageHero
+        roundel
         eyebrow="Leurs mots, leur expérience"
         title="Témoignages"
         lede={<>Depuis plus de {EXPERIENCE_FLOOR} ans, j'accompagne des adultes de tous horizons : cadres, étudiants en école de commerce, conseillers de vente, assistants de direction, notaires, préparateurs physiques… Voici ce qu'ils en disent, sur LinkedIn.</>}

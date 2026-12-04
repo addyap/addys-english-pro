@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useLocation, Link } from "react-router-dom";
 import { Home, BookOpen, Laptop, Target, Mail } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import { trackEvent } from '@/lib/analytics';
 
 type RecoveryAction = {
@@ -51,6 +52,7 @@ const NotFound = () => {
 
       <section className="tone-paper section">
         <div className="container-narrow text-center">
+          <RoundelBadge3D alt="" className="mx-auto mb-6 w-28 drop-shadow-xl sm:w-36" />
           <p className="eyebrow justify-center">Erreur 404 · Page introuvable</p>
           <h1 className="display mt-5">Mind the <span className="text-red">gap.</span></h1>
           <p className="lede mx-auto mt-6 max-w-md">
