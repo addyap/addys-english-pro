@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import { Reveal } from '@/components/motion/Reveal';
 import { PageHero } from '@/components/site/PageHero';
+import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import { Section, SectionHeader, CheckList, Eyebrow } from '@/components/site/primitives';
 import CtaBand from '@/components/site/CtaBand';
 import InstagramSection from '@/components/site/InstagramSection';
@@ -85,7 +86,7 @@ const About = () => {
           </>
         }
         aside={
-          <figure className="mx-auto w-full max-w-[26rem]">
+          <figure className="relative mx-auto w-full max-w-[26rem]">
             <div className="photo aspect-square shadow-[var(--shadow-floating)]">
               <img
                 src="/photos/antony-addy-desk-800.webp"
@@ -95,6 +96,7 @@ const About = () => {
                 width="800" height="800" decoding="async" {...{ fetchpriority: 'high' }}
               />
             </div>
+            <RoundelBadge3D className="absolute -left-4 -top-8 w-24 drop-shadow-xl sm:-left-8 sm:-top-10 sm:w-32" />
             <figcaption className="photo-caption">Antony Addy · Formateur professionnel d’adultes, certifié FPA</figcaption>
           </figure>
         }
