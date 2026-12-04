@@ -115,6 +115,10 @@ const Pan: React.FC<{ src: string; pan: [number, number]; zoom: [number, number]
  */
 const HOLE = { x: 457, y: 639, r: 177, w: 900, h: 1028 };
 const OPEN_AT = 170; // fly-through starts
+/* The film opens on Antony's face (a still frame of him is the first thing a
+ * scroller sees), then the logo turns in, faster, from TURN_AT. */
+const TURN_AT = 50;
+const LANDED = TURN_AT + Math.round(ROUNDEL_LANDED / FAST);
 const SceneStRaphael: React.FC = () => {
   const f = useCurrentFrame();
   const u = useUnit();
@@ -135,7 +139,13 @@ const SceneStRaphael: React.FC = () => {
   // middle of the ring, which the bar and tower cover.
   const oy = cy + (760 - HOLE.y) * k;
   const holeY = oy + (cy - oy) * zoom;
-  const seen = interpolate(f, [ROUNDEL_LANDED - 8, ROUNDEL_LANDED + 26], [0, 1], clamp);
+  const seen = interpolate(f, [LANDED - 8, LANDED + 26], [0, 1], clamp);
+  // The portrait: on screen from frame 0, a slow push-in, then it shrinks
+  // into the ring as the logo turns in around it.
+  const faceOut = interpolate(f, [TURN_AT - 22, TURN_AT + 2], [0, 1], { ...clamp, easing: Easing.bezier(0.5, 0, 0.75, 0) });
+  const cardW = 880 * u;
+  const cardH = 860 * u;
+  const cardTop = 510 * u;
   const full = fly >= 0.999;
   const titleOut = interpolate(f, [OPEN_AT - 14, OPEN_AT + 14], [1, 0], clamp);
   return (
@@ -153,6 +163,37 @@ const SceneStRaphael: React.FC = () => {
           opacity: interpolate(f, [40, 100], [0, 1], clamp) * (1 - fly),
         }}
       />
+      {/* Antony first: a blurred wash of the photo behind, the card on top. */}
+      {faceOut < 1 && (
+        <>
+          <AbsoluteFill style={{ opacity: 0.4 * (1 - faceOut) }}>
+            <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: `blur(${40 * u}px)`, scale: 1.2 }} />
+            <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,15,.55), rgba(5,7,15,.35) 40%, rgba(5,7,15,.9))" }} />
+          </AbsoluteFill>
+          <div
+            style={{
+              position: "absolute",
+              left: cx - cardW / 2,
+              top: cardTop,
+              width: cardW,
+              height: cardH,
+              borderRadius: 44 * u,
+              overflow: "hidden",
+              opacity: 1 - faceOut,
+              transformOrigin: `${cardW / 2}px ${cy - cardTop}px`,
+              scale: 1 - 0.75 * faceOut,
+              boxShadow: `0 0 0 ${4 * u}px rgba(231,106,93,.85), 0 50px 120px rgba(0,0,0,.6), 0 0 140px rgba(231,106,93,.25)`,
+            }}
+          >
+            <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%", scale: interpolate(f, [0, TURN_AT + 10], [1.04, 1.16]) }} />
+            {/* Hides the laptop's logo. */}
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 300 * u, background: "linear-gradient(180deg, rgba(5,7,15,0), rgba(5,7,15,.85) 55%, rgba(5,7,15,.97))" }} />
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: 48 * u, textAlign: "center", ...caps(u, 32), letterSpacing: "0.12em", whiteSpace: "nowrap", color: C.white }}>
+              Formateur d’anglais britannique
+            </div>
+          </div>
+        </>
+      )}
       {/* The place, seen through the ring (then the whole frame). */}
       <AbsoluteFill style={{ clipPath: full ? undefined : `circle(${holeR}px at ${cx}px ${holeY}px)`, opacity: seen }}>
         <Pan src={vieuxPort} pan={[14, 60]} zoom={[1.5 - 0.4 * fly, 1.0]} dur={dur} />
@@ -160,26 +201,28 @@ const SceneStRaphael: React.FC = () => {
       </AbsoluteFill>
       {!full && (
         <div style={{ position: "absolute", inset: 0, transform: `scale(${zoom})`, transformOrigin: `${cx}px ${oy}px` }}>
-          <Roundel3D width={lw} style={{ left, top, filter: `drop-shadow(0 40px 60px rgba(0,0,0,${0.55 * (1 - fly)}))` }} />
+          <Sequence from={TURN_AT} layout="none">
+            <Roundel3D width={lw} rate={FAST} style={{ left, top, filter: `drop-shadow(0 40px 60px rgba(0,0,0,${0.55 * (1 - fly)}))` }} />
+          </Sequence>
         </div>
       )}
       {/* Formations, from the first second. */}
       <div style={{ position: "absolute", left: 0, right: 0, top: 215 * u, display: "flex", flexDirection: "column", alignItems: "center", opacity: titleOut }}>
-        <Fade at={4} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 150 * u, lineHeight: 1, letterSpacing: "-0.04em", color: C.white, textShadow: "0 6px 40px rgba(0,0,0,.6)" }}>
+        <Fade at={-60} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 150 * u, lineHeight: 1, letterSpacing: "-0.04em", color: C.white, textShadow: "0 6px 40px rgba(0,0,0,.6)" }}>
           Antony Addy
         </Fade>
-        <div style={{ marginTop: 18 * u, height: 10 * u, borderRadius: 99, background: C.red, boxShadow: `0 0 ${30 * u}px rgba(231,106,93,.6)`, width: interpolate(f, [16, 46], [0, 420], { ...clamp, easing: EASE_OUT }) * u }} />
+        <div style={{ marginTop: 18 * u, height: 10 * u, borderRadius: 99, background: C.red, boxShadow: `0 0 ${30 * u}px rgba(231,106,93,.6)`, width: interpolate(f, [0, 26], [120, 420], { ...clamp, easing: EASE_OUT }) * u }} />
         <div style={{ marginTop: 34 * u }}>
-          <Stamp at={30} size={68 * u} />
+          <Stamp at={14} size={68 * u} />
         </div>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1265 * u, textAlign: "center", opacity: titleOut }}>
-        <Fade at={14} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 92 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: C.white }}>
+        <Fade at={TURN_AT + 10} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 92 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: C.white }}>
           Formations
           <br />
           d’Anglais
         </Fade>
-        <Fade at={22} style={{ ...caps(u, 30), marginTop: 22 * u }}>
+        <Fade at={TURN_AT + 18} style={{ ...caps(u, 30), marginTop: 22 * u }}>
           Saint-Raphaël · Fréjus
         </Fade>
       </div>
