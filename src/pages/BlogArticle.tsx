@@ -16,6 +16,7 @@ import { ArrowLeft, BookOpen, GraduationCap, ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import ReadingProgress from '../components/ReadingProgress';
 import CtaBand from '@/components/site/CtaBand';
+import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import SocialShare from '../components/SocialShare';
 import { ArticleSchema } from '@/lib/seo/structuredData';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
@@ -117,11 +118,14 @@ const BlogArticle = () => {
         <article>
           <header className="tone-paper border-b border-ink/10">
             <div className="container-narrow py-12 sm:py-16">
+              <div className="relative">
+              {/* The 3D Formations roundel turns in once, top right. */}
+              <RoundelBadge3D alt="" className="absolute right-0 top-0 w-16 drop-shadow-xl sm:w-28" />
               <Link to="/blog" className="link-arrow text-sm">
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Retour au blog
               </Link>
               <p className="eyebrow mt-6">{article.category}</p>
-              <h1 className="h1 mt-4">{article.title}</h1>
+              <h1 className="h1 mt-4 sm:pr-36">{article.title}</h1>
               <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm body-muted">
                 <time dateTime={article.date}>
                   {new Date(article.date).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}
@@ -129,6 +133,7 @@ const BlogArticle = () => {
                 <Link to="/qui-je-suis" className="text-ink hover:underline">{article.author}</Link>
                 <span>{article.readTime} de lecture</span>
               </p>
+              </div>
             </div>
           </header>
 
