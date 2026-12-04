@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
@@ -133,7 +134,7 @@ const Blog = () => {
               <div className="tone-ink relative flex flex-col justify-between gap-10 p-6 sm:p-8">
                 <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-signal" aria-hidden="true" />
                 <p className="eyebrow">À la une</p>
-                <img src="/brand/antony-addy-formations-roundel-240.webp" alt="" width={240} height={274} loading="lazy" className="w-20 opacity-90" />
+                <RoundelBadge3D alt="" className="w-28 drop-shadow-xl sm:w-36" />
               </div>
               <article className="flex flex-col p-6 sm:p-8">
                 <span className="text-xs font-semibold uppercase tracking-[.12em] text-red">{displayArticles[0].category}</span>

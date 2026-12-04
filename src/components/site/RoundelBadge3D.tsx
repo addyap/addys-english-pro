@@ -15,7 +15,7 @@ import React, { useEffect, useRef, useState } from 'react';
 const STILL = '/brand/antony-addy-formations-roundel-3d-still.webp';
 const ANIMATED = '/brand/antony-addy-formations-roundel-3d.webp';
 
-export const RoundelBadge3D: React.FC<{ className?: string }> = ({ className = '' }) => {
+export const RoundelBadge3D: React.FC<{ className?: string; alt?: string }> = ({ className = '', alt = 'Antony Addy Formations' }) => {
   const [src, setSrc] = useState(STILL);
   const ref = useRef<HTMLImageElement>(null);
 
@@ -67,7 +67,7 @@ export const RoundelBadge3D: React.FC<{ className?: string }> = ({ className = '
     <img
       ref={ref}
       src={src}
-      alt="Antony Addy Formations"
+      alt={alt}
       width={256}
       height={284}
       decoding="async"
