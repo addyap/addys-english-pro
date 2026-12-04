@@ -6,6 +6,7 @@ import { Mark, Stamp } from "./PremiumReel";
 import { ROUNDEL_LANDED, Roundel3D } from "./Roundel3D";
 import roundelLast from "../../blender/roundel-intro-last.png";
 import voice from "../../assets/voice/voiceover-fr.wav";
+import voiceDistance from "../../assets/voice/voiceover-fr-distance.wav";
 import vieuxPort from "../../assets/lieux/saint-raphael-vieux-port.jpg";
 import quai from "../../assets/lieux/port-frejus-quai.jpg";
 import bassin from "../../assets/lieux/port-frejus-bassin.jpg";
@@ -540,7 +541,6 @@ const VOICE: [number, number, number][] = [
   [7.71, 10.57, 9.6], // Nouveau : des cours d'anglais en petits groupes.
   [10.57, 14.81, 14.3], // Pour les entreprises…
   [14.81, 24.33, 22.0], // Particuliers, étudiants… TOEIC, CLOE ou IELTS…
-  // [24.33, 26.7, 31.6] "Tout se passe en présentiel…": dropped, it contradicts "ou à distance". New take to come.
   [26.7, 32.75, 42.0], // Je suis britannique… Formateur Professionnel d'Adultes.
   [32.75, 34.5, 49.8], // Mes stagiaires en parlent mieux que moi.
   [34.5, 35.51, 59.3], // Votre anglais.
@@ -560,6 +560,10 @@ const Voiceover: React.FC = () => {
           </Sequence>
         );
       })}
+      {/* Re-recorded line: "En présentiel près de chez vous, ou à distance, en visio." */}
+      <Sequence from={Math.round(31.6 * fps)} durationInFrames={Math.round(4.25 * fps)} layout="none">
+        <Audio src={voiceDistance} />
+      </Sequence>
     </>
   );
 };
