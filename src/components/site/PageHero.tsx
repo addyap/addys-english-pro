@@ -46,9 +46,9 @@ export const TrainerCard: React.FC<{
   priority?: boolean;
   caption?: React.ReactNode;
   className?: string;
-  /** The 3D roundel turning in once (homepage); otherwise the flat badge. */
+  /** The 3D roundel turning in once (default); false for the flat badge. */
   badge3d?: boolean;
-}> = ({ photo = 'desk', priority = false, caption, className = '', badge3d = false }) => {
+}> = ({ photo = 'desk', priority = false, caption, className = '', badge3d = true }) => {
   const img = photo === 'portrait'
     ? { src: '/photos/antony-addy-portrait-720.webp', srcSet: '/photos/antony-addy-portrait-480.webp 480w, /photos/antony-addy-portrait-720.webp 720w', w: 720 }
     : { src: '/photos/antony-addy-desk-800.webp', srcSet: '/photos/antony-addy-desk-480.webp 480w, /photos/antony-addy-desk-800.webp 800w', w: 800 };

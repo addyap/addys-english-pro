@@ -59,7 +59,7 @@ export default function HeroMindTheGap() {
           <p className="mt-4 text-sm body-muted">Premier échange gratuit · Réponse sous 24 h ouvrées</p>
         </div>
 
-        <TrainerCard photo="portrait" priority badge3d caption="Votre formateur, du premier échange au bilan" />
+        <TrainerCard photo="portrait" priority caption="Votre formateur, du premier échange au bilan" />
       </div>
 
       {/* The line: choose your route. Real links, readable without CSS. */}
