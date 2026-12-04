@@ -2,6 +2,7 @@ import React from 'react';
 import { MapPin } from 'lucide-react';
 import { Eyebrow } from './primitives';
 import { YEARS_OF_EXPERIENCE } from '@/lib/utils';
+import { RoundelBadge3D } from './RoundelBadge3D';
 
 /*
  * The one page opening used across the site: eyebrow, h1, lede, actions on
@@ -45,7 +46,9 @@ export const TrainerCard: React.FC<{
   priority?: boolean;
   caption?: React.ReactNode;
   className?: string;
-}> = ({ photo = 'desk', priority = false, caption, className = '' }) => {
+  /** The 3D roundel turning in once (homepage); otherwise the flat badge. */
+  badge3d?: boolean;
+}> = ({ photo = 'desk', priority = false, caption, className = '', badge3d = false }) => {
   const img = photo === 'portrait'
     ? { src: '/photos/antony-addy-portrait-720.webp', srcSet: '/photos/antony-addy-portrait-480.webp 480w, /photos/antony-addy-portrait-720.webp 720w', w: 720 }
     : { src: '/photos/antony-addy-desk-800.webp', srcSet: '/photos/antony-addy-desk-480.webp 480w, /photos/antony-addy-desk-800.webp 800w', w: 800 };
@@ -65,6 +68,9 @@ export const TrainerCard: React.FC<{
           className="object-[center_30%]"
         />
       </div>
+      {badge3d ? (
+        <RoundelBadge3D className="absolute -left-4 -top-8 w-24 drop-shadow-xl sm:-left-8 sm:-top-10 sm:w-32" />
+      ) : (
       <img
         src="/brand/antony-addy-formations-roundel-240.webp"
         srcSet="/brand/antony-addy-formations-roundel-160.webp 160w, /brand/antony-addy-formations-roundel-240.webp 240w"
@@ -75,6 +81,7 @@ export const TrainerCard: React.FC<{
         decoding="async"
         className="absolute -left-3 -top-5 w-20 drop-shadow-lg sm:-left-6 sm:w-24"
       />
+      )}
       <figcaption className="card relative -mt-14 mx-4 p-5 sm:mx-6">
         <p className="font-heading text-lg font-bold text-ink">Antony Addy</p>
         <p className="text-sm body-muted">{caption ?? 'Formateur britannique · certifié FPA'}</p>
