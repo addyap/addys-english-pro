@@ -165,7 +165,7 @@ export const Mark: React.FC = () => {
           <Stamp at={118} size={76 * u} />
         </div>
         <Line at={130} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 40 * u, color: "rgba(255,255,255,.88)", marginTop: 22 * u }}>
-          Formations d’anglais · Fréjus · Saint-Raphaël
+          Fréjus · Saint-Raphaël · à distance
         </Line>
         <Line at={140} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 76 * u, lineHeight: 1.05, letterSpacing: "-0.03em", color: C.redBright, marginTop: 34 * u }}>
           Intéressé(e) ?

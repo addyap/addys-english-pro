@@ -360,9 +360,9 @@ const SceneDive: React.FC = () => {
       <Pitch
         at={14}
         out={120}
-        kicker="En présentiel"
-        title={<>Près de<br />chez vous</>}
-        sub="À Fréjus et Saint-Raphaël"
+        kicker="Où vous voulez"
+        title={<>En présentiel<br />ou à distance</>}
+        sub="À Fréjus, à Saint-Raphaël ou en visio"
       />
     </AbsoluteFill>
   );
@@ -540,7 +540,7 @@ const VOICE: [number, number, number][] = [
   [7.71, 10.57, 9.6], // Nouveau : des cours d'anglais en petits groupes.
   [10.57, 14.81, 14.3], // Pour les entreprises…
   [14.81, 24.33, 22.0], // Particuliers, étudiants… TOEIC, CLOE ou IELTS…
-  [24.33, 26.7, 31.6], // Tout se passe en présentiel, près de chez vous.
+  // [24.33, 26.7, 31.6] "Tout se passe en présentiel…": dropped, it contradicts "ou à distance". New take to come.
   [26.7, 32.75, 42.0], // Je suis britannique… Formateur Professionnel d'Adultes.
   [32.75, 34.5, 49.8], // Mes stagiaires en parlent mieux que moi.
   [34.5, 35.51, 59.3], // Votre anglais.
