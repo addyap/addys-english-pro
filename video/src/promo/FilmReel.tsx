@@ -25,14 +25,14 @@ const PORTRAIT = "lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png";
 const S = {
   stRaphael: [0, 355],
   strips: [340, 215],
-  cards: [535, 320],
-  dive: [840, 150],
-  antony: [990, 260],
-  quotes: [1226, 240],
-  mosaic: [1442, 120],
-  mark: [1532, 465],
+  cards: [535, 200],
+  dive: [720, 150],
+  antony: [870, 260],
+  quotes: [1106, 240],
+  mosaic: [1322, 120],
+  mark: [1412, 465],
 } as const;
-export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1997 ≈ 67 s
+export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1877 ≈ 63 s
 /** The 3D logo's turn-in plays this much faster in Antony's scene and on the end card. */
 const FAST = 1.5;
 
@@ -543,13 +543,13 @@ const VOICE: [number, number, number][] = [
   [0.0, 7.71, 0.4], // Hello, I'm Antony Addy. Dès janvier 2027…
   [7.71, 10.57, 8.2], // Nouveau : des cours d'anglais en petits groupes.
   [10.57, 14.81, 12.6], // Pour les entreprises…
-  [14.81, 24.33, 18.4], // Particuliers, étudiants… TOEIC, CLOE ou IELTS…
-  [26.7, 32.75, 35.2], // Je suis britannique… Formateur Professionnel d'Adultes.
-  [32.75, 34.5, 41.5], // Mes stagiaires en parlent mieux que moi.
-  [34.5, 35.51, 48.5], // Votre anglais.
-  [35.51, 36.55, 49.55], // Votre rythme.
-  [36.55, 37.71, 50.6], // Vos objectifs.
-  [37.71, 48.93, 54.2], // Intéressé ? … antonyaddy.com … 06 49 82 98 26. See you soon!
+  [14.81, 19.18, 18.4], // Particuliers, étudiants, cadres et dirigeants : chacun son programme. (exam names cut)
+  [26.7, 32.75, 31.2], // Je suis britannique… Formateur Professionnel d'Adultes.
+  [32.75, 34.5, 37.5], // Mes stagiaires en parlent mieux que moi.
+  [34.5, 35.51, 44.5], // Votre anglais.
+  [35.51, 36.55, 45.55], // Votre rythme.
+  [36.55, 37.71, 46.6], // Vos objectifs.
+  [37.71, 48.93, 50.2], // Intéressé ? … antonyaddy.com … 06 49 82 98 26. See you soon!
 ];
 const Voiceover: React.FC = () => {
   const { fps } = useVideoConfig();
@@ -564,7 +564,7 @@ const Voiceover: React.FC = () => {
         );
       })}
       {/* Re-recorded line: "En présentiel près de chez vous, ou à distance, en visio." */}
-      <Sequence from={Math.round(28.75 * fps)} durationInFrames={Math.round(4.25 * fps)} layout="none">
+      <Sequence from={Math.round(24.75 * fps)} durationInFrames={Math.round(4.25 * fps)} layout="none">
         <Audio src={voiceDistance} />
       </Sequence>
     </>
