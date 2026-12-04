@@ -11,6 +11,7 @@ import { Section, SectionHeader, ArrowLink, Eyebrow } from '@/components/site/pr
 import { QuoteCard } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
 import LazyVideo from '@/components/site/LazyVideo';
+import LogoMarquee from '@/components/site/LogoMarquee';
 import InstagramSection from '@/components/site/InstagramSection';
 import { FLUENTORY_BRAND_ID, FLUENTORY_BRAND_JSONLD } from '@/lib/seo/fluentoryBrand';
 import { trackEvent } from '@/lib/analytics';
@@ -233,15 +234,10 @@ const Home = () => {
           <p className="text-center text-xs font-semibold uppercase tracking-[.14em] body-muted">
             Entreprises, écoles de commerce, organismes de formation, universités et écoles de langues
           </p>
-          {/* A static row: five logos fit, they're in the prerendered HTML, and nothing auto-moves (WCAG 2.2.2). */}
-          <ul className="mt-6 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-5" role="list">
-            {CLIENT_LOGOS.map((logo) => (
-              <li key={logo.name} className="flex flex-col items-center gap-2">
-                <img src={logo.src} alt={logo.alt} className="h-14 w-auto object-contain sm:h-16" width="96" height="96" loading="lazy" decoding="async" />
-                <span className="text-xs font-medium body-muted" aria-hidden="true">{logo.name}</span>
-              </li>
-            ))}
-          </ul>
+          {/* Scrolls right to left; pausable, and still under reduced motion (see LogoMarquee). */}
+          <div className="mt-6">
+            <LogoMarquee logos={CLIENT_LOGOS} label="Ils m’ont fait confiance" />
+          </div>
         </div>
       </Section>
 
