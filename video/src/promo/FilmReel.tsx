@@ -23,16 +23,18 @@ import canal from "../../assets/lieux/port-frejus-canal.jpg";
 const PORTRAIT = "lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png";
 
 const S = {
-  stRaphael: [0, 400],
-  strips: [385, 280],
-  cards: [645, 300],
-  dive: [930, 200],
-  antony: [1130, 380],
-  quotes: [1486, 300],
-  mosaic: [1766, 170],
-  mark: [1906, 480],
+  stRaphael: [0, 355],
+  strips: [340, 215],
+  cards: [535, 320],
+  dive: [840, 150],
+  antony: [990, 260],
+  quotes: [1226, 240],
+  mosaic: [1442, 120],
+  mark: [1532, 465],
 } as const;
-export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 2386 ≈ 80 s
+export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1997 ≈ 67 s
+/** The 3D logo's turn-in plays this much faster in Antony's scene and on the end card. */
+const FAST = 1.5;
 
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 const pop = Easing.bezier(0.34, 1.4, 0.64, 1);
@@ -112,7 +114,7 @@ const Pan: React.FC<{ src: string; pan: [number, number]; zoom: [number, number]
  * centre (457, 639), inner radius 177 px; the inside is transparent.
  */
 const HOLE = { x: 457, y: 639, r: 177, w: 900, h: 1028 };
-const OPEN_AT = 200; // fly-through starts
+const OPEN_AT = 170; // fly-through starts
 const SceneStRaphael: React.FC = () => {
   const f = useCurrentFrame();
   const u = useUnit();
@@ -126,7 +128,7 @@ const SceneStRaphael: React.FC = () => {
   const top = cy - HOLE.y * k;
   // Fly-through: the logo scales up around the ring's centre until the ring
   // has passed the edges of the frame.
-  const fly = interpolate(f, [OPEN_AT, OPEN_AT + 80], [0, 1], { ...clamp, easing: Easing.bezier(0.55, 0, 0.85, 0.35) });
+  const fly = interpolate(f, [OPEN_AT, OPEN_AT + 60], [0, 1], { ...clamp, easing: Easing.bezier(0.55, 0, 0.85, 0.35) });
   const zoom = Math.pow(20, fly);
   const holeR = (HOLE.r + 3) * k * zoom;
   // Fly into the open gap below the bar (y ≈ 760 in the render), not the
@@ -183,7 +185,7 @@ const SceneStRaphael: React.FC = () => {
       </div>
       {/* Through the ring: Saint-Raphaël, and the first offer. */}
       <Pitch
-        at={OPEN_AT + 96}
+        at={OPEN_AT + 70}
         kicker="Nouveau"
         title={<>Anglais<br />en groupe</>}
         sub="Petits groupes à Fréjus et Saint-Raphaël"
@@ -204,8 +206,8 @@ const SceneStrips: React.FC = () => {
       {Array.from({ length: N }).map((_, i) => {
         const a = 4 + Math.abs(i - 2) * 8;
         const inP = interpolate(f, [a, a + 50], [0, 1], { ...clamp, easing: Easing.bezier(0.2, 0.9, 0.2, 1) });
-        const b = dur - 62 + i * 6;
-        const outP = interpolate(f, [b, b + 36], [0, 1], { ...clamp, easing: Easing.bezier(0.7, 0, 0.9, 0.4) });
+        const b = dur - 50 + i * 5;
+        const outP = interpolate(f, [b, b + 30], [0, 1], { ...clamp, easing: Easing.bezier(0.7, 0, 0.9, 0.4) });
         const dir = i % 2 ? 1 : -1;
         return (
           <div
@@ -227,8 +229,8 @@ const SceneStrips: React.FC = () => {
         );
       })}
       <Pitch
-        at={50}
-        out={dur - 74}
+        at={40}
+        out={dur - 40}
         kicker="Entreprises"
         title={<>Formation<br />en entreprise</>}
         sub="Sur mesure, dans vos locaux"
@@ -291,12 +293,12 @@ const SceneCards: React.FC = () => {
       <AbsoluteFill style={{ opacity: interpolate(f, [dur - 40, dur - 6], [0, 1], clamp) }}>
         <Pan src={bassin} pan={[40, 40]} zoom={[1, 1]} dur={dur} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: "radial-gradient(95% 50% at 50% 50%, rgba(5,7,15,.82) 0%, rgba(5,7,15,.6) 60%, rgba(5,7,15,.35) 100%)", opacity: interpolate(f, [8, 34, dur - 80, dur - 50], [0, 1, 1, 0], clamp) }} />
+      <AbsoluteFill style={{ background: "radial-gradient(95% 50% at 50% 50%, rgba(5,7,15,.82) 0%, rgba(5,7,15,.6) 60%, rgba(5,7,15,.35) 100%)", opacity: interpolate(f, [8, 34, dur - 56, dur - 30], [0, 1, 1, 0], clamp) }} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center", padding: `0 ${50 * u}px` }}>
-        <Fade at={20} out={dur - 80} style={{ ...caps(u, 40), color: C.redBright, letterSpacing: "0.22em" }}>
+        <Fade at={20} out={dur - 56} style={{ ...caps(u, 40), color: C.redBright, letterSpacing: "0.22em" }}>
           Pour chaque profil
         </Fade>
-        <Fade at={30} out={dur - 80} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 140 * u, lineHeight: 0.98, letterSpacing: "-0.04em", color: C.white, marginTop: 24 * u, textShadow: "0 6px 40px rgba(0,0,0,.6)" }}>
+        <Fade at={30} out={dur - 56} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 140 * u, lineHeight: 0.98, letterSpacing: "-0.04em", color: C.white, marginTop: 24 * u, textShadow: "0 6px 40px rgba(0,0,0,.6)" }}>
           Une formation
           <br />
           sur mesure
@@ -305,7 +307,7 @@ const SceneCards: React.FC = () => {
           {["Cours individuels", "Cadres & dirigeants", "Particuliers", "Étudiants", "Certifications : TOEIC · CLOE · IELTS"].map((c, i) => {
             const a = 60 + i * 12;
             const p = interpolate(f, [a, a + 22], [0, 1], { ...clamp, easing: pop });
-            const o = Math.min(p, interpolate(f, [dur - 80, dur - 54], [1, 0], clamp));
+            const o = Math.min(p, interpolate(f, [dur - 56, dur - 30], [1, 0], clamp));
             return (
               <div
                 key={c}
@@ -337,8 +339,8 @@ const SceneCards: React.FC = () => {
 const SceneDive: React.FC = () => {
   const f = useCurrentFrame();
   const dur = S.dive[1];
-  const z = interpolate(f, [0, 90, dur], [1.0, 1.25, 7.5], { ...clamp, easing: Easing.bezier(0.5, 0, 0.9, 0.6) });
-  const bassinOut = interpolate(f, [0, 36], [1, 0], clamp);
+  const z = interpolate(f, [0, 60, dur], [1.0, 1.25, 7.5], { ...clamp, easing: Easing.bezier(0.5, 0, 0.9, 0.6) });
+  const bassinOut = interpolate(f, [0, 30], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Img
@@ -352,15 +354,15 @@ const SceneDive: React.FC = () => {
           objectPosition: "50% 50%",
           scale: z,
           transformOrigin: "50% 57%", // the arch under the bridge
-          filter: `brightness(${interpolate(f, [120, dur - 8], [0.95, 0], clamp)}) contrast(1.05) blur(${interpolate(f, [110, dur], [0, 6], clamp)}px)`,
+          filter: `brightness(${interpolate(f, [100, dur - 6], [0.95, 0], clamp)}) contrast(1.05) blur(${interpolate(f, [90, dur], [0, 6], clamp)}px)`,
         }}
       />
       <AbsoluteFill style={{ opacity: bassinOut }}>
         <Pan src={bassin} pan={[40, 40]} zoom={[1, 1]} dur={dur} />
       </AbsoluteFill>
       <Pitch
-        at={14}
-        out={120}
+        at={12}
+        out={112}
         kicker="Où vous voulez"
         title={<>En présentiel<br />ou à distance</>}
         sub="À Fréjus, à Saint-Raphaël ou en visio"
@@ -378,10 +380,11 @@ const SceneAntony: React.FC = () => {
   const u = useUnit();
   const { width } = useVideoConfig();
   const dur = S.antony[1];
-  const lift = interpolate(f, [ROUNDEL_LANDED + 10, ROUNDEL_LANDED + 70], [0, 1], { ...clamp, easing: EASE_OUT });
+  const L = Math.round(ROUNDEL_LANDED / FAST); // the logo lands
+  const lift = interpolate(f, [L + 4, L + 48], [0, 1], { ...clamp, easing: EASE_OUT });
   const rw = interpolate(lift, [0, 1], [640, 250]) * u;
   const rTop = interpolate(lift, [0, 1], [500, 150]) * u;
-  const photoIn = interpolate(f, [ROUNDEL_LANDED + 20, ROUNDEL_LANDED + 80], [0, 1], { ...clamp, easing: EASE_OUT });
+  const photoIn = interpolate(f, [L + 10, L + 54], [0, 1], { ...clamp, easing: EASE_OUT });
   const cardTop = 450 * u;
   const cardH = 880 * u;
   return (
@@ -412,18 +415,18 @@ const SceneAntony: React.FC = () => {
           boxShadow: `0 0 0 ${4 * u}px rgba(231,106,93,.85), 0 50px 120px rgba(0,0,0,.6), 0 0 140px rgba(231,106,93,.25)`,
         }}
       >
-        <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%", scale: interpolate(f, [ROUNDEL_LANDED, dur], [1.15, 1.02], clamp) }} />
+        <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%", scale: interpolate(f, [L, dur], [1.15, 1.02], clamp) }} />
         {/* Always on: hides the laptop's logo and carries the name. */}
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 460 * u, background: "linear-gradient(180deg, rgba(5,7,15,0) 0%, rgba(5,7,15,.78) 42%, rgba(5,7,15,.97) 100%)" }} />
         <div style={{ position: "absolute", left: 44 * u, right: 30 * u, bottom: 48 * u, display: "flex", gap: 22 * u }}>
-          <div style={{ flex: "none", width: 10 * u, alignSelf: "flex-start", borderRadius: 99, background: C.red, height: interpolate(f, [ROUNDEL_LANDED + 60, ROUNDEL_LANDED + 96], [0, 210], { ...clamp, easing: EASE_OUT }) * u }} />
+          <div style={{ flex: "none", width: 10 * u, alignSelf: "flex-start", borderRadius: 99, background: C.red, height: interpolate(f, [L + 40, L + 66], [0, 210], { ...clamp, easing: EASE_OUT }) * u }} />
           <div>
             <div style={{ overflow: "hidden" }}>
-              <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 104 * u, lineHeight: 1.05, letterSpacing: "-0.035em", color: C.white, translate: `${interpolate(f, [ROUNDEL_LANDED + 66, ROUNDEL_LANDED + 110], [-105, 0], { ...clamp, easing: EASE_OUT })}% 0px` }}>
+              <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 104 * u, lineHeight: 1.05, letterSpacing: "-0.035em", color: C.white, translate: `${interpolate(f, [L + 44, L + 76], [-105, 0], { ...clamp, easing: EASE_OUT })}% 0px` }}>
                 Antony Addy
               </div>
             </div>
-            <Fade at={ROUNDEL_LANDED + 96} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 36 * u, lineHeight: 1.35, color: "rgba(255,255,255,.9)", marginTop: 8 * u, whiteSpace: "nowrap" }}>
+            <Fade at={L + 64} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 36 * u, lineHeight: 1.35, color: "rgba(255,255,255,.9)", marginTop: 8 * u, whiteSpace: "nowrap" }}>
               Natif britannique · 26 ans en France
               <br />
               Certifié Formateur Professionnel d’Adultes
@@ -431,14 +434,14 @@ const SceneAntony: React.FC = () => {
           </div>
         </div>
       </div>
-      <Roundel3D width={rw} style={{ left: width / 2 - rw / 2, top: rTop, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
+      <Roundel3D width={rw} rate={FAST} style={{ left: width / 2 - rw / 2, top: rTop, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 1390 * u, textAlign: "center" }}>
-        <Fade at={8} out={ROUNDEL_LANDED - 4} style={{ ...caps(u, 40), color: C.redBright }}>
+        <Fade at={8} out={L - 4} style={{ ...caps(u, 40), color: C.redBright }}>
           Votre formateur
         </Fade>
       </div>
       <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: cardTop + cardH + 30 * u, textAlign: "center" }}>
-        <Fade at={ROUNDEL_LANDED + 130} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 58 * u, lineHeight: 1.15, letterSpacing: "-0.02em", color: C.white }}>
+        <Fade at={L + 86} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 58 * u, lineHeight: 1.15, letterSpacing: "-0.02em", color: C.white }}>
           Votre formateur d’anglais
           <br />
           <span style={{ color: C.redBright }}>à Saint-Raphaël et Fréjus</span>
@@ -516,7 +519,7 @@ const SceneMosaic: React.FC = () => {
       <AbsoluteFill style={{ background: "radial-gradient(60% 40% at 50% 50%, rgba(42,48,82,.8), transparent 75%)" }} />
       <div style={{ position: "relative" }}>
         {lines.map(([t, color], i) => (
-          <Fade key={t} at={[13, 43, 74][i]} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 140 * u, lineHeight: 1.05, letterSpacing: "-0.04em", color: color ?? C.white }}>
+          <Fade key={t} at={[13, 44, 76][i]} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 140 * u, lineHeight: 1.05, letterSpacing: "-0.04em", color: color ?? C.white }}>
             {t}
           </Fade>
         ))}
@@ -538,15 +541,15 @@ const Cross: React.FC<{ dur: number; inF?: number; outF?: number; children: Reac
  */
 const VOICE: [number, number, number][] = [
   [0.0, 7.71, 0.4], // Hello, I'm Antony Addy. Dès janvier 2027…
-  [7.71, 10.57, 9.6], // Nouveau : des cours d'anglais en petits groupes.
-  [10.57, 14.81, 14.3], // Pour les entreprises…
-  [14.81, 24.33, 22.0], // Particuliers, étudiants… TOEIC, CLOE ou IELTS…
-  [26.7, 32.75, 42.0], // Je suis britannique… Formateur Professionnel d'Adultes.
-  [32.75, 34.5, 49.8], // Mes stagiaires en parlent mieux que moi.
-  [34.5, 35.51, 59.3], // Votre anglais.
-  [35.51, 36.55, 60.3], // Votre rythme.
-  [36.55, 37.71, 61.35], // Vos objectifs.
-  [37.71, 48.93, 68.0], // Intéressé ? … antonyaddy.com … 06 49 82 98 26. See you soon!
+  [7.71, 10.57, 8.2], // Nouveau : des cours d'anglais en petits groupes.
+  [10.57, 14.81, 12.6], // Pour les entreprises…
+  [14.81, 24.33, 18.4], // Particuliers, étudiants… TOEIC, CLOE ou IELTS…
+  [26.7, 32.75, 35.2], // Je suis britannique… Formateur Professionnel d'Adultes.
+  [32.75, 34.5, 41.5], // Mes stagiaires en parlent mieux que moi.
+  [34.5, 35.51, 48.5], // Votre anglais.
+  [35.51, 36.55, 49.55], // Votre rythme.
+  [36.55, 37.71, 50.6], // Vos objectifs.
+  [37.71, 48.93, 54.2], // Intéressé ? … antonyaddy.com … 06 49 82 98 26. See you soon!
 ];
 const Voiceover: React.FC = () => {
   const { fps } = useVideoConfig();
@@ -561,7 +564,7 @@ const Voiceover: React.FC = () => {
         );
       })}
       {/* Re-recorded line: "En présentiel près de chez vous, ou à distance, en visio." */}
-      <Sequence from={Math.round(31.6 * fps)} durationInFrames={Math.round(4.25 * fps)} layout="none">
+      <Sequence from={Math.round(28.75 * fps)} durationInFrames={Math.round(4.25 * fps)} layout="none">
         <Audio src={voiceDistance} />
       </Sequence>
     </>
@@ -607,7 +610,7 @@ export const FilmReel: React.FC = () => (
       </Cross>
     </Sequence>
     {/* Dès janvier 2027, pinned at the top through the photo scenes. */}
-    <Sequence from={OPEN_AT + 84} durationInFrames={S.antony[0] - OPEN_AT - 84}>
+    <Sequence from={OPEN_AT + 64} durationInFrames={S.antony[0] - OPEN_AT - 64}>
       <TopTag />
     </Sequence>
     <Sequence from={S.mosaic[0]} durationInFrames={S.mosaic[1]}>
