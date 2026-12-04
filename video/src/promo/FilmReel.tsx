@@ -1,10 +1,11 @@
 import React from "react";
-import { AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { BODY, C, EASE_OUT, HEAD, clamp, useUnit } from "../brand";
 import { Grain } from "./Grain";
 import { Mark, Stamp } from "./PremiumReel";
 import { ROUNDEL_LANDED, Roundel3D } from "./Roundel3D";
 import roundelLast from "../../blender/roundel-intro-last.png";
+import voice from "../../assets/voice/voiceover-fr.wav";
 import vieuxPort from "../../assets/lieux/saint-raphael-vieux-port.jpg";
 import quai from "../../assets/lieux/port-frejus-quai.jpg";
 import bassin from "../../assets/lieux/port-frejus-bassin.jpg";
@@ -28,9 +29,9 @@ const S = {
   antony: [1130, 380],
   quotes: [1486, 300],
   mosaic: [1766, 170],
-  mark: [1906, 300],
+  mark: [1906, 480],
 } as const;
-export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 2206 ≈ 74 s
+export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 2386 ≈ 80 s
 
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 const pop = Easing.bezier(0.34, 1.4, 0.64, 1);
@@ -514,7 +515,7 @@ const SceneMosaic: React.FC = () => {
       <AbsoluteFill style={{ background: "radial-gradient(60% 40% at 50% 50%, rgba(42,48,82,.8), transparent 75%)" }} />
       <div style={{ position: "relative" }}>
         {lines.map(([t, color], i) => (
-          <Fade key={t} at={14 + i * 18} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 140 * u, lineHeight: 1.05, letterSpacing: "-0.04em", color: color ?? C.white }}>
+          <Fade key={t} at={[13, 43, 74][i]} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 140 * u, lineHeight: 1.05, letterSpacing: "-0.04em", color: color ?? C.white }}>
             {t}
           </Fade>
         ))}
@@ -527,6 +528,40 @@ const Cross: React.FC<{ dur: number; inF?: number; outF?: number; children: Reac
   const f = useCurrentFrame();
   const o = Math.min(inF ? interpolate(f, [0, inF], [0, 1], clamp) : 1, outF ? interpolate(f, [dur - outF, dur], [1, 0], clamp) : 1);
   return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
+};
+
+/**
+ * Antony's voiceover (his own voice, cloned in ElevenLabs; script in the
+ * session notes), cut at its pauses and placed on each scene. Times are in
+ * seconds: [start in the file, end in the file, start in the film].
+ */
+const VOICE: [number, number, number][] = [
+  [0.0, 7.71, 0.4], // Hello, I'm Antony Addy. Dès janvier 2027…
+  [7.71, 10.57, 9.6], // Nouveau : des cours d'anglais en petits groupes.
+  [10.57, 14.81, 14.3], // Pour les entreprises…
+  [14.81, 24.33, 22.0], // Particuliers, étudiants… TOEIC, CLOE ou IELTS…
+  [24.33, 26.7, 31.6], // Tout se passe en présentiel, près de chez vous.
+  [26.7, 32.75, 42.0], // Je suis britannique… Formateur Professionnel d'Adultes.
+  [32.75, 34.5, 49.8], // Mes stagiaires en parlent mieux que moi.
+  [34.5, 35.51, 59.3], // Votre anglais.
+  [35.51, 36.55, 60.3], // Votre rythme.
+  [36.55, 37.71, 61.35], // Vos objectifs.
+  [37.71, 48.93, 68.0], // Intéressé ? … antonyaddy.com … 06 49 82 98 26. See you soon!
+];
+const Voiceover: React.FC = () => {
+  const { fps } = useVideoConfig();
+  return (
+    <>
+      {VOICE.map(([a, b, at]) => {
+        const len = Math.round((b - a) * fps);
+        return (
+          <Sequence key={a} from={Math.round(at * fps)} durationInFrames={len} layout="none">
+            <Audio src={voice} trimBefore={Math.round(a * fps)} durationInFrames={len} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
 };
 
 export const FilmReel: React.FC = () => (
@@ -574,6 +609,7 @@ export const FilmReel: React.FC = () => (
     <Sequence from={S.mosaic[0]} durationInFrames={S.mosaic[1]}>
       <TopTag />
     </Sequence>
+    <Voiceover />
     <Grain opacity={0.06} vignette={0.45} />
   </AbsoluteFill>
 );
