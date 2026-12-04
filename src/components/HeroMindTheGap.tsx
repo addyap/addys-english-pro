@@ -23,7 +23,7 @@ export default function HeroMindTheGap() {
     <section className="mtg tone-paper relative overflow-hidden border-b border-ink/10" aria-labelledby="mtg-title">
       <div className="container-site grid items-center gap-12 pb-12 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16 lg:pb-16 lg:pt-20">
         <div className="min-w-0">
-          <Eyebrow>Formateur d’anglais britannique · Fréjus</Eyebrow>
+          <Eyebrow>Formateur d’anglais britannique · Fréjus · à distance</Eyebrow>
 
           <h1 id="mtg-title" className="mt-5">
             <span className="display block text-ink">
