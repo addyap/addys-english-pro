@@ -304,7 +304,7 @@ const SceneCards: React.FC = () => {
           sur mesure
         </Fade>
         <div style={{ marginTop: 60 * u, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 20 * u }}>
-          {["Cours individuels", "Cadres & dirigeants", "Particuliers", "Étudiants", "Certifications : TOEIC · CLOE · IELTS"].map((c, i) => {
+          {["Cours individuels", "Cadres & dirigeants", "Particuliers", "Étudiants", "Préparation aux certifications & examens"].map((c, i) => {
             const a = 60 + i * 12;
             const p = interpolate(f, [a, a + 22], [0, 1], { ...clamp, easing: pop });
             const o = Math.min(p, interpolate(f, [dur - 56, dur - 30], [1, 0], clamp));
