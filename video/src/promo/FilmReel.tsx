@@ -646,7 +646,7 @@ export const FilmCover: React.FC = () => {
       <Img src={roundelLast} style={{ position: "absolute", left: width / 2 - rw / 2, top: 520 * u, width: rw, height: (rw * 1028) / 900, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 1190 * u, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
         <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 96 * u, lineHeight: 1, letterSpacing: "-0.035em", color: C.white }}>Formations d’Anglais</div>
-        <div style={{ ...caps(u, 30), marginTop: 22 * u }}>Fréjus · Saint-Raphaël</div>
+        <div style={{ ...caps(u, 30), marginTop: 22 * u }}>Fréjus · Saint-Raphaël · à distance</div>
         <div style={{ marginTop: 34 * u }}>
           <Stamp at={-60} size={84 * u} />
         </div>
