@@ -5,6 +5,7 @@ import ClassPhoto from '@/components/ClassPhoto';
 
 const AnglaisEntreprise = () => (
   <AudienceLandingPage
+    launchFilm
     seo={{
       title: "Formation anglais en entreprise — Var & Alpes-Maritimes",
       description: "Formations d'anglais sur-mesure pour vos équipes et cadres. Convention de formation, présentiel ou distance. Formateur natif britannique certifié FPA.",

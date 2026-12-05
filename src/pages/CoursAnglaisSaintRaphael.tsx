@@ -12,6 +12,7 @@ const OTHER_CITIES = [
 
 const CoursAnglaisSaintRaphael = () => (
   <CityLandingPage
+    launchFilm
     seo={{
       title: "Cours d'anglais Saint-Raphaël — Formateur britannique",
       description: "Cours d'anglais sur mesure à Saint-Raphaël, Boulouris, Agay et Valescure. Formateur britannique certifié FPA, basé à Fréjus. Présentiel ou distance.",

@@ -11,6 +11,7 @@ import { Section, SectionHeader, ArrowLink, Eyebrow } from '@/components/site/pr
 import { QuoteCard } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
 import LazyVideo from '@/components/site/LazyVideo';
+import LaunchFilm from '@/components/site/LaunchFilm';
 import LogoMarquee from '@/components/site/LogoMarquee';
 import InstagramSection from '@/components/site/InstagramSection';
 import { FLUENTORY_BRAND_ID, FLUENTORY_BRAND_JSONLD } from '@/lib/seo/fluentoryBrand';
@@ -240,6 +241,9 @@ const Home = () => {
           </div>
         </div>
       </Section>
+
+      {/* New from January 2027: the launch film. */}
+      <LaunchFilm page="home" tone="sand" />
 
       {/* The approach, with the real class photo. */}
       <Section id="anglais" aria-labelledby="home-approach">

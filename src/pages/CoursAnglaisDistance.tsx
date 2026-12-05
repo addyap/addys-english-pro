@@ -6,6 +6,7 @@ import { EXPERIENCE_FLOOR } from '@/lib/utils';
 // pricing on this page (Antony's call, 2026-11-29): everything is sur devis.
 const CoursAnglaisDistance = () => (
   <AudienceLandingPage
+    launchFilm
     seo={{
       title: "Cours d'anglais à distance, en visio avec un formateur",
       description: "Cours d'anglais en visio, en direct avec un formateur britannique certifié FPA. Individuel ou petit groupe, partout en France et à l'étranger, à vos horaires.",

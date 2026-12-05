@@ -12,6 +12,7 @@ const OTHER_CITIES = [
 
 const CoursAnglaisFrejus = () => (
   <CityLandingPage
+    launchFilm
     seo={{
       title: "Cours d'anglais Fréjus — Formateur natif britannique",
       description: "Cours d'anglais sur-mesure à Fréjus et dans l'Est-Var. Formateur natif britannique certifié FPA. Présentiel ou distance, entreprises et particuliers.",

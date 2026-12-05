@@ -1,4 +1,5 @@
 import React from 'react';
+import LaunchFilm from '@/components/site/LaunchFilm';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
@@ -27,6 +28,8 @@ export interface CityPageProps {
   areaServed: string[];
   faqs: CityFAQ[];
   otherCities: { name: string; path: string }[];
+  /** Show the January 2027 launch film (Fréjus and Saint-Raphaël). */
+  launchFilm?: boolean;
 }
 
 const ADDRESS = {
@@ -39,7 +42,7 @@ const ADDRESS = {
 };
 
 export const CityLandingPage: React.FC<CityPageProps> = ({
-  seo, city, h1, intro, localSections = [], whoIAm, howItWorks, areaServed, faqs, otherCities,
+  seo, city, h1, intro, localSections = [], whoIAm, howItWorks, areaServed, faqs, otherCities, launchFilm = false,
 }) => {
   const localBusinessJsonLd = {
     '@context': 'https://schema.org',
@@ -124,6 +127,8 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
           </div>
         </Section>
       )}
+
+      {launchFilm && <LaunchFilm page={page} tone="white" />}
 
       <Section tone="sand" aria-labelledby="city-who">
         <div className="grid gap-12 lg:grid-cols-2">

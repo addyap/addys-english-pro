@@ -4,6 +4,7 @@ import { EXPERIENCE_FLOOR } from '@/lib/utils';
 
 const AnglaisParticuliers = () => (
   <AudienceLandingPage
+    launchFilm
     seo={{
       title: "Cours d'anglais pour particuliers — Var & Alpes-Maritimes",
       description: "Cours d'anglais sur-mesure pour adultes, à votre rythme et selon vos objectifs. Présentiel ou distance, avec un formateur natif britannique.",

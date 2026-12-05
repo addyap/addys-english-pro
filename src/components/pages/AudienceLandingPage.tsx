@@ -1,4 +1,5 @@
 import React from 'react';
+import LaunchFilm from '@/components/site/LaunchFilm';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
@@ -24,13 +25,15 @@ export interface AudiencePageProps {
   showcase?: React.ReactNode;
   /** Kicker shown above the h1. */
   eyebrow?: string;
+  /** Show the January 2027 launch film. */
+  launchFilm?: boolean;
 }
 
 /** Template for the four audience pages and the remote-learning page. */
 export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
   seo, h1, sub, pourQui, comment, benefits, faqs, closingPitch,
   ctaHref = '/contact?sujet=anglais', ctaLabel = 'Demander un devis', showcase,
-  eyebrow = 'Formation en anglais · Selon votre profil',
+  eyebrow = 'Formation en anglais · Selon votre profil', launchFilm = false,
 }) => {
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -94,6 +97,8 @@ export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
         <QuoteRow />
         <div className="mt-8"><Link to="/temoignages" className="link-arrow">Tous les témoignages <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div>
       </Section>
+
+      {launchFilm && <LaunchFilm page={page} tone="white" />}
 
       <Section aria-labelledby="faq" width="narrow">
         <SectionHeader id="faq" eyebrow="FAQ" title="Questions fréquentes" />

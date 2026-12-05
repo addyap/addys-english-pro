@@ -13,6 +13,7 @@ import { PageHero, TrainerCard } from '@/components/site/PageHero';
 import { Section, SectionHeader, FactGrid, Eyebrow } from '@/components/site/primitives';
 import CtaBand from '@/components/site/CtaBand';
 import LazyVideo from '@/components/site/LazyVideo';
+import LaunchFilm from '@/components/site/LaunchFilm';
 import { TRAINING_STEPS } from '@/data/trainingSteps';
 
 const Training = () => {
@@ -237,6 +238,8 @@ const Training = () => {
           </div>
         </div>
       </Section>
+
+      <LaunchFilm page="offres-de-formation" tone="white" />
 
       <Section tone="sand" id="formations" aria-labelledby="training-overview-title">
         <SectionHeader

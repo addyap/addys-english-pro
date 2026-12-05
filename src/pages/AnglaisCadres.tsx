@@ -4,6 +4,7 @@ import { EXPERIENCE_FLOOR } from '@/lib/utils';
 
 const AnglaisCadres = () => (
   <AudienceLandingPage
+    launchFilm
     seo={{
       title: "Coaching anglais pour cadres et dirigeants | Antony Addy",
       description: "Accompagnement individuel et confidentiel en anglais pour cadres, dirigeants et professions libérales. Planning adapté, présentiel ou distance.",
