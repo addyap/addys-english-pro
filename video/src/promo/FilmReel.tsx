@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { BODY, C, EASE_OUT, HEAD, clamp, useUnit } from "../brand";
+import { Captions } from "./Captions";
 import { Grain } from "./Grain";
 import { Mark, Stamp } from "./PremiumReel";
 import { ROUNDEL_LANDED, Roundel3D } from "./Roundel3D";
@@ -141,10 +142,10 @@ const SceneStRaphael: React.FC = () => {
   const u = useUnit();
   const { width } = useVideoConfig();
   const dur = S.stRaphael[1];
-  const lw = 620 * u;
+  const lw = 580 * u;
   const k = lw / HOLE.w;
   const cx = width / 2;
-  const cy = 560 * u + 639 * (620 / 900) * u; // ring centre; the badge's top sits at y = 560
+  const cy = 530 * u + 639 * (580 / 900) * u; // ring centre; the badge's top sits at y = 530
   const left = cx - HOLE.x * k;
   const top = cy - HOLE.y * k;
   // Fly-through: the logo scales up around the ring's centre until the ring
@@ -161,7 +162,7 @@ const SceneStRaphael: React.FC = () => {
   // into the ring as the logo turns in around it.
   const faceOut = interpolate(f, [TURN_AT - 22, TURN_AT + 2], [0, 1], { ...clamp, easing: Easing.bezier(0.5, 0, 0.75, 0) });
   const cardW = 880 * u;
-  const cardH = 860 * u;
+  const cardH = 790 * u;
   const cardTop = 510 * u;
   const full = fly >= 0.999;
   const titleOut = interpolate(f, [OPEN_AT - 14, OPEN_AT + 14], [1, 0], clamp);
@@ -232,13 +233,11 @@ const SceneStRaphael: React.FC = () => {
           <Stamp at={14} size={68 * u} />
         </div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1265 * u, textAlign: "center", opacity: titleOut }}>
-        <Fade at={TURN_AT + 10} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 92 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: INK }}>
-          Formations
-          <br />
-          d’Anglais
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1196 * u, textAlign: "center", opacity: titleOut }}>
+        <Fade at={TURN_AT + 10} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 86 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: INK }}>
+          Formations d’Anglais
         </Fade>
-        <Fade at={TURN_AT + 18} style={{ ...caps(u, 30), marginTop: 22 * u }}>
+        <Fade at={TURN_AT + 18} style={{ ...caps(u, 30), marginTop: 18 * u }}>
           Saint-Raphaël · Fréjus
         </Fade>
       </div>
@@ -353,7 +352,7 @@ const SceneCards: React.FC = () => {
         <Pan src={bassin} pan={[40, 40]} zoom={[1, 1]} dur={dur} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(62% 30% at 50% 50%, rgba(253,250,244,.94) 0%, rgba(253,250,244,.82) 50%, rgba(253,250,244,0) 100%)", opacity: interpolate(f, [8, 34, dur - 56, dur - 30], [0, 1, 1, 0], clamp) }} />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center", padding: `0 ${50 * u}px` }}>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center", padding: `0 ${50 * u}px ${150 * u}px` }}>
         <Fade at={20} out={dur - 56} style={{ ...caps(u, 40), color: C.red, letterSpacing: "0.22em" }}>
           Pour chaque profil
         </Fade>
@@ -442,15 +441,15 @@ const SceneAntony: React.FC = () => {
   const dur = S.antony[1];
   const L = -4; // the card arrives straight out of the dive's white fade (the logo already opened the film)
   const photoIn = interpolate(f, [L + 10, L + 54], [0, 1], { ...clamp, easing: EASE_OUT });
-  const cardTop = 450 * u;
-  const cardH = 880 * u;
+  const cardTop = 400 * u;
+  const cardH = 800 * u;
   return (
     <AbsoluteFill style={{ background: PAPER }}>
       <div
         style={{
           position: "absolute",
           left: width / 2 - 560 * u,
-          top: 450 * u + 440 * u - 560 * u,
+          top: 400 * u + 400 * u - 560 * u,
           width: 1120 * u,
           height: 1120 * u,
           borderRadius: "50%",
@@ -491,12 +490,12 @@ const SceneAntony: React.FC = () => {
           </div>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 330 * u, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 300 * u, textAlign: "center" }}>
         <Fade at={4} style={{ ...caps(u, 40), color: C.red }}>
           Votre formateur
         </Fade>
       </div>
-      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: cardTop + cardH + 30 * u, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: cardTop + cardH + 26 * u, textAlign: "center" }}>
         <Fade at={L + 86} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 58 * u, lineHeight: 1.15, letterSpacing: "-0.02em", color: INK }}>
           Votre formateur d’anglais
           <br />
@@ -557,7 +556,7 @@ const SceneQuotes: React.FC = () => {
           </AbsoluteFill>
         );
       })}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1440 * u, display: "flex", justifyContent: "center", gap: 14 * u }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1330 * u, display: "flex", justifyContent: "center", gap: 14 * u }}>
         {QUOTES.map((_, i) => (
           <div key={i} style={{ width: 14 * u, height: 14 * u, borderRadius: 99, background: Math.floor(f / each) === i ? C.red : "rgba(17,22,49,.18)" }} />
         ))}
@@ -673,6 +672,7 @@ export const FilmReel: React.FC = () => (
       <TopTag />
     </Sequence>
     <Voiceover />
+    <Captions />
     <Grain opacity={0.035} vignette={0.08} />
   </AbsoluteFill>
 );
