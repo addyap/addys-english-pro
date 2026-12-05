@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition, Folder, Series, Still } from "remotion";
 import { fontsReady } from "./brand";
+import { CAROUSEL_SLIDES, Carousel } from "./promo/Carousel";
 import data from "./data.json";
 import { LIEUX_FRAMES, Lieux } from "./promo/Lieux";
 import { MARKETING_FRAMES, MarketingReel } from "./promo/MarketingReel";
@@ -83,6 +84,7 @@ export const RemotionRoot: React.FC = () => (
       )}
       <Composition id="Promo-Film" component={FilmReel} width={1080} height={1920} fps={30} durationInFrames={FILM_FRAMES} />
       <Still id="Promo-Film-Cover" component={FilmCover} width={1080} height={1920} />
+      <Composition id="Promo-Carousel" component={Carousel} durationInFrames={CAROUSEL_SLIDES} fps={30} width={1080} height={1350} />
       <Composition id="Promo-Premium" component={PremiumReel} width={1080} height={1920} fps={30} durationInFrames={PREMIUM_FRAMES} />
       <Composition id="Promo-Marketing" component={MarketingReel} width={1080} height={1920} fps={30} durationInFrames={MARKETING_FRAMES} />
       <Composition id="Promo-Lieux" component={Lieux} width={1080} height={1920} fps={30} durationInFrames={LIEUX_FRAMES} />
