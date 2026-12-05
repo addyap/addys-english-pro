@@ -171,7 +171,7 @@ export const Mark: React.FC = () => {
           Intéressé(e) ?
         </Line>
         <Line at={108} style={{ fontFamily: BODY, fontWeight: 700, fontSize: 46 * u, color: C.ink, marginTop: 8 * u }}>
-          Réservez votre premier échange offert
+          Le premier échange est offert.
         </Line>
         <Line at={116} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 34 * u, color: C.muted, marginTop: 6 * u }}>
           Financement entreprise : on en parle
