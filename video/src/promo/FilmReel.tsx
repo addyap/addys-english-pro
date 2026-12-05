@@ -22,8 +22,6 @@ import canal from "../../assets/lieux/port-frejus-canal.jpg";
  * across a mosaic of every photo, and lands on the mark.
  */
 const PORTRAIT = "lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png";
-/** The sunny selfie (estate-agent sign painted out): the opening and the cover. */
-const SUNNY = "lovable-uploads/antony-addy-sunny.jpg";
 
 const S = {
   stRaphael: [0, 355],
@@ -187,7 +185,7 @@ const SceneStRaphael: React.FC = () => {
       {faceOut < 1 && (
         <>
           <AbsoluteFill style={{ opacity: 0.6 * (1 - faceOut) }}>
-            <Img src={staticFile(SUNNY)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: `blur(${40 * u}px)`, scale: 1.2 }} />
+            <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: `blur(${40 * u}px)`, scale: 1.2 }} />
             <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(253,250,244,.6), rgba(253,250,244,.35) 40%, rgba(253,250,244,.95))" }} />
           </AbsoluteFill>
           <div
@@ -205,9 +203,9 @@ const SceneStRaphael: React.FC = () => {
               boxShadow: `0 0 0 ${4 * u}px rgba(231,106,93,.85), 0 40px 90px rgba(17,22,49,.25), 0 0 140px rgba(231,106,93,.25)`,
             }}
           >
-            <Img src={staticFile(SUNNY)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 22%", transformOrigin: "35% 40%", scale: interpolate(f, [0, TURN_AT + 10], [1.02, 1.12]) }} />
-            {/* Carries the caption. */}
-            <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 200 * u, background: "linear-gradient(180deg, rgba(5,7,15,0), rgba(5,7,15,.85) 55%, rgba(5,7,15,.97))" }} />
+            <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%", scale: interpolate(f, [0, TURN_AT + 10], [1.04, 1.16]) }} />
+            {/* Hides the laptop's logo. */}
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 300 * u, background: "linear-gradient(180deg, rgba(5,7,15,0), rgba(5,7,15,.85) 55%, rgba(5,7,15,.97))" }} />
             <div style={{ position: "absolute", left: 0, right: 0, bottom: 48 * u, textAlign: "center", ...caps(u, 32), letterSpacing: "0.12em", whiteSpace: "nowrap", color: C.white }}>
               Formateur d’anglais britannique
             </div>
@@ -719,9 +717,9 @@ export const FilmCover: React.FC = () => {
           boxShadow: `0 0 0 ${4 * u}px rgba(231,106,93,.85), ${SOFT_SHADOW}, 0 0 140px rgba(231,106,93,.22)`,
         }}
       >
-        <Img src={staticFile(SUNNY)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%" }} />
-        {/* Carries the caption. */}
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 190 * u, background: "linear-gradient(180deg, rgba(5,7,15,0), rgba(5,7,15,.85) 55%, rgba(5,7,15,.97))" }} />
+        <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%", scale: 1.1 }} />
+        {/* Hides the laptop's logo. */}
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 260 * u, background: "linear-gradient(180deg, rgba(5,7,15,0), rgba(5,7,15,.85) 55%, rgba(5,7,15,.97))" }} />
         <div style={{ position: "absolute", left: 40 * u, bottom: 46 * u, ...caps(u, 30), letterSpacing: "0.14em", whiteSpace: "nowrap", color: C.white }}>
           Formateur britannique
         </div>
