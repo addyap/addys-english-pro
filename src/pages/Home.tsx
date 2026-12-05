@@ -151,7 +151,7 @@ const HOME_JSONLD_GRAPH = {
       serviceType: "Formation professionnelle à l'IA générative",
       description: "Formations à l'IA générative pour gagner en productivité : ChatGPT, prompts et outils IA appliqués à votre métier.",
       provider: { "@id": "https://www.antonyaddy.com/#antony-addy" },
-      url: "https://www.antonyaddy.com/ia",
+      url: "https://ia.antonyaddy.com/",
       areaServed: [
         { "@type": "Country", name: "France" },
         "Worldwide (remote)",
@@ -441,7 +441,7 @@ const Home = () => {
             </p>
             <p className="mt-4 body-muted">
               Je crée aussi des sites web avec <a href="https://thevitrine.fr/" target="_blank" rel="noopener" className="text-ink">The Vitrine</a> et
-              j’anime des <a href="/ia" className="text-ink">ateliers d’IA générative</a>.
+              j’anime des <a href="https://ia.antonyaddy.com/" target="_blank" rel="noopener" className="text-ink">ateliers d’IA générative</a>.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link to="/qui-je-suis" className="btn btn-dark">Mon parcours</Link>

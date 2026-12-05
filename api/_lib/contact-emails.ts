@@ -41,7 +41,7 @@ export const SUBJECTS: Record<string, { label: string; cta: string; url: string 
   "IA générative": {
     label: "une formation en IA générative",
     cta: "Découvrir les formations IA",
-    url: "https://www.antonyaddy.com/ia",
+    url: "https://ia.antonyaddy.com/",
   },
   "Sites web & outils": {
     label: "un site web ou un outil sur mesure",

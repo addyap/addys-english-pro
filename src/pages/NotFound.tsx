@@ -10,7 +10,7 @@ type RecoveryAction = {
   label: string;
   icon: typeof Home;
   variant: 'default' | 'outline' | 'ghost';
-  /** Forwarded apps (e.g. /ia) are served by another project, so they need a
+  /** Forwarded apps (e.g. /listening) are served by another project, so they need a
       real page load, not a client-side <Link>. */
   external?: boolean;
 };
