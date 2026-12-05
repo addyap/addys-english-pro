@@ -91,7 +91,11 @@ function collectUrls() {
   try {
     const cfg = JSON.parse(readFileSync(join(ROOT, "vercel.json"), "utf8"));
     for (const r of cfg.redirects ?? []) {
-      if (/^https?:\/\//.test(r.destination || "")) urls.add(r.destination);
+      const dest = r.destination || "";
+      // Skip pattern destinations (…/:path*, …/$1): they're templates, not
+      // URLs. The bare destination of the same app is listed on its own.
+      if (/\/:[a-z]|\$\d/i.test(dest)) continue;
+      if (/^https?:\/\//.test(dest)) urls.add(dest);
     }
   } catch {
     /* no vercel.json */
