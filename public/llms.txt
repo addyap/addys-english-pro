@@ -1,12 +1,12 @@
 # Antony Addy
 
-> antonyaddy.com est le site de formation en anglais d'Antony Addy, formateur d'anglais professionnel britannique, certifié FPA. Basé à Fréjus, il intervient sur la Côte d'Azur (Var, Alpes-Maritimes) et à distance partout en France et dans le monde. Il anime aussi des formations en IA générative (/ia) et crée des sites web avec The Vitrine (https://thevitrine.fr).
+> antonyaddy.com est le site de formation en anglais d'Antony Addy, formateur d'anglais professionnel britannique, certifié FPA. Basé à Fréjus, il intervient sur la Côte d'Azur (Var, Alpes-Maritimes) et à distance partout en France et dans le monde. Il anime aussi des formations en IA générative (https://ia.antonyaddy.com/) et crée des sites web avec The Vitrine (https://thevitrine.fr).
 
 Ce site (antonyaddy.com) détaille l'activité de formation en anglais : formations sur-mesure pour les entreprises, les cadres, les particuliers et les étudiants, un blog de grammaire anglaise en accès libre et un test de positionnement gratuit. Les activités IA générative et création de sites web disposent de leurs propres sites (voir « Autres activités »).
 
 ## Autres activités
 
-- [Formation en IA générative](/ia): Formations à l'IA générative (ChatGPT, prompts, outils IA) pour les professionnels et les entreprises.
+- [Formation en IA générative](https://ia.antonyaddy.com/): Formations à l'IA générative (ChatGPT, prompts, outils IA) pour les professionnels et les entreprises.
 - [Création de sites web](https://thevitrine.fr): Sites web multilingues et outils sur mesure, avec The Vitrine, le studio co-fondé par Antony Addy et Julien Bourgois. À distinguer des outils pédagogiques Fluentory (voir Ressources).
 
 ## Pages principales

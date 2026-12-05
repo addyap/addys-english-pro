@@ -1,7 +1,7 @@
 // Antony Addy's three activities. antonyaddy.com is an English-training site
 // (refocused 2026-11-29): websites are The Vitrine (thevitrine.fr, where the old
-// /creation-site-web-* pages now 301) and generative-AI training is /ia (a
-// separate app that www forwards to). Both appear only as "Aussi" footer links.
+// /creation-site-web-* pages now 301) and generative-AI training is
+// ia.antonyaddy.com (a separate app; www's old /ia URLs 301 there). Both appear only as "Aussi" footer links.
 
 export interface Formation {
   /** Stable key, also used for analytics + React keys. */
@@ -12,7 +12,7 @@ export interface Formation {
   title: string;
   /** One-line description shown on the homepage cards. */
   tagline: string;
-  /** Destination. Internal (this site), or /ia. */
+  /** Destination: a path on this site, or a full URL on another domain. */
   href: string;
   /** True for the other activities, which are separate apps: linked with a
    *  plain <a> (full page load), listed under "Mes autres activités". */
@@ -52,13 +52,13 @@ export const FORMATIONS: Formation[] = [
     title: 'IA générative',
     tagline:
       "Formations à l'IA générative pour gagner en productivité : ChatGPT, prompts et outils IA appliqués à votre métier.",
-    href: '/ia',
+    href: 'https://ia.antonyaddy.com/',
     external: true,
     icon: 'Sparkles',
     cta: 'Découvrir la formation IA',
   },
 ];
 
-/** Other domains open in a new tab; /ia is on this domain, so it doesn't. */
+/** Other domains (The Vitrine, ia.antonyaddy.com) open in a new tab. */
 export const opensNewTab = (href: string) => href.startsWith('http');
 

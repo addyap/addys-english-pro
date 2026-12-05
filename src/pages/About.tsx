@@ -120,7 +120,7 @@ const About = () => {
               <strong>création de sites et d'outils numériques</strong>{' '}
               (<a href="https://thevitrine.fr" target="_blank" rel="noopener">The Vitrine · thevitrine.fr</a>){' '}
               et la <strong>formation à l'IA générative</strong>{' '}
-              (<a href="/ia">antonyaddy.com/ia</a>).
+              (<a href="https://ia.antonyaddy.com/" target="_blank" rel="noopener">ia.antonyaddy.com</a>).
             </p>
             <p>
               <strong>Britannique de naissance</strong>, je vis et travaille en France depuis plus de {EXPERIENCE_FLOOR} ans. J'enseigne l'anglais à des adultes dans des contextes professionnels exigeants : entreprises, écoles de commerce, organismes de formation, et accompagnement de personnes en reconversion ou en recherche d'emploi.

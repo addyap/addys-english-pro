@@ -19,7 +19,7 @@ const trainingTitles = new Set([
   'Préparation aux entretiens en anglais'
 ]);
 
-// English training, AI workshops (/ia) and a catch-all. Website projects go to
+// English training, AI workshops (ia.antonyaddy.com) and a catch-all. Website projects go to
 // The Vitrine (see the note under the choices). `value` is what reaches the
 // notification email's subject line; `key` is what links use to pre-select it:
 // /contact?sujet=anglais|ia.

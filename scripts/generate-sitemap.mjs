@@ -101,9 +101,9 @@ ${urls}
 
 // Apps that vercel.json forwards from www (/books, …) publish their own
 // sitemaps; list them so crawlers find those pages too. (sites-web is no longer
-// forwarded — the website studio moved to thevitrine.fr, which has its own
-// sitemap on its own domain.)
-const forwardedApps = ["books", "toeic", "grammatica", "listening", "ia"];
+// forwarded — the website studio moved to thevitrine.fr, and the AI training
+// to ia.antonyaddy.com; each has its own sitemap on its own domain.)
+const forwardedApps = ["books", "toeic", "grammatica", "listening"];
 
 const robots = `# Robots.txt for antonyaddy.com
 User-agent: *
@@ -116,10 +116,6 @@ Disallow: /admin
 # WhatsApp hand-off: only for people who click, never for crawlers.
 Disallow: /whatsapp
 Disallow: /api/
-
-# Sections served from other projects. Crawlers only read this root file,
-# so their own robots.txt rules have to be repeated here.
-Disallow: /ia/api/
 
 Sitemap: ${BASE}/sitemap.xml
 ${forwardedApps.map((app) => `Sitemap: ${BASE}/${app}/sitemap.xml`).join("\n")}
