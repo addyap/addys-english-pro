@@ -27,12 +27,12 @@ const S = {
   strips: [340, 215],
   cards: [535, 200],
   dive: [720, 150],
-  antony: [870, 260],
-  quotes: [1106, 240],
-  mosaic: [1322, 120],
-  mark: [1412, 465],
+  antony: [870, 210],
+  quotes: [1056, 240],
+  mosaic: [1272, 120],
+  mark: [1362, 465],
 } as const;
-export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1877 ≈ 63 s
+export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1827 ≈ 61 s
 /** The 3D logo's turn-in plays this much faster in Antony's scene and on the end card. */
 const FAST = 1.5;
 
@@ -352,7 +352,7 @@ const SceneCards: React.FC = () => {
       <AbsoluteFill style={{ opacity: interpolate(f, [dur - 40, dur - 6], [0, 1], clamp) }}>
         <Pan src={bassin} pan={[40, 40]} zoom={[1, 1]} dur={dur} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: "radial-gradient(95% 50% at 50% 50%, rgba(253,250,244,.93) 0%, rgba(253,250,244,.8) 60%, rgba(253,250,244,.45) 100%)", opacity: interpolate(f, [8, 34, dur - 56, dur - 30], [0, 1, 1, 0], clamp) }} />
+      <AbsoluteFill style={{ background: "radial-gradient(62% 30% at 50% 50%, rgba(253,250,244,.94) 0%, rgba(253,250,244,.82) 50%, rgba(253,250,244,0) 100%)", opacity: interpolate(f, [8, 34, dur - 56, dur - 30], [0, 1, 1, 0], clamp) }} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center", padding: `0 ${50 * u}px` }}>
         <Fade at={20} out={dur - 56} style={{ ...caps(u, 40), color: C.red, letterSpacing: "0.22em" }}>
           Pour chaque profil
@@ -440,10 +440,7 @@ const SceneAntony: React.FC = () => {
   const u = useUnit();
   const { width } = useVideoConfig();
   const dur = S.antony[1];
-  const L = Math.round(ROUNDEL_LANDED / FAST); // the logo lands
-  const lift = interpolate(f, [L + 4, L + 48], [0, 1], { ...clamp, easing: EASE_OUT });
-  const rw = interpolate(lift, [0, 1], [640, 250]) * u;
-  const rTop = interpolate(lift, [0, 1], [500, 150]) * u;
+  const L = -4; // the card arrives straight out of the dive's white fade (the logo already opened the film)
   const photoIn = interpolate(f, [L + 10, L + 54], [0, 1], { ...clamp, easing: EASE_OUT });
   const cardTop = 450 * u;
   const cardH = 880 * u;
@@ -453,12 +450,12 @@ const SceneAntony: React.FC = () => {
         style={{
           position: "absolute",
           left: width / 2 - 560 * u,
-          top: rTop + rw * 0.6 - 560 * u,
+          top: 450 * u + 440 * u - 560 * u,
           width: 1120 * u,
           height: 1120 * u,
           borderRadius: "50%",
           background: "radial-gradient(closest-side, rgba(231,106,93,.22), rgba(231,106,93,0) 70%)",
-          opacity: interpolate(f, [40, 100], [0, 1], clamp),
+          opacity: interpolate(f, [10, 60], [0, 1], clamp),
         }}
       />
       <div
@@ -494,9 +491,8 @@ const SceneAntony: React.FC = () => {
           </div>
         </div>
       </div>
-      <Roundel3D width={rw} rate={FAST} style={{ left: width / 2 - rw / 2, top: rTop, filter: "drop-shadow(0 30px 40px rgba(17,22,49,.25))" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1390 * u, textAlign: "center" }}>
-        <Fade at={8} out={L - 4} style={{ ...caps(u, 40), color: C.red }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 330 * u, textAlign: "center" }}>
+        <Fade at={4} style={{ ...caps(u, 40), color: C.red }}>
           Votre formateur
         </Fade>
       </div>
@@ -523,7 +519,7 @@ const QUOTES = [
     role: "Expert produit · Automobile",
   },
   {
-    text: "Grâce à son soutien constant et à son encouragement, nous avons tous obtenu de bons résultats au TOEIC.",
+    text: "Grâce à son soutien constant et à son encouragement, nous avons tous obtenu de bons résultats.",
     name: "Nathalie Le Ménach",
     role: "Conseillère en formation continue",
   },
@@ -604,12 +600,12 @@ const VOICE: [number, number, number][] = [
   [7.71, 10.57, 8.2], // Nouveau : des cours d'anglais en petits groupes.
   [10.57, 14.81, 12.6], // Pour les entreprises…
   [14.81, 19.18, 18.4], // Particuliers, étudiants, cadres et dirigeants : chacun son programme. (exam names cut)
-  [26.7, 32.75, 31.2], // Je suis britannique… Formateur Professionnel d'Adultes.
-  [32.75, 34.5, 37.5], // Mes stagiaires en parlent mieux que moi.
-  [34.5, 35.51, 44.5], // Votre anglais.
-  [35.51, 36.55, 45.55], // Votre rythme.
-  [36.55, 37.71, 46.6], // Vos objectifs.
-  [37.71, 48.93, 50.2], // Intéressé ? … antonyaddy.com … 06 49 82 98 26. See you soon!
+  [26.7, 32.75, 29.6], // Je suis britannique… Formateur Professionnel d'Adultes.
+  [32.75, 34.5, 35.83], // Mes stagiaires en parlent mieux que moi.
+  [34.5, 35.51, 42.83], // Votre anglais.
+  [35.51, 36.55, 43.88], // Votre rythme.
+  [36.55, 37.71, 44.93], // Vos objectifs.
+  [37.71, 48.93, 48.53], // Intéressé ? … antonyaddy.com … 06 49 82 98 26. See you soon!
 ];
 const Voiceover: React.FC = () => {
   const { fps } = useVideoConfig();
