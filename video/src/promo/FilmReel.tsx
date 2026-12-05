@@ -693,21 +693,44 @@ const TopTag: React.FC = () => {
 export const FilmCover: React.FC = () => {
   const u = useUnit();
   const { width } = useVideoConfig();
-  const rw = 560 * u;
+  const cw = 780 * u;
+  const ch = 780 * u;
+  const cTop = 520 * u;
+  const rw = 250 * u;
   return (
     <AbsoluteFill style={{ background: PAPER }}>
-      <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 52%, rgba(231,106,93,.13), transparent 75%)" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 300 * u, display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 48%, rgba(231,106,93,.13), transparent 75%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 290 * u, display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 150 * u, lineHeight: 1, letterSpacing: "-0.04em", color: INK }}>Antony Addy</div>
         <div style={{ marginTop: 18 * u, height: 10 * u, width: 420 * u, borderRadius: 99, background: C.red, boxShadow: `0 0 ${30 * u}px rgba(231,106,93,.6)` }} />
       </div>
-      <div style={{ position: "absolute", left: width / 2 - 450 * u, top: 560 * u, width: 900 * u, height: 900 * u, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(231,106,93,.25), rgba(231,106,93,0) 70%)" }} />
-      <Img src={roundelLast} style={{ position: "absolute", left: width / 2 - rw / 2, top: 520 * u, width: rw, height: (rw * 1028) / 900, filter: "drop-shadow(0 30px 40px rgba(17,22,49,.25))" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1190 * u, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 96 * u, lineHeight: 1, letterSpacing: "-0.035em", color: INK }}>Formations d’Anglais</div>
-        <div style={{ ...caps(u, 30), marginTop: 22 * u }}>Fréjus · Saint-Raphaël · à distance</div>
-        <div style={{ marginTop: 34 * u }}>
-          <Stamp at={-60} size={84 * u} />
+      {/* Antony, as in the film's first frame. */}
+      <div
+        style={{
+          position: "absolute",
+          left: width / 2 - cw / 2,
+          top: cTop,
+          width: cw,
+          height: ch,
+          borderRadius: 48 * u,
+          overflow: "hidden",
+          boxShadow: `0 0 0 ${4 * u}px rgba(231,106,93,.85), ${SOFT_SHADOW}, 0 0 140px rgba(231,106,93,.22)`,
+        }}
+      >
+        <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%", scale: 1.1 }} />
+        {/* Hides the laptop's logo. */}
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 260 * u, background: "linear-gradient(180deg, rgba(5,7,15,0), rgba(5,7,15,.85) 55%, rgba(5,7,15,.97))" }} />
+        <div style={{ position: "absolute", left: 40 * u, bottom: 46 * u, ...caps(u, 30), letterSpacing: "0.14em", whiteSpace: "nowrap", color: C.white }}>
+          Formateur britannique
+        </div>
+      </div>
+      {/* The Formations roundel, pinned on the photo's corner like a badge. */}
+      <Img src={roundelLast} style={{ position: "absolute", left: width / 2 + cw / 2 - rw * 0.62, top: cTop + ch - rw * 0.95, width: rw, height: (rw * 1028) / 900, filter: "drop-shadow(0 20px 30px rgba(17,22,49,.3))" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1350 * u, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 92 * u, lineHeight: 1, letterSpacing: "-0.035em", color: INK }}>Formations d’Anglais</div>
+        <div style={{ ...caps(u, 28), marginTop: 20 * u }}>Fréjus · Saint-Raphaël · à distance</div>
+        <div style={{ marginTop: 30 * u }}>
+          <Stamp at={-60} size={72 * u} />
         </div>
       </div>
       <Grain opacity={0.03} vignette={0.08} />
