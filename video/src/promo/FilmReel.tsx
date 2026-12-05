@@ -36,6 +36,11 @@ export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1877 ≈ 63 s
 /** The 3D logo's turn-in plays this much faster in Antony's scene and on the end card. */
 const FAST = 1.5;
 
+/* Light, warm "paper" look, as on antonyaddy.com: cream ground, navy ink, red accents. */
+const PAPER = "linear-gradient(180deg, #fdfaf4 0%, #f3ebdd 100%)";
+const INK = C.ink;
+const SOFT_SHADOW = "0 40px 90px rgba(17,22,49,.25)";
+
 const inOut = Easing.bezier(0.65, 0, 0.35, 1);
 const pop = Easing.bezier(0.34, 1.4, 0.64, 1);
 
@@ -45,8 +50,7 @@ const caps = (u: number, size = 30): React.CSSProperties => ({
   fontSize: size * u,
   letterSpacing: "0.34em",
   textTransform: "uppercase",
-  color: "rgba(255,255,255,.92)",
-  textShadow: "0 2px 20px rgba(0,0,0,.55)",
+  color: C.inkSoft,
 });
 
 const Fade: React.FC<{ at: number; out?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ at, out, style, children }) => {
@@ -62,22 +66,35 @@ const Fade: React.FC<{ at: number; out?: number; style?: React.CSSProperties; ch
 const Pitch: React.FC<{ at: number; out?: number; kicker: string; title: React.ReactNode; sub: string }> = ({ at, out, kicker, title, sub }) => {
   const u = useUnit();
   const f = useCurrentFrame();
-  const shade = Math.min(interpolate(f, [at - 10, at + 24], [0, 1], clamp), out !== undefined ? interpolate(f, [out, out + 26], [1, 0], clamp) : 1);
+  const inP = interpolate(f, [at - 6, at + 18], [0, 1], { ...clamp, easing: EASE_OUT });
+  const shade = Math.min(inP, out !== undefined ? interpolate(f, [out + 6, out + 30], [1, 0], clamp) : 1);
   return (
-    <>
-      <AbsoluteFill style={{ background: "radial-gradient(95% 48% at 50% 50%, rgba(5,7,15,.8) 0%, rgba(5,7,15,.6) 60%, rgba(5,7,15,.35) 100%)", opacity: shade }} />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center", padding: `0 ${50 * u}px` }}>
-        <Fade at={at} out={out} style={{ ...caps(u, 40), color: C.redBright, letterSpacing: "0.22em" }}>
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+      <div
+        style={{
+          width: 960 * u,
+          padding: `${70 * u}px ${40 * u}px ${76 * u}px`,
+          borderRadius: 60 * u,
+          background: "rgba(253,250,244,.94)",
+          boxShadow: `${SOFT_SHADOW}, inset 0 0 0 ${3 * u}px rgba(186,54,44,.18)`,
+          opacity: shade,
+          scale: 0.92 + 0.08 * inP,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
+        <Fade at={at} out={out} style={{ ...caps(u, 38), color: C.red, letterSpacing: "0.22em" }}>
           {kicker}
         </Fade>
-        <Fade at={at + 10} out={out} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 150 * u, lineHeight: 0.98, letterSpacing: "-0.04em", color: C.white, marginTop: 26 * u, textShadow: "0 6px 40px rgba(0,0,0,.6)" }}>
+        <Fade at={at + 10} out={out} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 132 * u, lineHeight: 0.98, letterSpacing: "-0.04em", color: INK, marginTop: 22 * u }}>
           {title}
         </Fade>
-        <Fade at={at + 22} out={out} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 50 * u, lineHeight: 1.3, color: C.white, marginTop: 36 * u, textShadow: "0 3px 20px rgba(0,0,0,.6)" }}>
+        <Fade at={at + 22} out={out} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 44 * u, lineHeight: 1.3, color: C.muted, marginTop: 30 * u }}>
           {sub}
         </Fade>
-      </AbsoluteFill>
-    </>
+      </div>
+    </AbsoluteFill>
   );
 };
 
@@ -96,7 +113,7 @@ const Pan: React.FC<{ src: string; pan: [number, number]; zoom: [number, number]
         objectFit: "cover",
         objectPosition: `${interpolate(t, [0, 1], pan)}% ${posY}%`,
         scale: interpolate(t, [0, 1], zoom),
-        filter: "contrast(1.05) saturate(1.06) brightness(.94)",
+        filter: "contrast(1.04) saturate(1.16) brightness(1.05)",
         ...style,
       }}
     />
@@ -149,7 +166,7 @@ const SceneStRaphael: React.FC = () => {
   const full = fly >= 0.999;
   const titleOut = interpolate(f, [OPEN_AT - 14, OPEN_AT + 14], [1, 0], clamp);
   return (
-    <AbsoluteFill style={{ background: "#05070f" }}>
+    <AbsoluteFill style={{ background: PAPER }}>
       {/* A soft pool of light behind the badge. */}
       <div
         style={{
@@ -166,9 +183,9 @@ const SceneStRaphael: React.FC = () => {
       {/* Antony first: a blurred wash of the photo behind, the card on top. */}
       {faceOut < 1 && (
         <>
-          <AbsoluteFill style={{ opacity: 0.4 * (1 - faceOut) }}>
+          <AbsoluteFill style={{ opacity: 0.6 * (1 - faceOut) }}>
             <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: `blur(${40 * u}px)`, scale: 1.2 }} />
-            <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,15,.55), rgba(5,7,15,.35) 40%, rgba(5,7,15,.9))" }} />
+            <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(253,250,244,.6), rgba(253,250,244,.35) 40%, rgba(253,250,244,.95))" }} />
           </AbsoluteFill>
           <div
             style={{
@@ -182,7 +199,7 @@ const SceneStRaphael: React.FC = () => {
               opacity: 1 - faceOut,
               transformOrigin: `${cardW / 2}px ${cy - cardTop}px`,
               scale: 1 - 0.75 * faceOut,
-              boxShadow: `0 0 0 ${4 * u}px rgba(231,106,93,.85), 0 50px 120px rgba(0,0,0,.6), 0 0 140px rgba(231,106,93,.25)`,
+              boxShadow: `0 0 0 ${4 * u}px rgba(231,106,93,.85), 0 40px 90px rgba(17,22,49,.25), 0 0 140px rgba(231,106,93,.25)`,
             }}
           >
             <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 18%", scale: interpolate(f, [0, TURN_AT + 10], [1.04, 1.16]) }} />
@@ -197,18 +214,17 @@ const SceneStRaphael: React.FC = () => {
       {/* The place, seen through the ring (then the whole frame). */}
       <AbsoluteFill style={{ clipPath: full ? undefined : `circle(${holeR}px at ${cx}px ${holeY}px)`, opacity: seen }}>
         <Pan src={vieuxPort} pan={[14, 60]} zoom={[1.5 - 0.4 * fly, 1.0]} dur={dur} />
-        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,7,15,0) 55%, rgba(5,7,15,.7) 100%)", opacity: fly }} />
       </AbsoluteFill>
       {!full && (
         <div style={{ position: "absolute", inset: 0, transform: `scale(${zoom})`, transformOrigin: `${cx}px ${oy}px` }}>
           <Sequence from={TURN_AT} layout="none">
-            <Roundel3D width={lw} rate={FAST} style={{ left, top, filter: `drop-shadow(0 40px 60px rgba(0,0,0,${0.55 * (1 - fly)}))` }} />
+            <Roundel3D width={lw} rate={FAST} style={{ left, top, filter: `drop-shadow(0 40px 60px rgba(17,22,49,${0.28 * (1 - fly)}))` }} />
           </Sequence>
         </div>
       )}
       {/* Formations, from the first second. */}
       <div style={{ position: "absolute", left: 0, right: 0, top: 215 * u, display: "flex", flexDirection: "column", alignItems: "center", opacity: titleOut }}>
-        <Fade at={-60} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 150 * u, lineHeight: 1, letterSpacing: "-0.04em", color: C.white, textShadow: "0 6px 40px rgba(0,0,0,.6)" }}>
+        <Fade at={-60} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 150 * u, lineHeight: 1, letterSpacing: "-0.04em", color: INK }}>
           Antony Addy
         </Fade>
         <div style={{ marginTop: 18 * u, height: 10 * u, borderRadius: 99, background: C.red, boxShadow: `0 0 ${30 * u}px rgba(231,106,93,.6)`, width: interpolate(f, [0, 26], [120, 420], { ...clamp, easing: EASE_OUT }) * u }} />
@@ -217,7 +233,7 @@ const SceneStRaphael: React.FC = () => {
         </div>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1265 * u, textAlign: "center", opacity: titleOut }}>
-        <Fade at={TURN_AT + 10} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 92 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: C.white }}>
+        <Fade at={TURN_AT + 10} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 92 * u, lineHeight: 1.02, letterSpacing: "-0.035em", color: INK }}>
           Formations
           <br />
           d’Anglais
@@ -301,8 +317,8 @@ const SceneCards: React.FC = () => {
   const camZ = interpolate(t, [0, 1], [-400, 1250]);
   const fill = interpolate(f, [dur - 100, dur - 14], [0, 1], { ...clamp, easing: inOut });
   return (
-    <AbsoluteFill style={{ background: "#05070f" }}>
-      <AbsoluteFill style={{ background: "radial-gradient(70% 50% at 50% 50%, rgba(42,48,82,.8), transparent 75%)" }} />
+    <AbsoluteFill style={{ background: PAPER }}>
+      <AbsoluteFill style={{ background: "radial-gradient(70% 50% at 50% 50%, rgba(231,106,93,.13), transparent 75%)" }} />
       <div style={{ position: "absolute", inset: 0, perspective: 1300 * u, perspectiveOrigin: "50% 50%" }}>
         <div style={{ position: "absolute", left: width / 2, top: height / 2, transformStyle: "preserve-3d", transform: `translateZ(${camZ * u}px)` }}>
           {cards.map(([src, x, y, z, ry], i) => {
@@ -319,7 +335,7 @@ const SceneCards: React.FC = () => {
                   height: ch,
                   borderRadius: 24 * u * (1 - k),
                   overflow: "hidden",
-                  boxShadow: "0 40px 100px rgba(0,0,0,.6)",
+                  boxShadow: "0 30px 70px rgba(17,22,49,.28)",
                   outline: `${3 * u}px solid rgba(231,106,93,${0.6 * (1 - k)})`,
                   transform: `translate3d(${x * u * (1 - k)}px, ${y * u * (1 - k)}px, ${z * u}px) rotateY(${ry * (1 - k) + Math.sin((f + i * 40) / 40) * 3}deg)`,
                   opacity: interpolate(f, [i * 12, i * 12 + 34], [0, 1], clamp),
@@ -336,12 +352,12 @@ const SceneCards: React.FC = () => {
       <AbsoluteFill style={{ opacity: interpolate(f, [dur - 40, dur - 6], [0, 1], clamp) }}>
         <Pan src={bassin} pan={[40, 40]} zoom={[1, 1]} dur={dur} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: "radial-gradient(95% 50% at 50% 50%, rgba(5,7,15,.82) 0%, rgba(5,7,15,.6) 60%, rgba(5,7,15,.35) 100%)", opacity: interpolate(f, [8, 34, dur - 56, dur - 30], [0, 1, 1, 0], clamp) }} />
+      <AbsoluteFill style={{ background: "radial-gradient(95% 50% at 50% 50%, rgba(253,250,244,.93) 0%, rgba(253,250,244,.8) 60%, rgba(253,250,244,.45) 100%)", opacity: interpolate(f, [8, 34, dur - 56, dur - 30], [0, 1, 1, 0], clamp) }} />
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", textAlign: "center", padding: `0 ${50 * u}px` }}>
-        <Fade at={20} out={dur - 56} style={{ ...caps(u, 40), color: C.redBright, letterSpacing: "0.22em" }}>
+        <Fade at={20} out={dur - 56} style={{ ...caps(u, 40), color: C.red, letterSpacing: "0.22em" }}>
           Pour chaque profil
         </Fade>
-        <Fade at={30} out={dur - 56} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 140 * u, lineHeight: 0.98, letterSpacing: "-0.04em", color: C.white, marginTop: 24 * u, textShadow: "0 6px 40px rgba(0,0,0,.6)" }}>
+        <Fade at={30} out={dur - 56} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 140 * u, lineHeight: 0.98, letterSpacing: "-0.04em", color: INK, marginTop: 24 * u }}>
           Une formation
           <br />
           sur mesure
@@ -358,12 +374,12 @@ const SceneCards: React.FC = () => {
                   fontFamily: BODY,
                   fontWeight: 600,
                   fontSize: 44 * u,
-                  color: C.white,
+                  color: INK,
                   padding: `${20 * u}px ${36 * u}px`,
                   borderRadius: 99,
-                  border: `${2 * u}px solid rgba(231,106,93,.8)`,
-                  background: "rgba(16,20,44,.88)",
-                  boxShadow: "0 16px 40px rgba(0,0,0,.4)",
+                  border: `${3 * u}px solid rgba(186,54,44,.55)`,
+                  background: "#fff",
+                  boxShadow: "0 14px 34px rgba(17,22,49,.16)",
                   opacity: o,
                   scale: 0.7 + 0.3 * p,
                 }}
@@ -385,7 +401,7 @@ const SceneDive: React.FC = () => {
   const z = interpolate(f, [0, 60, dur], [1.0, 1.25, 7.5], { ...clamp, easing: Easing.bezier(0.5, 0, 0.9, 0.6) });
   const bassinOut = interpolate(f, [0, 30], [1, 0], clamp);
   return (
-    <AbsoluteFill style={{ background: "#000" }}>
+    <AbsoluteFill style={{ background: PAPER }}>
       <Img
         src={canal}
         style={{
@@ -397,12 +413,13 @@ const SceneDive: React.FC = () => {
           objectPosition: "50% 50%",
           scale: z,
           transformOrigin: "50% 57%", // the arch under the bridge
-          filter: `brightness(${interpolate(f, [100, dur - 6], [0.95, 0], clamp)}) contrast(1.05) blur(${interpolate(f, [90, dur], [0, 6], clamp)}px)`,
+          filter: `brightness(${interpolate(f, [100, dur - 6], [1.05, 1.4], clamp)}) saturate(1.16) contrast(1.04) blur(${interpolate(f, [90, dur], [0, 6], clamp)}px)`,
         }}
       />
       <AbsoluteFill style={{ opacity: bassinOut }}>
         <Pan src={bassin} pan={[40, 40]} zoom={[1, 1]} dur={dur} />
       </AbsoluteFill>
+      <AbsoluteFill style={{ background: PAPER, opacity: interpolate(f, [104, dur - 4], [0, 1], clamp) }} />
       <Pitch
         at={12}
         out={112}
@@ -431,7 +448,7 @@ const SceneAntony: React.FC = () => {
   const cardTop = 450 * u;
   const cardH = 880 * u;
   return (
-    <AbsoluteFill style={{ background: "#05070f" }}>
+    <AbsoluteFill style={{ background: PAPER }}>
       <div
         style={{
           position: "absolute",
@@ -455,7 +472,7 @@ const SceneAntony: React.FC = () => {
           overflow: "hidden",
           opacity: photoIn,
           translate: `0px ${(1 - photoIn) * 90 * u}px`,
-          boxShadow: `0 0 0 ${4 * u}px rgba(231,106,93,.85), 0 50px 120px rgba(0,0,0,.6), 0 0 140px rgba(231,106,93,.25)`,
+          boxShadow: `0 0 0 ${4 * u}px rgba(231,106,93,.85), 0 40px 90px rgba(17,22,49,.25), 0 0 140px rgba(231,106,93,.25)`,
         }}
       >
         <Img src={staticFile(PORTRAIT)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 25%", scale: interpolate(f, [L, dur], [1.15, 1.02], clamp) }} />
@@ -477,17 +494,17 @@ const SceneAntony: React.FC = () => {
           </div>
         </div>
       </div>
-      <Roundel3D width={rw} rate={FAST} style={{ left: width / 2 - rw / 2, top: rTop, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
+      <Roundel3D width={rw} rate={FAST} style={{ left: width / 2 - rw / 2, top: rTop, filter: "drop-shadow(0 30px 40px rgba(17,22,49,.25))" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 1390 * u, textAlign: "center" }}>
-        <Fade at={8} out={L - 4} style={{ ...caps(u, 40), color: C.redBright }}>
+        <Fade at={8} out={L - 4} style={{ ...caps(u, 40), color: C.red }}>
           Votre formateur
         </Fade>
       </div>
       <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: cardTop + cardH + 30 * u, textAlign: "center" }}>
-        <Fade at={L + 86} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 58 * u, lineHeight: 1.15, letterSpacing: "-0.02em", color: C.white }}>
+        <Fade at={L + 86} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 58 * u, lineHeight: 1.15, letterSpacing: "-0.02em", color: INK }}>
           Votre formateur d’anglais
           <br />
-          <span style={{ color: C.redBright }}>à Saint-Raphaël et Fréjus</span>
+          <span style={{ color: C.red }}>à Saint-Raphaël et Fréjus</span>
         </Fade>
       </div>
     </AbsoluteFill>
@@ -516,10 +533,10 @@ const SceneQuotes: React.FC = () => {
   const u = useUnit();
   const each = S.quotes[1] / QUOTES.length;
   return (
-    <AbsoluteFill style={{ background: "#05070f" }}>
-      <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 50%, rgba(42,48,82,.8), transparent 75%)" }} />
+    <AbsoluteFill style={{ background: PAPER }}>
+      <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 50%, rgba(231,106,93,.13), transparent 75%)" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 300 * u, textAlign: "center" }}>
-        <Fade at={6} style={{ ...caps(u, 34), color: C.redBright, letterSpacing: "0.22em" }}>
+        <Fade at={6} style={{ ...caps(u, 34), color: C.red, letterSpacing: "0.22em" }}>
           Ils recommandent Antony
         </Fade>
       </div>
@@ -528,25 +545,25 @@ const SceneQuotes: React.FC = () => {
         const last = i === QUOTES.length - 1;
         return (
           <AbsoluteFill key={q.name} style={{ alignItems: "center", justifyContent: "center", textAlign: "center", padding: `0 ${80 * u}px` }}>
-            <Fade at={a + 10} out={last ? undefined : a + each - 26} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 200 * u, lineHeight: 0.6, color: C.redBright, height: 90 * u }}>
+            <Fade at={a + 10} out={last ? undefined : a + each - 26} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 200 * u, lineHeight: 0.6, color: C.red, height: 90 * u }}>
               “
             </Fade>
-            <Fade at={a + 16} out={last ? undefined : a + each - 26} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 64 * u, lineHeight: 1.2, letterSpacing: "-0.02em", color: C.white, marginTop: 20 * u }}>
+            <Fade at={a + 16} out={last ? undefined : a + each - 26} style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 64 * u, lineHeight: 1.2, letterSpacing: "-0.02em", color: INK, marginTop: 20 * u }}>
               {q.text}
             </Fade>
             <Fade at={a + 34} out={last ? undefined : a + each - 26} style={{ marginTop: 44 * u }}>
-              <div style={{ fontFamily: BODY, fontWeight: 700, fontSize: 42 * u, color: C.white }}>{q.name}</div>
-              <div style={{ fontFamily: BODY, fontWeight: 500, fontSize: 32 * u, color: "rgba(255,255,255,.75)", marginTop: 6 * u }}>
+              <div style={{ fontFamily: BODY, fontWeight: 700, fontSize: 42 * u, color: INK }}>{q.name}</div>
+              <div style={{ fontFamily: BODY, fontWeight: 500, fontSize: 32 * u, color: C.muted, marginTop: 6 * u }}>
                 {q.role}
               </div>
-              <div style={{ ...caps(u, 24), letterSpacing: "0.2em", color: C.redBright, marginTop: 12 * u }}>Recommandation LinkedIn</div>
+              <div style={{ ...caps(u, 24), letterSpacing: "0.2em", color: C.red, marginTop: 12 * u }}>Recommandation LinkedIn</div>
             </Fade>
           </AbsoluteFill>
         );
       })}
       <div style={{ position: "absolute", left: 0, right: 0, top: 1440 * u, display: "flex", justifyContent: "center", gap: 14 * u }}>
         {QUOTES.map((_, i) => (
-          <div key={i} style={{ width: 14 * u, height: 14 * u, borderRadius: 99, background: Math.floor(f / each) === i ? C.redBright : "rgba(255,255,255,.3)" }} />
+          <div key={i} style={{ width: 14 * u, height: 14 * u, borderRadius: 99, background: Math.floor(f / each) === i ? C.red : "rgba(17,22,49,.18)" }} />
         ))}
       </div>
     </AbsoluteFill>
@@ -556,13 +573,13 @@ const SceneQuotes: React.FC = () => {
 /** The promise, on its own: text only. */
 const SceneMosaic: React.FC = () => {
   const u = useUnit();
-  const lines: [string, string?][] = [["Votre anglais."], ["Votre rythme."], ["Vos objectifs.", C.redBright]];
+  const lines: [string, string?][] = [["Votre anglais."], ["Votre rythme."], ["Vos objectifs.", C.red]];
   return (
-    <AbsoluteFill style={{ background: "#05070f", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
-      <AbsoluteFill style={{ background: "radial-gradient(60% 40% at 50% 50%, rgba(42,48,82,.8), transparent 75%)" }} />
+    <AbsoluteFill style={{ background: PAPER, alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(60% 40% at 50% 50%, rgba(231,106,93,.13), transparent 75%)" }} />
       <div style={{ position: "relative" }}>
         {lines.map(([t, color], i) => (
-          <Fade key={t} at={[13, 44, 76][i]} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 140 * u, lineHeight: 1.05, letterSpacing: "-0.04em", color: color ?? C.white }}>
+          <Fade key={t} at={[13, 44, 76][i]} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 140 * u, lineHeight: 1.05, letterSpacing: "-0.04em", color: color ?? INK }}>
             {t}
           </Fade>
         ))}
@@ -615,7 +632,7 @@ const Voiceover: React.FC = () => {
 };
 
 export const FilmReel: React.FC = () => (
-  <AbsoluteFill style={{ background: "#05070f" }}>
+  <AbsoluteFill style={{ background: PAPER }}>
     <Sequence from={S.stRaphael[0]} durationInFrames={S.stRaphael[1]}>
       <Cross dur={S.stRaphael[1]}>
         <SceneStRaphael />
@@ -660,7 +677,7 @@ export const FilmReel: React.FC = () => (
       <TopTag />
     </Sequence>
     <Voiceover />
-    <Grain opacity={0.06} vignette={0.45} />
+    <Grain opacity={0.035} vignette={0.08} />
   </AbsoluteFill>
 );
 
@@ -682,22 +699,22 @@ export const FilmCover: React.FC = () => {
   const { width } = useVideoConfig();
   const rw = 560 * u;
   return (
-    <AbsoluteFill style={{ background: "#05070f" }}>
-      <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 52%, rgba(42,48,82,.9), transparent 75%)" }} />
+    <AbsoluteFill style={{ background: PAPER }}>
+      <AbsoluteFill style={{ background: "radial-gradient(70% 45% at 50% 52%, rgba(231,106,93,.13), transparent 75%)" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 300 * u, display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 150 * u, lineHeight: 1, letterSpacing: "-0.04em", color: C.white }}>Antony Addy</div>
+        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 150 * u, lineHeight: 1, letterSpacing: "-0.04em", color: INK }}>Antony Addy</div>
         <div style={{ marginTop: 18 * u, height: 10 * u, width: 420 * u, borderRadius: 99, background: C.red, boxShadow: `0 0 ${30 * u}px rgba(231,106,93,.6)` }} />
       </div>
       <div style={{ position: "absolute", left: width / 2 - 450 * u, top: 560 * u, width: 900 * u, height: 900 * u, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(231,106,93,.25), rgba(231,106,93,0) 70%)" }} />
-      <Img src={roundelLast} style={{ position: "absolute", left: width / 2 - rw / 2, top: 520 * u, width: rw, height: (rw * 1028) / 900, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
+      <Img src={roundelLast} style={{ position: "absolute", left: width / 2 - rw / 2, top: 520 * u, width: rw, height: (rw * 1028) / 900, filter: "drop-shadow(0 30px 40px rgba(17,22,49,.25))" }} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 1190 * u, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 96 * u, lineHeight: 1, letterSpacing: "-0.035em", color: C.white }}>Formations d’Anglais</div>
+        <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 96 * u, lineHeight: 1, letterSpacing: "-0.035em", color: INK }}>Formations d’Anglais</div>
         <div style={{ ...caps(u, 30), marginTop: 22 * u }}>Fréjus · Saint-Raphaël · à distance</div>
         <div style={{ marginTop: 34 * u }}>
           <Stamp at={-60} size={84 * u} />
         </div>
       </div>
-      <Grain opacity={0.05} vignette={0.45} />
+      <Grain opacity={0.03} vignette={0.08} />
     </AbsoluteFill>
   );
 };

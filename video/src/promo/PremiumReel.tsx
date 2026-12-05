@@ -140,8 +140,8 @@ export const Mark: React.FC = () => {
   const rw = 340 * u;
   const rTop = 180 * u;
   return (
-    <AbsoluteFill style={{ background: "#05070f" }}>
-      <AbsoluteFill style={{ background: "radial-gradient(60% 40% at 50% 30%, rgba(42,48,82,.85), transparent 75%)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, #fdfaf4 0%, #f3ebdd 100%)" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(60% 40% at 50% 30%, rgba(231,106,93,.13), transparent 75%)" }} />
       <div
         style={{
           position: "absolute",
@@ -154,9 +154,9 @@ export const Mark: React.FC = () => {
           opacity: interpolate(f, [40, 75], [0, 1], clamp),
         }}
       />
-      <Roundel3D width={rw} rate={1.5} style={{ left: width / 2 - rw / 2, top: rTop, filter: "drop-shadow(0 40px 60px rgba(0,0,0,.55))" }} />
+      <Roundel3D width={rw} rate={1.5} style={{ left: width / 2 - rw / 2, top: rTop, filter: "drop-shadow(0 30px 40px rgba(17,22,49,.25))" }} />
       <div style={{ position: "absolute", left: 60 * u, right: 60 * u, top: 600 * u, textAlign: "center" }}>
-        <Line at={62} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 80 * u, lineHeight: 1.05, letterSpacing: "-0.03em", color: C.white }}>
+        <Line at={62} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 80 * u, lineHeight: 1.05, letterSpacing: "-0.03em", color: C.ink }}>
           Parlez anglais
           <br />
           avec assurance.
@@ -164,26 +164,26 @@ export const Mark: React.FC = () => {
         <div style={{ marginTop: 26 * u }}>
           <Stamp at={78} size={76 * u} />
         </div>
-        <Line at={88} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 40 * u, color: "rgba(255,255,255,.88)", marginTop: 22 * u }}>
+        <Line at={88} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 40 * u, color: C.inkSoft, marginTop: 22 * u }}>
           Fréjus · Saint-Raphaël · à distance
         </Line>
-        <Line at={100} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 76 * u, lineHeight: 1.05, letterSpacing: "-0.03em", color: C.redBright, marginTop: 34 * u }}>
+        <Line at={100} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 76 * u, lineHeight: 1.05, letterSpacing: "-0.03em", color: C.red, marginTop: 34 * u }}>
           Intéressé(e) ?
         </Line>
-        <Line at={108} style={{ fontFamily: BODY, fontWeight: 700, fontSize: 46 * u, color: C.white, marginTop: 8 * u }}>
+        <Line at={108} style={{ fontFamily: BODY, fontWeight: 700, fontSize: 46 * u, color: C.ink, marginTop: 8 * u }}>
           Réservez votre premier échange offert
         </Line>
-        <Line at={116} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 34 * u, color: "rgba(255,255,255,.8)", marginTop: 6 * u }}>
+        <Line at={116} style={{ fontFamily: BODY, fontWeight: 500, fontSize: 34 * u, color: C.muted, marginTop: 6 * u }}>
           Financement entreprise : on en parle
         </Line>
       </div>
       <AddressStation url="antonyaddy.com" start={120} top={1235 * u} bottom={1375 * u} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 1380 * u, textAlign: "center" }}>
-        <Line at={162} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 66 * u, color: C.white, letterSpacing: "0.01em" }}>
+        <Line at={162} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 66 * u, color: C.ink, letterSpacing: "0.01em" }}>
           {"06\u00a049\u00a082\u00a098\u00a026"}
         </Line>
-        <Line at={174} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 44 * u, color: C.white, letterSpacing: "0.01em", marginTop: 4 * u }}>
-          formations<span style={{ color: C.redBright }}>@</span>antonyaddy.com
+        <Line at={174} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 44 * u, color: C.ink, letterSpacing: "0.01em", marginTop: 4 * u }}>
+          formations<span style={{ color: C.red }}>@</span>antonyaddy.com
         </Line>
       </div>
     </AbsoluteFill>
@@ -239,7 +239,7 @@ export const Stamp: React.FC<{ at: number; size: number; text?: string; tilt?: n
         letterSpacing: "-0.02em",
         color: C.white,
         whiteSpace: "nowrap",
-        boxShadow: `0 ${18 * u}px ${44 * u}px rgba(0,0,0,.45), 0 0 ${70 * u}px rgba(231,106,93,${glow}), inset 0 ${2 * u}px 0 rgba(255,255,255,.25)`,
+        boxShadow: `0 ${16 * u}px ${36 * u}px rgba(17,22,49,.3), 0 0 ${70 * u}px rgba(231,106,93,${glow}), inset 0 ${2 * u}px 0 rgba(255,255,255,.25)`,
         opacity: interpolate(f, [at, at + 4], [0, 1], clamp),
         scale: 0.4 + 0.6 * p,
         rotate: `${tilt + (1 - p) * -8}deg`,
