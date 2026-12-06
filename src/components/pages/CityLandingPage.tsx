@@ -13,6 +13,8 @@ import { PRICE_RANGE } from '@/lib/utils';
 
 export interface CityFAQ { q: string; a: string }
 export interface CitySection { h2: string; body: string }
+/** A local photo: public/photos/<name>-{800,1200}.webp, 16:9. */
+export interface CityPhoto { name: string; alt: string; caption: string }
 export interface CityPageProps {
   seo: { title: string; description: string; canonical: string; geoRegion?: string; geoPlacename?: string; /** Share card, e.g. /og/cours-anglais-nice.jpg (scripts/generate-og-cards.mjs). */ image?: string };
   city: string;
@@ -34,6 +36,8 @@ export interface CityPageProps {
   /** Outside Fréjus/Saint-Raphaël: lessons by visio; in person only through
    *  training centres and schools. Changes the "in brief" facts and a heading. */
   remote?: boolean;
+  /** Real photos of the area, shown after the first local section. */
+  photos?: CityPhoto[];
 }
 
 const ADDRESS = {
@@ -46,7 +50,7 @@ const ADDRESS = {
 };
 
 export const CityLandingPage: React.FC<CityPageProps> = ({
-  seo, city, h1, intro, localSections = [], whoIAm, howItWorks, areaServed, faqs, otherCities, launchFilm = false, remote = false,
+  seo, city, h1, intro, localSections = [], whoIAm, howItWorks, areaServed, faqs, otherCities, launchFilm = false, remote = false, photos = [],
 }) => {
   const localBusinessJsonLd = {
     '@context': 'https://schema.org',
@@ -127,12 +131,36 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
         <Section aria-label={`L'anglais à ${city}`}>
           <div className="mx-auto max-w-3xl space-y-14">
             {localSections.map((s, i) => (
-              <Reveal as="article" key={i}>
-                <h2 className="h2">{s.h2}</h2>
-                <div className="prose-site mt-5">
-                  {s.body.split('\n\n').map((para, j) => <p key={j}>{para}</p>)}
-                </div>
-              </Reveal>
+              <React.Fragment key={i}>
+                <Reveal as="article">
+                  <h2 className="h2">{s.h2}</h2>
+                  <div className="prose-site mt-5">
+                    {s.body.split('\n\n').map((para, j) => <p key={j}>{para}</p>)}
+                  </div>
+                </Reveal>
+                {i === 0 && photos.length > 0 && (
+                  <Reveal className="grid gap-5 sm:grid-cols-2">
+                    {photos.map((ph) => (
+                      <figure key={ph.name}>
+                        <div className="photo aspect-[16/9] shadow-[var(--shadow-card)]">
+                          <img
+                            src={`/photos/${ph.name}-1200.webp`}
+                            srcSet={`/photos/${ph.name}-800.webp 800w, /photos/${ph.name}-1200.webp 1200w`}
+                            sizes="(min-width: 640px) 384px, 100vw"
+                            alt={ph.alt}
+                            width={1200}
+                            height={675}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        <figcaption className="mt-2 text-sm body-muted">{ph.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </Reveal>
+                )}
+              </React.Fragment>
             ))}
           </div>
         </Section>

@@ -52,6 +52,10 @@ const CoursAnglaisFrejusSaintRaphael = () => (
       { q: "Les cours peuvent-ils être pris en charge par mon entreprise ?", a: "Oui. En tant qu'organisme de formation déclaré, je fournis une convention de formation à votre employeur. Ces formations ne sont pas éligibles au CPF : elles sont financées par l'entreprise ou à titre personnel." },
       { q: "Et si je préfère la distance ?", a: "La distance fonctionne parfaitement, en visio. Beaucoup de clients combinent les deux : présentiel pour démarrer, distance pour la régularité." },
     ]}
+    photos={[
+      { name: 'port-frejus-canal', alt: "Le canal de Port-Fréjus entre les immeubles du port, avec le clocher de la vieille ville de Fréjus au loin", caption: 'Port-Fréjus' },
+      { name: 'saint-raphael-vieux-port', alt: "Le Vieux-Port de Saint-Raphaël, ses bateaux, la basilique Notre-Dame-de-la-Victoire et la grande roue", caption: 'Le Vieux-Port de Saint-Raphaël' },
+    ]}
     otherCities={OTHER_CITIES}
   />
 );
