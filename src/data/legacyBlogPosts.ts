@@ -21,6 +21,8 @@ export interface ArticleData {
   readTime: string;
   description: string;
   ogImage: string;
+  /** Shorter <title> when `title` would be cut off in search results (~60 chars). */
+  seoTitle?: string;
 }
 
 // Mirror of EXPERIENCE_FLOOR in src/lib/utils.ts, computed locally rather than
@@ -263,53 +265,258 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
     description: "Apprenez à adapter votre style de communication en anglais selon le canal : emails, présentations orales, appels téléphoniques.",
     ogImage: '/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png'
   },
-  'site-web-multilingue-entreprise': {
-    title: 'Site web multilingue : faut-il traduire le site de votre entreprise ?',
+  'cours-anglais-en-visio': {
+    title: "Cours d'anglais en visio : comment ça se passe vraiment",
+    seoTitle: "Cours d'anglais en visio : comment ça se passe",
     content: `
-      <p>Un touriste qui cherche un restaurant pour le soir, un propriétaire étranger qui cherche un artisan, une entreprise qui compare des prestataires : de plus en plus souvent, votre futur client découvre votre activité sur votre site avant de vous parler. S'il ne comprend pas ce qu'il lit, il passe au suivant. Voici comment savoir si un site multilingue vaut la peine pour vous, et comment le faire bien.</p>
+      <p>« Est-ce que ça marche vraiment, l'anglais en visio ? » C'est souvent la première question qu'on me pose. La réponse courte : oui, à condition que la visio serve à ce qu'elle fait le mieux, c'est-à-dire vous faire parler. Voici comment se déroule concrètement un cours d'anglais à distance avec un formateur, et comment en tirer le maximum.</p>
 
-      <h2>Qui a vraiment besoin d'un site en plusieurs langues ?</h2>
-      <p>Pas tout le monde. Si votre clientèle est locale et francophone, un site en français, clair et rapide, fait très bien le travail. Un site multilingue devient utile dès qu'une part réelle de vos clients ne lit pas le français, par exemple :</p>
+      <h2>Visio avec un formateur ou application : pas le même métier</h2>
+      <p>Les applications sont utiles pour le vocabulaire et la régularité. Mais elles ne vous corrigent pas quand vous construisez une phrase, ne vous relancent pas quand vous hésitez, et ne savent pas que vous avez une réunion difficile jeudi. Un cours en visio, c'est une vraie conversation avec quelqu'un qui écoute ce que vous dites, repère ce qui bloque et adapte la suite. Les deux se complètent : l'application entre les séances, le formateur pendant.</p>
+
+      <h2>Une séance type, minute par minute</h2>
       <ul>
-        <li>les restaurants, hôtels, locations saisonnières et activités de loisirs qui reçoivent des touristes ;</li>
-        <li>les agences immobilières, artisans et gestionnaires de biens qui travaillent avec des propriétaires étrangers ;</li>
-        <li>les cabinets, consultants et indépendants qui ont des clients ou des partenaires à l'étranger ;</li>
-        <li>les entreprises qui vendent ou exportent hors de France.</li>
-      </ul>
-      <p>Le bon réflexe : regardez vos clients des douze derniers mois. D'où viennent les réservations, les demandes de devis, les questions par e-mail ? Si vos statistiques de visites sont installées, elles indiquent aussi les pays et les langues des visiteurs.</p>
-
-      <h2>Quelles langues choisir ?</h2>
-      <p>Commencez par la langue qui couvre le plus de clients, souvent l'anglais, qui sert de langue commune à beaucoup de visiteurs. Ajoutez ensuite les langues de vos clients les plus nombreux : l'italien, l'allemand ou le néerlandais ont parfois plus de sens que l'espagnol, selon votre activité et votre région.</p>
-      <p>Mieux vaut deux langues bien tenues que six versions approximatives. Chaque langue ajoutée, c'est du contenu à relire et à mettre à jour.</p>
-
-      <h2>Traduction automatique ou traduction relue ?</h2>
-      <p>Les outils de traduction automatique sont devenus très bons pour produire un premier jet. Mais un site, c'est votre vitrine : un nom de plat mal traduit, une formule trop littérale ou une condition de réservation ambiguë coûtent de la confiance, et parfois des malentendus. La bonne méthode : un premier jet, puis une relecture par quelqu'un qui maîtrise vraiment la langue, et qui connaît votre activité.</p>
-      <p>Faites particulièrement attention aux textes qui engagent : prix, conditions d'annulation, mentions légales, informations de sécurité ou d'accès.</p>
-
-      <h2>Ce qui change techniquement</h2>
-      <p>Un site multilingue bien construit n'est pas qu'un texte traduit. Quelques points font la différence, pour vos visiteurs comme pour Google :</p>
-      <ul>
-        <li><strong>Une adresse par langue</strong> (par exemple <em>/en/</em> pour l'anglais), pour que chaque version puisse être trouvée et partagée ;</li>
-        <li><strong>des balises hreflang</strong>, qui indiquent aux moteurs de recherche quelle version montrer à qui ;</li>
-        <li><strong>un sélecteur de langue visible</strong>, et le choix du visiteur respecté : on peut proposer la langue de son navigateur, mais il doit toujours pouvoir changer ;</li>
-        <li><strong>des formulaires et des e-mails de confirmation dans la même langue</strong>, sinon le parcours se casse au moment de réserver ou de demander un devis ;</li>
-        <li><strong>un référencement par langue</strong> : on ne cherche pas avec les mêmes mots en anglais et en français, il faut donc travailler les titres et descriptions de chaque version.</li>
+        <li><strong>Les premières minutes</strong> : on parle de votre semaine, en anglais. Ce n'est pas du bavardage : c'est l'échauffement qui fait passer le cerveau en mode anglais, et souvent l'occasion de corriger deux ou trois réflexes.</li>
+        <li><strong>Le cœur de la séance</strong> : une situation de votre quotidien. Préparer une réunion, simuler un appel client, répéter une présentation, travailler un email que vous devez vraiment envoyer. Je joue l'interlocuteur, vous parlez.</li>
+        <li><strong>Les corrections</strong> : je note au fil de l'eau, sans vous interrompre à chaque mot, puis on reprend les points importants. Les tournures utiles restent écrites dans le document partagé.</li>
+        <li><strong>La fin</strong> : un récapitulatif et une petite mission pour la semaine, souvent sur les plateformes d'entraînement.</li>
       </ul>
 
-      <h2>Penser à la mise à jour dès le départ</h2>
-      <p>Le piège classique : la version française évolue, les autres restent figées avec l'ancien menu ou les horaires de l'an dernier. Avant de lancer le site, identifiez ce qui change souvent (carte, tarifs, dates, événements) et prévoyez une façon simple de le mettre à jour dans toutes les langues. Pour le reste (présentation, valeurs, services), un texte bien écrit peut rester en place longtemps.</p>
+      <h2>Ce que la visio fait mieux que le présentiel</h2>
+      <p>On l'oublie, mais la distance a de vrais avantages :</p>
+      <ul>
+        <li><strong>Zéro trajet</strong> : une heure de cours prend une heure, pas deux. C'est souvent ce qui fait tenir la régularité.</li>
+        <li><strong>L'écran partagé</strong> : textes, emails, présentations, vocabulaire : tout est sous vos yeux et vous reste après la séance.</li>
+        <li><strong>Le réalisme</strong> : une bonne partie de vos échanges professionnels en anglais se passent déjà en visio. S'entraîner dans les mêmes conditions est un atout.</li>
+        <li><strong>La souplesse</strong> : tôt le matin, à la pause déjeuner, en soirée, depuis le bureau ou en déplacement.</li>
+      </ul>
 
-      <h2>Deux exemples</h2>
-      <p>Pour le <a href="https://www.ristorantedalola.it" target="_blank" rel="noopener noreferrer">Ristorante da Lola</a>, un restaurant familial en Italie, j'ai créé un site en quatre langues : chaque visiteur découvre le lieu, la carte et réserve dans sa langue. Pour <a href="https://www.planb-concept.com" target="_blank" rel="noopener noreferrer">Plan B Concept</a>, spécialiste de la gestion de projet de construction sur la Côte d'Azur, un site bilingue français-anglais donne la même information aux clients français et aux propriétaires étrangers.</p>
+      <h2>De quoi avez-vous besoin ?</h2>
+      <p>De peu de choses : une connexion correcte, un ordinateur ou une tablette (un téléphone dépanne), et surtout un casque ou des écouteurs avec micro. C'est le détail qui change tout : vous entendez mieux, on vous entend mieux, et vous osez parler plus naturellement. Choisissez si possible un endroit calme où vous pouvez parler à voix haute sans gêne.</p>
+
+      <h2>Les erreurs qui font perdre du temps</h2>
+      <ul>
+        <li><strong>Garder la caméra coupée</strong> : on communique aussi avec le visage. Avec la caméra, l'échange est plus naturel et je vois quand une explication ne passe pas.</li>
+        <li><strong>Prendre le cours entre deux réunions</strong> : arriver essoufflé et repartir en courant, c'est perdre la moitié de la séance. Gardez cinq minutes avant et après.</li>
+        <li><strong>Ne rien faire entre les séances</strong> : une heure par semaine, c'est bien ; une heure plus quinze minutes par jour d'écoute ou d'exercices, c'est nettement mieux.</li>
+        <li><strong>Attendre d'être « prêt » pour parler</strong> : le cours est justement l'endroit où l'on a le droit de se tromper.</li>
+      </ul>
+
+      <h2>Entre deux séances</h2>
+      <p>Pour que les progrès tiennent, je propose à mes apprenants des <a href="/ressources-en-ligne">plateformes d'entraînement</a> que j'ai conçues : compréhension orale, grammaire, vocabulaire et expression orale avec retour instantané. Je vous oriente vers ce qui sert vos objectifs, pas vers tout à la fois.</p>
 
       <h2>En résumé</h2>
-      <p>Un site multilingue vaut la peine quand une part réelle de vos clients ne lit pas le français. Choisissez peu de langues mais bien tenues, faites relire les traductions, donnez une adresse à chaque langue et prévoyez la mise à jour dès le départ. Pour en parler, découvrez <a href="/creation-site-web-multilingue">mon offre de création de sites multilingues</a>, ou, si vous êtes dans le Var ou les Alpes-Maritimes, les pages <a href="/creation-site-web-frejus">Fréjus et Saint-Raphaël</a> et <a href="/creation-site-web-nice-cannes">Nice et Cannes</a>.</p>
+      <p>Un cours d'anglais en visio fonctionne quand il est vivant, centré sur vos situations réelles et soutenu par un peu de pratique entre les séances. Si vous voulez voir ce que ça donne, commencez par le <a href="/test-de-positionnement">test de positionnement gratuit</a>, puis découvrez comment se passent mes <a href="/cours-anglais-a-distance">cours d'anglais à distance</a>.</p>
     `,
-    date: '2026-10-29',
+    date: '2026-11-29',
     author: 'Antony Addy',
-    category: 'Sites web',
+    category: "Apprendre l'anglais",
     readTime: '5 min',
-    description: "Site web multilingue : qui en a vraiment besoin, quelles langues choisir, traduction automatique ou relue, et ce qui change techniquement pour être bien référencé.",
-    ogImage: '/og/antonyaddy-hub.jpg'
-  }
+    description: "Un cours d'anglais en visio avec un formateur : déroulé d'une séance type, matériel utile, erreurs à éviter et comment progresser entre deux séances.",
+    ogImage: '/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png'
+  },
+  'anglais-hotellerie-restauration': {
+    title: "L'anglais dans l'hôtellerie et la restauration : les situations clés",
+    seoTitle: "Anglais hôtellerie et restauration : les situations clés",
+    content: `
+      <p>Sur la Côte d'Azur, une bonne partie de la clientèle des hôtels, restaurants et commerces ne parle pas français, surtout en saison. Pour le personnel, l'anglais n'a rien d'abstrait : c'est la différence entre un client qui se sent bien accueilli et un client qui repart avec un malentendu. Bonne nouvelle : les situations sont prévisibles, donc elles se préparent.</p>
+
+      <h2>Accueillir : les premières secondes comptent</h2>
+      <p>Un accueil simple et chaleureux vaut mieux qu'une phrase compliquée mal maîtrisée :</p>
+      <ul>
+        <li><em>Good evening, welcome! Do you have a reservation?</em></li>
+        <li><em>Table for two? Please follow me.</em></li>
+        <li><em>Could I have the name for the booking, please?</em></li>
+      </ul>
+      <p>Piège classique : traduire mot à mot « Vous avez réservé ? » par <em>You have reserved?</em>. Préférez <em>Do you have a reservation?</em> ou <em>Have you booked?</em></p>
+
+      <h2>Conseiller et prendre une commande</h2>
+      <ul>
+        <li><em>Are you ready to order, or would you like a few more minutes?</em></li>
+        <li><em>I'd recommend the fish of the day: it's sea bass, grilled with herbs.</em></li>
+        <li><em>Would you like anything to drink?</em></li>
+        <li><em>How would you like your steak? Rare, medium or well done?</em></li>
+      </ul>
+      <p>Sachez expliquer deux ou trois spécialités maison simplement : ce que c'est, comment c'est préparé, avec quoi c'est servi. C'est là que le client sent qu'on prend soin de lui.</p>
+
+      <h2>Allergies et régimes : la précision avant tout</h2>
+      <p>C'est la situation où l'à-peu-près n'est pas permis. Apprenez les mots essentiels (<em>nuts, peanuts, gluten, dairy, shellfish, vegetarian, vegan</em>) et ces phrases :</p>
+      <ul>
+        <li><em>Do you have any allergies or dietary requirements?</em></li>
+        <li><em>This dish contains nuts. I can ask the chef if it can be made without.</em></li>
+        <li><em>Let me check with the kitchen and come back to you.</em></li>
+      </ul>
+      <p>Si vous avez un doute, dites-le et vérifiez : <em>I'm not sure, let me check</em> est toujours une bonne réponse.</p>
+
+      <h2>À la réception de l'hôtel</h2>
+      <ul>
+        <li><em>Your room is on the third floor. Breakfast is served from 7 to 10.</em></li>
+        <li><em>Check-out is at 11 a.m. Would you like us to keep your luggage?</em></li>
+        <li><em>Could I see your passport, please?</em></li>
+      </ul>
+      <p>Attention aux étages : le « premier étage » français est le <em>first floor</em> en anglais britannique, mais le <em>second floor</em> pour beaucoup d'Américains. En cas de doute, précisez : <em>one floor up</em>.</p>
+
+      <h2>Gérer une réclamation sans perdre son calme</h2>
+      <p>Une méthode simple en trois temps : écouter, s'excuser, proposer.</p>
+      <ul>
+        <li><em>I'm really sorry about that.</em></li>
+        <li><em>Let me see what I can do.</em></li>
+        <li><em>Would you like me to bring you another one?</em></li>
+      </ul>
+      <p>Le ton compte autant que les mots. Un anglais simple, calme et poli désamorce la plupart des situations.</p>
+
+      <h2>L'addition, les paiements et le pourboire</h2>
+      <ul>
+        <li><em>Would you like to pay together or separately?</em></li>
+        <li><em>Service is included, but tips are always appreciated.</em></li>
+        <li><em>Do you need a receipt?</em></li>
+      </ul>
+      <p>Petit rappel culturel : beaucoup de clients américains ignorent que le service est compris en France. L'expliquer poliment évite les malentendus dans les deux sens.</p>
+
+      <h2>Préparer la saison</h2>
+      <p>Le meilleur moment pour former une équipe, c'est avant l'été, pas en plein rush. Quelques séances ciblées sur vos vraies situations (votre carte, vos questions fréquentes, vos procédures) suffisent souvent à changer l'aisance de toute une équipe. J'interviens sur place, notamment à <a href="/cours-anglais-saint-raphael">Saint-Raphaël</a>, <a href="/cours-anglais-cannes">Cannes</a> et <a href="/cours-anglais-nice">Nice</a>, ou à distance.</p>
+
+      <h2>En résumé</h2>
+      <p>Accueil, commande, allergies, réception, réclamations, addition : maîtrisez une poignée de phrases fiables pour chacune de ces situations et votre clientèle internationale le sentira. Pour former votre équipe, découvrez les <a href="/anglais-entreprise">formations d'anglais en entreprise</a>.</p>
+    `,
+    date: '2026-11-29',
+    author: 'Antony Addy',
+    category: 'Anglais métier',
+    readTime: '5 min',
+    description: "Accueil, commande, allergies, réception, réclamations : les phrases en anglais indispensables dans l'hôtellerie et la restauration, avec les pièges à éviter.",
+    ogImage: '/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png'
+  },
+  'preparer-le-toeic': {
+    title: 'Préparer le TOEIC : par où commencer',
+    content: `
+      <p>Un poste qui demande « TOEIC 785 », une école qui exige un score minimum pour valider le diplôme, un employeur qui veut un justificatif : le TOEIC reste la certification d'anglais la plus demandée en France. Voici comment il fonctionne, quel score viser et comment s'y préparer sans y passer des mois inutiles.</p>
+
+      <h2>Le TOEIC Listening &amp; Reading en bref</h2>
+      <p>Quand on parle du « TOEIC » sans préciser, il s'agit presque toujours du test <strong>Listening &amp; Reading</strong> :</p>
+      <ul>
+        <li><strong>200 questions</strong> à choix multiples, en <strong>2 heures</strong> environ ;</li>
+        <li>une partie <strong>compréhension orale</strong> (100 questions, environ 45 minutes) : photos, questions-réponses, conversations et exposés courts ;</li>
+        <li>une partie <strong>compréhension écrite</strong> (100 questions, 75 minutes) : phrases à compléter, textes à trous et lecture de documents ;</li>
+        <li>un score de <strong>10 à 990</strong> points.</li>
+      </ul>
+      <p>Le test ne mesure ni l'expression orale ni l'écrit : ce sont d'autres épreuves (TOEIC Speaking &amp; Writing), rarement demandées.</p>
+
+      <h2>Quel score viser ?</h2>
+      <p>ETS, qui conçoit le test, établit une correspondance avec le CECRL. En arrondissant :</p>
+      <ul>
+        <li><strong>autour de 550</strong> : niveau B1 ;</li>
+        <li><strong>autour de 785</strong> : niveau B2, le seuil le plus souvent exigé par les écoles et les recruteurs ;</li>
+        <li><strong>autour de 945</strong> : niveau C1.</li>
+      </ul>
+      <p>Vérifiez toujours le score exact attendu par votre école ou votre employeur, et le délai : les résultats sont généralement considérés comme valables deux ans.</p>
+
+      <h2>Étape 1 : savoir d'où vous partez</h2>
+      <p>Avant de réviser, situez-vous. Le <a href="/test-de-positionnement">test de positionnement gratuit</a> vous donne un premier repère du A1 au C1 en une vingtaine de minutes. Un test blanc TOEIC complet vous donnera ensuite un score de départ précis. L'écart entre ce score et votre objectif détermine tout le reste : quelques semaines de méthode, ou quelques mois de remise à niveau.</p>
+
+      <h2>Étape 2 : apprendre le format</h2>
+      <p>Une bonne partie des points perdus ne vient pas du niveau, mais du format : le temps qui manque en lecture, les pièges récurrents de la partie 2, les questions qu'on lit trop tard en partie 3. Connaître chaque partie, ses pièges et la bonne stratégie de temps peut faire gagner des dizaines de points sans progresser d'un mot en anglais.</p>
+
+      <h2>Étape 3 : travailler vos points faibles</h2>
+      <ul>
+        <li><strong>Si l'écoute coince</strong> : écoutez de l'anglais tous les jours, des formats courts et variés (accents américains, britanniques, australiens), et entraînez-vous à anticiper en lisant les questions avant l'audio.</li>
+        <li><strong>Si la lecture coince</strong> : travaillez la grammaire qui revient sans cesse (temps, prépositions, mots de liaison, formes des mots) et la lecture rapide de documents professionnels : emails, annonces, formulaires.</li>
+        <li><strong>Si le temps manque</strong> : en partie 7, ne vous acharnez pas sur une question ; passez et revenez.</li>
+      </ul>
+
+      <h2>Étape 4 : des tests blancs, en conditions réelles</h2>
+      <p>Faites au moins deux ou trois tests blancs complets, chronométrés, d'une traite. C'est le seul moyen de tenir deux heures de concentration et de mesurer vos progrès. Analysez chaque erreur : faute de niveau, piège du format ou manque de temps ?</p>
+
+      <h2>Combien de temps faut-il ?</h2>
+      <p>Tout dépend de l'écart à combler. Gagner une centaine de points avec une méthode ciblée est réaliste en quelques semaines de travail régulier ; passer d'un niveau B1 à un niveau B2 demande davantage, car il faut réellement progresser en anglais, pas seulement en technique.</p>
+
+      <h2>En résumé</h2>
+      <p>Situez-vous, apprenez le format, ciblez vos points faibles, entraînez-vous en conditions réelles. Je prépare au TOEIC, au Linguaskill et aux examens Cambridge, en présentiel ou à distance, avec un plan construit autour de votre score cible : découvrez les <a href="/offres-de-formation">formations proposées</a>.</p>
+    `,
+    date: '2026-11-29',
+    author: 'Antony Addy',
+    category: 'Certifications',
+    readTime: '6 min',
+    description: "Format du TOEIC, score à viser selon votre objectif, méthode en quatre étapes et temps de préparation : le guide pour bien démarrer votre préparation.",
+    ogImage: '/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png'
+  },
+  'anglais-en-reunion': {
+    title: "L'anglais en réunion : les phrases pour prendre la parole",
+    seoTitle: "Anglais en réunion : les phrases pour intervenir",
+    content: `
+      <p>Vous comprenez à peu près tout ce qui se dit, vous avez un avis… et la réunion se termine sans que vous ayez pris la parole. C'est la situation la plus fréquente chez les professionnels francophones que j'accompagne. Le problème est rarement le niveau : c'est l'absence de quelques phrases prêtes à l'emploi pour entrer dans la discussion. En voici une boîte à outils.</p>
+
+      <h2>Prendre la parole</h2>
+      <p>En anglais, on interrompt poliment en signalant qu'on veut intervenir :</p>
+      <ul>
+        <li><em>Can I just add something here?</em></li>
+        <li><em>If I could jump in for a second…</em></li>
+        <li><em>Sorry to interrupt, but…</em></li>
+      </ul>
+      <p>Ces formules vous donnent aussi une ou deux secondes pour organiser votre phrase.</p>
+
+      <h2>Donner son avis</h2>
+      <ul>
+        <li><em>From my point of view, …</em></li>
+        <li><em>I think we should…</em></li>
+        <li><em>In my experience, …</em></li>
+      </ul>
+      <p>Évitez <em>According to me</em>, calque du français « selon moi », qui sonne étrange aux oreilles anglophones.</p>
+
+      <h2>Être d'accord, ou pas</h2>
+      <p>Les anglophones, surtout britanniques, expriment le désaccord avec beaucoup de précautions :</p>
+      <ul>
+        <li><em>I completely agree.</em> / <em>That's a good point.</em></li>
+        <li><em>I see what you mean, but…</em></li>
+        <li><em>I'm not sure I agree with that.</em></li>
+        <li><em>Have we considered…?</em></li>
+      </ul>
+      <p>Un <em>No, that's wrong</em> trop direct peut être perçu comme agressif. Commencez par reconnaître le point de l'autre, puis apportez le vôtre.</p>
+
+      <h2>Demander une précision</h2>
+      <p>Ne pas comprendre n'est pas grave ; faire semblant, si. Ces phrases sont parfaitement professionnelles :</p>
+      <ul>
+        <li><em>Sorry, could you repeat that?</em></li>
+        <li><em>Just to make sure I understand: you mean…?</em></li>
+        <li><em>Could you give us an example?</em></li>
+      </ul>
+
+      <h2>Reformuler et confirmer</h2>
+      <ul>
+        <li><em>So, if I understand correctly, …</em></li>
+        <li><em>To sum up, we've agreed that…</em></li>
+        <li><em>Who's going to take care of that?</em></li>
+        <li><em>What's the deadline?</em></li>
+      </ul>
+      <p>Reformuler la décision à la fin est l'une des interventions les plus utiles qui soient, et l'une des plus faciles.</p>
+
+      <h2>Animer une réunion</h2>
+      <p>Si c'est vous qui menez :</p>
+      <ul>
+        <li><em>Let's get started. The aim of today's meeting is…</em></li>
+        <li><em>Let's move on to the next point.</em></li>
+        <li><em>We're running out of time, so let's wrap up.</em></li>
+        <li><em>I'll send a summary by email after the meeting.</em></li>
+      </ul>
+
+      <h2>Les pièges des francophones</h2>
+      <ul>
+        <li><em>I propose</em> au lieu de <em>I suggest</em> : <em>propose</em> existe, mais sonne très formel ; en réunion, <em>I suggest we…</em> est plus naturel.</li>
+        <li><em>Actually</em> ne veut pas dire « actuellement » mais « en fait » ; pour « actuellement », dites <em>currently</em>.</li>
+        <li><em>Eventually</em> signifie « finalement », pas « éventuellement » (<em>possibly</em>).</li>
+        <li><em>We will discuss about it</em> : on dit <em>discuss something</em>, sans <em>about</em>.</li>
+      </ul>
+
+      <h2>Comment s'entraîner</h2>
+      <p>Choisissez trois phrases de cette liste et engagez-vous à les placer à votre prochaine réunion. Puis trois autres la fois suivante. En quelques semaines, ces formules deviennent des réflexes. Pour aller plus vite, rien ne remplace la simulation : en cours, je reproduis vos vraies réunions pour que vous vous entraîniez avant le jour J.</p>
+
+      <h2>En résumé</h2>
+      <p>Prendre la parole, donner son avis, nuancer, demander une précision, reformuler : avec une vingtaine de phrases bien maîtrisées, vous participez pleinement à une réunion en anglais. Pour un accompagnement individuel, découvrez le <a href="/anglais-cadres">coaching pour cadres et dirigeants</a> ou les <a href="/anglais-entreprise">formations pour vos équipes</a>.</p>
+    `,
+    date: '2026-11-29',
+    author: 'Antony Addy',
+    category: 'Communication',
+    readTime: '5 min',
+    description: "Prendre la parole, donner son avis, nuancer un désaccord, demander une précision : les phrases en anglais pour participer pleinement à une réunion.",
+    ogImage: '/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png'
+  },
 };

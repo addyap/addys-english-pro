@@ -1,0 +1,119 @@
+{
+  "steps": [
+    {
+      "title": "On échange",
+      "body": "Un premier appel gratuit sur votre contexte, vos objectifs et vos contraintes."
+    },
+    {
+      "title": "J’évalue votre niveau",
+      "body": "Un test de positionnement et un court entretien en anglais."
+    },
+    {
+      "title": "Je vous propose un programme",
+      "body": "Objectifs, format, rythme et devis, adaptés à vos situations réelles."
+    },
+    {
+      "title": "Vous pratiquez",
+      "body": "Des séances centrées sur vos réunions, appels, emails et présentations, avec mes outils entre deux."
+    },
+    {
+      "title": "On mesure vos progrès",
+      "body": "Des points réguliers et un bilan en fin de formation."
+    }
+  ],
+  "articles": [
+    {
+      "id": "email-professionnel-en-anglais",
+      "title": "Email professionnel en anglais",
+      "category": "Communication"
+    },
+    {
+      "id": "presentation-en-anglais",
+      "title": "Présentation en anglais : le guide",
+      "category": "Communication"
+    },
+    {
+      "id": "entretien-embauche-en-anglais",
+      "title": "Entretien d'embauche en anglais",
+      "category": "Communication"
+    },
+    {
+      "id": "anglais-telephone-visio",
+      "title": "Anglais au téléphone et en visio",
+      "category": "Communication"
+    },
+    {
+      "id": "anglais-professionnel-competence-cle",
+      "title": "L'anglais professionnel, une compétence clé",
+      "category": "Conseils carrière"
+    },
+    {
+      "id": "erreurs-francophones",
+      "title": "Erreurs des francophones en anglais",
+      "category": "Grammaire & Vocabulaire"
+    },
+    {
+      "id": "oral-vs-ecrit",
+      "title": "Anglais oral vs écrit au travail",
+      "category": "Communication"
+    },
+    {
+      "id": "cours-anglais-en-visio",
+      "title": "Cours d'anglais en visio : comment ça se passe vraiment",
+      "category": "Apprendre l'anglais"
+    },
+    {
+      "id": "anglais-hotellerie-restauration",
+      "title": "L'anglais dans l'hôtellerie et la restauration : les situations clés",
+      "category": "Anglais métier"
+    },
+    {
+      "id": "preparer-le-toeic",
+      "title": "Préparer le TOEIC : par où commencer",
+      "category": "Certifications"
+    },
+    {
+      "id": "anglais-en-reunion",
+      "title": "L'anglais en réunion : les phrases pour prendre la parole",
+      "category": "Communication"
+    }
+  ],
+  "cities": [
+    {
+      "id": "cours-anglais-antibes",
+      "city": "Antibes",
+      "title": "Apprenez l'anglais à Antibes avec un formateur britannique",
+      "path": "/cours-anglais-antibes"
+    },
+    {
+      "id": "cours-anglais-cannes",
+      "city": "Cannes",
+      "title": "Apprenez l'anglais à Cannes avec un formateur britannique",
+      "path": "/cours-anglais-cannes"
+    },
+    {
+      "id": "cours-anglais-frejus",
+      "city": "Fréjus",
+      "title": "Apprenez l'anglais à Fréjus avec un formateur britannique",
+      "path": "/cours-anglais-frejus"
+    },
+    {
+      "id": "cours-anglais-nice",
+      "city": "Nice",
+      "title": "Apprenez l'anglais à Nice avec un formateur britannique",
+      "path": "/cours-anglais-nice"
+    },
+    {
+      "id": "cours-anglais-saint-raphael",
+      "city": "Saint-Raphaël",
+      "title": "Apprenez l'anglais à Saint-Raphaël avec un formateur britannique",
+      "path": "/cours-anglais-saint-raphael"
+    },
+    {
+      "id": "cours-anglais-sophia-antipolis",
+      "city": "Sophia Antipolis",
+      "title": "Anglais professionnel à Sophia Antipolis avec un formateur britannique",
+      "path": "/cours-anglais-sophia-antipolis"
+    }
+  ]
+}

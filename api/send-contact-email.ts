@@ -1,5 +1,5 @@
 import { SUBJECTS, confirmationEmail, notificationEmail } from "./_lib/contact-emails";
-import { allowedOrigin, corsHeaders, emailDomainAcceptsMail, isThrowawayEmail, spamReason, verifySolution } from "./_lib/form-guard";
+import { allowedOrigin, corsHeaders, emailDomainAcceptsMail, readTyping, spamReason, verifySolution } from "./_lib/form-guard";
 
 export const config = { runtime: "edge" };
 
@@ -44,6 +44,8 @@ interface ContactEmailRequest {
   _gotcha?: string;
   /** Proof-of-work solution: the challenge from /api/form-challenge plus the found number. */
   pow?: unknown;
+  /** Key/paste counts on the message box (TypingSignal). */
+  typing?: unknown;
 }
 
 async function sendEmail(payload: Record<string, unknown>) {
@@ -75,14 +77,9 @@ export default async function handler(request: Request): Promise<Response> {
   try {
     const body: ContactEmailRequest = await request.json();
 
-    // Spam gets a fake success and nothing is sent: an error would tell the
-    // bot to change tactics, a 200 tells it nothing.
-    const silentDrop = (reason: string) => {
-      console.warn("Contact form dropped as spam:", reason);
-      return json(200, { success: true });
-    };
-
-    if (body._gotcha) return silentDrop("honeypot");
+    // Hidden field filled: a bot. A fake success, like the content filter below,
+    // so it has nothing to learn from.
+    if (body._gotcha) return json(200, { success: true });
 
     // Proof of work also enforces the minimum fill time, with a timestamp the
     // server signed — the old client-sent renderedAt could simply be faked.
@@ -98,7 +95,9 @@ export default async function handler(request: Request): Promise<Response> {
     const clientIp = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
     if (clientIp && rateLimited(clientIp)) return json(429, { error: "rate_limited" });
 
-    const stripHeader = (v: string) => (v ?? "").toString().replace(/[\r\n]+/g, " ").trim();
+    // Accepts anything the JSON body holds (sujet is optional, and a script may
+    // send non-strings); always returns a single-line string.
+    const stripHeader = (v: unknown) => String(v ?? "").replace(/[\r\n]+/g, " ").trim();
     const prenom = stripHeader(body.prenom);
     const nom = stripHeader(body.nom);
     const email = stripHeader(body.email);
@@ -118,9 +117,15 @@ export default async function handler(request: Request): Promise<Response> {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) return json(400, { error: "invalid_email" });
 
-    const spam = spamReason({ prenom, nom, message });
-    if (spam) return silentDrop(spam);
-    if (isThrowawayEmail(email)) return silentDrop(`throwaway_email:${email.split("@")[1]}`);
+    const spam = spamReason({ prenom, nom, email, message, typing: readTyping(body.typing) });
+    if (spam) {
+      // Report success but send nothing. A clear rejection only tells a spammer
+      // to reword and try again. Nothing goes to the typed address either: it is
+      // often a stranger's. The full message stays in the Vercel logs, so a
+      // real enquiry caught by mistake can still be found there.
+      console.warn("Contact form dropped as spam:", spam, JSON.stringify({ prenom, nom, email, message }));
+      return json(200, { success: true });
+    }
 
     // Checked last (it is a network call). Spares Resend a bounce, which
     // protects the sending domain's reputation.

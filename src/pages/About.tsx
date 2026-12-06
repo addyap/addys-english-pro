@@ -1,14 +1,16 @@
 import React from 'react';
-import { YEARS_OF_EXPERIENCE, EXPERIENCE_FLOOR } from '@/lib/utils';
-import { Award, Globe, Target, Mail, MapPin, Phone, Factory, School, University, Briefcase, Headphones, Download } from 'lucide-react';
+import { EXPERIENCE_FLOOR } from '@/lib/utils';
+import { Globe, MapPin, Headphones, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import { Reveal } from '@/components/motion/Reveal';
-import { trackEvent } from '@/lib/analytics';
-import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
+import { PageHero } from '@/components/site/PageHero';
+import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
+import { Section, SectionHeader, CheckList, Eyebrow } from '@/components/site/primitives';
+import CtaBand from '@/components/site/CtaBand';
+import InstagramSection from '@/components/site/InstagramSection';
 
 const About = () => {
-  const whatsappLink = useWhatsAppLink();
   const aboutJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -28,20 +30,20 @@ const About = () => {
       "name": "English Language Trainer",
       "occupationLocation": {
         "@type": "AdministrativeArea",
-        "name": "Var & Alpes-Maritimes, France"
+        "name": "Fréjus, Saint-Raphaël et alentours, France"
       }
     }
   };
 
   return <>
       <SEOHead 
-        title="Antony Addy | Anglais, sites web & IA générative"
-        description={`Britannique natif certifié FPA (${EXPERIENCE_FLOOR}+ ans en formation d'anglais), également créateur de sites web et d'outils numériques, et formateur en IA générative. Côte d'Azur et à distance.`}
-        keywords={["Antony Addy", "formateur anglais", "FPA certifié", "britannique natif", "création site web IA", "formateur IA générative", "Var", "Alpes-Maritimes", "Fréjus"]}
+        title="Qui je suis : formateur d'anglais britannique"
+        description={`Britannique natif, certifié Formateur Professionnel d'Adultes, ${EXPERIENCE_FLOOR}+ ans à former des adultes à l'anglais professionnel. Basé à Fréjus, présentiel ou à distance.`}
+        keywords={["Antony Addy", "formateur anglais", "FPA certifié", "britannique natif", "Var", "Alpes-Maritimes", "Fréjus"]}
         canonicalUrl="https://www.antonyaddy.com/qui-je-suis"
-        image="https://www.antonyaddy.com/lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png"
-        imageWidth={960}
-        imageHeight={960}
+        image="/og/qui-je-suis.jpg"
+        imageWidth={1200}
+        imageHeight={630}
         imageAlt="Antony Addy, formateur d'anglais certifié FPA"
         enableOrgJsonLd
         enableWebSiteJsonLd
@@ -73,241 +75,146 @@ const About = () => {
            and true. */
       />
       
-      <div className="inner-page inner-page--about min-h-screen bg-background py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          {/* Header */}
-          <Reveal>
-            <div className="inner-intro text-center mb-12">
-              <span className="inner-kicker">La personne derrière les projets</span>
-              <h1 className="text-3xl sm:text-4xl font-bold text-primary mb-4 font-heading leading-tight">
-                Qui je suis
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Britannique natif, certifié FPA — formateur d'anglais, créateur de sites et d'outils numériques, et animateur d'ateliers d'IA générative sur la Côte d'Azur et à distance
+      <PageHero
+        eyebrow="La personne derrière les formations"
+        title="Qui je suis"
+        lede="Britannique natif, certifié FPA : formateur d'anglais professionnel pour les adultes, sur la Côte d'Azur et à distance."
+        actions={
+          <>
+            <Link to="/contact" className="btn btn-primary btn-lg">Prendre contact</Link>
+            <a href="#portrait-audio" className="btn btn-outline btn-lg"><Headphones className="h-4 w-4" aria-hidden="true" /> Écouter mon portrait</a>
+          </>
+        }
+        aside={
+          <figure className="relative mx-auto w-full max-w-[26rem]">
+            <div className="photo aspect-square shadow-[var(--shadow-floating)]">
+              <img
+                src="/photos/antony-addy-desk-800.webp"
+                srcSet="/photos/antony-addy-desk-480.webp 480w, /photos/antony-addy-desk-800.webp 800w"
+                sizes="(max-width: 1023px) 90vw, 416px"
+                alt="Antony Addy, Formateur Professionnel d'Adultes certifié depuis 2017, à son bureau"
+                width="800" height="800" decoding="async" {...{ fetchpriority: 'high' }}
+              />
+            </div>
+            <RoundelBadge3D className="absolute -left-4 -top-8 w-24 drop-shadow-xl sm:-left-8 sm:-top-10 sm:w-32" />
+            <figcaption className="photo-caption">Antony Addy · Formateur professionnel d’adultes, certifié FPA</figcaption>
+          </figure>
+        }
+      />
+
+      <Section tone="white" aria-labelledby="about-story">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+          <div>
+            <SectionHeader id="about-story" eyebrow="Mon parcours" title="Former des adultes à l'anglais, mon métier" className="!mb-8" />
+            <blockquote className="border-l-[3px] border-signal pl-5">
+              <p className="font-heading text-xl font-semibold leading-snug text-ink">Ce que je crois</p>
+              <p className="mt-2 leading-relaxed body-muted">
+                L'anglais professionnel ne s'apprend pas dans un manuel. Il se construit dans la pratique : simuler une réunion, rédiger un email réel, répondre à un appel difficile. C'est cette approche concrète qui fait la différence pour des adultes occupés.
               </p>
-              <figure className="visual-about-portrait">
-                <img src="/lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png" alt="Antony Addy, à son bureau" width="960" height="960" />
-                <figcaption>Antony Addy <span>Formateur professionnel d’adultes · Certifié FPA</span></figcaption>
-              </figure>
-            </div>
-          </Reveal>
-
-          {/* Content */}
-          <Reveal>
-            <div className="about-profile-card bg-white rounded-lg shadow-lg p-8">
-              <div className="flex items-center mb-6">
-                <h2 className="text-2xl font-bold text-primary">Antony Addy</h2>
-              </div>
-              
-              {/* Photo */}
-              <div className="flex justify-center mb-6">
-                <img src="/lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png" alt="Antony Addy, Formateur Professionnel d'Adultes certifié depuis 2017, spécialisé en anglais professionnel" className="w-full max-w-[350px] h-auto rounded-2xl shadow-lg border border-border" width="350" height="350" loading="lazy" />
-              </div>
-
-              <div className="text-lg text-muted-foreground leading-relaxed mb-6 font-body space-y-4">
-                <p>
-                  J'exerce aujourd'hui trois activités complémentaires : la formation en{' '}
-                  <strong className="text-primary">anglais professionnel</strong> — détaillée sur ce site —, la{' '}
-                  <strong className="text-primary">création de sites et d'outils numériques</strong>{' '}
-                  (<a href="https://thevitrine.fr" target="_blank" rel="noopener" className="text-accent underline underline-offset-2 hover:decoration-2">The Vitrine · thevitrine.fr</a>){' '}
-                  et la <strong className="text-primary">formation à l'IA générative</strong>{' '}
-                  (<a href="/ia" className="text-accent underline underline-offset-2 hover:decoration-2">antonyaddy.com/ia</a>).
-                </p>
-                <p>
-                  <strong className="text-primary">Britannique de naissance</strong>, je vis et travaille en France depuis plus de {EXPERIENCE_FLOOR} ans. J'enseigne l'anglais à des adultes dans des contextes professionnels exigeants : entreprises, écoles de commerce, organismes de formation, et accompagnement de personnes en reconversion ou en recherche d'emploi.
-                </p>
-                <p>
-                  Ma certification <strong className="text-primary">Formateur Professionnel d'Adultes (FPA)</strong>, obtenue en 2017, atteste d'une pédagogie rigoureuse, centrée sur les résultats. Je ne vous fais pas mémoriser des règles abstraites — je vous aide à <em>parler, écrire et comprendre</em> l'anglais dans votre quotidien professionnel.
-                </p>
-                <p>
-                  J'attends de mes apprenants une implication active. Pas de formule magique : vous progresserez parce que vous pratiquerez. En retour, je m'engage à créer un cadre exigeant mais bienveillant, où chaque erreur devient un levier d'apprentissage.
-                </p>
-              </div>
-
-              {/* Philosophy - moved up for emphasis */}
-              <div className="border-l-4 border-accent pl-4 mb-6">
-                <h3 className="font-semibold text-primary mb-2">Ce que je crois</h3>
-                <p className="text-muted-foreground">
-                  L'anglais professionnel ne s'apprend pas dans un manuel. Il se construit dans la pratique : simuler une réunion, rédiger un email réel, répondre à un appel difficile. C'est cette approche concrète qui fait la différence pour des adultes occupés.
-                </p>
-              </div>
-
-              <section id="portrait-audio" aria-labelledby="portrait-audio-title" lang="fr" className="scroll-mt-28 rounded-2xl border border-primary/15 bg-primary/5 p-5 sm:p-6 mb-8">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                    <Headphones className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <p className="text-sm font-semibold text-primary">Portrait audio · En français · 4 min 58</p>
-                </div>
-                <h3 id="portrait-audio-title" className="text-xl sm:text-2xl font-bold font-heading text-primary mb-3">
-                  Le prof d’anglais qui code des IA
-                </h3>
-                <p id="portrait-audio-description" className="text-muted-foreground leading-relaxed mb-5">
-                  Découvrez ma façon de former et le lien entre mes activités de formateur d’anglais et de créateur d’outils avec l’IA, dans ce portrait audio en français.
-                </p>
-                <div className="visual-audio-wave" aria-hidden="true">
-                  {[18,30,44,24,56,36,68,48,32,64,80,54,36,66,40,24,52,72,42,60,28,46,20,34,58,40,26,48,64,30,44,20].map((height, index) => <span key={index} style={{height: `${height}%`}} />)}
-                </div>
-                <audio controls preload="none" aria-labelledby="portrait-audio-title" aria-describedby="portrait-audio-description" className="block w-full min-w-0 max-w-full">
-                  <source src="/audio/le-prof-d-anglais-qui-code-des-ia.m4a" type="audio/mp4" />
-                  Votre navigateur ne prend pas en charge la lecture audio. Utilisez le lien ci-dessous pour télécharger le fichier.
-                </audio>
-                <a href="/audio/le-prof-d-anglais-qui-code-des-ia.m4a" download className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:decoration-2">
-                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  Télécharger l’audio (M4A · 9,6 Mo)
-                </a>
-              </section>
-
-              {/* Credentials */}
-              <div className="grid md:grid-cols-2 gap-6 mb-6">
-                <div className="bg-primary/5 rounded-lg p-4">
-                  <h3 className="font-semibold text-primary mb-2 flex items-center gap-2">
-                    <Award className="h-5 w-5" />
-                    Certifications
-                  </h3>
-                  <ul className="text-muted-foreground space-y-1 text-sm">
-                    <li>• Titre professionnel FPA (niveau 5, 2017)</li>
-                    <li>• {YEARS_OF_EXPERIENCE}+ années d'enseignement en France</li>
-                    <li>• Anglophone natif (Royaume-Uni)</li>
-                  </ul>
-                </div>
-                
-                <div className="bg-accent/5 rounded-lg p-4">
-                  <h3 className="font-semibold text-primary mb-2 flex items-center gap-2">
-                    <Target className="h-5 w-5" />
-                    Spécialisations
-                  </h3>
-                  <ul className="text-muted-foreground space-y-1 text-sm">
-                    <li>• Anglais des affaires et commercial</li>
-                    <li>• Préparation aux certifications professionnelles</li>
-                    <li>• Communication téléphonique et écrite</li>
-                  </ul>
-                </div>
-              </div>
-              
-              {/* Link to exercises */}
-              <div className="p-4 bg-gradient-to-r from-primary/10 to-accent/10 rounded-lg">
-                <p className="text-sm text-muted-foreground">
-                  <span className="font-medium text-primary">Pour vous entraîner en autonomie</span>, j'ai créé une plateforme dédiée d'exercices interactifs : <a href="https://www.anglaisadistance.fr/" target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2 hover:decoration-2 font-semibold">anglaisadistance.fr</a>. Accès libre, sans inscription. Comme <Link to="/ressources-en-ligne" className="text-accent underline underline-offset-2 hover:decoration-2 font-semibold">tous mes outils</Link>, je la conçois et la finance moi-même, sans publicité.
-                </p>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Mes clients */}
-          <Reveal>
-            <div className="bg-white rounded-lg shadow-lg p-8 mt-12">
-              <div className="flex items-center mb-6">
-                <span className="text-2xl mr-3">🏢</span>
-                <h2 className="text-2xl font-bold text-primary">Ils me font confiance</h2>
-              </div>
-              
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div className="flex items-center">
-                  <Factory className="h-5 w-5 text-accent mr-2" />
-                  <span className="font-medium text-primary">Entreprises</span>
-                </div>
-                
-                <div className="flex items-center">
-                  <Target className="h-5 w-5 text-accent mr-2" />
-                  <span className="font-medium text-primary">Organismes de formation</span>
-                </div>
-                
-                <div className="flex items-center">
-                  <Briefcase className="h-5 w-5 text-accent mr-2" />
-                  <span className="font-medium text-primary">Écoles de Commerce</span>
-                </div>
-
-                <div className="flex items-center">
-                  <School className="h-5 w-5 text-accent mr-2" />
-                  <span className="font-medium text-primary">Écoles privées spécialisées</span>
-                </div>
-
-                <div className="flex items-center">
-                  <University className="h-5 w-5 text-accent mr-2" />
-                  <span className="font-medium text-primary">Universités</span>
-                </div>
-
-                <div className="flex items-center">
-                  <Globe className="h-5 w-5 text-accent mr-2" />
-                  <span className="font-medium text-primary">Écoles de langues</span>
-                </div>
-              </div>
-              
-              <p className="text-muted-foreground mt-6">
-                J'interviens auprès de structures variées, de la PME aux grands groupes, en passant par les écoles de commerce et les organismes de formation professionnelle.
-              </p>
-            </div>
-          </Reveal>
-
-          {/* Zone d'intervention */}
-          <Reveal>
-            <div className="bg-white rounded-lg shadow-lg p-8 mt-12">
-              <div className="flex items-center mb-6">
-                <span className="text-2xl mr-3">📍</span>
-                <h2 className="text-2xl font-bold text-primary">Zone d'intervention</h2>
-              </div>
-              
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <h3 className="text-xl font-semibold text-primary mb-2">
-                    <Globe className="inline-block h-5 w-5 mr-1 align-middle" />
-                    En ligne
-                  </h3>
-                  <p className="text-muted-foreground">
-                    Partout en France et à l'étranger
-                  </p>
-                </div>
-                
-                <div>
-                  <h3 className="text-xl font-semibold text-primary mb-2">
-                    <MapPin className="inline-block h-5 w-5 mr-1 align-middle" />
-                    En présentiel
-                  </h3>
-                  <p className="text-muted-foreground">
-                    Var et Alpes-Maritimes : Fréjus, Saint-Raphaël, Cannes, Antibes, Nice, Monaco
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Contact */}
-          <Reveal>
-            <div className="bg-white rounded-lg shadow-lg p-8 mt-12 text-center">
-              <h2 className="text-2xl font-bold text-primary mb-4">Prêt à progresser ?</h2>
-              
-              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-                Un premier échange sans engagement pour comprendre vos besoins et voir si nous pouvons travailler ensemble.
-              </p>
-              
-              <div className="space-y-3 mb-8 text-sm">
-                <div className="flex items-center justify-center text-muted-foreground">
-                  <Mail className="h-4 w-4 mr-2" />
-                  <span>formations@antonyaddy.com</span>
-                </div>
-                <div className="flex items-center justify-center text-muted-foreground">
-                  <Phone className="h-4 w-4 mr-2" />
-                  <a href="/whatsapp" target="_blank" rel="noopener nofollow" className="underline underline-offset-2 hover:text-foreground">Écrivez-moi sur WhatsApp</a>
-                </div>
-              </div>
-              
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/contact" className="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
-                  Prendre contact
-                </Link>
-                <a href={whatsappLink} onClick={(e) => { trackEvent('whatsapp_cta_click', { page: 'About', target: whatsappLink, prefilled: true }); }} className="bg-green-700 hover:bg-green-800 text-white px-8 py-3 rounded-lg font-semibold transition-colors" target="_blank" rel="noopener noreferrer">
-                  WhatsApp direct
-                </a>
-              </div>
-              
-              <p className="text-xs text-muted-foreground mt-4">
-                Réponse sous 24 h ouvrées • Aucun engagement
-              </p>
-            </div>
-          </Reveal>
+            </blockquote>
+          </div>
+          <div className="prose-site">
+            <p>
+              Ce site est consacré à la formation en <strong>anglais professionnel</strong>. Je crée aussi des{' '}
+              <strong>sites et des outils numériques</strong>{' '}
+              (<a href="https://thevitrine.fr" target="_blank" rel="noopener">The Vitrine · thevitrine.fr</a>).
+            </p>
+            <p>
+              <strong>Britannique de naissance</strong>, je vis et travaille en France depuis plus de 25 ans. J'enseigne l'anglais à des adultes dans des contextes professionnels exigeants : entreprises, écoles de commerce, organismes de formation, et accompagnement de personnes en reconversion ou en recherche d'emploi.
+            </p>
+            <p>
+              Ma certification <strong>Formateur Professionnel d'Adultes (FPA)</strong>, obtenue en 2017, atteste d'une pédagogie rigoureuse, centrée sur les résultats. Je ne vous fais pas mémoriser des règles abstraites : je vous aide à <em>parler, écrire et comprendre</em> l'anglais dans votre quotidien professionnel.
+            </p>
+            <p>
+              J'attends de mes apprenants une implication active. Pas de formule magique : vous progresserez parce que vous pratiquerez. En retour, je m'engage à créer un cadre exigeant mais bienveillant, où chaque erreur devient un levier d'apprentissage.
+            </p>
+          </div>
         </div>
-      </div>
+      </Section>
+
+      <Section id="portrait-audio" tone="ink" aria-labelledby="portrait-audio-title">
+        <div lang="fr" className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
+          <div>
+            <Eyebrow>Portrait audio · En français · 4 min 58</Eyebrow>
+            <h2 id="portrait-audio-title" className="h2 mt-3">Le prof d’anglais qui code des IA</h2>
+            <p id="portrait-audio-description" className="lede mt-5">
+              Découvrez ma façon de former et le lien entre mes activités de formateur d’anglais et de créateur d’outils avec l’IA, dans ce portrait audio en français.
+            </p>
+          </div>
+          <div className="card p-6">
+            <div className="flex h-16 items-center gap-[3px]" aria-hidden="true">
+              {[18,30,44,24,56,36,68,48,32,64,80,54,36,66,40,24,52,72,42,60,28,46,20,34,58,40,26,48,64,30,44,20].map((height, index) => (
+                <span key={index} className="flex-1 rounded-full bg-[hsl(var(--red-bright))]" style={{ height: `${height}%`, opacity: .55 + (height / 220) }} />
+              ))}
+            </div>
+            <audio controls preload="none" aria-labelledby="portrait-audio-title" aria-describedby="portrait-audio-description" className="mt-5 block w-full min-w-0 max-w-full">
+              <source src="/audio/le-prof-d-anglais-qui-code-des-ia.m4a" type="audio/mp4" />
+              Votre navigateur ne prend pas en charge la lecture audio. Utilisez le lien ci-dessous pour télécharger le fichier.
+            </audio>
+            <a href="/audio/le-prof-d-anglais-qui-code-des-ia.m4a" download className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-white underline underline-offset-4">
+              <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Télécharger l’audio (M4A · 9,6 Mo)
+            </a>
+          </div>
+        </div>
+      </Section>
+
+      <Section aria-labelledby="about-credentials">
+        <SectionHeader id="about-credentials" eyebrow="En bref" title="Certifications et spécialités" />
+        <div className="grid gap-5 md:grid-cols-3">
+          <div className="card card-pad">
+            <h3 className="h3">Certifications</h3>
+            <CheckList className="mt-4 text-[.9375rem] text-ink" items={[
+              'Titre professionnel FPA (niveau 5, 2017)',
+              `${EXPERIENCE_FLOOR}+ années d'enseignement en France`,
+              'Anglophone natif (Royaume-Uni)',
+            ]} />
+          </div>
+          <div className="card card-pad">
+            <h3 className="h3">Spécialisations</h3>
+            <CheckList className="mt-4 text-[.9375rem] text-ink" items={[
+              'Anglais des affaires et commercial',
+              'Préparation aux certifications professionnelles',
+              'Communication téléphonique et écrite',
+            ]} />
+          </div>
+          <div className="card card-pad">
+            <h3 className="h3">Zone d'intervention</h3>
+            <p className="mt-4 flex items-start gap-2 text-[.9375rem] text-ink"><Globe className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">En ligne</strong> : partout en France et à l'étranger</span></p>
+            <p className="mt-3 flex items-start gap-2 text-[.9375rem] text-ink"><MapPin className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">En présentiel</strong> : Fréjus, Saint-Raphaël et alentours ; de Toulon à Nice (ou en visio) pour les organismes de formation</span></p>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="sand" aria-labelledby="about-clients">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <Eyebrow>Références</Eyebrow>
+            <h2 id="about-clients" className="h2 mt-3">Ils me font confiance</h2>
+            <p className="lede mt-5">
+              J'interviens auprès de structures variées, de la PME aux grands groupes, en passant par les écoles de commerce et les organismes de formation professionnelle.
+            </p>
+          </div>
+          <ul className="flex flex-wrap content-start gap-2">
+            {['Entreprises', 'Organismes de formation', 'Écoles de commerce', 'Écoles privées spécialisées', 'Universités', 'Écoles de langues'].map((c) => (
+              <li key={c} className="chip">{c}</li>
+            ))}
+          </ul>
+        </div>
+        <p className="mt-10 card p-5 text-[.9375rem] body-muted">
+          <strong className="font-semibold text-ink">Pour vous entraîner en autonomie</strong>, j'ai créé une plateforme dédiée d'exercices interactifs : <a href="https://www.anglaisadistance.fr/" target="_blank" rel="noopener noreferrer" className="font-semibold text-ink">anglaisadistance.fr</a>. Accès libre, sans inscription. Comme <Link to="/ressources-en-ligne" className="font-semibold text-ink">tous mes outils</Link>, je la conçois et la finance moi-même, sans publicité.
+        </p>
+      </Section>
+
+      <InstagramSection page="about" tone="white" />
+
+      <CtaBand
+        page="about"
+        title="Prêt à progresser ?"
+        lede="Un premier échange sans engagement pour comprendre vos besoins et voir si nous pouvons travailler ensemble."
+        contactHref="/contact"
+        contactLabel="Prendre contact"
+      />
     </>;
 };
 

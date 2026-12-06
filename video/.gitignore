@@ -1,0 +1,16 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Blender intermediates (rebuilt by the scripts)
+blender/frames/
+blender/preview/
+blender/*.log
+blender/intro-frames/
+blender/flag-union/
+blender/flag-england/
+

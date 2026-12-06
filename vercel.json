@@ -1,11 +1,21 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "crons": [
+    { "path": "/api/instagram-refresh", "schedule": "17 5 * * 1" }
+  ],
   "redirects": [
+    { "source": "/creation-site-web-multilingue", "destination": "https://thevitrine.fr/creation-site-internet/", "permanent": true },
+    { "source": "/creation-site-web-frejus", "destination": "https://thevitrine.fr/creation-site-internet-frejus-saint-raphael/", "permanent": true },
+    { "source": "/creation-site-web-nice-cannes", "destination": "https://thevitrine.fr/creation-site-internet-var-alpes-maritimes/", "permanent": true },
+    { "source": "/en/multilingual-websites", "destination": "https://thevitrine.fr/en/website-design/", "permanent": true },
+    { "source": "/blog/site-web-multilingue-entreprise", "destination": "https://thevitrine.fr/blog/site-en-plusieurs-langues/", "permanent": true },
     { "source": "/sites-web/en", "destination": "https://thevitrine.fr/en/#work", "permanent": true },
     { "source": "/sites-web", "destination": "https://thevitrine.fr/#work", "permanent": true },
     { "source": "/sites-web/en/:path*", "destination": "https://thevitrine.fr/en", "permanent": true },
     { "source": "/sites-web/:path*", "destination": "https://thevitrine.fr", "permanent": true },
+    { "source": "/ia", "destination": "https://ia.antonyaddy.com/", "permanent": true },
+    { "source": "/ia/:path*", "destination": "https://ia.antonyaddy.com/:path*", "permanent": true },
     {
       "source": "/politique-de-confidentialite",
       "destination": "/politique-confidentialite",
@@ -140,6 +150,11 @@
       "source": "/faq",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/visio",
+      "destination": "/cours-anglais-a-distance",
+      "permanent": false
     },
     {
       "source": "/a-propos",
@@ -598,14 +613,6 @@
     {
       "source": "/listening/:path*",
       "destination": "https://listening.antonyaddy.com/listening/:path*"
-    },
-    {
-      "source": "/ia",
-      "destination": "https://ia.antonyaddy.com/ia"
-    },
-    {
-      "source": "/ia/:path*",
-      "destination": "https://ia.antonyaddy.com/ia/:path*"
     }
   ],
   "headers": [

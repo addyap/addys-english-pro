@@ -42,17 +42,15 @@ const staticRoutes = [
   { path: "/blog", priority: "0.8", changefreq: "weekly" },
 
   // Audience landing pages
-  { path: "/creation-site-web-multilingue", priority: "0.8", changefreq: "monthly" },
-  { path: "/en/multilingual-websites", priority: "0.7", changefreq: "monthly" },
-  { path: "/creation-site-web-frejus", priority: "0.7", changefreq: "monthly" },
-  { path: "/creation-site-web-nice-cannes", priority: "0.7", changefreq: "monthly" },
   { path: "/anglais-entreprise", priority: "0.9", changefreq: "monthly" },
   { path: "/anglais-cadres", priority: "0.9", changefreq: "monthly" },
   { path: "/anglais-particuliers", priority: "0.9", changefreq: "monthly" },
   { path: "/anglais-etudiants", priority: "0.9", changefreq: "monthly" },
+  { path: "/cours-anglais-a-distance", priority: "0.9", changefreq: "monthly" },
 
   // City landing pages
   { path: "/cours-anglais-frejus", priority: "0.8", changefreq: "monthly" },
+  { path: "/cours-anglais-saint-raphael", priority: "0.8", changefreq: "monthly" },
   { path: "/cours-anglais-nice", priority: "0.8", changefreq: "monthly" },
   { path: "/cours-anglais-cannes", priority: "0.8", changefreq: "monthly" },
   { path: "/cours-anglais-antibes", priority: "0.8", changefreq: "monthly" },
@@ -103,9 +101,9 @@ ${urls}
 
 // Apps that vercel.json forwards from www (/books, …) publish their own
 // sitemaps; list them so crawlers find those pages too. (sites-web is no longer
-// forwarded — the website studio moved to thevitrine.fr, which has its own
-// sitemap on its own domain.)
-const forwardedApps = ["books", "toeic", "grammatica", "listening", "ia"];
+// forwarded — the website studio moved to thevitrine.fr, and the AI training
+// to ia.antonyaddy.com; each has its own sitemap on its own domain.)
+const forwardedApps = ["books", "toeic", "grammatica", "listening"];
 
 const robots = `# Robots.txt for antonyaddy.com
 User-agent: *
@@ -119,10 +117,6 @@ Disallow: /admin
 Disallow: /whatsapp
 Disallow: /api/
 
-# Sections served from other projects. Crawlers only read this root file,
-# so their own robots.txt rules have to be repeated here.
-Disallow: /ia/api/
-
 Sitemap: ${BASE}/sitemap.xml
 ${forwardedApps.map((app) => `Sitemap: ${BASE}/${app}/sitemap.xml`).join("\n")}
 `;
@@ -130,6 +124,18 @@ ${forwardedApps.map((app) => `Sitemap: ${BASE}/${app}/sitemap.xml`).join("\n")}
 mkdirSync(resolve(__dirname, "../public"), { recursive: true });
 writeFileSync(resolve(__dirname, "../public/sitemap.xml"), xml);
 writeFileSync(resolve(__dirname, "../public/robots.txt"), robots);
+
+// id → short title for the blog breadcrumbs (src/components/Breadcrumbs.tsx),
+// so the slug fallback ("Anglais En Reunion") never shows. Kept tiny
+// on purpose: importing the post modules there would ship every article's
+// full text on every page. Committed, and refreshed on every build.
+const blogTitles = Object.fromEntries(
+  [...grammarBlogPosts, ...legacyPosts].map((p) => [p.id, p.seoTitle ?? p.title]),
+);
+writeFileSync(
+  resolve(__dirname, "../src/data/blogTitles.json"),
+  JSON.stringify(blogTitles, null, 2) + "\n",
+);
 
 console.log(
   `✅ sitemap.xml (${all.length} urls: ${staticRoutes.length} static + ${blogRoutes.length} blog) + robots.txt written to public/`,

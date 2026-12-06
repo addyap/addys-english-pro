@@ -4,10 +4,12 @@ import { EXPERIENCE_FLOOR } from '@/lib/utils';
 
 const AnglaisCadres = () => (
   <AudienceLandingPage
+    launchFilm
     seo={{
       title: "Coaching anglais pour cadres et dirigeants | Antony Addy",
       description: "Accompagnement individuel et confidentiel en anglais pour cadres, dirigeants et professions libérales. Planning adapté, présentiel ou distance.",
       canonical: "https://www.antonyaddy.com/anglais-cadres",
+      image: "/og/anglais-cadres.jpg",
     }}
     h1="Coaching d'anglais pour cadres et dirigeants"
     sub="Accompagnement individuel et confidentiel, conçu autour de vos objectifs professionnels. Présentiel ou distance, planning adapté à vos contraintes."
@@ -28,7 +30,7 @@ const AnglaisCadres = () => (
     ]}
     faqs={[
       { q: "Combien de séances par semaine ?", a: "Variable selon vos objectifs et votre disponibilité. Certains clients préfèrent une séance hebdomadaire régulière, d'autres un rythme intensif sur quelques semaines avant une échéance précise." },
-      { q: "Présentiel ou distance ?", a: "Les deux sont possibles, vous choisissez. Le présentiel se fait dans le Var et les Alpes-Maritimes ; la distance fonctionne partout et permet souvent plus de souplesse." },
+      { q: "Présentiel ou distance ?", a: "Les deux sont possibles, vous choisissez. Le présentiel se fait à Fréjus, Saint-Raphaël et alentours ; la distance fonctionne partout et permet souvent plus de souplesse." },
       { q: "Peut-on commencer par une session d'évaluation ?", a: "Oui, c'est même recommandé. Une première session permet de poser le diagnostic, comprendre vos enjeux, et définir ensemble un cadre de travail réaliste." },
       { q: "Confidentialité ?", a: "Totale, par défaut. Aucune mention de votre nom, de votre entreprise, ni des sujets travaillés ne sera communiquée à un tiers." },
     ]}

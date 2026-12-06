@@ -1,17 +1,17 @@
 # Antony Addy
 
-> Antony Addy exerce trois activités : formateur d'anglais professionnel (britannique natif, certifié FPA), formateur en IA générative, et créateur de sites web et d'outils numériques. Basé à Fréjus, il intervient sur la Côte d'Azur (Var, Alpes-Maritimes) et à distance partout en France et dans le monde. antonyaddy.com est le point de rencontre de ces trois activités.
+> antonyaddy.com est le site de formation en anglais d'Antony Addy, formateur d'anglais professionnel britannique, certifié FPA. Basé à Fréjus, il intervient sur la Côte d'Azur (Var, Alpes-Maritimes) et à distance partout en France et dans le monde. Il crée aussi des sites web avec The Vitrine (https://thevitrine.fr).
 
-Ce site (antonyaddy.com) détaille l'activité de formation en anglais : formations sur-mesure pour les entreprises, les cadres, les particuliers et les étudiants, un blog de grammaire anglaise en accès libre et un test de positionnement gratuit. Les activités IA générative et création de sites et d'outils disposent de leurs propres sites (voir « Autres activités »).
+Ce site (antonyaddy.com) détaille l'activité de formation en anglais : formations sur-mesure pour les entreprises, les cadres, les particuliers et les étudiants, un blog de grammaire anglaise en accès libre et un test de positionnement gratuit. Les activités IA générative et création de sites web disposent de leurs propres sites (voir « Autres activités »).
 
 ## Autres activités
 
-- [Formation en IA générative](/ia): Formations à l'IA générative (ChatGPT, prompts, outils IA) pour les professionnels et les entreprises.
-- [Création de sites web](/creation-site-web-multilingue): Sites web multilingues et outils métier sur mesure (applications, automatisations) pour entreprises et indépendants, développés avec l'IA. Studio et portfolio complet : The Vitrine (https://thevitrine.fr), co-fondé par Antony Addy et Julien Bourgois. À distinguer des outils pédagogiques Fluentory (voir Ressources), qui sont des outils d'apprentissage de l'anglais.
+- [Formation en IA générative](https://ia.antonyaddy.com/): Formations à l'IA générative (ChatGPT, prompts, outils IA) pour les professionnels et les entreprises.
+- [Création de sites web](https://thevitrine.fr): Sites web multilingues et outils sur mesure, avec The Vitrine, le studio co-fondé par Antony Addy et Julien Bourgois. À distinguer des outils pédagogiques Fluentory (voir Ressources).
 
 ## Pages principales
 
-- [Accueil](/): Hub des trois activités d'Antony Addy (anglais, IA générative, sites web et outils numériques), réalisations choisies et présentation détaillée de la formation en anglais.
+- [Accueil](/): Formations d'anglais professionnel sur mesure, par public (entreprises, cadres, particuliers, à distance) et par ville, avec avis clients et test de niveau.
 - [Qui je suis](/qui-je-suis): Parcours, certifications et approche pédagogique d'Antony Addy.
 - [Offres de formation](/offres-de-formation): Formules, modalités et déroulement des formations.
 - [Témoignages](/temoignages): Avis d'apprenants et d'entreprises clientes.
@@ -25,9 +25,14 @@ Ce site (antonyaddy.com) détaille l'activité de formation en anglais : formati
 - [Anglais pour particuliers](/anglais-particuliers): Cours sur-mesure pour adultes, à votre rythme.
 - [Anglais pour étudiants](/anglais-etudiants): Accompagnement pour lycéens, étudiants et préparation aux examens.
 
+## Cours à distance
+
+- [Cours d'anglais à distance](/cours-anglais-a-distance): Cours en direct en visio avec le formateur, partout en France et à l'étranger.
+
 ## Cours par ville
 
 - [Cours d'anglais à Fréjus](/cours-anglais-frejus): Présentiel à Fréjus et dans l'Est-Var.
+- [Cours d'anglais à Saint-Raphaël](/cours-anglais-saint-raphael): Présentiel à Saint-Raphaël, Boulouris, Agay et Valescure.
 - [Cours d'anglais à Nice](/cours-anglais-nice): Présentiel à Nice et dans la métropole niçoise.
 - [Cours d'anglais à Cannes](/cours-anglais-cannes): Présentiel à Cannes et dans le bassin cannois.
 - [Cours d'anglais à Antibes](/cours-anglais-antibes): Présentiel à Antibes et Juan-les-Pins.

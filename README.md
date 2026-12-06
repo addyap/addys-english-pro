@@ -11,8 +11,23 @@ Static site: every route is prerendered at build time and served as HTML, so sea
 - **Tailwind CSS** + **shadcn/ui** (Radix primitives)
 - **react-helmet-async** — per-page title, meta description, canonical, Open Graph
 - **i18next** — French/English copy
-- **Vercel edge functions** — contact form (`api/send-contact-email.ts`, emails via Resend) and the WhatsApp link (`api/whatsapp.ts`). No database.
+- **Vercel edge functions** — contact form (`api/send-contact-email.ts`, emails via Resend) the WhatsApp link (`api/whatsapp.ts`) and the Fluentory Instagram feed (`api/instagram.ts`, token renewed weekly by `api/instagram-refresh.ts`). No database.
 - Deployed on **Vercel**
+
+## Design system
+
+One palette, one type pairing, one set of components. Keep it that way: the site drifted into seven looks once pages started restyling each other through global CSS.
+
+- **Tokens and component classes** live in `src/index.css`: `ink` (navy), `paper`, `sand`, and one `red` from the Formations roundel, used for the primary action and the "line" accent only. Classes: `.btn` (+ `-primary`, `-dark`, `-outline`, `-light`, `-outline-light`), `.card`, `.chip`, `.eyebrow`, `.faq`, `.line-steps`, `.prose-site`, `.tone-*`.
+- **Layout primitives** live in `src/components/site/`: `PageHero` + `TrainerCard` (every page opening), `Section` / `SectionHeader`, `CheckList`, `FaqList`, `FactGrid`, `QuoteCard` / `QuoteRow`, `CtaBand` (the closing band on every commercial page) and `LegalShell`.
+- **Fonts**: Bricolage Grotesque for headings, Inter for text, both self-hosted.
+- **The motif**: the red line and its station dots, from the "Mind the gap" hero. It is reused for eyebrows, ordered steps and the CECRL scale.
+
+Don't add page-specific global stylesheets or restyle Tailwind markup from outside. If a page needs a new pattern, add a named class or primitive here.
+
+## Films and animations
+
+`video/` holds the Remotion project (the five-step training film, one social clip per blog post and city page) and the Blender scene for the 3D roundel. It has its own `package.json` and is not part of the site build: it renders into `public/video/`, which the site serves. See `video/README.md`. The film's steps come from `src/data/trainingSteps.ts`, the same file the home page uses.
 
 ## Requirements
 
@@ -26,9 +41,7 @@ cp .env.example .env   # optional locally — see below
 npm run dev            # http://localhost:8080
 ```
 
-The site runs locally with no env vars. In Vercel, set `RESEND_API_KEY` (server-only) or the contact form cannot send. The `api/` functions only run on Vercel (or `vercel dev`), not under `npm run dev`.
-
-The `supabase/` folder is a leftover from the original Lovable scaffold; nothing deployed uses it.
+The site runs locally with no env vars. In Vercel, set `RESEND_API_KEY` (server-only) or the contact form cannot send. For the Instagram feed, set `INSTAGRAM_ACCESS_TOKEN` and `CRON_SECRET` (see `.env.example`); without them the Instagram sections show a follow card. The `api/` functions only run on Vercel (or `vercel dev`), not under `npm run dev`.
 
 ## Scripts
 
@@ -68,6 +81,12 @@ node scripts/serve-dist.mjs &
 LH_URL=http://localhost:4173 npm run lighthouse
 LH_STRICT=0 npm run lighthouse    # report scores without failing on threshold miss
 ```
+
+Lighthouse is advisory: it isn't part of CI. `serve-dist.mjs` compresses responses the way Vercel does; without that, Lighthouse measures files at 3–5× their real transfer size and reports performance far below production. Scores still vary with the machine, so compare against a baseline run on the same machine.
+
+The web fonts in `public/fonts/` are trimmed to the weights the site uses (Inter 400–700, Bricolage Grotesque 600–800). If a design needs another weight, re-export the font from the original variable file rather than stretching these.
+
+Share images (`public/og/`) are rendered by `scripts/generate-og-cards.mjs` in the site's design system. Rerun it after adding a page or a blog post, and commit the JPEGs. Where Playwright's own Chromium isn't installed, point it at another one with `CHROMIUM_PATH=/path/to/chromium`.
 
 ## Routing and redirects
 

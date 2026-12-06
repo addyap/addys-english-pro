@@ -3,6 +3,7 @@ import CityLandingPage from '@/components/pages/CityLandingPage';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
 
 const OTHER_CITIES = [
+  { name: 'Saint-Raphaël', path: '/cours-anglais-saint-raphael' },
   { name: 'Nice', path: '/cours-anglais-nice' },
   { name: 'Cannes', path: '/cours-anglais-cannes' },
   { name: 'Antibes', path: '/cours-anglais-antibes' },
@@ -11,10 +12,12 @@ const OTHER_CITIES = [
 
 const CoursAnglaisFrejus = () => (
   <CityLandingPage
+    launchFilm
     seo={{
-      title: "Cours d'anglais Fréjus — Formateur natif britannique",
-      description: "Cours d'anglais sur-mesure à Fréjus et dans l'Est-Var. Formateur natif britannique certifié FPA. Présentiel ou distance, entreprises et particuliers.",
+      title: "Cours d'anglais Fréjus — Formateur britannique, petits groupes",
+      description: "Cours d'anglais à Fréjus et dans l'Est-Var avec un formateur britannique certifié FPA. Nouveau dès janvier 2027 : petits groupes. Individuel, entreprise ou visio.",
       canonical: "https://www.antonyaddy.com/cours-anglais-frejus",
+      image: "/og/cours-anglais-frejus.jpg",
       // FR-83 = Var. This was the only city page missing its geo tags, and it is
       // the home base — the one page where local signals matter most.
       geoRegion: "FR-83",
@@ -22,7 +25,7 @@ const CoursAnglaisFrejus = () => (
     }}
     city="Fréjus"
     h1="Apprenez l'anglais à Fréjus avec un formateur britannique"
-    intro="Basé à Fréjus, je propose des cours d'anglais sur-mesure pour les habitants et professionnels de Fréjus et de l'Est-Var (Saint-Raphaël, Roquebrune-sur-Argens, Puget-sur-Argens, Les Adrets-de-l'Estérel). Présentiel ou distance, formation adaptée à votre profil et vos objectifs."
+    intro="Basé à Fréjus, je propose des cours d'anglais sur-mesure pour les habitants et professionnels de Fréjus et de l'Est-Var (Saint-Raphaël, Roquebrune-sur-Argens, Puget-sur-Argens, Les Adrets-de-l'Estérel). Nouveau dès janvier 2027 : des cours en petits groupes. En individuel, en groupe, dans vos locaux ou à distance, avec une formation adaptée à votre profil et vos objectifs."
     localSections={[
       {
         h2: "L'anglais professionnel dans l'agglomération de Fréjus",
@@ -34,11 +37,11 @@ const CoursAnglaisFrejus = () => (
       },
     ]}
     whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié Formateur Professionnel d'Adultes (FPA), plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'interviens directement sur place chez vous ou dans vos locaux dans tout l'Est-Var. J'enseigne également à l'École Du Journalisme de Nice.`}
-    howItWorks="Le présentiel à Fréjus et dans les communes voisines est ma zone de prédilection — pas de déplacement à organiser pour vous. La distance reste évidemment possible si vous préférez. Tout démarre par une première séance pour évaluer votre niveau, comprendre vos objectifs, et construire un programme adapté. Planning flexible selon vos disponibilités."
+    howItWorks="Le présentiel à Fréjus et dans les communes voisines est ma zone de prédilection — pas de déplacement à organiser pour vous. La distance reste évidemment possible si vous préférez. Tout démarre par un premier échange gratuit pour faire le point sur votre niveau et vos objectifs ; je vous propose ensuite un programme adapté. Planning flexible selon vos disponibilités."
     areaServed={['Fréjus', 'Saint-Raphaël', 'Roquebrune-sur-Argens', 'Puget-sur-Argens', "Les Adrets-de-l'Estérel"]}
     faqs={[
       { q: "Vous déplacez-vous à Saint-Raphaël et alentour ?", a: "Oui, je me déplace dans tout l'Est-Var : Saint-Raphaël, Roquebrune-sur-Argens, Puget-sur-Argens, Les Adrets, et les communes proches." },
-      { q: "Cours individuels ou en groupe à Fréjus ?", a: "Les deux. J'interviens en cours individuels au domicile ou en entreprise, et en cours collectifs pour les équipes professionnelles." },
+      { q: "Cours individuels ou en groupe à Fréjus ?", a: "Les deux. J'interviens en cours individuels à domicile ou en entreprise, et en formations collectives pour les équipes. Nouveau dès janvier 2027 : des cours en petits groupes, ouverts aux particuliers comme aux professionnels." },
       { q: "Et si je préfère la distance ?", a: "La distance fonctionne parfaitement, en visio. Beaucoup de clients combinent les deux : présentiel pour démarrer, distance pour la régularité." },
     ]}
     otherCities={OTHER_CITIES}

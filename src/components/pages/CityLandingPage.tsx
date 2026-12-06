@@ -1,15 +1,20 @@
 import React from 'react';
+import LaunchFilm from '@/components/site/LaunchFilm';
+import { LAUNCH_FILM_JSONLD } from '@/data/launchFilm';
 import { Link } from 'react-router-dom';
+import { ArrowRight, MapPin } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
-import { Accordion } from '@/components/Effects';
 import { Reveal, RevealStagger } from '@/components/motion/Reveal';
-import SocialProof from '@/components/SocialProof';
+import { PageHero, TrainerCard } from '@/components/site/PageHero';
+import { Section, SectionHeader, FaqList, Eyebrow } from '@/components/site/primitives';
+import { QuoteRow } from '@/components/site/Quotes';
+import CtaBand from '@/components/site/CtaBand';
 import { PRICE_RANGE } from '@/lib/utils';
 
 export interface CityFAQ { q: string; a: string }
 export interface CitySection { h2: string; body: string }
 export interface CityPageProps {
-  seo: { title: string; description: string; canonical: string; geoRegion?: string; geoPlacename?: string };
+  seo: { title: string; description: string; canonical: string; geoRegion?: string; geoPlacename?: string; /** Share card, e.g. /og/cours-anglais-nice.jpg (scripts/generate-og-cards.mjs). */ image?: string };
   city: string;
   h1: string;
   intro: string;
@@ -24,6 +29,11 @@ export interface CityPageProps {
   areaServed: string[];
   faqs: CityFAQ[];
   otherCities: { name: string; path: string }[];
+  /** Show the January 2027 launch film (Fréjus and Saint-Raphaël). */
+  launchFilm?: boolean;
+  /** Outside Fréjus/Saint-Raphaël: lessons by visio; in person only through
+   *  training centres and schools. Changes the "in brief" facts and a heading. */
+  remote?: boolean;
 }
 
 const ADDRESS = {
@@ -36,7 +46,7 @@ const ADDRESS = {
 };
 
 export const CityLandingPage: React.FC<CityPageProps> = ({
-  seo, city, h1, intro, localSections = [], whoIAm, howItWorks, areaServed, faqs, otherCities,
+  seo, city, h1, intro, localSections = [], whoIAm, howItWorks, areaServed, faqs, otherCities, launchFilm = false, remote = false,
 }) => {
   const localBusinessJsonLd = {
     '@context': 'https://schema.org',
@@ -60,126 +70,134 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
     })),
   };
 
+  const page = seo.canonical.replace(/^https?:\/\/[^/]+/, '') || '/';
+
   return (
     <>
       <SEOHead
         title={seo.title}
         description={seo.description}
         canonicalUrl={seo.canonical}
+        image={seo.image}
         geoRegion={seo.geoRegion}
         geoPlacename={seo.geoPlacename}
-        jsonLd={[localBusinessJsonLd, faqJsonLd]}
+        jsonLd={launchFilm ? [localBusinessJsonLd, faqJsonLd, LAUNCH_FILM_JSONLD] : [localBusinessJsonLd, faqJsonLd]}
       />
-      <div className="inner-page inner-page--city min-h-screen bg-background">
-        <section className="inner-hero relative overflow-hidden bg-gradient-to-br from-primary/5 to-accent/5 py-12 sm:py-16">
-          <div className="aurora" aria-hidden="true" />
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <Reveal>
-              <span className="inner-kicker">Formation en anglais · {city}</span>
-              <h1 className="text-3xl sm:text-4xl font-bold text-primary mb-4 font-heading leading-tight">
-                {h1}
-              </h1>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">{intro}</p>
-              <Link to="/contact?sujet=anglais" className="inline-flex mt-7 bg-accent text-accent-foreground px-6 py-3 rounded-lg font-semibold hover:bg-accent/90 transition-colors">Parler de ma formation</Link>
-              <span className="heading-rule" aria-hidden="true" />
-            </Reveal>
-          </div>
-        </section>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <section className="inner-scan" aria-label="La formation en bref">
-            <div><span>Sur place</span><p>{city} et les environs</p></div>
-            <div><span>À distance</span><p>Partout en France</p></div>
-            <div><span>Pour qui</span><p>Entreprises, cadres, particuliers et étudiants</p></div>
-          </section>
-          {localSections.map((s, i) => (
-            <Reveal as="section" key={i} className="mb-10">
-              <h2 className="text-2xl font-bold text-primary mb-3 font-heading">{s.h2}</h2>
-              <span className="heading-rule is-left" aria-hidden="true" />
-              <p className="mt-4 text-base text-muted-foreground leading-relaxed whitespace-pre-line">{s.body}</p>
-            </Reveal>
+      <PageHero
+        eyebrow={`Formation en anglais · ${city}`}
+        title={h1}
+        lede={intro}
+        actions={
+          <>
+            <Link to="/contact?sujet=anglais" className="btn btn-primary btn-lg">
+              Parler de ma formation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link to="/test-de-positionnement" className="btn btn-outline btn-lg">Tester mon niveau</Link>
+          </>
+        }
+        note="Premier échange gratuit · Réponse sous 24 h ouvrées"
+        aside={<TrainerCard priority />}
+      />
+
+      {/* In brief */}
+      <Section tone="white" size="sm" aria-label="La formation en bref">
+        <dl className="grid gap-6 sm:grid-cols-3">
+          {[
+            remote
+              ? { label: 'En présentiel', value: 'Via les organismes de formation' }
+              : { label: 'Sur place', value: `${city} et les environs` },
+            { label: 'À distance', value: remote ? 'En visio, à vos horaires' : 'Partout en France' },
+            { label: 'Pour qui', value: 'Entreprises, cadres, particuliers et étudiants' },
+          ].map((f) => (
+            <div key={f.label} className="border-t-[3px] border-signal pt-4">
+              <dt className="text-xs font-semibold uppercase tracking-[.12em] text-red">{f.label}</dt>
+              <dd className="mt-2 font-heading text-lg font-semibold leading-snug text-ink">{f.value}</dd>
+            </div>
           ))}
+        </dl>
+      </Section>
 
-          <Reveal as="section" className="mb-10">
-            <h2 className="text-2xl font-bold text-primary mb-3 font-heading">Qui je suis</h2>
-            <span className="heading-rule is-left" aria-hidden="true" />
-            <p className="mt-4 text-base text-muted-foreground leading-relaxed">{whoIAm}</p>
-          </Reveal>
+      {/* The launch film sits high, right after the essentials: most visitors
+          never scroll past the local prose below. */}
+      {launchFilm && <LaunchFilm page={page} tone="paper" />}
 
-          <section className="mb-10">
-            <Reveal>
-              <h2 className="text-2xl font-bold text-primary mb-4 font-heading">Pour qui</h2>
-              <p className="text-base text-muted-foreground leading-relaxed mb-4">
-                J'interviens auprès de tous les profils. Voir le détail selon votre situation :
-              </p>
-            </Reveal>
-            <RevealStagger className="grid sm:grid-cols-2 gap-3">
-              <Reveal variant="up" as={Link} to="/anglais-entreprise" className="block p-4 bg-white rounded-lg border border-border hover:border-accent hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                <span className="font-semibold text-primary">Entreprises</span>
-                <p className="text-sm text-muted-foreground mt-1">Formations sur-mesure pour vos équipes.</p>
+      {/* Local context: unique per city. */}
+      {localSections.length > 0 && (
+        <Section aria-label={`L'anglais à ${city}`}>
+          <div className="mx-auto max-w-3xl space-y-14">
+            {localSections.map((s, i) => (
+              <Reveal as="article" key={i}>
+                <h2 className="h2">{s.h2}</h2>
+                <div className="prose-site mt-5">
+                  {s.body.split('\n\n').map((para, j) => <p key={j}>{para}</p>)}
+                </div>
               </Reveal>
-              <Reveal variant="up" as={Link} to="/anglais-cadres" className="block p-4 bg-white rounded-lg border border-border hover:border-accent hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                <span className="font-semibold text-primary">Cadres &amp; dirigeants</span>
-                <p className="text-sm text-muted-foreground mt-1">Coaching individuel et confidentiel.</p>
-              </Reveal>
-              <Reveal variant="up" as={Link} to="/anglais-particuliers" className="block p-4 bg-white rounded-lg border border-border hover:border-accent hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                <span className="font-semibold text-primary">Particuliers</span>
-                <p className="text-sm text-muted-foreground mt-1">Cours adaptés à vos objectifs personnels.</p>
-              </Reveal>
-              <Reveal variant="up" as={Link} to="/anglais-etudiants" className="block p-4 bg-white rounded-lg border border-border hover:border-accent hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                <span className="font-semibold text-primary">Étudiants</span>
-                <p className="text-sm text-muted-foreground mt-1">Supérieur : BTS, Bachelor, Master, certifications.</p>
-              </Reveal>
-            </RevealStagger>
-          </section>
+            ))}
+          </div>
+        </Section>
+      )}
 
-          <Reveal as="section" variant="scale" className="mb-10 bg-white rounded-lg shadow-sm p-6 border border-border">
-            <h2 className="text-2xl font-bold text-primary mb-3 font-heading">Comment ça se passe</h2>
-            <p className="text-base text-muted-foreground leading-relaxed">{howItWorks}</p>
-          </Reveal>
-
-          <Reveal as="section" className="mb-10">
-            <h2 className="text-2xl font-bold text-primary mb-4 font-heading">Questions fréquentes</h2>
-            <div>
-              {faqs.map((f, i) => (
-                <Accordion key={i} title={f.q}>
-                  <p>{f.a}</p>
-                </Accordion>
-              ))}
-            </div>
-          </Reveal>
-
+      <Section tone="sand" aria-labelledby="city-who">
+        <div className="grid gap-12 lg:grid-cols-2">
           <Reveal>
-            <SocialProof />
+            <Eyebrow>Qui je suis</Eyebrow>
+            <h2 id="city-who" className="h2 mt-3">Votre formateur</h2>
+            <p className="lede mt-5">{whoIAm}</p>
           </Reveal>
-
-          <Reveal as="section" variant="scale" className="bg-gradient-to-r from-primary to-primary/80 text-white rounded-lg p-8 text-center mb-10">
-            <h2 className="text-2xl font-bold mb-3 font-heading">Discutons de votre projet</h2>
-            <p className="mb-6">Premier échange gratuit pour évaluer vos besoins et construire un programme adapté.</p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/contact?sujet=anglais" className="bg-accent text-accent-foreground px-6 py-3 rounded-lg font-semibold hover:bg-accent/90 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
-                Me contacter
-              </Link>
-            </div>
-          </Reveal>
-
-          <Reveal as="section">
-            <h2 className="text-xl font-bold text-primary mb-4 font-heading">Autres zones d'intervention</h2>
-            <ul className="flex flex-wrap gap-2">
-              {otherCities.map((c) => (
-                <li key={c.path}>
-                  <Link
-                    to={c.path}
-                    className="inline-block px-4 py-2 bg-white border border-border rounded-full text-sm text-primary hover:border-accent hover:text-accent-foreground hover:bg-accent hover:-translate-y-0.5 transition-all duration-300"
-                  >
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <Reveal>
+            <Eyebrow>Comment ça se passe</Eyebrow>
+            <h2 className="h2 mt-3">{remote ? `Depuis ${city}, en visio` : 'Près de chez vous'}</h2>
+            <p className="lede mt-5">{howItWorks}</p>
+            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink">
+              <MapPin className="h-4 w-4 text-red" aria-hidden="true" />
+              {areaServed.join(' · ')}
+            </p>
           </Reveal>
         </div>
-      </div>
+      </Section>
+
+      <Section aria-labelledby="city-audiences">
+        <SectionHeader id="city-audiences" eyebrow="Pour qui" title="J’interviens auprès de tous les profils" />
+        <RevealStagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { to: '/anglais-entreprise', t: 'Entreprises', d: 'Formations sur mesure pour vos équipes.' },
+            { to: '/anglais-cadres', t: 'Cadres & dirigeants', d: 'Coaching individuel et confidentiel.' },
+            { to: '/anglais-particuliers', t: 'Particuliers', d: 'Cours adaptés à vos objectifs personnels.' },
+            { to: '/anglais-etudiants', t: 'Étudiants', d: 'Supérieur : BTS, Bachelor, Master, certifications.' },
+          ].map((a) => (
+            <Reveal key={a.to} as={Link} to={a.to} className="card card-pad card-link group flex flex-col">
+              <h3 className="h3">{a.t}</h3>
+              <p className="mt-2 flex-1 text-[.9375rem] body-muted">{a.d}</p>
+              <ArrowRight className="mt-4 h-4 w-4 text-red transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Reveal>
+          ))}
+        </RevealStagger>
+      </Section>
+
+      <Section tone="white" aria-labelledby="city-faq">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+          <SectionHeader id="city-faq" eyebrow="FAQ" title="Questions fréquentes" className="lg:mb-0" />
+          <FaqList items={faqs} />
+        </div>
+      </Section>
+
+      <Section tone="sand" aria-labelledby="city-quotes">
+        <SectionHeader id="city-quotes" eyebrow="Recommandations LinkedIn" title="Ce qu’en disent mes apprenants" />
+        <QuoteRow />
+      </Section>
+
+      <Section size="sm" aria-labelledby="city-others">
+        <h2 id="city-others" className="h3">Autres zones d’intervention</h2>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {otherCities.map((c) => (
+            <li key={c.path}><Link to={c.path} className="chip">{c.name}</Link></li>
+          ))}
+          <li><Link to="/cours-anglais-a-distance" className="chip">À distance, partout</Link></li>
+        </ul>
+      </Section>
+
+      <CtaBand page={page} title={<>Discutons de votre projet<br />à {city}.</>} lede="Premier échange gratuit pour évaluer vos besoins et construire un programme adapté." contactLabel="Me contacter" />
     </>
   );
 };

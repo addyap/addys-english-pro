@@ -36,6 +36,10 @@ export default {
 				'tooltip': '1200',
 			},
 			colors: {
+				ink: 'hsl(var(--ink) / <alpha-value>)',
+				paper: 'hsl(var(--paper) / <alpha-value>)',
+				sand: 'hsl(var(--sand) / <alpha-value>)',
+				signal: 'hsl(var(--red) / <alpha-value>)',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

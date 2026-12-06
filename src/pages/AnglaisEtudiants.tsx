@@ -7,10 +7,12 @@ import AudienceLandingPage from '@/components/pages/AudienceLandingPage';
 // evaluating a corporate trainer should not meet school tutoring on the way.
 const AnglaisEtudiants = () => (
   <AudienceLandingPage
+    launchFilm
     seo={{
       title: "Cours d'anglais pour étudiants du supérieur | Antony Addy",
       description: "Accompagnement en anglais pour étudiants du supérieur : BTS, Bachelor, Master, écoles de commerce et d'ingénieurs, universités. Préparation TOEIC et Cambridge.",
       canonical: "https://www.antonyaddy.com/anglais-etudiants",
+      image: "/og/anglais-etudiants.jpg",
     }}
     h1="Cours d'anglais pour étudiants du supérieur"
     sub="BTS, Bachelor, Master, écoles de commerce et d'ingénieurs, universités. Anglais académique, professionnel et préparation aux certifications."

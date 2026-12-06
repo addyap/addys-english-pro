@@ -10,13 +10,8 @@ Disallow: /admin
 Disallow: /whatsapp
 Disallow: /api/
 
-# Sections served from other projects. Crawlers only read this root file,
-# so their own robots.txt rules have to be repeated here.
-Disallow: /ia/api/
-
 Sitemap: https://www.antonyaddy.com/sitemap.xml
 Sitemap: https://www.antonyaddy.com/books/sitemap.xml
 Sitemap: https://www.antonyaddy.com/toeic/sitemap.xml
 Sitemap: https://www.antonyaddy.com/grammatica/sitemap.xml
 Sitemap: https://www.antonyaddy.com/listening/sitemap.xml
-Sitemap: https://www.antonyaddy.com/ia/sitemap.xml

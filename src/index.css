@@ -1,12 +1,24 @@
-/* Fonts loaded via index.html with subsetting for performance */
+/*
+ * antonyaddy.com design system.
+ *
+ * One palette, one type pairing, one set of components. Pages compose these
+ * classes and the primitives in src/components/site/ — they do not restyle
+ * each other through global selectors. If something needs a new look, add it
+ * here as a named class rather than overriding Tailwind markup from outside.
+ *
+ *   ink    deep navy, text and dark bands
+ *   paper  warm off-white, the page ground
+ *   sand   a slightly deeper paper, for alternating sections
+ *   red    the Formations roundel red, used for the one primary action and
+ *          for the "line" accent (station dots, eyebrows). Never decorative fill.
+ *
+ * Fonts are self-hosted (index.html): Bricolage Grotesque for headings,
+ * Inter for everything else.
+ */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
 
 @layer base {
   :root {
@@ -15,449 +27,487 @@ All colors MUST be HSL.
 
     --card: 0 0% 100%;
     --card-foreground: 230 48% 13%;
-
     --popover: 0 0% 100%;
     --popover-foreground: 230 48% 13%;
 
     --primary: 230 48% 13%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 256 45% 42%;
-    --secondary-foreground: 0 0% 100%;
+    /* Kept for shadcn primitives; maps onto the same ink so nothing drifts. */
+    --secondary: 38 30% 93%;
+    --secondary-foreground: 230 48% 13%;
 
-    --muted: 40 25% 94%;
-    --muted-foreground: 230 14% 36%;
+    --muted: 38 30% 93%;
+    --muted-foreground: 230 14% 34%;
 
-    --accent: 5 59% 46%;
+    --accent: 5 62% 45%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 230 16% 87%;
-    --input: 230 16% 78%;
-    --ring: 5 59% 46%;
+    --border: 35 18% 85%;
+    --input: 230 14% 74%;
+    --ring: 5 62% 45%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
-    --brand-ink: 230 48% 13%;
-    --brand-paper: 40 33% 97%;
-    --brand-red: 5 59% 46%;
-    --brand-violet: 256 45% 42%;
-    --brand-amber: 28 89% 68%;
-    --whatsapp-green: 142 72% 29%;
-    --whatsapp-green-hover: 142 64% 24%;
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 1rem;
-    --space-4: 1.5rem;
-    --space-5: 2rem;
-    --space-6: 3rem;
-    --space-7: 4rem;
-    --shadow-card: 0 2px 4px hsl(var(--brand-ink) / .03), 0 12px 32px hsl(var(--brand-ink) / .06);
-    --shadow-floating: 0 4px 12px hsl(var(--brand-ink) / .08), 0 24px 64px hsl(var(--brand-ink) / .12);
+    --ink: 230 48% 13%;
+    --ink-soft: 230 30% 24%;
+    --paper: 40 33% 97%;
+    --sand: 38 30% 93%;
+    --red: 5 62% 45%;
+    --red-deep: 5 64% 37%;
+    --red-bright: 5 78% 62%; /* red on ink only */
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 50% 21%;
-    --sidebar-primary: 240 50% 21%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 0 0% 95%;
-    --sidebar-accent-foreground: 240 50% 21%;
-    --sidebar-border: 240 10% 85%;
-    --sidebar-ring: 240 50% 21%;
-  }
+    /* Legacy names still read by a few components. */
+    --brand-ink: var(--ink);
+    --brand-paper: var(--paper);
+    --brand-red: var(--red);
 
-  .dark {
-    --background: 240 50% 21%;
-    --foreground: 0 0% 98%;
-
-    --card: 240 50% 21%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 240 50% 21%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 50% 21%;
-
-    --secondary: 258 41% 30%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 258 41% 30%;
-    --muted-foreground: 0 0% 85%;
-
-    --accent: 0 68% 47%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 258 41% 30%;
-    --input: 258 41% 30%;
-    --ring: 0 0% 83.9%;
-    --sidebar-background: 240 50% 21%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 0 68% 47%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 258 41% 30%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 258 41% 30%;
-    --sidebar-ring: 0 68% 47%;
+    --shadow-card: 0 1px 2px hsl(var(--ink) / .04), 0 8px 24px hsl(var(--ink) / .06);
+    --shadow-floating: 0 4px 12px hsl(var(--ink) / .08), 0 24px 56px hsl(var(--ink) / .14);
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
+  * { @apply border-border; }
+
+  html { -webkit-text-size-adjust: 100%; }
 
   body {
     @apply bg-background text-foreground;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Bricolage Grotesque', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.025em;
     text-wrap: balance;
+    color: hsl(var(--ink));
   }
 
-  :where(a, button, input, select, textarea):focus-visible {
+  p { text-wrap: pretty; }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 3px solid hsl(var(--ring));
-    outline-offset: 4px;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
-  ::selection { background: hsl(var(--brand-amber) / .4); color: hsl(var(--brand-ink)); }
+  ::selection { background: hsl(var(--red) / .18); color: hsl(var(--ink)); }
   [id] { scroll-margin-top: 6rem; }
+
+  /* Inline links stay recognisable without relying on colour. */
+  p a:not([class*='btn']), li > a.inline-link, figcaption a, .prose a, .text-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+  }
 }
 
-/* Custom utilities */
+@layer components {
+  /* ---------- layout ---------- */
+  .container-site {
+    width: 100%;
+    max-width: 72rem;               /* 1152px */
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) { .container-site { padding-inline: 2rem; } }
+  .container-narrow { @apply container-site; max-width: 48rem; }
+
+  .section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .section-sm { padding-block: clamp(2.5rem, 5vw, 3.5rem); }
+  .tone-paper { background: hsl(var(--paper)); }
+  .tone-sand { background: hsl(var(--sand)); }
+  .tone-white { background: #fff; }
+  .tone-ink { background: hsl(var(--ink)); color: hsl(0 0% 100% / .86); }
+  .tone-ink :is(h1, h2, h3, h4) { color: #fff; }
+
+  /* ---------- type ---------- */
+  .eyebrow {
+    display: flex; align-items: center; gap: .6rem;
+    font: 600 .75rem/1.4 'Inter', sans-serif;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: hsl(var(--red));
+  }
+  /* The station dot: a ring on the line. The site's one recurring motif. */
+  .eyebrow::before {
+    content: ''; width: .7rem; height: .7rem; flex: none; border-radius: 50%;
+    border: 2.5px solid currentColor; background: transparent;
+  }
+  .tone-ink .eyebrow { color: hsl(var(--red-bright)); }
+
+  .display {
+    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800;
+    font-size: clamp(2.6rem, 7vw, 5rem); line-height: .98; letter-spacing: -.04em;
+  }
+  .h1 { font-weight: 700; font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.06; letter-spacing: -.035em; }
+  .h2 { font-weight: 700; font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.12; letter-spacing: -.03em; }
+  .h3 { font-weight: 650; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.02em; }
+  .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.65; color: hsl(var(--muted-foreground)); }
+  .tone-ink .lede { color: hsl(0 0% 100% / .74); }
+  .body-muted { color: hsl(var(--muted-foreground)); }
+  .tone-ink .body-muted { color: hsl(0 0% 100% / .66); }
+
+  /* Long-form text (legal pages, articles, city copy). */
+  .prose-site { color: hsl(var(--ink-soft)); font-size: 1.0625rem; line-height: 1.75; }
+  .prose-site > * + * { margin-top: 1.1em; }
+  .prose-site h2 { @apply h2; margin-top: 2.2em; }
+  .prose-site h3 { @apply h3; margin-top: 1.8em; }
+  .prose-site h2 + *, .prose-site h3 + * { margin-top: .6em; }
+  .prose-site ul { list-style: disc; padding-left: 1.25em; }
+  .prose-site ol { list-style: decimal; padding-left: 1.25em; }
+  .prose-site li + li { margin-top: .4em; }
+  .prose-site a { color: hsl(var(--red-deep)); }
+  .prose-site strong { color: hsl(var(--ink)); font-weight: 600; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+    min-height: 48px; padding: .75rem 1.35rem; border-radius: 999px;
+    font: 600 .95rem/1.2 'Inter', sans-serif; text-align: center; text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: background-color .18s, border-color .18s, color .18s, transform .18s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { flex: none; }
+  .btn-sm { min-height: 44px; padding: .55rem 1.05rem; font-size: .875rem; }
+  .btn-lg { min-height: 54px; padding: .9rem 1.7rem; font-size: 1rem; }
+
+  .btn-primary { background: hsl(var(--red)); color: #fff; }
+  .btn-primary:hover { background: hsl(var(--red-deep)); }
+  .btn-dark { background: hsl(var(--ink)); color: #fff; }
+  .btn-dark:hover { background: hsl(var(--ink-soft)); }
+  .btn-outline { border-color: hsl(var(--ink) / .22); color: hsl(var(--ink)); background: transparent; }
+  .btn-outline:hover { border-color: hsl(var(--ink)); background: hsl(var(--ink) / .04); }
+  .btn-light { background: #fff; color: hsl(var(--ink)); }
+  .btn-light:hover { background: hsl(var(--sand)); }
+  .btn-outline-light { border-color: hsl(0 0% 100% / .35); color: #fff; }
+  .btn-outline-light:hover { border-color: #fff; background: hsl(0 0% 100% / .08); }
+
+  .link-arrow {
+    display: inline-flex; align-items: center; gap: .4rem; min-height: 44px;
+    font-weight: 600; color: hsl(var(--red-deep)); text-decoration: none;
+  }
+  .link-arrow svg { transition: transform .18s; }
+  .link-arrow:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .link-arrow:hover svg { transform: translateX(3px); }
+  .tone-ink .link-arrow { color: #fff; }
+
+  /* ---------- surfaces ---------- */
+  .card {
+    background: #fff; border: 1px solid hsl(var(--border)); border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+  .card-pad { padding: clamp(1.25rem, 3vw, 2rem); }
+  .card-link { transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .card-link:hover { border-color: hsl(var(--ink) / .35); transform: translateY(-3px); box-shadow: var(--shadow-floating); }
+  .card-flat { background: hsl(var(--sand)); border-radius: 1.25rem; }
+  .tone-ink .card { background: hsl(0 0% 100% / .05); border-color: hsl(0 0% 100% / .12); box-shadow: none; }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: .4rem; min-height: 40px;
+    padding: .4rem .95rem; border-radius: 999px;
+    border: 1px solid hsl(var(--ink) / .16); background: #fff;
+    font-size: .875rem; font-weight: 500; color: hsl(var(--ink));
+    transition: border-color .18s, background-color .18s;
+  }
+  a.chip:hover { border-color: hsl(var(--ink)); }
+  .chip-static { background: transparent; }
+
+  .photo { border-radius: 1.25rem; overflow: hidden; background: hsl(var(--sand)); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-caption { margin-top: .75rem; font-size: .8125rem; color: hsl(var(--muted-foreground)); }
+
+  /* ---------- the line ----------
+     A vertical rail with station dots, for ordered steps (process, timeline).
+     Markup: <ol class="line-steps"><li>…</li></ol> */
+  .line-steps { position: relative; display: grid; gap: 1.75rem; counter-reset: step; }
+  .line-steps > li { position: relative; padding-left: 2.75rem; counter-increment: step; }
+  .line-steps > li::before {
+    content: ''; position: absolute; left: .45rem; top: .3rem;
+    width: 1.1rem; height: 1.1rem; border-radius: 50%;
+    border: 3px solid hsl(var(--red)); background: hsl(var(--paper)); z-index: 1;
+  }
+  .line-steps > li:not(:last-child)::after {
+    content: ''; position: absolute; left: calc(.45rem + .55rem - 1.5px); top: 1.4rem; bottom: -1.75rem;
+    width: 3px; background: hsl(var(--red) / .25);
+  }
+  .line-steps .step-num { font: 600 .75rem/1 'Inter', sans-serif; letter-spacing: .12em; color: hsl(var(--red)); }
+  .tone-sand .line-steps > li::before { background: hsl(var(--sand)); }
+  .tone-white .line-steps > li::before { background: #fff; }
+
+  /* Horizontal version for wide screens. */
+  @media (min-width: 1024px) {
+    .line-steps--row { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.5rem; }
+    .line-steps--row > li { padding-left: 0; padding-top: 2.5rem; }
+    .line-steps--row > li::before { left: 0; top: 0; }
+    .line-steps--row > li:not(:last-child)::after {
+      left: 1.1rem; right: -1.5rem; top: calc(.55rem - 1.5px); bottom: auto; width: auto; height: 3px;
+    }
+  }
+
+  /* ---------- FAQ (native <details>, works without JS) ---------- */
+  .faq { border-top: 1px solid hsl(var(--border)); }
+  .faq details { border-bottom: 1px solid hsl(var(--border)); }
+  .faq summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 56px; padding: 1rem 0; cursor: pointer; list-style: none;
+    font: 600 1.0625rem/1.4 'Bricolage Grotesque', sans-serif; color: hsl(var(--ink));
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: '+'; flex: none; display: grid; place-items: center; width: 2rem; height: 2rem;
+    border-radius: 50%; border: 1px solid hsl(var(--ink) / .2);
+    font: 400 1.25rem/1 'Inter', sans-serif; transition: transform .2s;
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details > div { padding: 0 0 1.25rem; color: hsl(var(--muted-foreground)); line-height: 1.7; max-width: 65ch; }
+
+  /* ---------- forms ---------- */
+  .field-label { display: block; margin-bottom: .4rem; font-size: .875rem; font-weight: 600; color: hsl(var(--ink)); }
+  .field {
+    width: 100%; min-height: 48px; padding: .7rem .9rem; border-radius: .75rem;
+    border: 1px solid hsl(var(--input)); background: #fff; color: hsl(var(--ink));
+    font-size: 1rem; transition: border-color .15s, box-shadow .15s;
+  }
+  .field:focus { outline: none; border-color: hsl(var(--ink)); box-shadow: 0 0 0 3px hsl(var(--red) / .2); }
+}
+
 @layer utilities {
-  .text-shadow-lg {
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  /* Feathers a video's edges into the background behind it, so encoder
+     colour shifts never show as a rectangle (CtaBand's 3D roundel). */
+  .edge-feather {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    mask-composite: intersect;
   }
-  
-  .object-cover {
-    object-fit: cover;
-  }
-  
-  .font-heading {
-    font-family: 'Bricolage Grotesque', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
-  
-  .font-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
-}
-
-/* La Ligne rail — align the station spine/nodes to the content gutter at every
-   width (max-w-6xl = 1152px centred). Without this the absolute rail sits at the
-   screen edge while the content is centred, orphaning the line on wide screens. */
-.lg-x { left: max(20px, calc(50% - 544px)); }
-
-/* Continuous connector rail for the "bare" dark sections between stations, so
-   the line reads as one journey rather than disconnected station stubs. */
-.lg-section { position: relative; }
-.lg-section::before {
-  content: ""; position: absolute; top: 0; bottom: 0;
-  left: max(20px, calc(50% - 544px)); width: 2px;
-  background: rgba(203, 207, 228, 0.16); z-index: 0; pointer-events: none;
-}
-
-/* Prevent long headings from clipping/truncating */
-.hero-title {
-  line-height: 1.1;
-  white-space: normal;
-  word-break: normal;
-  overflow-wrap: anywhere;
-  hyphens: auto;
-}
-
-/* Ensure text sits above overlays if a background video/image exists */
-.hero-title-wrap {
-  position: relative;
-  z-index: 10;
-}
-
-/* Blinking cursor animation */
-.blinking-cursor {
-  animation: blink 1s infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* Google Translate widget styling - minimal icon only */
-.google-translate-container {
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  justify-content: center;
-}
-
-.google-translate-container .goog-te-gadget {
-  font-family: inherit !important;
-  font-size: 0 !important;
-  margin: 0 !important;
-}
-
-.google-translate-container .goog-te-gadget-simple {
-  background-color: transparent !important;
-  border: none !important;
-  padding: 12px !important;
-  cursor: pointer;
-  display: flex !important;
-  align-items: center !important;
-  min-width: 44px;
-  min-height: 44px;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-/* Hide the "Select Language" text but keep the dropdown functional */
-.google-translate-container .goog-te-gadget-simple > span:first-child {
-  display: none !important;
-}
-
-.google-translate-container .goog-te-gadget-icon {
-  display: none !important;
-}
-
-/* Style the dropdown arrow - larger for mobile touch */
-.google-translate-container .goog-te-gadget-simple img {
-  width: 20px !important;
-  height: 20px !important;
-  opacity: 0.8;
-  display: block !important;
-}
-
-/* Ensure the select link is visible and clickable */
-.google-translate-container .goog-te-gadget-simple a {
-  display: flex !important;
-  align-items: center !important;
-  padding: 8px !important;
-}
-
-/* Google Translate top bar - prevent layout shift */
-.goog-te-banner-frame {
-  display: none !important;
-}
-
-/* Google Translate dropdown menu styling */
-.goog-te-menu-frame {
-  z-index: 2147483647 !important;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  .font-heading { font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  .font-body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  .text-red { color: hsl(var(--red)); }
 }
 
 /* =====================================================================
-   "La Ligne" — signature homepage hero.
-   The real classroom photo sits behind a deep-navy scrim; a metro-style
-   line gradients from navy (hésitation) through purple (aisance) to red
-   (assurance) — the brand promise, drawn. The draw-in and the cursor-led
-   red "rider" are progressive enhancement (OptimizedHero.tsx); the line,
-   labels, copy and CTAs render and read with CSS/HTML alone (SSG/no-JS
-   safe), and prefers-reduced-motion drops to a static, fully-drawn scene.
-   Colours are the brand tokens: --primary (navy), --secondary (purple),
-   --accent (red).
+   Motion. Reveal styles are scoped to `html.js` (set by an inline script in
+   index.html before first paint), so with JS off the content is simply
+   visible. prefers-reduced-motion removes movement entirely.
    ===================================================================== */
-.ll-hero{ --ll-red-lite:#FF6A57; --ll-indigo-lite:#9C9AEA; --ll-purple-lite:#9E86D6; }
-
-/* brand-colour ground — deep navy with soft purple depth */
-.ll-bg{
-  background:
-    radial-gradient(85% 90% at 80% 8%, hsl(258 41% 34%), transparent 58%),
-    radial-gradient(80% 85% at 12% 96%, hsl(258 41% 26%), transparent 60%),
-    radial-gradient(60% 70% at 50% 120%, hsl(240 50% 26%), transparent 62%),
-    linear-gradient(165deg, hsl(240 50% 20%) 0%, hsl(240 52% 13%) 100%);
-}
-
-/* Soft handoff: the navy hero melts into the light section that follows it,
-   so there's no hard seam. Sits above the photo/scrim, below the content. */
-.ll-fade{
-  position:absolute; left:0; right:0; bottom:0; height:clamp(3rem,9vh,6.5rem); z-index:2;
-  pointer-events:none;
-  background:linear-gradient(180deg, transparent, hsl(var(--background)));
-}
-
-.ll-eyebrow{
-  font-family:'Poppins',sans-serif; font-size:.72rem; font-weight:700;
-  letter-spacing:.2em; text-transform:uppercase; color:var(--ll-red-lite);
-  margin:0 0 .9rem;
-}
-.ll-h1{
-  font-family:'Bricolage Grotesque','Poppins',sans-serif; font-weight:800; letter-spacing:-.02em;
-  font-size:clamp(1.9rem,4.6vw,3.4rem); line-height:1.05; text-wrap:balance;
-  margin:0 auto; color:hsl(var(--primary-foreground)); text-shadow:0 2px 24px rgba(8,8,26,.55);
-}
-.ll-h1 .ll-hot{ color:var(--ll-red-lite); }
-
-/* the line — a level "route": a gradient rail (navy → purple → red) with three
-   evenly-spaced stops, and an aligned 3-column row of labels beneath. Stops and
-   label columns share the same three centres (1/6, 1/2, 5/6). */
-.ll-metro{ position:relative; width:100%; max-width:36rem;
-  margin:clamp(1.1rem,3vw,1.7rem) auto clamp(1.6rem,4.5vw,2.6rem); }
-
-.ll-rail{ position:relative; height:1.5rem; }
-.ll-rail-track,.ll-rail-fill{ position:absolute; left:16.667%; right:16.667%; top:50%;
-  height:4px; transform:translateY(-50%); border-radius:99px; }
-.ll-rail-track{ background:hsl(var(--primary-foreground) / .18); }
-.ll-rail-fill{ transform-origin:left center;
-  background:linear-gradient(90deg, var(--ll-indigo-lite), var(--ll-purple-lite) 50%, hsl(var(--accent)));
-  box-shadow:0 0 10px hsl(var(--accent) / .4); }
-.ll-dot{ position:absolute; top:50%; width:15px; height:15px; border-radius:50%;
-  transform:translate(-50%,-50%); background:hsl(240 50% 15%); border:3px solid; }
-.ll-dot--a{ left:16.667%; border-color:var(--ll-indigo-lite); }
-.ll-dot--b{ left:50%; border-color:var(--ll-purple-lite); }
-.ll-dot--c{ left:83.333%; width:17px; height:17px; border-color:hsl(var(--accent));
-  animation:ll-goal 2.8s ease-out infinite; }
-/* the goal quietly beckons — a soft radar pulse on the "Assurance" stop */
-@keyframes ll-goal{
-  0%{ box-shadow:0 0 0 0 hsl(var(--accent) / .5); }
-  70%,100%{ box-shadow:0 0 0 9px hsl(var(--accent) / 0); }
-}
-.ll-rider{ position:absolute; top:50%; left:16.667%; width:12px; height:12px; border-radius:50%;
-  transform:translate(-50%,-50%); background:hsl(var(--accent)); box-shadow:0 0 8px hsl(var(--accent) / .85); }
-
-.ll-stops{ display:grid; grid-template-columns:repeat(3,1fr); gap:.4rem; margin-top:1rem; }
-.ll-stop{ display:flex; flex-direction:column; align-items:center; gap:.4rem; text-align:center; }
-.ll-stop .sm{ font-size:.58rem; letter-spacing:.11em; text-transform:uppercase; font-weight:800;
-  padding:.14rem .55rem; border-radius:999px; background:hsl(var(--primary-foreground) / .1); }
-.ll-stop .nm{ font-weight:700; font-size:clamp(.9rem,1.4vw,1.05rem); line-height:1.1;
-  color:hsl(var(--primary-foreground)); }
-.ll-lbl--a .sm{ color:var(--ll-indigo-lite); background:rgba(156,154,234,.18); }
-.ll-lbl--b .sm{ color:var(--ll-purple-lite); background:rgba(158,134,214,.18); }
-.ll-lbl--c .sm{ color:var(--ll-red-lite); background:rgba(255,106,87,.20); }
-
-@media (max-width:420px){
-  .ll-stop .sm{ font-size:.52rem; letter-spacing:.08em; padding:.12rem .4rem; }
-  .ll-stops{ gap:.25rem; }
-}
-@media (prefers-reduced-motion:reduce){
-  .ll-rail-fill{ transform:translateY(-50%) scaleX(1) !important; transition:none !important; }
-  .ll-rider{ display:none; }
-  .ll-dot--c{ animation:none; }
-}
-
-/* =====================================================================
-   Motion system — scroll-reveal + ambient brand accents.
-
-   Reveal styles are scoped to `html.js` (set by an inline script in
-   index.html before first paint). With JS off/broken/loading, content is
-   fully visible — the animation is pure progressive enhancement, never a
-   gate on content. prefers-reduced-motion collapses movement to a plain,
-   near-instant fade. Uses only opacity + transform (compositor-friendly).
-   ===================================================================== */
-html.js .reveal{
-  opacity:0;
-  transform:translate3d(0, 22px, 0);
+html.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
   transition:
     opacity .7s cubic-bezier(.16,1,.3,1) var(--reveal-delay, 0ms),
     transform .7s cubic-bezier(.16,1,.3,1) var(--reveal-delay, 0ms);
-  will-change:opacity, transform;
 }
-html.js .reveal[data-reveal="fade"]{ transform:none; }
-html.js .reveal[data-reveal="scale"]{ transform:translate3d(0,14px,0) scale(.97); }
-html.js .reveal[data-reveal="left"]{ transform:translate3d(-28px,0,0); }
-html.js .reveal[data-reveal="right"]{ transform:translate3d(28px,0,0); }
+html.js .reveal[data-reveal="fade"] { transform: none; }
+html.js .reveal[data-reveal="scale"] { transform: translate3d(0,12px,0) scale(.98); }
+html.js .reveal[data-reveal="left"] { transform: translate3d(-22px,0,0); }
+html.js .reveal[data-reveal="right"] { transform: translate3d(22px,0,0); }
+html.js .reveal[data-inview="true"] { opacity: 1; transform: none; }
 
-html.js .reveal[data-inview="true"]{
-  opacity:1;
-  transform:none;
+@keyframes banner-in { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+.banner-in { animation: banner-in .3s cubic-bezier(.16,1,.3,1) both; }
+
+.hover-lift { transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s ease; }
+.hover-lift:hover { transform: translateY(-3px); }
+
+/* Client logos scrolling right to left (LogoMarquee.tsx). The track is two
+   identical halves, so moving it by -50% loops without a seam. */
+.marquee { position: relative; }
+.marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee-item { display: flex; width: 8.5rem; flex: none; flex-direction: column; align-items: center; gap: .5rem; padding: 0 .75rem; }
+@media (min-width: 640px) { .marquee-item { width: 12rem; padding: 0 1.5rem; } }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee.is-paused .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.marquee-toggle {
+  position: absolute; right: 0; bottom: -2.75rem;
+  display: inline-flex; height: 2.25rem; width: 2.25rem; align-items: center; justify-content: center;
+  border-radius: 9999px; border: 1px solid hsl(var(--ink) / .15); color: hsl(var(--ink));
+  background: transparent; transition: background-color .2s ease;
+}
+.marquee-toggle:hover { background: hsl(var(--ink) / .06); }
+.marquee-toggle:focus-visible { outline: 2px solid hsl(var(--red)); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 1.5rem; animation: none !important; transform: none !important; }
+  .marquee-item[data-copy] { display: none; }
+  .marquee-toggle { display: none; }
 }
 
-/* Once revealed, drop will-change so we don't hold layers forever. */
-html.js .reveal[data-inview="true"]{ will-change:auto; }
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal { opacity: 1; transform: none !important; transition: none !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
 
-@media (prefers-reduced-motion:reduce){
-  html.js .reveal{
-    opacity:1;
-    transform:none !important;
-    transition:none !important;
+/* Positioning test buttons map onto the shared button styles. */
+.btn-quiz-primary { @apply btn btn-primary; }
+.btn-quiz-secondary { @apply btn btn-outline; }
+
+/* =====================================================================
+   Homepage hero (HeroMindTheGap.tsx). Kept in the main stylesheet so the
+   home page needs no extra render-blocking CSS request.
+   ===================================================================== */
+
+/* The "gap" in "gap." closes as the page opens. */
+.mtg-gap { display: inline-block; animation: mtg-close .9s cubic-bezier(.16,1,.3,1) .2s both; }
+@keyframes mtg-close { from { letter-spacing: .25em; opacity: 0; } to { letter-spacing: -.04em; opacity: 1; } }
+
+.mtg-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.75rem;
+}
+/* The rail, drawn left to right. */
+.mtg-line::before {
+  content: '';
+  position: absolute; left: .55rem; right: .55rem; top: calc(.55rem - 2px);
+  height: 4px; border-radius: 99px;
+  background: hsl(var(--red));
+  transform-origin: left center;
+  animation: mtg-draw 1.1s cubic-bezier(.65,0,.35,1) .5s both;
+}
+@keyframes mtg-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.mtg-line li { position: relative; min-width: 0; }
+.mtg-line a {
+  display: flex; flex-direction: column; gap: .2rem;
+  padding: .25rem .25rem .5rem 0; border-radius: .5rem;
+  color: hsl(var(--ink));
+}
+.mtg-line a:hover strong { text-decoration: underline; text-decoration-color: hsl(var(--red)); text-underline-offset: .25em; }
+.mtg-line strong { font: 650 1rem/1.25 'Bricolage Grotesque', sans-serif; letter-spacing: -.01em; }
+.mtg-line a > span:last-child { font-size: .8125rem; color: hsl(var(--muted-foreground)); }
+
+.mtg-stop {
+  position: absolute; top: -1.75rem; left: 0;
+  width: 1.1rem; height: 1.1rem; border-radius: 50%;
+  border: 3.5px solid hsl(var(--red)); background: hsl(var(--paper));
+  animation: mtg-pop .35s cubic-bezier(.34,1.56,.64,1) both;
+  animation-delay: calc(.6s + var(--i, 0) * .2s);
+  transition: transform .2s;
+}
+.mtg-line a:hover .mtg-stop { transform: scale(1.25); }
+@keyframes mtg-pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* Terminus: the interchange ring, filled. */
+.mtg-terminus .mtg-stop { width: 1.35rem; height: 1.35rem; top: calc(-1.75rem - .125rem); background: hsl(var(--red)); box-shadow: 0 0 0 4px hsl(var(--paper)), 0 0 0 6px hsl(var(--red)); }
+.mtg-terminus strong { color: hsl(var(--red-deep)); }
+
+/* The departure board: dot-matrix amber on ink. It shows the terminus until a
+   station is hovered or focused, then that station. */
+.mtg-board {
+  display: inline-flex; align-items: stretch; max-width: 100%;
+  margin-bottom: 1.25rem; border-radius: .6rem; overflow: hidden;
+  background: hsl(var(--ink)); box-shadow: 0 6px 18px -10px hsl(var(--ink) / .6);
+  animation: mtg-board-in .5s cubic-bezier(.16,1,.3,1) .4s both;
+}
+@keyframes mtg-board-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.mtg-board-label {
+  display: flex; align-items: center; padding: .45rem .8rem;
+  background: hsl(var(--red)); color: #fff;
+  font: 700 .6875rem/1 'Inter', sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+}
+.mtg-board-screen {
+  display: grid; align-items: center; min-width: 0; padding: .45rem .9rem;
+  background-image: radial-gradient(hsl(0 0% 100% / .06) 1px, transparent 1.2px); background-size: 4px 4px;
+}
+.mtg-board-msg {
+  grid-area: 1 / 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: 600 .875rem/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .04em;
+  color: #ffb547; text-shadow: 0 0 6px rgb(255 181 71 / .55);
+  opacity: 0; transform: translateY(.4em); transition: opacity .2s, transform .25s;
+}
+.mtg-board-msg em { font-style: normal; color: #ffd79a; opacity: .75; }
+.mtg-board-default { opacity: 1; transform: none; }
+
+/* The train. --at is the station it is at (0–4); --col is one column step. */
+.mtg-rails { position: relative; padding-top: 2rem; }
+.mtg-line .mtg-stop { z-index: 2; }
+.mtg-train {
+  --col: calc((100% - 4rem) / 5 + 1rem);
+  --at: 4;
+  position: absolute; z-index: 1; pointer-events: none;
+  width: 6.5rem; height: auto;
+  top: calc(2rem + .55rem - 2px - 2.04rem);
+  left: calc(var(--at) * var(--col) + .55rem - 3.25rem);
+  transition: left 1s cubic-bezier(.65,0,.35,1);
+  animation: mtg-run 3.2s cubic-bezier(.45,0,.55,1) 1.5s backwards;
+  filter: drop-shadow(0 3px 3px hsl(var(--ink) / .2));
+}
+@keyframes mtg-run {
+  0%   { left: calc(-1 * var(--col) + .55rem - 3.25rem); opacity: 0; }
+  8%   { opacity: 1; }
+  14%, 20% { left: calc(.55rem - 3.25rem); }
+  34%, 40% { left: calc(1 * var(--col) + .55rem - 3.25rem); }
+  54%, 60% { left: calc(2 * var(--col) + .55rem - 3.25rem); }
+  74%, 80% { left: calc(3 * var(--col) + .55rem - 3.25rem); }
+  100% { left: calc(4 * var(--col) + .55rem - 3.25rem); opacity: 1; }
+}
+.mtg-train-window { fill: hsl(var(--paper)); }
+.mtg-train-track { display: none; fill: hsl(var(--ink) / .35); }
+.mtg-train-light { fill: #ffd27a; animation: mtg-blink 2.4s ease-in-out 4.8s infinite; }
+@keyframes mtg-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+/* A little rocking on the move. */
+.mtg-train-body { transform-origin: 50% 90%; animation: mtg-rock .5s ease-in-out 1.5s 6 alternate; }
+@keyframes mtg-rock { from { transform: rotate(-.6deg); } to { transform: rotate(.6deg); } }
+
+/* Call the train to the station under the pointer (or keyboard focus). */
+.mtg-track:has(.mtg-line li:nth-child(1) a:is(:hover, :focus-visible)) .mtg-train { --at: 0; }
+.mtg-track:has(.mtg-line li:nth-child(2) a:is(:hover, :focus-visible)) .mtg-train { --at: 1; }
+.mtg-track:has(.mtg-line li:nth-child(3) a:is(:hover, :focus-visible)) .mtg-train { --at: 2; }
+.mtg-track:has(.mtg-line li:nth-child(4) a:is(:hover, :focus-visible)) .mtg-train { --at: 3; }
+.mtg-track:has(.mtg-line li:nth-child(5) a:is(:hover, :focus-visible)) .mtg-train { --at: 4; }
+
+.mtg-track:has(.mtg-line li:nth-child(-n+4) a:is(:hover, :focus-visible)) .mtg-board-default { opacity: 0; transform: translateY(-.4em); }
+.mtg-track:has(.mtg-line li:nth-child(1) a:is(:hover, :focus-visible)) [data-stop="particuliers"],
+.mtg-track:has(.mtg-line li:nth-child(2) a:is(:hover, :focus-visible)) [data-stop="cadres"],
+.mtg-track:has(.mtg-line li:nth-child(3) a:is(:hover, :focus-visible)) [data-stop="entreprises"],
+.mtg-track:has(.mtg-line li:nth-child(4) a:is(:hover, :focus-visible)) [data-stop="distance"] { opacity: 1; transform: none; }
+
+/* Phones: the line turns vertical, like a station map. */
+@media (max-width: 767px) {
+  /* On a phone the line runs downwards, so the train stays level and pulls in
+     from the right beside the terminus, on its own short platform track. */
+  .mtg-rails { padding-top: 0; }
+  .mtg-train {
+    --row: 3.75rem;
+    width: 5rem;
+    left: auto; right: 0; top: calc(4.5 * var(--row) - 1rem);
+    transition: none;
+    animation: mtg-pull-in 1.6s cubic-bezier(.22,1,.36,1) 1.6s backwards;
   }
-}
-
-/* Ambient brand aurora — a slow, GPU-cheap drifting glow used behind select
-   light sections to echo the navy→purple→red hero without a heavy asset.
-   Decorative only; sits behind content and is aria-hidden by the markup. */
-.aurora{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
-.aurora::before,
-.aurora::after{
-  content:""; position:absolute; border-radius:50%;
-  filter:blur(60px); opacity:.16;
-}
-.aurora::before{
-  width:46vw; height:46vw; top:-12vw; left:-8vw;
-  background:radial-gradient(circle at 50% 50%, hsl(var(--secondary)), transparent 68%);
-  animation:aurora-a 22s ease-in-out infinite alternate;
-}
-.aurora::after{
-  width:40vw; height:40vw; bottom:-14vw; right:-10vw;
-  background:radial-gradient(circle at 50% 50%, hsl(var(--accent)), transparent 66%);
-  animation:aurora-b 26s ease-in-out infinite alternate;
-}
-@keyframes aurora-a{ from{ transform:translate3d(0,0,0) scale(1); } to{ transform:translate3d(6vw,4vw,0) scale(1.12); } }
-@keyframes aurora-b{ from{ transform:translate3d(0,0,0) scale(1.05); } to{ transform:translate3d(-5vw,-3vw,0) scale(1); } }
-@media (prefers-reduced-motion:reduce){
-  .aurora::before,.aurora::after{ animation:none; }
-}
-
-/* Site footer — brand navy ground that bookends the hero, replacing the cold
-   generic slate. Deeper than the hero so it reads as the base of the page, with
-   a faint purple lift to echo the brand's navy→purple→red story. */
-.site-footer{
-  background:
-    radial-gradient(120% 130% at 12% 0%, hsl(258 41% 22%), transparent 58%),
-    linear-gradient(180deg, hsl(240 50% 15%) 0%, hsl(240 54% 9%) 100%);
-}
-
-/* Signature underline that draws in when its Reveal enters — for section
-   headings. Pairs with the .heading-rule element. */
-.heading-rule{
-  display:block; height:3px; width:56px; margin:.9rem auto 0; border-radius:99px;
-  background:linear-gradient(90deg, hsl(var(--secondary)), hsl(var(--accent)));
-  transform-origin:center; transform:scaleX(.25); opacity:.4;
-  transition:transform .8s cubic-bezier(.16,1,.3,1) .1s, opacity .8s ease .1s;
-}
-.heading-rule.is-left{ margin-left:0; margin-right:auto; transform-origin:left; }
-html.js .reveal[data-inview="true"] .heading-rule,
-.reveal[data-inview="true"] .heading-rule{ transform:scaleX(1); opacity:1; }
-@media (prefers-reduced-motion:reduce){ .heading-rule{ transition:opacity .3s ease; } }
-
-/* Hover lift for cards — replaces framer-motion's whileHover. Ordered after the
-   reveal rules so the hover transform wins over `.reveal[data-inview] { transform:none }`.
-   `--hover-scale` is set per-card so callers keep their old hoverScale prop. */
-.hover-lift{ transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease; }
-.hover-lift:hover{ transform:translateY(-4px) scale(var(--hover-scale, 1.02)); }
-.hover-lift:active{ transform:translateY(-1px) scale(.99); }
-@media (prefers-reduced-motion:reduce){
-  .hover-lift:hover,.hover-lift:active{ transform:none; }
-}
-
-/* Carousel slide-in — replaces framer-motion's AnimatePresence on the
-   testimonial carousel. The article is keyed by index so it remounts on change;
-   `data-dir` picks the direction it enters from. */
-@keyframes slide-in-right{ from{ opacity:0; transform:translateX(48px); } to{ opacity:1; transform:none; } }
-@keyframes slide-in-left{ from{ opacity:0; transform:translateX(-48px); } to{ opacity:1; transform:none; } }
-.carousel-slide[data-dir="1"]{ animation:slide-in-right .4s cubic-bezier(.16,1,.3,1) both; }
-.carousel-slide[data-dir="-1"]{ animation:slide-in-left .4s cubic-bezier(.16,1,.3,1) both; }
-.carousel-slide[data-dragging="true"]{ animation:none; transition:none; }
-@media (prefers-reduced-motion:reduce){
-  .carousel-slide[data-dir]{ animation:none; }
-}
-
-/* Offline banner slide-down — replaces framer-motion on OfflineBanner. */
-@keyframes banner-in{ from{ transform:translateY(-100%); opacity:0; } to{ transform:none; opacity:1; } }
-.banner-in{ animation:banner-in .3s cubic-bezier(.16,1,.3,1) both; }
-@media (prefers-reduced-motion:reduce){ .banner-in{ animation:none; } }
-
-/* Inline links remain recognizable without relying on color or hover. */
-p a:not([role='button']), figcaption a, .prose a {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-  text-decoration-thickness: 1px;
+  @keyframes mtg-pull-in {
+    from { transform: translateX(110%); opacity: 0; }
+    30%  { opacity: 1; }
+    to   { transform: none; opacity: 1; }
+  }
+  .mtg-train-track { display: inline; }
+  .mtg-board { display: flex; flex-direction: column; width: 100%; }
+  .mtg-board-label { padding: .4rem .8rem; }
+  .mtg-board-msg { font-size: .8125rem; white-space: normal; }
+  .mtg-line { grid-template-columns: 1fr; gap: 0; padding-top: 0; padding-left: 2.25rem; }
+  .mtg-line::before {
+    left: calc(.55rem - 2px); right: auto; top: 28px; bottom: 28px; width: 4px; height: auto;
+    transform-origin: center top; animation-name: mtg-draw-y;
+  }
+  @keyframes mtg-draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .mtg-line a { min-height: 3.75rem; justify-content: center; padding: .5rem 0; }
+  .mtg-stop { top: 50%; left: -2.25rem; margin-top: -.55rem; }
+  .mtg-terminus .mtg-stop { margin-top: -.675rem; top: 50%; }
 }

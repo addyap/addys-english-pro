@@ -41,10 +41,10 @@ const FRENCH_MONTHS = [
  * Google treats as manipulative, and one that flatly contradicted the hardcoded
  * `dateModified` values sitting in the same pages' schema.
  */
-export const CONTENT_LAST_REVIEWED = "2026-08-18";
+export const CONTENT_LAST_REVIEWED = "2026-11-29";
 
 /** `CONTENT_LAST_REVIEWED` as an ISO 8601 timestamp, for schema.org dateModified. */
-export const CONTENT_LAST_REVIEWED_ISO = `${CONTENT_LAST_REVIEWED}T10:00:00+02:00`;
+export const CONTENT_LAST_REVIEWED_ISO = `${CONTENT_LAST_REVIEWED}T10:00:00+01:00`;
 
 /** Format a `YYYY-MM-DD` date as "Août 2026" for display. */
 export function formatMonthYearFR(isoDate: string = CONTENT_LAST_REVIEWED): string {

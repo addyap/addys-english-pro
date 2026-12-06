@@ -75,7 +75,7 @@ const BlogSearch: React.FC<BlogSearchProps> =({ articles, onFilterChange }) => {
   };
 
   return (
-    <div className="bg-card rounded-lg shadow-md p-6 mb-8">
+    <div className="card p-4 sm:p-5 mb-10">
       <div className="space-y-4">
         {/* Search Input */}
         <div className="relative">
@@ -85,7 +85,7 @@ const BlogSearch: React.FC<BlogSearchProps> =({ articles, onFilterChange }) => {
             placeholder="Rechercher un article..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-10 py-3 border border-border rounded-lg bg-background text-foreground focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+            className="field !pl-10 !pr-10"
             aria-label="Rechercher dans les articles"
           />
           {searchQuery && (

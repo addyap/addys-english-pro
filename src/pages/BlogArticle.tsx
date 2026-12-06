@@ -12,23 +12,22 @@ const sanitize: (html: string) => string =
     ? (html) => dpAny.sanitize!(html)
     : (html) => html;
 import { useParams, Link } from 'react-router-dom';
-import { Calendar, User, ArrowLeft, BookOpen, GraduationCap, ArrowRight, MessageSquare } from 'lucide-react';
+import { ArrowLeft, BookOpen, GraduationCap, ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
-import { trackEvent } from '@/lib/analytics';
 import ReadingProgress from '../components/ReadingProgress';
-import { Reveal } from '@/components/motion/Reveal';
+import CtaBand from '@/components/site/CtaBand';
+import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import SocialShare from '../components/SocialShare';
 import { ArticleSchema } from '@/lib/seo/structuredData';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
 import { grammarBlogPosts } from '@/data/grammarBlogPosts';
 import { legacyBlogPosts, type ArticleData } from '@/data/legacyBlogPosts';
 import { getRelatedContent, getExerciseLink, getReadingLink } from '@/utils/blogInternalLinks';
+import { BLOG_IMAGES } from '@/data/blogImages';
 
 const BlogArticle = () => {
   const { id } = useParams();
   const articleRef = useRef<HTMLDivElement>(null);
-  const whatsappLink = useWhatsAppLink('anglais');
   useScrollTracking(`/blog/${id}`);
 
   // Convert grammar blog posts to the expected format
@@ -62,30 +61,29 @@ const BlogArticle = () => {
 
   if (!article) {
     return (
-      <div className="min-h-screen bg-muted py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-2xl font-bold text-foreground mb-4">Article non trouvé</h1>
-          <Link to="/blog" className="text-accent hover:text-accent/80">
-            Retour au blog
-          </Link>
+      <section className="section tone-paper">
+        <div className="container-narrow text-center">
+          <h1 className="h1">Article non trouvé</h1>
+          <Link to="/blog" className="btn btn-dark mt-8">Retour au blog</Link>
         </div>
-      </div>
+      </section>
     );
   }
 
   // Generate SEO metadata for this article. Fall back to a sensible default
   // description so we never emit an empty <meta name="description">.
   const fallbackDescription = `${article.title} — article du blog d'Antony Addy, formateur d'anglais professionnel.`;
-  // Every post's ogImage is the same square logo, which LinkedIn/WhatsApp crop
-  // badly. Use the wide blog card for all articles instead.
-  const blogCardImage = 'https://www.antonyaddy.com/og/og-blog.png';
+  // One wide card per article, rendered by scripts/generate-og-cards.mjs
+  // (rerun it after adding a post, or the share image 404s).
+  const blogCardImage = `https://www.antonyaddy.com/og/blog/${id}.jpg`;
   const articleSEO = {
-    title: `${article.title} - Blog Antony Addy`,
+    // composeTitle() in SEOHead appends " | Antony Addy" when it fits.
+    title: article.seoTitle ?? article.title,
     description: (article.description && article.description.trim()) || fallbackDescription,
     canonicalUrl: `https://www.antonyaddy.com/blog/${id}`,
     image: blogCardImage,
     imageWidth: 1200,
-    imageHeight: 640,
+    imageHeight: 630,
     imageAlt: `${article.title} — blog d'Antony Addy`,
     type: "article" as const,
     datePublished: article.date,
@@ -117,247 +115,134 @@ const BlogArticle = () => {
       />
       <ReadingProgress />
       
-      <div ref={articleRef} className="inner-page inner-page--article min-h-screen bg-muted py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Navigation */}
-          <div className="mb-8">
-            <Link 
-              to="/blog" 
-              className="inline-flex items-center text-accent hover:text-accent/80 font-medium"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Retour au blog
-            </Link>
-          </div>
-
-          {/* Article Header */}
-          <article className="inner-article bg-white rounded-lg shadow-lg p-8 mb-8">
-            <div className="mb-6">
-              <span className="bg-accent/10 text-accent px-3 py-1 rounded-full text-sm font-medium">
-                {article.category}
-              </span>
-            </div>
-            
-            <header>
-              <Reveal>
-                <h1 className="text-4xl font-bold text-foreground mb-6">
-                  {article.title}
-                </h1>
-              </Reveal>
-              
-              <div className="flex items-center space-x-6 text-muted-foreground text-sm border-b border-border pb-6 mb-8">
-                <div className="flex items-center">
-                  <Calendar className="h-4 w-4 mr-2" />
-                  <time dateTime={article.date}>
-                    {new Date(article.date).toLocaleDateString('fr-FR', { 
-                      year: 'numeric', 
-                      month: 'long', 
-                      day: 'numeric' 
-                    })}
-                  </time>
-                </div>
-                <div className="flex items-center">
-                  <User className="h-4 w-4 mr-2" />
-                  {article.author}
-                </div>
+      <div ref={articleRef}>
+        <article>
+          <header className="tone-paper border-b border-ink/10">
+            <div className="container-narrow py-12 sm:py-16">
+              <div className="relative">
+              {/* The 3D Formations roundel turns in once, top right. */}
+              <RoundelBadge3D alt="" className="absolute right-0 top-0 w-16 drop-shadow-xl sm:w-28" />
+              <Link to="/blog" className="link-arrow text-sm">
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Retour au blog
+              </Link>
+              <p className="eyebrow mt-6">{article.category}</p>
+              <h1 className="h1 mt-4 sm:pr-36">{article.title}</h1>
+              <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm body-muted">
+                <time dateTime={article.date}>
+                  {new Date(article.date).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}
+                </time>
+                <Link to="/qui-je-suis" className="text-ink hover:underline">{article.author}</Link>
                 <span>{article.readTime} de lecture</span>
+              </p>
               </div>
-            </header>
-
-            {/* Article Content */}
-            <div 
-              className="prose prose-lg max-w-none text-muted-foreground"
-              dangerouslySetInnerHTML={{ __html: sanitize(article.content) }}
-            />
-
-            {/* Practice Section - Internal Linking */}
-            {(() => {
-              const { practiceSection, relatedTopics, showCommercialCTA } = getRelatedContent(id || '', article.category);
-              const exerciseLink = getExerciseLink(article.category, id);
-              const readingLink = getReadingLink(id);
-              
-              return (
-                <div className="mt-10 pt-8 border-t border-border">
-                  <h2 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
-                    <GraduationCap className="h-5 w-5 text-accent" />
-                    Pratiquer ce sujet
-                  </h2>
-                  <p className="text-muted-foreground mb-4">
-                    {practiceSection}
-                  </p>
-                  <div className="flex flex-wrap gap-3 mb-6">
-                    <a
-                      href={exerciseLink.href}
-                      target="_blank"
-                      rel="noopener"
-                      className="inline-flex items-center gap-2 bg-accent/5 text-accent px-4 py-2 rounded-lg hover:bg-accent/15 transition-colors font-medium"
-                    >
-                      <GraduationCap className="h-4 w-4" />
-                      Accéder aux {exerciseLink.label} ↗
-                    </a>
-                    <a
-                      href={readingLink.href}
-                      target="_blank"
-                      rel="noopener"
-                      className="inline-flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-lg hover:bg-green-100 transition-colors font-medium"
-                    >
-                      <BookOpen className="h-4 w-4" />
-                      {readingLink.label} ↗
-                    </a>
-                  </div>
-                  
-                  
-                  {/* Related Blog Posts */}
-                  {relatedTopics.length > 0 && (
-                    <div className="bg-muted rounded-lg p-4">
-                      <p className="text-sm font-medium text-muted-foreground mb-2">Articles connexes sur ce thème :</p>
-                      <ul className="space-y-1">
-                        {relatedTopics.map(topic => (
-                          <li key={topic.id}>
-                            <Link 
-                              to={`/blog/${topic.id}`}
-                              className="text-accent hover:text-accent/80 hover:underline inline-flex items-center gap-1"
-                            >
-                              <ArrowRight className="h-3 w-3" />
-                              {topic.title}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {/* Soft Commercial CTA */}
-                  {showCommercialCTA && (
-                    <p className="text-sm text-muted-foreground mt-4 italic">
-                      Vous utilisez l'anglais au travail ? Je propose des{' '}
-                      <Link to="/offres-de-formation" className="text-accent underline underline-offset-2 hover:decoration-2">
-                        formations d'anglais professionnel sur-mesure
-                      </Link>
-                      {' '}pour entreprises, cadres et particuliers.
-                    </p>
-                  )}
+              {id && BLOG_IMAGES[id] && (
+                <div className="photo mt-10 aspect-[16/9] shadow-[var(--shadow-card)]">
+                  <img
+                    src={`/blog/${id}-1600.webp`}
+                    srcSet={`/blog/${id}-800.webp 800w, /blog/${id}-1600.webp 1600w`}
+                    sizes="(max-width: 800px) 100vw, 768px"
+                    alt={BLOG_IMAGES[id]}
+                    width={1600}
+                    height={900}
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
-              );
-            })()}
+              )}
+            </div>
+          </header>
 
-            {/* Social Share */}
-            <div className="mt-8 pt-6 border-t border-border">
-              <p className="text-sm font-medium text-muted-foreground mb-3">Partager cet article :</p>
-              <SocialShare 
-                title={article.title}
-                description={article.description}
-                hashtags={['anglais', 'formation', 'BusinessEnglish']}
+          <div className="tone-white">
+            <div className="container-narrow py-12 sm:py-16">
+              <div
+                className="prose prose-lg max-w-none text-[hsl(var(--ink-soft))] prose-headings:font-heading prose-headings:tracking-tight prose-headings:text-ink prose-strong:text-ink prose-a:text-[hsl(var(--red-deep))] prose-blockquote:border-l-signal prose-li:marker:text-signal"
+                dangerouslySetInnerHTML={{ __html: sanitize(article.content) }}
               />
-            </div>
-          </article>
 
-          {/* Related Posts */}
-          {relatedPosts.length > 0 && (
-            <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
-              <h2 className="text-2xl font-bold text-foreground mb-6">Articles connexes</h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Practice section: internal linking */}
+              {(() => {
+                const { practiceSection, relatedTopics, showCommercialCTA } = getRelatedContent(id || '', article.category);
+                const exerciseLink = getExerciseLink(article.category, id);
+                const readingLink = getReadingLink(id);
+                return (
+                  <aside className="card-flat mt-12 p-6 sm:p-8" aria-labelledby="practice-title">
+                    <h2 id="practice-title" className="h3 flex items-center gap-2">
+                      <GraduationCap className="h-5 w-5 text-red" aria-hidden="true" />
+                      Pratiquer ce sujet
+                    </h2>
+                    <p className="mt-2 body-muted">{practiceSection}</p>
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      <a href={exerciseLink.href} target="_blank" rel="noopener" className="btn btn-dark btn-sm">
+                        <GraduationCap className="h-4 w-4" aria-hidden="true" /> Accéder aux {exerciseLink.label} ↗
+                      </a>
+                      <a href={readingLink.href} target="_blank" rel="noopener" className="btn btn-outline btn-sm">
+                        <BookOpen className="h-4 w-4" aria-hidden="true" /> {readingLink.label} ↗
+                      </a>
+                    </div>
+                    {relatedTopics.length > 0 && (
+                      <div className="mt-6 border-t border-ink/10 pt-5">
+                        <p className="text-sm font-semibold text-ink">Articles connexes sur ce thème</p>
+                        <ul className="mt-2 space-y-1">
+                          {relatedTopics.map((topic) => (
+                            <li key={topic.id}>
+                              <Link to={`/blog/${topic.id}`} className="link-arrow min-h-0 py-1 text-[.9375rem]">
+                                {topic.title} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {showCommercialCTA && (
+                      <p className="mt-5 text-sm body-muted">
+                        Vous utilisez l'anglais au travail ? Je propose des{' '}
+                        <Link to="/offres-de-formation" className="text-link text-ink">formations d'anglais professionnel sur mesure</Link>
+                        {' '}pour entreprises, cadres et particuliers.
+                      </p>
+                    )}
+                  </aside>
+                );
+              })()}
+
+              <div className="mt-10 border-t border-ink/10 pt-6">
+                <p className="mb-3 text-sm font-semibold text-ink">Partager cet article</p>
+                <SocialShare title={article.title} description={article.description} hashtags={['anglais', 'formation', 'BusinessEnglish']} />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        {relatedPosts.length > 0 && (
+          <section className="section tone-sand" aria-labelledby="related-title">
+            <div className="container-site">
+              <h2 id="related-title" className="h2 mb-8">À lire ensuite</h2>
+              <ul className="grid gap-5 md:grid-cols-3">
                 {relatedPosts.map(([key, relatedArticle]) => (
-                  <Link
-                    key={key}
-                    to={`/blog/${key}`}
-                    className="group block p-4 border border-border rounded-lg hover:shadow-md transition-shadow"
-                  >
-                    <div className="mb-2">
-                      <span className="text-xs text-accent font-medium">
-                        {relatedArticle.category}
+                  <li key={key}>
+                    <Link to={`/blog/${key}`} className="card card-link group flex h-full flex-col p-6">
+                      <span className="text-xs font-semibold uppercase tracking-[.12em] text-red">{relatedArticle.category}</span>
+                      <h3 className="h3 mt-3 line-clamp-3">{relatedArticle.title}</h3>
+                      <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-ink">
+                        Lire <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </span>
-                    </div>
-                    <h3 className="font-semibold text-foreground mb-2 group-hover:text-accent transition-colors line-clamp-2">
-                      {relatedArticle.title}
-                    </h3>
-                    <div className="flex items-center text-sm text-muted-foreground">
-                      <Calendar className="h-3 w-3 mr-1" />
-                      {new Date(relatedArticle.date).toLocaleDateString('fr-FR', { 
-                        month: 'short', 
-                        day: 'numeric' 
-                      })}
-                    </div>
-                  </Link>
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-          )}
+          </section>
+        )}
 
-          {/* Author CTA: the websites articles end on the websites offer, the
-              rest on English training. */}
-          {article.category === 'Sites web' ? (
-          <div className="bg-accent/5 rounded-lg p-8">
-            <div className="text-center max-w-2xl mx-auto">
-              <h3 className="text-xl font-semibold text-foreground mb-3">
-                Un site dans les langues de vos clients
-              </h3>
-              <p className="text-muted-foreground mb-6">
-                Je crée des sites web multilingues pour les entreprises qui accueillent une clientèle
-                internationale, de la conception à la mise en ligne. Basé à Fréjus, j'accompagne des
-                clients partout en France et à l'étranger.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-                <Link
-                  to="/contact?sujet=sites"
-                  onClick={() => trackEvent('websites_enquiry_click', { page: 'BlogArticle', location: 'article-footer', target: '/contact?sujet=sites' })}
-                  className="inline-flex items-center justify-center bg-accent text-accent-foreground px-6 py-3 rounded-lg font-semibold hover:bg-accent/90 transition-colors"
-                >
-                  Parlez-moi de votre projet
-                </Link>
-                <Link
-                  to="/creation-site-web-multilingue"
-                  className="inline-flex items-center justify-center border-2 border-accent text-accent px-6 py-3 rounded-lg font-semibold hover:bg-accent hover:text-white transition-colors"
-                >
-                  Voir l'offre
-                </Link>
-              </div>
-            </div>
-          </div>
-          ) : (
-          <div className="bg-accent/5 rounded-lg p-8">
-            <div className="text-center max-w-2xl mx-auto">
-              <h3 className="text-xl font-semibold text-foreground mb-3">
-                Passez à l'anglais professionnel
-              </h3>
-              <p className="text-muted-foreground mb-6">
-                Antony Addy, formateur natif britannique certifié FPA, conçoit des formations
-                d'anglais sur-mesure autour de vos situations réelles — réunions, présentations,
-                emails, entretiens. En visio ou en présentiel dans le Var et les Alpes-Maritimes.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-                <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => {
-                    trackEvent('whatsapp_cta_click', { page: 'BlogArticle', target: whatsappLink, location: 'article-footer', prefilled: true });
-                  }}
-                  className="inline-flex items-center justify-center gap-2 bg-green-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-800 transition-colors"
-                >
-                  <MessageSquare className="h-5 w-5" aria-hidden="true" />
-                  Échanger sur WhatsApp
-                </a>
-                <Link
-                  to="/contact?sujet=anglais"
-                  className="inline-flex items-center justify-center border-2 border-accent text-accent px-6 py-3 rounded-lg font-semibold hover:bg-accent hover:text-white transition-colors"
-                >
-                  Me contacter
-                </Link>
-              </div>
-              <p className="text-sm text-muted-foreground">
-                Vous êtes :{' '}
-                <Link to="/anglais-entreprise" className="text-accent underline underline-offset-2 hover:decoration-2 font-medium">une entreprise</Link>
-                {' · '}
-                <Link to="/anglais-cadres" className="text-accent underline underline-offset-2 hover:decoration-2 font-medium">un cadre ou dirigeant</Link>
-                {' · '}
-                <Link to="/anglais-particuliers" className="text-accent underline underline-offset-2 hover:decoration-2 font-medium">un particulier</Link>
-              </p>
-            </div>
-          </div>
-          )}
-        </div>
+        {/* Every article ends on English training. */}
+        <CtaBand
+          page="blog-article"
+          title="Passez à l'anglais professionnel."
+          lede={<>Je conçois des formations d'anglais sur mesure autour de vos situations réelles : réunions, présentations, emails, entretiens. En visio ou en présentiel à Fréjus, Saint-Raphaël et alentours. Vous êtes{' '}
+            <Link to="/anglais-entreprise" className="text-link text-white">une entreprise</Link>,{' '}
+            <Link to="/anglais-cadres" className="text-link text-white">un cadre</Link> ou{' '}
+            <Link to="/anglais-particuliers" className="text-link text-white">un particulier</Link> ?</>}
+          contactLabel="Me contacter"
+        />
       </div>
     </>
   );

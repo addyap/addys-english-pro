@@ -116,12 +116,48 @@ export async function verifySolution(p: unknown): Promise<PowResult> {
 // ---------- 3. Content ----------
 
 const URL_RE = /(https?:\/\/|www\.)\S+/gi;
+/** Fewer real words than this next to a link means the link is the whole point. */
+const MIN_WORDS_WITH_LINK = 15;
+/** Topics no English-lessons or website prospect writes in about. */
+const SPAM_TOPICS_RE =
+  /\b(casino|1xbet|betting|bookmaker|poker|jackpot|porn\w*|xxx|viagra|cialis|escort|onlyfans|forex|bitcoin|crypto\w*|airdrop|backlinks?|guest\s+posts?|payday\s+loans?)\b/i;
+
+/** How the message was entered, as reported by the form (see Contact.tsx). */
+export interface TypingSignal { keys: number; pasted: boolean }
+
+export function readTyping(v: unknown): TypingSignal | null {
+  const t = v as Partial<TypingSignal> | undefined;
+  if (!t || typeof t.keys !== "number" || typeof t.pasted !== "boolean") return null;
+  return { keys: t.keys, pasted: t.pasted };
+}
 
 /** Reason string if the submission looks like spam, else null. */
-export function spamReason(f: { prenom: string; nom: string; message: string }): string | null {
+export function spamReason(f: {
+  prenom: string; nom: string; email: string; message: string; typing: TypingSignal | null;
+}): string | null {
   if (/https?:|www\.|\.(com|net|ru|xyz)\b|@/i.test(`${f.prenom} ${f.nom}`)) return "url_in_name";
-  if ((f.message.match(URL_RE) ?? []).length > 3) return "too_many_links";
+  if (isThrowawayEmail(f.email)) return "disposable_email";
+
+  // Mostly Cyrillic, CJK, Arabic… The site and its clients write in French or
+  // English (Latin script); a whole message in another alphabet is a spam run.
+  const letters = f.message.match(/\p{L}/gu) ?? [];
+  const latin = f.message.match(/\p{Script=Latin}/gu) ?? [];
+  if (letters.length >= 20 && latin.length / letters.length < 0.5) return "foreign_script";
+
+  const links = f.message.match(URL_RE) ?? [];
+  // A link in a message nobody typed or pasted: the value was set by a script.
+  // Not applied without a link, so autofill or dictation alone never trips it.
+  if (links.length && f.typing && f.typing.keys === 0 && !f.typing.pasted) return "link_not_typed";
+  if (links.length > 2) return "too_many_links";
   if (/\[url=|<a\s+href/i.test(f.message)) return "link_markup";
+  // "Discover the story behind this page-> https://…": a link with a line of
+  // bait around it. A real enquiry that includes a link (their company site,
+  // say) also explains what they need.
+  if (links.length) {
+    const words = f.message.replace(URL_RE, " ").match(/\p{L}{2,}/gu) ?? [];
+    if (words.length < MIN_WORDS_WITH_LINK) return "link_with_little_text";
+  }
+  if (SPAM_TOPICS_RE.test(`${f.message} ${links.join(" ")}`)) return "spam_topic";
   return null;
 }
 
@@ -141,7 +177,7 @@ const FREE_ZONE_SUFFIXES = [
 
 /** Well-known disposable mailbox providers (exact domain or any subdomain). */
 const DISPOSABLE_DOMAINS = new Set([
-  "mailinator.com", "guerrillamail.com", "guerrillamail.net", "guerrillamail.org", "sharklasers.com",
+  "mailinator.com", "guerrillamail.com", "guerrillamail.info", "guerrillamail.net", "guerrillamail.org", "sharklasers.com",
   "grr.la", "10minutemail.com", "10minutemail.net", "temp-mail.org", "tempmail.com", "tempmail.net",
   "tempmailo.com", "tempmail.plus", "temp-mail.io", "tempr.email", "throwawaymail.com", "yopmail.com",
   "yopmail.fr", "yopmail.net", "trashmail.com", "trashmail.de", "trashmail.net", "getnada.com", "nada.email",

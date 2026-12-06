@@ -1,14 +1,14 @@
 
 {
-  "name": "Antony Addy — Formateur d'anglais, IA générative & sites web",
+  "name": "Antony Addy — Formateur d'anglais professionnel",
   "short_name": "Antony Addy",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#ffffff",
-  "theme_color": "#0b245b",
-  "description": "Les trois activités d'Antony Addy : formation en anglais professionnel, formation en IA générative et création de sites web par IA. Côte d'Azur et à distance.",
+  "background_color": "#faf8f4",
+  "theme_color": "#111631",
+  "description": "Formation en anglais professionnel avec Antony Addy, formateur britannique certifié FPA. Côte d'Azur et à distance.",
   "categories": ["education", "language", "training"],
   "lang": "fr",
   "dir": "ltr",

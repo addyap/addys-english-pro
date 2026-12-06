@@ -1,6 +1,7 @@
 import React from "react";
 import PhoneNumber from "@/components/PhoneNumber";
 import { Link } from "react-router-dom";
+import LegalShell from '@/components/site/LegalShell';
 import SEOHead from "@/components/SEOHead";
 import { MEDIATOR } from "@/config/mediator";
 
@@ -25,15 +26,10 @@ const CGV = () => {
         description="Conditions générales de vente applicables aux prestations de formation en anglais professionnel d'Antony Addy."
         canonicalPath="/cgv"
       />
-      <main className="min-h-screen bg-background py-12">
-        <div className="max-w-3xl mx-auto px-4 prose prose-slate prose-headings:text-primary prose-headings:font-heading">
-          <h1 className="text-3xl md:text-4xl font-bold font-heading text-primary mb-2">
-            Conditions Générales de Vente
-          </h1>
-          <p className="text-sm text-muted-foreground mb-8">
-            Applicables aux prestations de formation professionnelle dispensées
-            par Antony Addy — version du {CGV_VERSION_DATE}.
-          </p>
+      <LegalShell
+        title="Conditions générales de vente"
+        version={<>Applicables aux prestations de formation professionnelle dispensées par Antony Addy — version du {CGV_VERSION_DATE}.</>}
+      >
 
           <h2>Article 1 — Objet et champ d'application</h2>
           <p>
@@ -74,8 +70,8 @@ const CGV = () => {
             <li>Préparation à des situations professionnelles ciblées : réunions, présentations, négociations, entretiens, correspondance écrite.</li>
           </ul>
           <p>
-            Les prestations sont dispensées en présentiel dans le Var et les
-            Alpes-Maritimes, et à distance partout en France et à l'international.
+            Les prestations sont dispensées en présentiel à Fréjus, Saint-Raphaël et alentours (de Toulon
+            à Nice pour les organismes de formation, qui peuvent aussi choisir la visio), et à distance partout en France et à l'international.
           </p>
 
           <h2>Article 4 — Accessibilité et situation de handicap</h2>
@@ -240,8 +236,7 @@ const CGV = () => {
             Pour toute question préalable à la commande, merci de me contacter
             via la <Link to="/contact" className="text-primary underline">page contact</Link>.
           </p>
-        </div>
-      </main>
+      </LegalShell>
     </>
   );
 };

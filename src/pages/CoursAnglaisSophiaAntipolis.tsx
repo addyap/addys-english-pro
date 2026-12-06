@@ -4,6 +4,7 @@ import { EXPERIENCE_FLOOR } from '@/lib/utils';
 
 const OTHER_CITIES = [
   { name: 'Fréjus', path: '/cours-anglais-frejus' },
+  { name: 'Saint-Raphaël', path: '/cours-anglais-saint-raphael' },
   { name: 'Nice', path: '/cours-anglais-nice' },
   { name: 'Cannes', path: '/cours-anglais-cannes' },
   { name: 'Antibes', path: '/cours-anglais-antibes' },
@@ -11,16 +12,18 @@ const OTHER_CITIES = [
 
 const CoursAnglaisSophiaAntipolis = () => (
   <CityLandingPage
+    remote
     seo={{
       title: "Cours d'anglais Sophia Antipolis",
-      description: "Formations d'anglais sur-mesure à Sophia Antipolis pour équipes tech et professionnels internationaux. Présentiel sur site ou distance.",
+      description: "Formations d'anglais sur mesure en visio pour les équipes tech et les professionnels internationaux de Sophia Antipolis. Convention de formation.",
       canonical: "https://www.antonyaddy.com/cours-anglais-sophia-antipolis",
+      image: "/og/cours-anglais-sophia-antipolis.jpg",
       geoRegion: "FR-06",
       geoPlacename: "Sophia Antipolis, Alpes-Maritimes, France",
     }}
     city="Sophia Antipolis"
     h1="Anglais professionnel à Sophia Antipolis avec un formateur britannique"
-    intro="Je propose des cours d'anglais sur-mesure aux professionnels et entreprises de Sophia Antipolis, premier technopôle d'Europe. Formations en présentiel sur site ou à distance, particulièrement adaptées aux équipes internationales et environnements technologiques."
+    intro="Des cours d'anglais sur mesure pour les professionnels et entreprises de Sophia Antipolis, premier technopôle d'Europe, en visio : un format particulièrement adapté aux équipes internationales et aux environnements technologiques. En présentiel, j'interviens pour les organismes de formation."
     localSections={[
       {
         h2: "Le premier technopôle d'Europe fonctionne en anglais",
@@ -28,16 +31,16 @@ const CoursAnglaisSophiaAntipolis = () => (
       },
       {
         h2: "Des formats pensés pour les équipes tech internationales",
-        body: "J'interviens en présentiel dans vos bureaux à Sophia Antipolis et Valbonne, ou à distance — une formule qui fonctionne particulièrement bien pour les équipes réparties entre la France et d'autres pays. Sessions individuelles pour les managers et référents, ateliers collectifs pour monter le niveau d'une équipe entière, ou formule hybride. Le tout dans le cadre d'une convention de formation classique, avec un contenu calé sur votre stack, vos process et vos échéances.",
+        body: "J'interviens en visio, une formule qui fonctionne particulièrement bien pour les équipes réparties entre la France et d'autres pays. Sessions individuelles pour les managers et référents, ou ateliers collectifs pour monter le niveau d'une équipe entière. Le tout dans le cadre d'une convention de formation classique, avec un contenu calé sur votre stack, vos process et vos échéances.",
       },
     ]}
-    whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié FPA, plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'interviens régulièrement sur Sophia Antipolis auprès d'équipes techniques, R&D, et de profils internationaux.`}
-    howItWorks="Présentiel sur site à Sophia Antipolis (dans vos bureaux) ou à distance — la distance fonctionne particulièrement bien pour les équipes distribuées. Convention de formation pour les entreprises. Programmes adaptés aux contextes tech : standups en anglais, présentations techniques, communication avec équipes internationales, documentation."
+    whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié FPA, plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'accompagne en visio des équipes techniques, R&D et des profils internationaux de Sophia Antipolis.`}
+    howItWorks="Les séances se font en visio, ce qui fonctionne particulièrement bien pour les équipes distribuées. Premier échange gratuit. Convention de formation pour les entreprises. Programmes adaptés aux contextes tech : standups en anglais, présentations techniques, communication avec équipes internationales, documentation."
     areaServed={['Sophia Antipolis', 'Valbonne', 'Mougins', 'Antibes', 'Biot']}
     faqs={[
       { q: "Travaillez-vous avec des équipes tech / R&D ?", a: "Oui, c'est une grande partie de mon activité sur Sophia. Standups, présentations techniques, communication écrite (specs, docs, code review) — j'adapte le contenu à votre stack et à vos process." },
-      { q: "Formats possibles pour une équipe internationale ?", a: "Sessions individuelles, ateliers collectifs, ou hybride. Distance souvent privilégiée pour les équipes mixtes France / autres pays. Convention de formation classique." },
-      { q: "Intervention dans nos locaux ?", a: "Oui, je me déplace sur Sophia Antipolis, Valbonne, et alentour. Précisez vos contraintes d'accès au site lors du premier échange." },
+      { q: "Formats possibles pour une équipe internationale ?", a: "Sessions individuelles ou ateliers collectifs, en visio : idéal pour les équipes mixtes France / autres pays. Convention de formation classique." },
+      { q: "Intervention dans nos locaux ?", a: "Les formations pour les entreprises de Sophia Antipolis se font en visio. En présentiel, j'interviens pour les organismes de formation." },
     ]}
     otherCities={OTHER_CITIES}
   />

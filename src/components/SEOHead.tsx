@@ -147,7 +147,7 @@ export default function SEOHead(props: SEOProps) {
     jsonLd,
     author = "Antony Addy",
     geoRegion = "FR-83",
-    geoPlacename = "Fréjus, Var & Alpes-Maritimes, France",
+    geoPlacename = "Fréjus, Var, France",
     section,
     tags,
   } = props;
@@ -170,10 +170,10 @@ export default function SEOHead(props: SEOProps) {
   const rawImage =
     image ||
     ogImage ||
-    `${SITE_URL}/og/antonyaddy-hub.jpg`;
+    `${SITE_URL}/og/antonyaddy-anglais.jpg`;
   const finalImage = rawImage.startsWith("http") ? rawImage : `${SITE_URL}${rawImage}`;
   const finalImageAlt =
-    imageAlt || "Antony Addy — formateur d'anglais, créateur de sites web et formateur en IA générative";
+    imageAlt || "Antony Addy — formateur d'anglais britannique, certifié FPA, Côte d'Azur et à distance";
 
   // Build meta array — react-helmet-async v1.3.0 reliably renders meta
   // passed through props but silently drops it when passed as JSX children.

@@ -1,35 +1,27 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import LegalShell from '@/components/site/LegalShell';
 import SEOHead from '../components/SEOHead';
 
 /**
  * Date of the privacy policy version currently published. Bump by hand in the
  * same commit as any change to what is collected, why, or by whom.
  */
-const PRIVACY_VERSION_DATE = '18 août 2026';
+const PRIVACY_VERSION_DATE = '29 novembre 2026';
 
 const PrivacyPolicy = () => {
   return (
     <>
       <SEOHead
-        title="Politique de Confidentialité | antonyaddy.com"
+        title="Politique de confidentialité"
         description="Politique de confidentialité et gestion des données personnelles conformément au RGPD sur antonyaddy.com."
         canonicalUrl="https://www.antonyaddy.com/politique-confidentialite"
         keywords={["politique confidentialité", "RGPD", "données personnelles", "vie privée"]}
       />
       
-      <div className="min-h-screen bg-muted py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-lg shadow-lg p-8">
-            <h1 className="text-3xl font-bold text-foreground mb-2">
-              Politique de confidentialité
-            </h1>
-            <p className="text-sm text-muted-foreground mb-8">
-              Version du {PRIVACY_VERSION_DATE}.
-            </p>
-
-            <div className="prose max-w-none text-muted-foreground">
+      <LegalShell title="Politique de confidentialité" version={<>Version du {PRIVACY_VERSION_DATE}.</>}>
+            <div>
               <p className="text-lg mb-6">
                 La présente politique décrit les données personnelles que ce site collecte, pourquoi,
                 comment elles sont traitées et les droits dont vous disposez.
@@ -55,6 +47,14 @@ const PrivacyPolicy = () => {
                   robot de se servir du formulaire pour relayer du courrier. L'adresse IP n'est
                   associée ni à votre message ni à votre identité, et sert exclusivement à ce
                   comptage.
+                </li>
+                <li>
+                  <strong>Test de positionnement</strong> : vos réponses restent dans votre
+                  navigateur (stockage local, pour reprendre le test plus tard) et ne me sont pas
+                  transmises. Si vous demandez votre résultat par email, votre adresse, le niveau
+                  obtenu et le score par palier servent uniquement à vous l'envoyer (via Resend) et
+                  ne sont pas conservés par le site. Ils ne me sont transmis que si vous cochez la
+                  case demandant à être recontacté.
                 </li>
                 <li><strong>Échanges directs</strong> : les informations que vous communiquez par email ou WhatsApp.</li>
               </ul>
@@ -93,12 +93,6 @@ const PrivacyPolicy = () => {
                   <strong>WhatsApp (Meta Platforms Ireland Ltd.)</strong> — si vous me contactez via
                   les boutons WhatsApp du site. Votre numéro de téléphone et le contenu de vos
                   messages transitent alors par Meta.
-                </li>
-                <li>
-                  <strong>Kahoot! AS</strong> (Norvège) — si vous lancez le test de positionnement
-                  gratuit, qui est hébergé sur kahoot.it. Le test se fait sans compte, avec le
-                  pseudonyme de votre choix : évitez d'y saisir votre nom complet si vous ne le
-                  souhaitez pas.
                 </li>
               </ul>
               <p className="mb-6">
@@ -147,16 +141,14 @@ const PrivacyPolicy = () => {
                   Explorer le site
                 </h2>
                 <div className="flex flex-wrap gap-4 text-sm">
-                  <Link to="/" className="text-accent underline underline-offset-2 hover:decoration-2">Accueil</Link>
-                  <Link to="/contact" className="text-accent underline underline-offset-2 hover:decoration-2">Contact</Link>
-                  <Link to="/mentions-legales" className="text-accent underline underline-offset-2 hover:decoration-2">Mentions légales</Link>
-                  <Link to="/offres-de-formation" className="text-accent underline underline-offset-2 hover:decoration-2">Formations</Link>
+                  <Link to="/" className="underline underline-offset-2">Accueil</Link>
+                  <Link to="/contact" className="underline underline-offset-2">Contact</Link>
+                  <Link to="/mentions-legales" className="underline underline-offset-2">Mentions légales</Link>
+                  <Link to="/offres-de-formation" className="underline underline-offset-2">Formations</Link>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
+      </LegalShell>
     </>
   );
 };

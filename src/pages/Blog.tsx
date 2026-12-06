@@ -1,12 +1,13 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import { Link } from 'react-router-dom';
-import { Calendar, User, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
 import BlogSearch from '../components/BlogSearch';
-import AnimatedCard from '../components/AnimatedCard';
-import { Reveal } from '@/components/motion/Reveal';
+import { PageHero } from '@/components/site/PageHero';
+import CtaBand from '@/components/site/CtaBand';
 import { useScrollTracking, useTimeTracking } from '@/hooks/useScrollTracking';
 import { grammarArticles } from '@/data/grammarBlogPosts';
 import { legacyBlogPosts } from '@/data/legacyBlogPosts';
@@ -77,7 +78,7 @@ const Blog = () => {
   return (
     <>
       <SEOHead
-        title="Blog Anglais Professionnel | Conseils & Communication"
+        title="Blog : conseils d'anglais professionnel"
         description="Conseils d'expert pour l'anglais au travail : emails, présentations, entretiens, téléphone et erreurs courantes. Articles par un formateur FPA certifié."
         canonicalUrl="https://www.antonyaddy.com/blog"
         datePublished="2024-12-19T10:00:00+01:00"
@@ -115,156 +116,79 @@ const Blog = () => {
         ]}
       />
       
-      <div className="inner-page inner-page--blog min-h-screen bg-muted/30 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* Header */}
-          <Reveal className="inner-intro text-center mb-12">
-            <span className="inner-kicker">Notes de terrain · Anglais professionnel</span>
-              <span className="visual-photo-credit">Photo d’illustration · Pexels</span>
-            <h1 className="text-3xl sm:text-4xl font-bold text-primary mb-4 font-heading leading-tight">
-              Blog Anglais Professionnel
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Conseils d'expert, astuces pratiques et ressources pour progresser en anglais. Articles rédigés par un formateur britannique certifié FPA, avec plus de {EXPERIENCE_FLOOR} ans d'expérience.
-            </p>
-            <span className="heading-rule" aria-hidden="true" />
-          </Reveal>
+      <PageHero
+        eyebrow="Notes de terrain · Anglais professionnel"
+        title="Blog anglais professionnel"
+        lede={<>Conseils, astuces pratiques et ressources pour progresser en anglais. Articles rédigés par un formateur britannique certifié FPA, avec plus de {EXPERIENCE_FLOOR} ans d'expérience.</>}
+      />
 
-          {/* Search and Filter */}
+      <section className="section-sm tone-paper">
+        <div className="container-site">
           <BlogSearch articles={articles} onFilterChange={handleFilterChange} />
 
-          {/* Featured Article */}
           {displayArticles.length > 0 && (
-          <AnimatedCard className="visual-featured-article bg-card shadow-lg mb-12 overflow-hidden" hoverScale={1.01}>
-            <img className="visual-article-photo" src="/visuals/independent-learning.jpg" alt="Une personne consulte son ordinateur et prend des notes en extérieur" width="1536" height="1024" loading="lazy" />
-            <div className="p-8">
-              <div className="flex items-center mb-4 text-sm text-muted-foreground">
-                <span className="bg-primary/10 text-primary px-3 py-1 rounded-full font-medium">
-                  Article mis en avant
-                </span>
-              </div>
-              
-              <h2 className="text-3xl font-bold text-card-foreground mb-4">
-                {displayArticles[0].title}
-              </h2>
-              
-              <p className="text-lg text-muted-foreground mb-6">
-                {displayArticles[0].excerpt}
-              </p>
-              
-              <div className="flex items-center justify-between flex-wrap gap-4">
-                <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-                  <div className="flex items-center">
-                    <Calendar className="h-4 w-4 mr-1" />
-                    {new Date(displayArticles[0].date).toLocaleDateString('fr-FR', { 
-                      year: 'numeric', 
-                      month: 'long', 
-                      day: 'numeric' 
-                    })}
-                  </div>
-                  <div className="flex items-center">
-                    <User className="h-4 w-4 mr-1" />
-                    {displayArticles[0].author}
-                  </div>
-                  <span>{displayArticles[0].readTime} de lecture</span>
-                </div>
-                
-                <Link
-                  to={`/blog/${displayArticles[0].id}`}
-                  className="inline-flex items-center bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-all hover:scale-105 active:scale-95"
-                >
-                  Lire l'article
-                  <ArrowRight className="h-4 w-4 ml-2" />
-                </Link>
-              </div>
-            </div>
-          </AnimatedCard>
-          )}
-
-          {/* Articles Grid */}
-          {displayArticles.length > 1 && (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {displayArticles.slice(1).map((article, index) => (
-              <Link
-                key={article.id}
-                to={`/blog/${article.id}`}
-                className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
-                aria-label={`Lire l'article : ${article.title}`}
-              >
-                <AnimatedCard className="bg-card shadow-md h-full" delay={index * 0.1}>
-                  <article className="overflow-hidden h-full">
-                    <div className="p-6">
-                      <div className="flex items-center mb-3">
-                        <span className="bg-accent/10 text-accent px-2 py-1 rounded text-sm font-medium">
-                          {article.category}
-                        </span>
-                      </div>
-                      
-                      <h3 className="text-xl font-semibold text-card-foreground mb-3 line-clamp-2">
-                        {article.title}
-                      </h3>
-                      
-                      <p className="text-muted-foreground mb-4 line-clamp-3">
-                        {article.excerpt}
-                      </p>
-                      
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-                          <Calendar className="h-4 w-4" />
-                          <span>
-                            {new Date(article.date).toLocaleDateString('fr-FR', { 
-                              month: 'short', 
-                              day: 'numeric' 
-                            })}
-                          </span>
-                        </div>
-
-                        <span className="text-primary font-medium flex items-center">
-                          Lire plus
-                          <ArrowRight className="h-4 w-4 ml-1" />
-                        </span>
-                      </div>
-                    </div>
-                  </article>
-                </AnimatedCard>
-              </Link>
-            ))}
-          </div>
-          )}
-
-          {/* No Results Message */}
-          {displayArticles.length === 0 && isInitialized && (
-            <div className="text-center py-12 bg-card rounded-lg shadow-md">
-              <p className="text-xl text-muted-foreground mb-4">
-                Aucun article ne correspond à vos critères de recherche
-              </p>
-              <p className="text-muted-foreground/70">
-                Essayez de modifier votre recherche ou vos filtres
-              </p>
-            </div>
-          )}
-
-          {/* Training CTA. This used to promise tips "dans votre boîte email"
-              but led to the general contact form: there is no newsletter. */}
-          <div className="bg-primary text-primary-foreground rounded-lg p-8 text-center">
-            <h2 className="text-2xl font-bold mb-4">
-              Envie d'aller plus loin qu'un article ?
-            </h2>
-            <p className="text-primary-foreground/80 mb-6 max-w-2xl mx-auto">
-              Je construis des formations en anglais professionnel autour de vos situations
-              réelles : réunions, appels, emails, présentations. Premier échange gratuit,
-              réponse sous 24 h ouvrées.
-            </p>
             <Link
-              to="/contact?sujet=anglais"
-              className="inline-block bg-background text-foreground px-8 py-3 rounded-lg font-semibold hover:bg-background/90 transition-colors"
+              to={`/blog/${displayArticles[0].id}`}
+              className="card card-link group mb-10 grid overflow-hidden md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]"
             >
-              Parler de ma formation en anglais
+              <div className="tone-ink relative flex flex-col justify-between gap-10 p-6 sm:p-8">
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-signal" aria-hidden="true" />
+                <p className="eyebrow">À la une</p>
+                <RoundelBadge3D alt="" className="w-28 drop-shadow-xl sm:w-36" />
+              </div>
+              <article className="flex flex-col p-6 sm:p-8">
+                <span className="text-xs font-semibold uppercase tracking-[.12em] text-red">{displayArticles[0].category}</span>
+                <h2 className="h2 mt-3">{displayArticles[0].title}</h2>
+                <p className="lede mt-4 flex-1">{displayArticles[0].excerpt}</p>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-sm body-muted">
+                  <span>
+                    {new Date(displayArticles[0].date).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    {' · '}{displayArticles[0].author}{' · '}{displayArticles[0].readTime} de lecture
+                  </span>
+                  <span className="btn btn-dark btn-sm">Lire l'article <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+                </div>
+              </article>
             </Link>
-          </div>
+          )}
+
+          {displayArticles.length > 1 && (
+            <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {displayArticles.slice(1).map((article) => (
+                <li key={article.id}>
+                  <Link to={`/blog/${article.id}`} className="card card-link group flex h-full flex-col p-6">
+                    <span className="text-xs font-semibold uppercase tracking-[.12em] text-red">{article.category}</span>
+                    <h3 className="h3 mt-3 line-clamp-3">{article.title}</h3>
+                    <div className="mt-2 flex-1"><p className="text-[.9375rem] leading-relaxed body-muted line-clamp-3">{article.excerpt}</p></div>
+                    <div className="mt-5 flex items-center justify-between border-t border-ink/10 pt-4 text-sm">
+                      <span className="body-muted">
+                        {new Date(article.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-semibold text-ink">
+                        Lire <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {displayArticles.length === 0 && isInitialized && (
+            <div className="card card-pad text-center">
+              <p className="h3">Aucun article ne correspond à vos critères de recherche</p>
+              <p className="mt-2 body-muted">Essayez de modifier votre recherche ou vos filtres.</p>
+            </div>
+          )}
         </div>
-      </div>
+      </section>
+
+      {/* There is no newsletter: the CTA leads to a training conversation. */}
+      <CtaBand
+        page="blog"
+        title="Envie d'aller plus loin qu'un article ?"
+        lede="Je construis des formations en anglais professionnel autour de vos situations réelles : réunions, appels, emails, présentations. Premier échange gratuit, réponse sous 24 h ouvrées."
+        contactLabel="Parler de ma formation en anglais"
+      />
     </>
   );
 };
