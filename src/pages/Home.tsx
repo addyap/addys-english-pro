@@ -10,14 +10,13 @@ import { Reveal, RevealStagger } from '@/components/motion/Reveal';
 import { Section, SectionHeader, ArrowLink, Eyebrow } from '@/components/site/primitives';
 import { QuoteCard } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
-import LazyVideo from '@/components/site/LazyVideo';
+import TrainingLine from '@/components/site/TrainingLine';
 import LaunchFilm from '@/components/site/LaunchFilm';
 import LogoMarquee from '@/components/site/LogoMarquee';
 import InstagramSection from '@/components/site/InstagramSection';
 import { FLUENTORY_BRAND_ID, FLUENTORY_BRAND_JSONLD } from '@/lib/seo/fluentoryBrand';
 import { trackEvent } from '@/lib/analytics';
 import { featuredTestimonials } from '@/data/testimonials';
-import { TRAINING_STEPS } from '@/data/trainingSteps';
 
 
 // The two tools shown on the homepage: speaking and listening, the skills
@@ -265,29 +264,7 @@ const Home = () => {
           title="Du premier appel au bilan, cinq arrêts"
           lede="Le même trajet pour tout le monde ; le contenu, lui, est construit autour de vos situations réelles."
         />
-        <ol className="line-steps line-steps--row">
-          {TRAINING_STEPS.map((step, i) => (
-            <li key={step.title}>
-              <span className="step-num">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="h3 mt-2">{step.title}</h3>
-              <p className="mt-2 text-[.9375rem] leading-relaxed body-muted">{step.body}</p>
-            </li>
-          ))}
-        </ol>
-        {/* The same five steps as a short film (rendered from src/data/trainingSteps.ts in video/). */}
-        <Reveal as="figure" className="mx-auto mt-14 max-w-4xl">
-          <div className="photo aspect-video shadow-[var(--shadow-floating)]">
-            <LazyVideo
-              src="/video/formation-5-etapes.mp4"
-              poster="/video/formation-5-etapes.webp"
-              width={1280}
-              height={720}
-              label="Film de 26 secondes : les cinq étapes d'une formation, du premier appel au bilan"
-              className="h-full w-full"
-            />
-          </div>
-          <figcaption className="photo-caption">Le trajet en 26 secondes</figcaption>
-        </Reveal>
+        <TrainingLine />
       </Section>
 
       {/* Who it's for, and where. */}

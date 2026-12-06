@@ -20,7 +20,10 @@ export const LazyVideo: React.FC<{
   controls?: boolean;
   className?: string;
   style?: React.CSSProperties;
-}> = ({ src, poster, width, height, label, loop = false, controls = true, className = '', style }) => {
+  onTimeUpdate?: React.ReactEventHandler<HTMLVideoElement>;
+  onSeeked?: React.ReactEventHandler<HTMLVideoElement>;
+  onEnded?: React.ReactEventHandler<HTMLVideoElement>;
+}> = ({ src, poster, width, height, label, loop = false, controls = true, className = '', style, onTimeUpdate, onSeeked, onEnded }) => {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
 
@@ -62,6 +65,9 @@ export const LazyVideo: React.FC<{
       aria-label={label}
       aria-hidden={label ? undefined : true}
       src={src}
+      onTimeUpdate={onTimeUpdate}
+      onSeeked={onSeeked}
+      onEnded={onEnded}
     />
   );
 };

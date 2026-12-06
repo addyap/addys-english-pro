@@ -1,3 +1,4 @@
+import type React from "react";
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { trackEvent } from '@/lib/analytics';
@@ -18,10 +19,11 @@ const STATIONS = [
   { key: 'distance', label: 'À distance', detail: 'En visio, partout', href: '/cours-anglais-a-distance' },
 ] as const;
 
-/** A two-cab train, the same at both ends, so it never has to turn round. */
-function Train() {
+/** A two-cab train, the same at both ends, so it never has to turn round.
+ *  Also runs the "cinq arrêts" line (TrainingLine). */
+export function Train({ className = "mtg-train", style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg className="mtg-train" viewBox="0 0 132 44" aria-hidden="true" focusable="false">
+    <svg className={className} style={style} viewBox="0 0 132 44" aria-hidden="true" focusable="false">
       <g className="mtg-train-body">
         {/* Pantograph */}
         <path d="M58 6 L66 1 L74 6" fill="none" stroke="hsl(var(--ink))" strokeWidth="1.6" strokeLinecap="round" />

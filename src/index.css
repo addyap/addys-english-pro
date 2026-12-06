@@ -596,3 +596,29 @@ html.js .reveal[data-inview="true"] { opacity: 1; transform: none; }
   .site-footer .border-t > span { align-self: center; }
   .site-footer h3 { margin-bottom: .25rem; }
 }
+
+/* "Cinq arrêts" (TrainingLine): the hero's train on the horizontal line,
+   moved by --at (0–4) as the film below plays. Wide screens only. */
+.steps-train { display: none; }
+@media (min-width: 1024px) {
+  .steps-rails { position: relative; padding-top: 2rem; }
+  .steps-rails .line-steps > li::before { z-index: 2; transition: background-color .4s; }
+  .steps-rails .line-steps > li.is-here::before { background: hsl(var(--red)); }
+  .steps-train {
+    /* One column step of .line-steps--row: five columns, 1.5rem gaps. */
+    --col: calc((100% - 6rem) / 5 + 1.5rem);
+    display: block; position: absolute; z-index: 1; pointer-events: none;
+    width: 6.5rem; height: auto;
+    top: calc(2rem + .55rem - 2px - 2.04rem);
+    left: calc(var(--at) * var(--col) + .55rem - 3.25rem);
+    transition: left 2.4s cubic-bezier(.5,0,.3,1), opacity .6s;
+    filter: drop-shadow(0 3px 3px hsl(var(--ink) / .2));
+  }
+  .steps-train .mtg-train-body, .steps-train .mtg-train-door { animation: none; }
+  .steps-train .mtg-train-door { fill: #ffe8b8; }
+  /* Waiting just before the first stop, out of sight. */
+  .steps-train.is-waiting { left: calc(-1 * var(--col) + .55rem - 3.25rem); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steps-train { transition: none; }
+}
