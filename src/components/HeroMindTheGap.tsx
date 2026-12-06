@@ -18,6 +18,43 @@ const STATIONS = [
   { key: 'distance', label: 'À distance', detail: 'En visio, partout', href: '/cours-anglais-a-distance' },
 ] as const;
 
+/** A two-cab train, the same at both ends, so it never has to turn round. */
+function Train() {
+  return (
+    <svg className="mtg-train" viewBox="0 0 132 44" aria-hidden="true" focusable="false">
+      <g className="mtg-train-body">
+        {/* Pantograph */}
+        <path d="M58 6 L66 1 L74 6" fill="none" stroke="hsl(var(--ink))" strokeWidth="1.6" strokeLinecap="round" />
+        {/* Body: rounded cabs at both ends */}
+        <rect x="2" y="6" width="128" height="28" rx="12" fill="hsl(var(--red))" />
+        <rect x="2" y="25" width="128" height="4" fill="hsl(var(--paper))" opacity=".9" />
+        {/* Cab windscreens */}
+        <path d="M5 12 Q7 9 14 9 L18 9 L18 20 L4 20 Q4 15 5 12Z" fill="hsl(var(--ink))" />
+        <path d="M127 12 Q125 9 118 9 L114 9 L114 20 L128 20 Q128 15 127 12Z" fill="hsl(var(--ink))" />
+        {/* Passenger windows */}
+        {[24, 38, 52, 72, 86, 100].map((x) => (
+          <rect key={x} className="mtg-train-window" x={x} y="11" width="10" height="8" rx="2" />
+        ))}
+        {/* Doors */}
+        <rect x="63" y="10" width="6" height="19" rx="1" fill="none" stroke="hsl(var(--ink) / .45)" strokeWidth="1" />
+        {/* Headlights */}
+        <circle className="mtg-train-light" cx="7" cy="24" r="1.8" />
+        <circle className="mtg-train-light" cx="125" cy="24" r="1.8" />
+      </g>
+      {/* Platform track, shown only where the train leaves the line (phones) */}
+      <rect className="mtg-train-track" x="0" y="41.5" width="132" height="2.5" rx="1.25" />
+      {/* Bogies and wheels */}
+      <g fill="hsl(var(--ink))">
+        <rect x="16" y="33" width="26" height="4" rx="2" />
+        <rect x="90" y="33" width="26" height="4" rx="2" />
+        {[21, 37, 95, 111].map((cx) => (
+          <circle key={cx} className="mtg-train-wheel" cx={cx} cy="38" r="3.4" />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
 export default function HeroMindTheGap() {
   return (
     <section className="mtg tone-paper relative overflow-hidden border-b border-ink/10" aria-labelledby="mtg-title">
@@ -63,8 +100,25 @@ export default function HeroMindTheGap() {
         <TrainerCard photo="portrait" priority caption="Votre formateur, du premier échange au bilan" />
       </div>
 
-      {/* The line: choose your route. Real links, readable without CSS. */}
-      <nav className="container-site pb-12 lg:pb-16" aria-label="Choisissez votre parcours">
+      {/* The line: choose your route. Real links, readable without CSS. A train
+          runs the line on arrival and parks at the terminus; hovering or
+          focusing a station calls it there, and the departure board follows. */}
+      <nav className="mtg-track container-site pb-12 lg:pb-16" aria-label="Choisissez votre parcours">
+        <div className="mtg-board" aria-hidden="true">
+          <span className="mtg-board-label">Prochain départ</span>
+          <span className="mtg-board-screen">
+            {STATIONS.map((s) => (
+              <span key={s.key} className="mtg-board-msg" data-stop={s.key}>
+                Arrêt : {s.label} <em>· {s.detail}</em>
+              </span>
+            ))}
+            <span className="mtg-board-msg mtg-board-default">
+              Direction : confiance <em>· départ immédiat</em>
+            </span>
+          </span>
+        </div>
+        <div className="mtg-rails">
+        <Train />
         <ol className="mtg-line">
           {STATIONS.map((s, i) => (
             <li key={s.key} style={{ ['--i' as string]: i }}>
@@ -83,6 +137,7 @@ export default function HeroMindTheGap() {
             </Link>
           </li>
         </ol>
+        </div>
       </nav>
     </section>
   );

@@ -409,15 +409,105 @@ html.js .reveal[data-inview="true"] { opacity: 1; transform: none; }
 .mtg-terminus .mtg-stop { width: 1.35rem; height: 1.35rem; top: calc(-1.75rem - .125rem); background: hsl(var(--red)); box-shadow: 0 0 0 4px hsl(var(--paper)), 0 0 0 6px hsl(var(--red)); }
 .mtg-terminus strong { color: hsl(var(--red-deep)); }
 
+/* The departure board: dot-matrix amber on ink. It shows the terminus until a
+   station is hovered or focused, then that station. */
+.mtg-board {
+  display: inline-flex; align-items: stretch; max-width: 100%;
+  margin-bottom: 1.25rem; border-radius: .6rem; overflow: hidden;
+  background: hsl(var(--ink)); box-shadow: 0 6px 18px -10px hsl(var(--ink) / .6);
+  animation: mtg-board-in .5s cubic-bezier(.16,1,.3,1) .4s both;
+}
+@keyframes mtg-board-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.mtg-board-label {
+  display: flex; align-items: center; padding: .45rem .8rem;
+  background: hsl(var(--red)); color: #fff;
+  font: 700 .6875rem/1 'Inter', sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+}
+.mtg-board-screen {
+  display: grid; align-items: center; min-width: 0; padding: .45rem .9rem;
+  background-image: radial-gradient(hsl(0 0% 100% / .06) 1px, transparent 1.2px); background-size: 4px 4px;
+}
+.mtg-board-msg {
+  grid-area: 1 / 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: 600 .875rem/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .04em;
+  color: #ffb547; text-shadow: 0 0 6px rgb(255 181 71 / .55);
+  opacity: 0; transform: translateY(.4em); transition: opacity .2s, transform .25s;
+}
+.mtg-board-msg em { font-style: normal; color: #ffd79a; opacity: .75; }
+.mtg-board-default { opacity: 1; transform: none; }
+
+/* The train. --at is the station it is at (0–4); --col is one column step. */
+.mtg-rails { position: relative; padding-top: 2rem; }
+.mtg-line .mtg-stop { z-index: 2; }
+.mtg-train {
+  --col: calc((100% - 4rem) / 5 + 1rem);
+  --at: 4;
+  position: absolute; z-index: 1; pointer-events: none;
+  width: 6.5rem; height: auto;
+  top: calc(2rem + .55rem - 2px - 2.04rem);
+  left: calc(var(--at) * var(--col) + .55rem - 3.25rem);
+  transition: left 1s cubic-bezier(.65,0,.35,1);
+  animation: mtg-run 3.2s cubic-bezier(.45,0,.55,1) 1.5s backwards;
+  filter: drop-shadow(0 3px 3px hsl(var(--ink) / .2));
+}
+@keyframes mtg-run {
+  0%   { left: calc(-1 * var(--col) + .55rem - 3.25rem); opacity: 0; }
+  8%   { opacity: 1; }
+  14%, 20% { left: calc(.55rem - 3.25rem); }
+  34%, 40% { left: calc(1 * var(--col) + .55rem - 3.25rem); }
+  54%, 60% { left: calc(2 * var(--col) + .55rem - 3.25rem); }
+  74%, 80% { left: calc(3 * var(--col) + .55rem - 3.25rem); }
+  100% { left: calc(4 * var(--col) + .55rem - 3.25rem); opacity: 1; }
+}
+.mtg-train-window { fill: hsl(var(--paper)); }
+.mtg-train-track { display: none; fill: hsl(var(--ink) / .35); }
+.mtg-train-light { fill: #ffd27a; animation: mtg-blink 2.4s ease-in-out 4.8s infinite; }
+@keyframes mtg-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+/* A little rocking on the move. */
+.mtg-train-body { transform-origin: 50% 90%; animation: mtg-rock .5s ease-in-out 1.5s 6 alternate; }
+@keyframes mtg-rock { from { transform: rotate(-.6deg); } to { transform: rotate(.6deg); } }
+
+/* Call the train to the station under the pointer (or keyboard focus). */
+.mtg-track:has(.mtg-line li:nth-child(1) a:is(:hover, :focus-visible)) .mtg-train { --at: 0; }
+.mtg-track:has(.mtg-line li:nth-child(2) a:is(:hover, :focus-visible)) .mtg-train { --at: 1; }
+.mtg-track:has(.mtg-line li:nth-child(3) a:is(:hover, :focus-visible)) .mtg-train { --at: 2; }
+.mtg-track:has(.mtg-line li:nth-child(4) a:is(:hover, :focus-visible)) .mtg-train { --at: 3; }
+.mtg-track:has(.mtg-line li:nth-child(5) a:is(:hover, :focus-visible)) .mtg-train { --at: 4; }
+
+.mtg-track:has(.mtg-line li:nth-child(-n+4) a:is(:hover, :focus-visible)) .mtg-board-default { opacity: 0; transform: translateY(-.4em); }
+.mtg-track:has(.mtg-line li:nth-child(1) a:is(:hover, :focus-visible)) [data-stop="particuliers"],
+.mtg-track:has(.mtg-line li:nth-child(2) a:is(:hover, :focus-visible)) [data-stop="cadres"],
+.mtg-track:has(.mtg-line li:nth-child(3) a:is(:hover, :focus-visible)) [data-stop="entreprises"],
+.mtg-track:has(.mtg-line li:nth-child(4) a:is(:hover, :focus-visible)) [data-stop="distance"] { opacity: 1; transform: none; }
+
 /* Phones: the line turns vertical, like a station map. */
 @media (max-width: 767px) {
+  /* On a phone the line runs downwards, so the train stays level and pulls in
+     from the right beside the terminus, on its own short platform track. */
+  .mtg-rails { padding-top: 0; }
+  .mtg-train {
+    --row: 3.75rem;
+    width: 5rem;
+    left: auto; right: 0; top: calc(4.5 * var(--row) - 1rem);
+    transition: none;
+    animation: mtg-pull-in 1.6s cubic-bezier(.22,1,.36,1) 1.6s backwards;
+  }
+  @keyframes mtg-pull-in {
+    from { transform: translateX(110%); opacity: 0; }
+    30%  { opacity: 1; }
+    to   { transform: none; opacity: 1; }
+  }
+  .mtg-train-track { display: inline; }
+  .mtg-board { display: flex; flex-direction: column; width: 100%; }
+  .mtg-board-label { padding: .4rem .8rem; }
+  .mtg-board-msg { font-size: .8125rem; white-space: normal; }
   .mtg-line { grid-template-columns: 1fr; gap: 0; padding-top: 0; padding-left: 2.25rem; }
   .mtg-line::before {
     left: calc(.55rem - 2px); right: auto; top: 28px; bottom: 28px; width: 4px; height: auto;
     transform-origin: center top; animation-name: mtg-draw-y;
   }
   @keyframes mtg-draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-  .mtg-line a { min-height: 56px; justify-content: center; padding: .5rem 0; }
+  .mtg-line a { min-height: 3.75rem; justify-content: center; padding: .5rem 0; }
   .mtg-stop { top: 50%; left: -2.25rem; margin-top: -.55rem; }
   .mtg-terminus .mtg-stop { margin-top: -.675rem; top: 50%; }
 }
