@@ -19,7 +19,7 @@ export const CtaBand: React.FC<{
   showTest?: boolean;
 }> = ({
   page,
-  title = <>Mind the gap.<br />Parlons de votre anglais.</>,
+  title = <>Prochain départ ?<br />Parlons de votre anglais.</>,
   lede = "Dites-moi où vous en êtes et où vous voulez aller. Je vous réponds sous 24 h ouvrées avec une proposition adaptée.",
   contactHref = '/contact?sujet=anglais',
   contactLabel = 'Parler de ma formation',

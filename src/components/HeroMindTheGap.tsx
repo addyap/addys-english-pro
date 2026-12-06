@@ -5,7 +5,7 @@ import { Eyebrow } from '@/components/site/primitives';
 import { TrainerCard } from '@/components/site/PageHero';
 
 /*
- * Homepage hero, "Mind the gap". The headline is the promise; the line under it
+ * Homepage hero, "Votre anglais, prochain départ". The headline is the promise; the line under it
  * is the route picker — the same red line and station dots used across the
  * site for steps and eyebrows. CSS-only motion (plays from the prerendered
  * HTML), removed entirely under prefers-reduced-motion.
@@ -36,7 +36,7 @@ function Train() {
           <rect key={x} className="mtg-train-window" x={x} y="11" width="10" height="8" rx="2" />
         ))}
         {/* Doors */}
-        <rect x="63" y="10" width="6" height="19" rx="1" fill="none" stroke="hsl(var(--ink) / .45)" strokeWidth="1" />
+        <rect className="mtg-train-door" x="63" y="10" width="6" height="19" rx="1" stroke="hsl(var(--ink) / .45)" strokeWidth="1" />
         {/* Headlights */}
         <circle className="mtg-train-light" cx="7" cy="24" r="1.8" />
         <circle className="mtg-train-light" cx="125" cy="24" r="1.8" />
@@ -64,7 +64,7 @@ export default function HeroMindTheGap() {
 
           <h1 id="mtg-title" className="mt-5">
             <span className="display block text-ink">
-              Mind the <span className="mtg-gap text-red">gap.</span>
+              Votre anglais, <span className="mtg-gap text-red">prochain départ.</span>
             </span>
             <span className="mt-4 block font-heading text-[clamp(1.35rem,2.6vw,1.9rem)] font-semibold leading-tight tracking-tight text-ink">
               L’anglais professionnel qui vous fait avancer.

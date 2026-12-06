@@ -446,26 +446,83 @@ html.js .reveal[data-inview="true"] { opacity: 1; transform: none; }
   width: 6.5rem; height: auto;
   top: calc(2rem + .55rem - 2px - 2.04rem);
   left: calc(var(--at) * var(--col) + .55rem - 3.25rem);
-  transition: left 1s cubic-bezier(.65,0,.35,1);
-  animation: mtg-run 3.2s cubic-bezier(.45,0,.55,1) 1.5s backwards;
+  /* Calling the train to another station: a real departure, not a slide. */
+  transition: left 2.4s cubic-bezier(.5,0,.3,1);
+  animation: mtg-run 11.5s linear 1.4s backwards;
   filter: drop-shadow(0 3px 3px hsl(var(--ink) / .2));
 }
+/* Arrival: every leg pulls away slowly, cruises and brakes into the next stop,
+   then waits 1 s with the doors open before going on to the terminus. */
 @keyframes mtg-run {
-  0%   { left: calc(-1 * var(--col) + .55rem - 3.25rem); opacity: 0; }
-  8%   { opacity: 1; }
-  14%, 20% { left: calc(.55rem - 3.25rem); }
-  34%, 40% { left: calc(1 * var(--col) + .55rem - 3.25rem); }
-  54%, 60% { left: calc(2 * var(--col) + .55rem - 3.25rem); }
-  74%, 80% { left: calc(3 * var(--col) + .55rem - 3.25rem); }
+  0.00% { left: calc(-1 * var(--col) + .55rem - 3.25rem); opacity: 0; animation-timing-function: cubic-bezier(.5,0,.3,1); }
+  4.35% { opacity: 1; }
+  13.04% { left: calc(.55rem - 3.25rem); animation-timing-function: linear; }
+  21.74% { left: calc(.55rem - 3.25rem); animation-timing-function: cubic-bezier(.5,0,.3,1); }
+  34.78% { left: calc(1 * var(--col) + .55rem - 3.25rem); animation-timing-function: linear; }
+  43.48% { left: calc(1 * var(--col) + .55rem - 3.25rem); animation-timing-function: cubic-bezier(.5,0,.3,1); }
+  56.52% { left: calc(2 * var(--col) + .55rem - 3.25rem); animation-timing-function: linear; }
+  65.22% { left: calc(2 * var(--col) + .55rem - 3.25rem); animation-timing-function: cubic-bezier(.5,0,.3,1); }
+  78.26% { left: calc(3 * var(--col) + .55rem - 3.25rem); animation-timing-function: linear; }
+  86.96% { left: calc(3 * var(--col) + .55rem - 3.25rem); animation-timing-function: cubic-bezier(.5,0,.3,1); }
   100% { left: calc(4 * var(--col) + .55rem - 3.25rem); opacity: 1; }
 }
 .mtg-train-window { fill: hsl(var(--paper)); }
 .mtg-train-track { display: none; fill: hsl(var(--ink) / .35); }
-.mtg-train-light { fill: #ffd27a; animation: mtg-blink 2.4s ease-in-out 4.8s infinite; }
-@keyframes mtg-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-/* A little rocking on the move. */
-.mtg-train-body { transform-origin: 50% 90%; animation: mtg-rock .5s ease-in-out 1.5s 6 alternate; }
-@keyframes mtg-rock { from { transform: rotate(-.6deg); } to { transform: rotate(.6deg); } }
+.mtg-train-light { fill: #ffd27a; }
+/* The body sits on its springs: it leans back as it pulls away and dips
+   forward under braking, timed to the same legs as mtg-run. */
+.mtg-train-body { transform-box: view-box; transform-origin: 66px 40px; animation: mtg-pitch 11.5s linear 1.4s both; }
+@keyframes mtg-pitch {
+  0.00% { transform: none; }
+  3.26% { transform: rotate(-.7deg); }
+  6.52% { transform: translateY(-.4px); }
+  11.48% { transform: rotate(.9deg); }
+  15.22% { transform: rotate(-.25deg); }
+  21.74% { transform: none; }
+  25.00% { transform: rotate(-.7deg); }
+  28.26% { transform: translateY(-.4px); }
+  33.22% { transform: rotate(.9deg); }
+  36.96% { transform: rotate(-.25deg); }
+  43.48% { transform: none; }
+  46.74% { transform: rotate(-.7deg); }
+  50.00% { transform: translateY(-.4px); }
+  54.96% { transform: rotate(.9deg); }
+  58.70% { transform: rotate(-.25deg); }
+  65.22% { transform: none; }
+  68.48% { transform: rotate(-.7deg); }
+  71.74% { transform: translateY(-.4px); }
+  76.70% { transform: rotate(.9deg); }
+  80.43% { transform: rotate(-.25deg); }
+  86.96% { transform: none; }
+  90.22% { transform: rotate(-.7deg); }
+  93.48% { transform: translateY(-.4px); }
+  98.43% { transform: rotate(.9deg); }
+  100% { transform: none; }
+}
+/* Doors: lit open at each stop while the train waits, and left open at the
+   terminus, where everybody gets off. */
+.mtg-train-door { fill: #ffe8b8; animation: mtg-doors 11.5s linear 1.4s both; }
+@keyframes mtg-doors {
+  0% { fill: hsl(var(--red)); }
+  14.35% { fill: hsl(var(--red)); }
+  15.65% { fill: #ffe8b8; }
+  19.13% { fill: #ffe8b8; }
+  20.43% { fill: hsl(var(--red)); }
+  36.09% { fill: hsl(var(--red)); }
+  37.39% { fill: #ffe8b8; }
+  40.87% { fill: #ffe8b8; }
+  42.17% { fill: hsl(var(--red)); }
+  57.83% { fill: hsl(var(--red)); }
+  59.13% { fill: #ffe8b8; }
+  62.61% { fill: #ffe8b8; }
+  63.91% { fill: hsl(var(--red)); }
+  79.57% { fill: hsl(var(--red)); }
+  80.87% { fill: #ffe8b8; }
+  84.35% { fill: #ffe8b8; }
+  85.65% { fill: hsl(var(--red)); }
+  100.00% { fill: hsl(var(--red)); }
+  100% { fill: #ffe8b8; }
+}
 
 /* Call the train to the station under the pointer (or keyboard focus). */
 .mtg-track:has(.mtg-line li:nth-child(1) a:is(:hover, :focus-visible)) .mtg-train { --at: 0; }
@@ -490,8 +547,18 @@ html.js .reveal[data-inview="true"] { opacity: 1; transform: none; }
     width: 5rem;
     left: auto; right: 0; top: calc(4.5 * var(--row) - 1rem);
     transition: none;
-    animation: mtg-pull-in 1.6s cubic-bezier(.22,1,.36,1) 1.6s backwards;
+    animation: mtg-pull-in 3.6s cubic-bezier(.2,.75,.3,1) 1.4s backwards;
   }
+  /* One long braking run into the platform, then the doors open. */
+  .mtg-train-body { animation: mtg-brake 3.6s linear 1.4s both; }
+  @keyframes mtg-brake {
+    0%, 55% { transform: none; }
+    85% { transform: rotate(-1deg); }
+    94% { transform: rotate(.3deg); }
+    100% { transform: none; }
+  }
+  .mtg-train-door { animation: mtg-doors-end 3.6s linear 1.4s both; }
+  @keyframes mtg-doors-end { 0%, 96% { fill: hsl(var(--red)); } 100% { fill: #ffe8b8; } }
   @keyframes mtg-pull-in {
     from { transform: translateX(110%); opacity: 0; }
     30%  { opacity: 1; }
