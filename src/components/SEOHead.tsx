@@ -147,7 +147,7 @@ export default function SEOHead(props: SEOProps) {
     jsonLd,
     author = "Antony Addy",
     geoRegion = "FR-83",
-    geoPlacename = "Fréjus, Var & Alpes-Maritimes, France",
+    geoPlacename = "Fréjus, Var, France",
     section,
     tags,
   } = props;

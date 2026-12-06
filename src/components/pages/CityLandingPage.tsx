@@ -31,6 +31,9 @@ export interface CityPageProps {
   otherCities: { name: string; path: string }[];
   /** Show the January 2027 launch film (Fréjus and Saint-Raphaël). */
   launchFilm?: boolean;
+  /** Outside Fréjus/Saint-Raphaël: lessons by visio; in person only through
+   *  training centres and schools. Changes the "in brief" facts and a heading. */
+  remote?: boolean;
 }
 
 const ADDRESS = {
@@ -43,7 +46,7 @@ const ADDRESS = {
 };
 
 export const CityLandingPage: React.FC<CityPageProps> = ({
-  seo, city, h1, intro, localSections = [], whoIAm, howItWorks, areaServed, faqs, otherCities, launchFilm = false,
+  seo, city, h1, intro, localSections = [], whoIAm, howItWorks, areaServed, faqs, otherCities, launchFilm = false, remote = false,
 }) => {
   const localBusinessJsonLd = {
     '@context': 'https://schema.org',
@@ -101,8 +104,10 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
       <Section tone="white" size="sm" aria-label="La formation en bref">
         <dl className="grid gap-6 sm:grid-cols-3">
           {[
-            { label: 'Sur place', value: `${city} et les environs` },
-            { label: 'À distance', value: 'Partout en France' },
+            remote
+              ? { label: 'En présentiel', value: 'Via les organismes de formation' }
+              : { label: 'Sur place', value: `${city} et les environs` },
+            { label: 'À distance', value: remote ? 'En visio, à vos horaires' : 'Partout en France' },
             { label: 'Pour qui', value: 'Entreprises, cadres, particuliers et étudiants' },
           ].map((f) => (
             <div key={f.label} className="border-t-[3px] border-signal pt-4">
@@ -142,7 +147,7 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
           </Reveal>
           <Reveal>
             <Eyebrow>Comment ça se passe</Eyebrow>
-            <h2 className="h2 mt-3">Près de chez vous</h2>
+            <h2 className="h2 mt-3">{remote ? `Depuis ${city}, en visio` : 'Près de chez vous'}</h2>
             <p className="lede mt-5">{howItWorks}</p>
             <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink">
               <MapPin className="h-4 w-4 text-red" aria-hidden="true" />

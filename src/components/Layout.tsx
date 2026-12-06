@@ -282,7 +282,7 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
                 <img src="/brand/antony-addy-logo-white.svg" alt="Antony Addy" width="125" height="64" loading="lazy" className="h-14 w-auto" />
               </Link>
               <p className="mt-5 max-w-sm leading-relaxed">{t('footer.tagline', { years: EXPERIENCE_FLOOR })}</p>
-              <p className="mt-4 flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--red-bright))]" aria-hidden="true" />Fréjus · Var &amp; Alpes-Maritimes · À distance partout</p>
+              <p className="mt-4 flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--red-bright))]" aria-hidden="true" />Fréjus, Saint-Raphaël et alentours · À distance partout</p>
             </div>
 
             <nav className="md:col-span-2" aria-label="Formations">

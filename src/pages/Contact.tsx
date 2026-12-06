@@ -33,7 +33,7 @@ const SUBJECTS = [
     hints: [
       'Votre niveau actuel (ou votre score au test de positionnement)',
       'Votre objectif : réunions, présentations, entretien, certification…',
-      'Pour vous ou une équipe, en présentiel (Var, Alpes-Maritimes) ou à distance',
+      'Pour vous ou une équipe, en présentiel (Fréjus, Saint-Raphaël et alentours) ou à distance',
     ],
     placeholder: "Ex. : je dois animer des réunions en anglais d'ici trois mois. Niveau intermédiaire, à distance de préférence.",
   },
@@ -327,7 +327,7 @@ const Contact = () => {
   return <>
       <SEOHead 
         title="Contact : formation en anglais, devis gratuit"
-        description="Formation ou cours d'anglais sur la Côte d'Azur ou à distance : contactez Antony Addy. Premier échange gratuit, réponse sous 24 h ouvrées."
+        description="Formation ou cours d'anglais à Fréjus, Saint-Raphaël ou à distance : contactez Antony Addy. Premier échange gratuit, réponse sous 24 h ouvrées."
         keywords={["contact formateur anglais", "devis création site web", "contact formateur IA", "devis formation", "WhatsApp", "email formations"]}
         canonicalUrl="https://www.antonyaddy.com/contact"
         image="https://www.antonyaddy.com/og/antonyaddy-anglais.jpg"
@@ -586,7 +586,7 @@ const Contact = () => {
               </form>
               
               <p className="text-sm body-muted mt-4 text-center">
-                Réponse sous 24 h ouvrées • Présentiel Var & Alpes-Maritimes • Distanciel France entière et international
+                Réponse sous 24 h ouvrées • Présentiel Fréjus, Saint-Raphaël et alentours • Distanciel France entière et international
               </p>
             </div>
 
@@ -669,7 +669,8 @@ const Contact = () => {
                     <div>
                       <p className="font-semibold text-ink">Zone d'intervention</p>
                       <p className="body-muted">
-                        Présentiel : Var & Alpes-Maritimes (basé à Fréjus)<br />
+                        Présentiel : Fréjus, Saint-Raphaël et alentours<br />
+                        Organismes de formation : de Toulon à Nice<br />
                         Distanciel : France entière et international
                       </p>
                     </div>

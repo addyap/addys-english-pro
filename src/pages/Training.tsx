@@ -114,7 +114,7 @@ const Training = () => {
   // The practical facts at a glance, near the top: the full detail stays in
   // "Informations pratiques" (#modalites) further down.
   const summary = [
-    { label: 'Format', value: 'Individuel ou petit groupe, à distance ou en présentiel (Var, Alpes-Maritimes)' },
+    { label: 'Format', value: 'Individuel ou petit groupe, à distance ou en présentiel (Fréjus, Saint-Raphaël et alentours)' },
     { label: 'Pour commencer', value: 'Premier échange sous 24 h ouvrées, puis test de positionnement' },
     { label: 'Programme', value: 'Sur mesure : objectifs, durée et rythme fixés avec vous' },
     { label: 'Démarrage', value: `Généralement sous ${ACCESS_LEAD_TIME} après le devis` },
@@ -161,7 +161,7 @@ const Training = () => {
     <>
       <SEOHead
         title="Formations d'anglais professionnel | Antony Addy"
-        description="Formations d'anglais professionnel sur mesure pour entreprises, cadres et particuliers. Présentiel (Var, Alpes-Maritimes) ou à distance. Devis gratuit."
+        description="Formations d'anglais professionnel sur mesure pour entreprises, cadres et particuliers. Présentiel à Fréjus et Saint-Raphaël ou à distance. Devis gratuit."
         canonicalUrl="https://www.antonyaddy.com/offres-de-formation"
         enableOrgJsonLd
         enableWebSiteJsonLd
@@ -182,7 +182,7 @@ const Training = () => {
       />
       <CourseSchema
         name="Formations d'anglais professionnel"
-        description="Formations personnalisées en anglais professionnel pour adultes, en ligne partout en France et dans le monde ou en présentiel dans le Var et les Alpes-Maritimes."
+        description="Formations personnalisées en anglais professionnel pour adultes, en ligne partout en France et dans le monde ou en présentiel à Fréjus, Saint-Raphaël et alentours."
         provider={{
           name: "Antony Addy",
           url: "https://www.antonyaddy.com"
@@ -324,7 +324,7 @@ const Training = () => {
           <div className="card card-pad">
             <MapPin className="h-6 w-6 text-red" aria-hidden="true" />
             <h3 className="h3 mt-4">En présentiel</h3>
-            <p className="mt-2 body-muted">Var &amp; Alpes-Maritimes : Fréjus, Saint-Raphaël, Cannes, Antibes, Nice, Monaco.</p>
+            <p className="mt-2 body-muted">Fréjus, Saint-Raphaël et alentours. Pour les organismes de formation : de Toulon à Nice.</p>
             <p className="mt-3 text-sm text-ink">Séances individuelles ou petits groupes · Rythme flexible, selon vos besoins</p>
           </div>
         </div>

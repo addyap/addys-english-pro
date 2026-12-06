@@ -30,7 +30,7 @@ const About = () => {
       "name": "English Language Trainer",
       "occupationLocation": {
         "@type": "AdministrativeArea",
-        "name": "Var & Alpes-Maritimes, France"
+        "name": "Fréjus, Saint-Raphaël et alentours, France"
       }
     }
   };
@@ -123,7 +123,7 @@ const About = () => {
               (<a href="https://ia.antonyaddy.com/" target="_blank" rel="noopener">ia.antonyaddy.com</a>).
             </p>
             <p>
-              <strong>Britannique de naissance</strong>, je vis et travaille en France depuis plus de {EXPERIENCE_FLOOR} ans. J'enseigne l'anglais à des adultes dans des contextes professionnels exigeants : entreprises, écoles de commerce, organismes de formation, et accompagnement de personnes en reconversion ou en recherche d'emploi.
+              <strong>Britannique de naissance</strong>, je vis et travaille en France depuis plus de 25 ans. J'enseigne l'anglais à des adultes dans des contextes professionnels exigeants : entreprises, écoles de commerce, organismes de formation, et accompagnement de personnes en reconversion ou en recherche d'emploi.
             </p>
             <p>
               Ma certification <strong>Formateur Professionnel d'Adultes (FPA)</strong>, obtenue en 2017, atteste d'une pédagogie rigoureuse, centrée sur les résultats. Je ne vous fais pas mémoriser des règles abstraites : je vous aide à <em>parler, écrire et comprendre</em> l'anglais dans votre quotidien professionnel.
@@ -184,7 +184,7 @@ const About = () => {
           <div className="card card-pad">
             <h3 className="h3">Zone d'intervention</h3>
             <p className="mt-4 flex items-start gap-2 text-[.9375rem] text-ink"><Globe className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">En ligne</strong> : partout en France et à l'étranger</span></p>
-            <p className="mt-3 flex items-start gap-2 text-[.9375rem] text-ink"><MapPin className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">En présentiel</strong> : Var et Alpes-Maritimes, Fréjus, Saint-Raphaël, Cannes, Antibes, Nice, Monaco</span></p>
+            <p className="mt-3 flex items-start gap-2 text-[.9375rem] text-ink"><MapPin className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">En présentiel</strong> : Fréjus, Saint-Raphaël et alentours ; de Toulon à Nice pour les organismes de formation</span></p>
           </div>
         </div>
       </Section>

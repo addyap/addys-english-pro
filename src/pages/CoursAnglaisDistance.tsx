@@ -32,7 +32,7 @@ const CoursAnglaisDistance = () => (
       "La même convention de formation qu'en présentiel pour les entreprises",
     ]}
     faqs={[
-      { q: "Les cours à distance sont-ils aussi efficaces qu'en présentiel ?", a: "Oui, pour l'essentiel de ce qui fait progresser : parler, être corrigé, recommencer. La visio a même des avantages : supports partagés à l'écran, aucun temps perdu en trajet, et une régularité plus facile à tenir. Si vous êtes dans le Var ou les Alpes-Maritimes, on peut aussi combiner les deux." },
+      { q: "Les cours à distance sont-ils aussi efficaces qu'en présentiel ?", a: "Oui, pour l'essentiel de ce qui fait progresser : parler, être corrigé, recommencer. La visio a même des avantages : supports partagés à l'écran, aucun temps perdu en trajet, et une régularité plus facile à tenir. Si vous êtes à Fréjus, Saint-Raphaël ou alentour, on peut aussi combiner les deux." },
       { q: "De quoi ai-je besoin ?", a: "D'une connexion internet correcte et d'un ordinateur, d'une tablette ou d'un téléphone équipé d'un micro. Un casque ou des écouteurs améliorent nettement le confort. Je vous envoie le lien de chaque séance ; aucune installation compliquée." },
       { q: "Puis-je suivre les cours depuis l'étranger ?", a: "Oui. J'accompagne des apprenants partout en France et à l'étranger ; on cale simplement les séances en tenant compte du décalage horaire." },
       { q: "Mon entreprise peut-elle financer une formation à distance ?", a: "Oui. En tant qu'organisme de formation déclaré, je fournis une convention de formation à votre employeur, exactement comme en présentiel. Ces formations ne sont pas éligibles au CPF : elles sont financées par l'entreprise ou à titre personnel." },

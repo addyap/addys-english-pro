@@ -70,8 +70,8 @@ const CGV = () => {
             <li>Préparation à des situations professionnelles ciblées : réunions, présentations, négociations, entretiens, correspondance écrite.</li>
           </ul>
           <p>
-            Les prestations sont dispensées en présentiel dans le Var et les
-            Alpes-Maritimes, et à distance partout en France et à l'international.
+            Les prestations sont dispensées en présentiel à Fréjus, Saint-Raphaël et alentours (de Toulon
+            à Nice pour les organismes de formation), et à distance partout en France et à l'international.
           </p>
 
           <h2>Article 4 — Accessibilité et situation de handicap</h2>

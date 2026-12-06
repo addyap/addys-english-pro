@@ -7,13 +7,13 @@ const AnglaisEntreprise = () => (
   <AudienceLandingPage
     launchFilm
     seo={{
-      title: "Formation anglais en entreprise — Var & Alpes-Maritimes",
+      title: "Formation anglais en entreprise — Fréjus, Saint-Raphaël, visio",
       description: "Formations d'anglais sur-mesure pour vos équipes et cadres. Convention de formation, présentiel ou distance. Formateur natif britannique certifié FPA.",
       canonical: "https://www.antonyaddy.com/anglais-entreprise",
       image: "/og/anglais-entreprise.jpg",
     }}
     h1="Formation d'anglais en entreprise"
-    sub="Formation sur-mesure pour vos équipes, vos cadres, et votre direction. En présentiel dans le Var et les Alpes-Maritimes, ou à distance partout en France."
+    sub="Formation sur-mesure pour vos équipes, vos cadres, et votre direction. En présentiel à Fréjus, Saint-Raphaël et alentours, ou à distance partout en France."
     pourQui="Je travaille avec des entreprises de toutes tailles qui veulent former leurs équipes à l'anglais professionnel : PME locales, groupes internationaux, start-ups en croissance. Chaque programme est conçu spécifiquement pour votre contexte, vos objectifs, et le niveau de vos collaborateurs."
     comment={[
       "Tout démarre par un échange pour comprendre votre contexte : votre secteur, les missions de vos collaborateurs, leur niveau actuel, et les situations concrètes dans lesquelles ils doivent utiliser l'anglais. Je construis ensuite un programme aligné sur ces enjeux, encadré par une convention de formation conforme aux exigences administratives.",

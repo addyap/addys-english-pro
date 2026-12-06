@@ -12,9 +12,10 @@ const OTHER_CITIES = [
 
 const CoursAnglaisCannes = () => (
   <CityLandingPage
+    remote
     seo={{
-      title: "Cours d'anglais Cannes — Formateur natif britannique",
-      description: "Cours d'anglais sur-mesure à Cannes, Mougins, Mandelieu et Le Cannet. Formateur natif britannique certifié FPA. Présentiel ou distance.",
+      title: "Cours d'anglais Cannes — en visio avec un formateur britannique",
+      description: "Cours d'anglais en visio pour Cannes, Mougins, Mandelieu et Le Cannet, avec un formateur britannique certifié FPA. Préparation aux salons et événements.",
       canonical: "https://www.antonyaddy.com/cours-anglais-cannes",
       image: "/og/cours-anglais-cannes.jpg",
       geoRegion: "FR-06",
@@ -22,7 +23,7 @@ const CoursAnglaisCannes = () => (
     }}
     city="Cannes"
     h1="Apprenez l'anglais à Cannes avec un formateur britannique"
-    intro="Je propose des cours d'anglais sur-mesure à Cannes et dans le bassin cannois (Mougins, Mandelieu, Le Cannet). Formations en présentiel ou à distance, adaptées à votre profil et vos objectifs."
+    intro="Des cours d'anglais sur mesure pour Cannes et le bassin cannois (Mougins, Mandelieu, Le Cannet), en visio, en direct avec votre formateur, et adaptés à votre profil et vos objectifs. En présentiel, j'interviens pour les organismes de formation."
     localSections={[
       {
         h2: "Cannes, une ville d'événements internationaux",
@@ -33,13 +34,13 @@ const CoursAnglaisCannes = () => (
         body: "Beaucoup de mes clients du bassin cannois cherchent une montée en puissance avant une échéance précise : un salon, une prise de parole, une série de rendez-vous internationaux. Je propose des formats intensifs de préparation, centrés sur la prise de parole, la négociation et l'anglais de la relation client. Le planning s'adapte aux périodes de forte activité — y compris tôt le matin ou en fin de journée — et la formule distance permet de garder le rythme même en pleine saison événementielle.",
       },
     ]}
-    whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié FPA, plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'interviens régulièrement sur le bassin cannois pour des entreprises, cadres, et particuliers.`}
-    howItWorks="Présentiel à Cannes et alentour (Mougins, Mandelieu, Le Cannet) ou distance, selon ce qui vous convient. Première séance d'évaluation, puis programme construit autour de votre situation. Planning flexible, particulièrement utile pendant les périodes de forte activité événementielle à Cannes."
+    whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié FPA, plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'accompagne en visio des entreprises, cadres et particuliers du bassin cannois, et j'interviens en présentiel pour des organismes de formation.`}
+    howItWorks="Les séances se font en visio. Tout commence par un premier échange gratuit, puis un programme construit autour de votre situation. Planning souple, particulièrement utile pendant les périodes de forte activité événementielle à Cannes."
     areaServed={['Cannes', 'Mougins', 'Mandelieu-la-Napoule', 'Le Cannet', 'Vallauris']}
     faqs={[
-      { q: "Vous déplacez-vous à Mougins et Mandelieu ?", a: "Oui, l'ensemble du bassin cannois est inclus : Cannes, Mougins, Mandelieu, Le Cannet, Vallauris et communes proches." },
+      { q: "Vous déplacez-vous à Cannes ?", a: "Pour les organismes de formation, oui. Pour les entreprises, cadres et particuliers du bassin cannois (Cannes, Mougins, Mandelieu, Le Cannet), les cours se font en visio : même programme sur mesure, sans trajet." },
       { q: "Préparation à des événements professionnels (festivals, salons) ?", a: "Oui, je prépare régulièrement des clients à des prises de parole, négociations ou interactions clients dans le cadre d'événements internationaux." },
-      { q: "Cours pour particuliers à Cannes ?", a: "Oui, j'accompagne des particuliers à votre domicile ou à distance, selon votre préférence et votre planning." },
+      { q: "Cours pour particuliers à Cannes ?", a: "Oui, en visio, à vos horaires." },
     ]}
     otherCities={OTHER_CITIES}
   />
