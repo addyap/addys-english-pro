@@ -4,6 +4,7 @@ import type { RouteRecord } from "vite-react-ssg";
 
 import { AppShell, LayoutShell } from "./AppShell";
 import NotFound from "./pages/NotFound";
+import RouteError from "./components/RouteError";
 
 /** Helper: lazy-load a page module whose default export is the component. */
 const page = (loader: () => Promise<{ default: React.ComponentType }>) =>
@@ -12,6 +13,8 @@ const page = (loader: () => Promise<{ default: React.ComponentType }>) =>
 export const routes: RouteRecord[] = [
   {
     element: <AppShell />,
+    // A tab left open across a deploy reloads instead of erroring.
+    errorElement: <RouteError />,
     children: [
       // All marketing routes wrapped in <Layout>
       {

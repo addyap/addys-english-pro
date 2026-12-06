@@ -5,6 +5,7 @@ import "./ssg-shims";
 
 import { ViteReactSSG } from "vite-react-ssg";
 import { routes } from "./routes";
+import * as staleDeploy from "./lib/staleDeploy";
 import "./index.css";
 
 /**
@@ -22,6 +23,12 @@ export const createRoot = ViteReactSSG(
   { routes },
   async ({ isClient }) => {
     if (!isClient) return;
+
+    // An old tab asking for a JavaScript chunk that a deploy removed: load
+    // the page again to get the new build (see lib/staleDeploy).
+    window.addEventListener("vite:preloadError", (event) => {
+      if (staleDeploy.reloadForNewDeploy()) event.preventDefault();
+    });
 
     // Web Vitals reporting (registers PerformanceObservers on import)
     await import("./monitor/vitals");
