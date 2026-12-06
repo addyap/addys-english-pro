@@ -13,6 +13,9 @@ import { LAUNCH_FILM_TRANSCRIPT as TRANSCRIPT } from '@/data/launchFilm';
  * on screen (its subtitles are burned in) and the full transcript sits under
  * it, for people who can't watch or listen.
  */
+/** The blog article announcing the January 2027 small groups. */
+const SMALL_GROUPS_ARTICLE = '/blog/cours-anglais-petit-groupe-frejus-saint-raphael';
+
 /** Heading and pitch per context: the remote page talks about visio, not two towns. */
 const COPY = {
   local: {
@@ -54,6 +57,15 @@ export const LaunchFilm: React.FC<{
             >
               Réserver mon premier échange <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            {variant === 'local' && (
+              <Link
+                to={SMALL_GROUPS_ARTICLE}
+                className="link-arrow"
+                onClick={() => trackEvent('launch_film_article_click', { page, target: SMALL_GROUPS_ARTICLE })}
+              >
+                Les cours en petit groupe <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
           </div>
           <details className="mt-8 max-w-prose text-sm body-muted">
             <summary className="cursor-pointer font-semibold text-ink">Lire la transcription du film</summary>

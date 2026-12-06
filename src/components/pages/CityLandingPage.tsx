@@ -11,7 +11,8 @@ import { QuoteRow } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
 import { PRICE_RANGE } from '@/lib/utils';
 
-export interface CityFAQ { q: string; a: string }
+/** `link` shows under the answer on the page; the FAQ JSON-LD keeps the plain text. */
+export interface CityFAQ { q: string; a: string; link?: { to: string; label: string } }
 export interface CitySection { h2: string; body: string }
 /** A local photo: public/photos/<name>-{800,1200}.webp, 16:9. */
 export interface CityPhoto { name: string; alt: string; caption: string }
@@ -206,7 +207,19 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
       <Section tone="white" aria-labelledby="city-faq">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
           <SectionHeader id="city-faq" eyebrow="FAQ" title="Questions fréquentes" className="lg:mb-0" />
-          <FaqList items={faqs} />
+          <FaqList
+            items={faqs.map((f) => ({
+              q: f.q,
+              a: f.link ? (
+                <>
+                  <p>{f.a}</p>
+                  <p className="mt-2">
+                    <Link to={f.link.to} className="link-arrow">{f.link.label} <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                  </p>
+                </>
+              ) : f.a,
+            }))}
+          />
         </div>
       </Section>
 
