@@ -233,7 +233,7 @@ const Home = () => {
             <ul className="mt-6 flex flex-wrap gap-2">
               <li className="chip chip-static">Présentiel &amp; distanciel</li>
               <li className="chip chip-static">Tous niveaux, A1 à C1</li>
-              <li className="chip chip-static">TOEIC, Linguaskill, Cambridge</li>
+              <li className="chip chip-static">Préparation examens et certifications</li>
             </ul>
             <div className="mt-8">
               <Link to="/offres-de-formation" className="btn btn-dark">
