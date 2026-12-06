@@ -5,6 +5,7 @@ import { Reveal } from '@/components/motion/Reveal';
 import { Section, Eyebrow } from '@/components/site/primitives';
 import LazyVideo from '@/components/site/LazyVideo';
 import { trackEvent } from '@/lib/analytics';
+import { LAUNCH_FILM_TRANSCRIPT as TRANSCRIPT } from '@/data/launchFilm';
 
 /*
  * The January 2027 launch film (rendered in video/, Promo-Film), as a section:
@@ -12,34 +13,36 @@ import { trackEvent } from '@/lib/analytics';
  * on screen (its subtitles are burned in) and the full transcript sits under
  * it, for people who can't watch or listen.
  */
-const TRANSCRIPT = [
-  'Hello, I’m Antony Addy. Dès janvier 2027, de nouvelles formations d’anglais à Fréjus et Saint-Raphaël.',
-  'Nouveau : des cours d’anglais en petits groupes.',
-  'Pour les entreprises, des formations sur mesure, directement dans vos locaux.',
-  'Particuliers, étudiants, cadres et dirigeants : chacun son programme.',
-  'En présentiel près de chez vous, ou à distance, en visio.',
-  'Je suis britannique, je vis en France depuis vingt-six ans, et je suis certifié Formateur Professionnel d’Adultes.',
-  'Mes stagiaires en parlent mieux que moi.',
-  'À l’écran : « Je recommande vivement Mr Addy pour son professionnalisme, son enthousiasme, sa capacité à s’adapter à différents niveaux. » Adrien Kowalski, expert produit, automobile. « Grâce à son soutien constant et à son encouragement, nous avons tous obtenu de bons résultats. » Nathalie Le Ménach, conseillère en formation continue.',
-  'Votre anglais. Votre rythme. Vos objectifs.',
-  'Intéressé ? Le premier échange est offert. Rendez-vous sur antonyaddy.com, ou appelez-moi au 06 49 82 98 26. See you soon!',
-];
+/** Heading and pitch per context: the remote page talks about visio, not two towns. */
+const COPY = {
+  local: {
+    eyebrow: 'Nouveau · dès janvier 2027',
+    title: 'Formations d’anglais à Fréjus et Saint-Raphaël',
+    lede: 'En petit groupe, en individuel, en entreprise ou en visio. Préparation aux certifications et examens.',
+  },
+  remote: {
+    eyebrow: 'Le film · 1 minute',
+    title: 'Un vrai formateur, en visio, où que vous soyez',
+    lede: 'En individuel ou en petit groupe, à vos horaires, depuis chez vous ou votre bureau. Préparation aux certifications et examens.',
+  },
+} as const;
 
 export const LaunchFilm: React.FC<{
   /** Analytics page key (and the heading id's suffix). */
   page: string;
   tone?: 'paper' | 'white' | 'sand';
-}> = ({ page, tone = 'white' }) => {
+  /** 'remote' for the visio page: same film, heading about learning online. */
+  variant?: keyof typeof COPY;
+}> = ({ page, tone = 'white', variant = 'local' }) => {
+  const copy = COPY[variant];
   const id = `launch-film-${page.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home'}`;
   return (
     <Section tone={tone} aria-labelledby={id}>
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
         <Reveal>
-          <Eyebrow>Nouveau · dès janvier 2027</Eyebrow>
-          <h2 id={id} className="h2 mt-3">Formations d’anglais à Fréjus et Saint-Raphaël</h2>
-          <p className="lede mt-5">
-            En petit groupe, en individuel, en entreprise ou en visio. Préparation aux certifications et examens.
-          </p>
+          <Eyebrow>{copy.eyebrow}</Eyebrow>
+          <h2 id={id} className="h2 mt-3">{copy.title}</h2>
+          <p className="lede mt-5">{copy.lede}</p>
           <p className="mt-4 body-muted">
             Parlons de vos projets et de vos objectifs : le premier échange est offert.
           </p>

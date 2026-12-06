@@ -1,5 +1,6 @@
 import React from 'react';
 import LaunchFilm from '@/components/site/LaunchFilm';
+import { LAUNCH_FILM_JSONLD } from '@/data/launchFilm';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
@@ -27,13 +28,15 @@ export interface AudiencePageProps {
   eyebrow?: string;
   /** Show the January 2027 launch film. */
   launchFilm?: boolean;
+  /** Which heading the film gets: 'remote' on the visio page. */
+  filmVariant?: 'local' | 'remote';
 }
 
 /** Template for the four audience pages and the remote-learning page. */
 export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
   seo, h1, sub, pourQui, comment, benefits, faqs, closingPitch,
   ctaHref = '/contact?sujet=anglais', ctaLabel = 'Demander un devis', showcase,
-  eyebrow = 'Formation en anglais · Selon votre profil', launchFilm = false,
+  eyebrow = 'Formation en anglais · Selon votre profil', launchFilm = false, filmVariant = 'local',
 }) => {
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -48,7 +51,7 @@ export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
 
   return (
     <>
-      <SEOHead title={seo.title} description={seo.description} canonicalUrl={seo.canonical} image={seo.image} jsonLd={faqJsonLd} />
+      <SEOHead title={seo.title} description={seo.description} canonicalUrl={seo.canonical} image={seo.image} jsonLd={launchFilm ? [faqJsonLd, LAUNCH_FILM_JSONLD] : faqJsonLd} />
 
       <PageHero
         eyebrow={eyebrow}
@@ -98,7 +101,7 @@ export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
         <div className="mt-8"><Link to="/temoignages" className="link-arrow">Tous les témoignages <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div>
       </Section>
 
-      {launchFilm && <LaunchFilm page={page} tone="white" />}
+      {launchFilm && <LaunchFilm page={page} tone="white" variant={filmVariant} />}
 
       <Section aria-labelledby="faq" width="narrow">
         <SectionHeader id="faq" eyebrow="FAQ" title="Questions fréquentes" />

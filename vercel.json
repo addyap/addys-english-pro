@@ -152,6 +152,11 @@
       "permanent": true
     },
     {
+      "source": "/visio",
+      "destination": "/cours-anglais-a-distance",
+      "permanent": false
+    },
+    {
       "source": "/a-propos",
       "destination": "/qui-je-suis",
       "permanent": true

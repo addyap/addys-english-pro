@@ -1,0 +1,32 @@
+/** The January 2027 launch film: its transcript and its schema.org markup. */
+
+export const LAUNCH_FILM_TRANSCRIPT = [
+  'Hello, I’m Antony Addy. Dès janvier 2027, de nouvelles formations d’anglais à Fréjus et Saint-Raphaël.',
+  'Nouveau : des cours d’anglais en petits groupes.',
+  'Pour les entreprises, des formations sur mesure, directement dans vos locaux.',
+  'Particuliers, étudiants, cadres et dirigeants : chacun son programme.',
+  'En présentiel près de chez vous, ou à distance, en visio.',
+  'Je suis britannique, je vis en France depuis vingt-six ans, et je suis certifié Formateur Professionnel d’Adultes.',
+  'Mes stagiaires en parlent mieux que moi.',
+  'À l’écran : « Je recommande vivement Mr Addy pour son professionnalisme, son enthousiasme, sa capacité à s’adapter à différents niveaux. » Adrien Kowalski, expert produit, automobile. « Grâce à son soutien constant et à son encouragement, nous avons tous obtenu de bons résultats. » Nathalie Le Ménach, conseillère en formation continue.',
+  'Votre anglais. Votre rythme. Vos objectifs.',
+  'Intéressé ? Le premier échange est offert. Rendez-vous sur antonyaddy.com, ou appelez-moi au 06 49 82 98 26. See you soon!',
+];
+
+/**
+ * schema.org VideoObject for the film, so Google can list it in video results.
+ * Pages that show the film add it to their JSON-LD.
+ */
+export const LAUNCH_FILM_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'Formations d’anglais à Fréjus, Saint-Raphaël et en visio, dès janvier 2027',
+  description: 'Antony Addy, formateur d’anglais britannique certifié FPA, présente ses formations : cours en petits groupes, formations sur mesure en entreprise, programmes pour particuliers, étudiants, cadres et dirigeants, en présentiel à Fréjus et Saint-Raphaël ou à distance en visio.',
+  thumbnailUrl: ['https://www.antonyaddy.com/video/formations-anglais-2027.webp'],
+  contentUrl: 'https://www.antonyaddy.com/video/formations-anglais-2027.mp4',
+  uploadDate: '2026-12-05T12:00:00+01:00',
+  duration: 'PT1M1S',
+  inLanguage: 'fr-FR',
+  transcript: LAUNCH_FILM_TRANSCRIPT.join(' '),
+  author: { '@type': 'Person', name: 'Antony Addy' },
+};

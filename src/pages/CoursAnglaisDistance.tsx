@@ -7,6 +7,7 @@ import { EXPERIENCE_FLOOR } from '@/lib/utils';
 const CoursAnglaisDistance = () => (
   <AudienceLandingPage
     launchFilm
+    filmVariant="remote"
     seo={{
       title: "Cours d'anglais à distance, en visio avec un formateur",
       description: "Cours d'anglais en visio, en direct avec un formateur britannique certifié FPA. Individuel ou petit groupe, partout en France et à l'étranger, à vos horaires.",

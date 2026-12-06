@@ -1,5 +1,6 @@
 import React from 'react';
 import LaunchFilm from '@/components/site/LaunchFilm';
+import { LAUNCH_FILM_JSONLD } from '@/data/launchFilm';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
@@ -77,7 +78,7 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
         image={seo.image}
         geoRegion={seo.geoRegion}
         geoPlacename={seo.geoPlacename}
-        jsonLd={[localBusinessJsonLd, faqJsonLd]}
+        jsonLd={launchFilm ? [localBusinessJsonLd, faqJsonLd, LAUNCH_FILM_JSONLD] : [localBusinessJsonLd, faqJsonLd]}
       />
 
       <PageHero
@@ -112,6 +113,10 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
         </dl>
       </Section>
 
+      {/* The launch film sits high, right after the essentials: most visitors
+          never scroll past the local prose below. */}
+      {launchFilm && <LaunchFilm page={page} tone="paper" />}
+
       {/* Local context: unique per city. */}
       {localSections.length > 0 && (
         <Section aria-label={`L'anglais à ${city}`}>
@@ -127,8 +132,6 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
           </div>
         </Section>
       )}
-
-      {launchFilm && <LaunchFilm page={page} tone="white" />}
 
       <Section tone="sand" aria-labelledby="city-who">
         <div className="grid gap-12 lg:grid-cols-2">
