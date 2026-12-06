@@ -1,22 +1,23 @@
-
 {
   "name": "Antony Addy — Formateur d'anglais professionnel",
   "short_name": "Antony Addy",
-  "description": "Formation en anglais professionnel avec Antony Addy, formateur britannique certifié FPA. Côte d'Azur et à distance.",
+  "description": "Formations en anglais professionnel avec Antony Addy, formateur britannique certifié FPA. En présentiel à Fréjus, Saint-Raphaël et alentours, en visio partout ailleurs.",
+  "lang": "fr",
+  "dir": "ltr",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#faf8f4",
-  "theme_color": "#111631",
+  "theme_color": "#faf8f4",
   "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Me contacter", "url": "/contact", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tester mon niveau", "url": "/test-de-positionnement", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Blog", "url": "/blog", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
   ]
 }

@@ -1,4 +1,4 @@
-const VERSION = 'v2.3.1';
+const VERSION = 'v2.4.0';
 const CACHE_NAME = `antonyaddy-${VERSION}`;
 const STATIC_CACHE = `${CACHE_NAME}-static`;
 const PAGES_CACHE = `${CACHE_NAME}-pages`;
@@ -17,7 +17,7 @@ self.addEventListener('message', (event) => {
 // response can't be used to answer a navigation.
 const STATIC_FILES = [
   '/',
-  '/manifest.webmanifest',
+  '/manifest.json',
   '/apple-touch-icon.png',
   '/favicon.ico',
   '/favicon-32x32.png',

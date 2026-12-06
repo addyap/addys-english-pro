@@ -9,7 +9,7 @@ JSON‑LD helpers available: `jsonLdPerson`, `jsonLdOrganization`, `jsonLdBreadc
 `public/robots.txt` and `public/sitemap.xml` are served as-is. Keep `public/health.html` and `public/status.html` JS‑free so they render even if the app bundle fails.
 
 ## PWA
-`public/manifest.webmanifest` + `src/pwa/sw.js` registered in `index.html`. Place icons in `public/icons/` (192/512). Test by "Add to Home Screen" on mobile.
+`public/manifest.json` (linked from `index.html`) and `public/sw.js`. Icons (favicons, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) are drawn from the Formations roundel by `node scripts/generate-icons.mjs`. Test by "Add to Home Screen" on mobile.
 
 ## Analytics
 Set `VITE_GA_ID` in `.env` or assign `window.__GA_ID__` in `index.html`. GA is disabled until a real ID is provided. IP anonymized.
