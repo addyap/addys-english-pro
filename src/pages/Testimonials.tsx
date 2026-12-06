@@ -77,7 +77,7 @@ const Testimonials = () => {
         dateModified={CONTENT_LAST_REVIEWED_ISO}
         enableOrgJsonLd
         enableWebSiteJsonLd
-        image="/og/antonyaddy-anglais.jpg"
+        image="/og/temoignages.jpg"
         imageAlt="Témoignages clients formations anglais Antony Addy"
         jsonLd={[businessSchema, testimonialsJsonLd]}
       />

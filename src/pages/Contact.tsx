@@ -330,7 +330,7 @@ const Contact = () => {
         description="Formation ou cours d'anglais à Fréjus, Saint-Raphaël ou à distance : contactez Antony Addy. Premier échange gratuit, réponse sous 24 h ouvrées."
         keywords={["contact formateur anglais", "devis création site web", "contact formateur IA", "devis formation", "WhatsApp", "email formations"]}
         canonicalUrl="https://www.antonyaddy.com/contact"
-        image="https://www.antonyaddy.com/og/antonyaddy-anglais.jpg"
+        image="/og/contact.jpg"
         imageAlt="Antony Addy — formateur d'anglais, créateur de sites web et formateur en IA générative"
         enableOrgJsonLd
         enableWebSiteJsonLd

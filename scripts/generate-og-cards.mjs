@@ -23,16 +23,21 @@ const PORTRAIT = b64("public/lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28
 
 /** slug → card. `kicker` above, `title` big, `sub` below. */
 const CARDS = [
-  { slug: "antonyaddy-anglais", kicker: "Côte d'Azur & à distance", title: "Formations d'anglais professionnel", sub: "Sur mesure, avec un formateur britannique certifié FPA" },
+  { slug: "antonyaddy-anglais", kicker: "Fréjus, Saint-Raphaël & visio", title: "Formations d'anglais professionnel", sub: "Sur mesure, avec un formateur britannique certifié FPA" },
   { slug: "test-de-positionnement", kicker: "Gratuit · sans inscription", title: "Test de positionnement en anglais", sub: "Du A1 au C1 · 60 questions · résultat immédiat" },
   { slug: "cours-anglais-a-distance", kicker: "En visio · partout", title: "Cours d'anglais à distance", sub: "En direct avec votre formateur, pas une application" },
   { slug: "anglais-entreprise", kicker: "Entreprises", title: "Formation d'anglais en entreprise", sub: "Pour vos équipes, sur site ou à distance" },
   { slug: "anglais-cadres", kicker: "Cadres & dirigeants", title: "Coaching d'anglais individuel", sub: "Confidentiel, à votre rythme et selon vos enjeux" },
   { slug: "anglais-particuliers", kicker: "Particuliers", title: "Cours d'anglais pour adultes", sub: "À votre rythme, selon vos objectifs" },
   { slug: "anglais-etudiants", kicker: "Étudiants", title: "Cours d'anglais pour étudiants", sub: "Examens, TOEIC, Cambridge et entretiens" },
+  { slug: "qui-je-suis", kicker: "Qui je suis", title: "Antony Addy, formateur d'anglais britannique", sub: `Certifié FPA · plus de ${Math.floor((new Date().getFullYear() - 2005) / 10) * 10} ans à former des adultes` },
+  { slug: "offres-de-formation", kicker: "Formations", title: "Toutes les formations d'anglais", sub: "Entreprises, cadres, particuliers, étudiants · présentiel ou visio" },
+  { slug: "temoignages", kicker: "Avis clients", title: "Ce qu'en disent mes apprenants", sub: "Recommandations LinkedIn de cadres, étudiants et entreprises" },
+  { slug: "contact", kicker: "Premier échange gratuit", title: "Parlons de votre formation d'anglais", sub: "Réponse sous 24 h ouvrées" },
   ...["Fréjus", "Saint-Raphaël", "Nice", "Cannes", "Antibes", "Sophia Antipolis"].map((city) => ({
     slug: `cours-anglais-${city.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, "-")}`,
-    kicker: "Présentiel ou à distance",
+    // In person only around Fréjus/Saint-Raphaël; elsewhere lessons are by visio.
+    kicker: ["Fréjus", "Saint-Raphaël"].includes(city) ? "Présentiel ou à distance" : "En visio, en direct",
     title: `Cours d'anglais à ${city}`,
     sub: "Avec un formateur britannique certifié FPA",
   })),

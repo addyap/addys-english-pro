@@ -41,9 +41,9 @@ const About = () => {
         description={`Britannique natif, certifié Formateur Professionnel d'Adultes, ${EXPERIENCE_FLOOR}+ ans à former des adultes à l'anglais professionnel. Basé à Fréjus, présentiel ou à distance.`}
         keywords={["Antony Addy", "formateur anglais", "FPA certifié", "britannique natif", "Var", "Alpes-Maritimes", "Fréjus"]}
         canonicalUrl="https://www.antonyaddy.com/qui-je-suis"
-        image="https://www.antonyaddy.com/lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png"
-        imageWidth={960}
-        imageHeight={960}
+        image="/og/qui-je-suis.jpg"
+        imageWidth={1200}
+        imageHeight={630}
         imageAlt="Antony Addy, formateur d'anglais certifié FPA"
         enableOrgJsonLd
         enableWebSiteJsonLd
