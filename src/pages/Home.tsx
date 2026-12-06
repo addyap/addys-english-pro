@@ -37,9 +37,9 @@ const CLIENT_LOGOS = [
 // ×2, FAQPage) that redundantly re-declared the same business, address and
 // service areas. One canonical business node (ProfessionalService — a
 // LocalBusiness/Organization subtype, so no separate Organization node is
-// needed) for the English arm, one WebSite, one Person carrying the full
-// three-activity identity, and two Service nodes for the IA and website-creation
-// activities on their subdomains, linked by @id. Every real fact
+// needed) for the English arm, one WebSite and one Person, linked by @id.
+// Generative-AI training is a separate business (ia.antonyaddy.com, its own
+// structured data), so it is not declared here. Every real fact
 // from the old markup is preserved; only duplicates are removed. Conflicts were
 // resolved to the real value: email formations@ (not the placeholder contact@),
 // logo /icon-512.png and image /og/antonyaddy-anglais.jpg (the hub social card; the
@@ -99,26 +99,19 @@ const HOME_JSONLD_GRAPH = {
       "@type": "Person",
       "@id": "https://www.antonyaddy.com/#antony-addy",
       name: "Antony Addy",
-      // Antony's three activities. The website and AI services are modelled
-      // as Service nodes below with this Person as their provider.
       jobTitle: [
         "Formateur d'anglais professionnel",
         "Créateur de sites web et d'outils pédagogiques",
-        "Formateur en IA générative",
       ],
       // "depuis 2017" alone read as five years' experience, contradicting the
       // 20+ figure shown on the page. 2017 is the FPA certification date, not
       // the start of the career.
-      description: `Britannique natif, certifié Formateur Professionnel d'Adultes depuis 2017 (${EXPERIENCE_FLOOR}+ ans d'enseignement de l'anglais), également créateur de sites web et d'outils pédagogiques, et formateur en IA générative. Côte d'Azur et à distance.`,
+      description: `Britannique natif, certifié Formateur Professionnel d'Adultes depuis 2017 (${EXPERIENCE_FLOOR}+ ans d'enseignement de l'anglais), également créateur de sites web et d'outils pédagogiques. Côte d'Azur et à distance.`,
       knowsAbout: [
         "Anglais professionnel",
         "Coaching linguistique",
         "Création de sites web",
         "Création d'outils pédagogiques",
-        "Développement web assisté par IA",
-        "IA générative",
-        "ChatGPT",
-        "Ingénierie de prompts",
       ],
       url: "https://www.antonyaddy.com",
       image: "https://www.antonyaddy.com/og/antonyaddy-anglais.jpg",
@@ -130,9 +123,9 @@ const HOME_JSONLD_GRAPH = {
     {
       "@type": "WebSite",
       "@id": "https://www.antonyaddy.com/#website",
-      name: "Antony Addy — Anglais, sites web & IA générative",
+      name: "Antony Addy — Formation en anglais professionnel",
       url: "https://www.antonyaddy.com",
-      description: "Le point de rencontre des trois activités d'Antony Addy : formation en anglais professionnel, création de sites web et d'outils pédagogiques et ateliers d'IA générative — sur la Côte d'Azur et à distance.",
+      description: "Formation en anglais professionnel avec Antony Addy, formateur britannique certifié FPA : entreprises, cadres, particuliers et étudiants, sur la Côte d'Azur et à distance.",
       inLanguage: "fr",
       publisher: { "@id": "https://www.antonyaddy.com/#business" },
       potentialAction: {
@@ -140,24 +133,6 @@ const HOME_JSONLD_GRAPH = {
         target: "https://www.antonyaddy.com/blog?q={search_term_string}",
         "query-input": "required name=search_term_string",
       },
-    },
-    // Antony's two other activities, each provided by the Person above and
-    // living on its own subdomain. Modelling them here lets the hub declare the
-    // full three-activity offer without the English ProfessionalService node
-    // having to pretend to cover them.
-    {
-      "@type": "Service",
-      "@id": "https://www.antonyaddy.com/#service-ia",
-      name: "Formation en IA générative",
-      serviceType: "Formation professionnelle à l'IA générative",
-      description: "Formations à l'IA générative pour gagner en productivité : ChatGPT, prompts et outils IA appliqués à votre métier.",
-      provider: { "@id": "https://www.antonyaddy.com/#antony-addy" },
-      url: "https://ia.antonyaddy.com/",
-      areaServed: [
-        { "@type": "Country", name: "France" },
-        "Worldwide (remote)",
-      ],
-      availableLanguage: ["fr"],
     },
     // No FAQPage node. The one that used to sit here declared a question and
     // answer that appear nowhere in the rendered page — Google requires FAQ
@@ -462,8 +437,7 @@ const Home = () => {
               l’assurance, en réunion, au téléphone ou face à un client.
             </p>
             <p className="mt-4 body-muted">
-              Je crée aussi des sites web avec <a href="https://thevitrine.fr/" target="_blank" rel="noopener" className="text-ink">The Vitrine</a> et
-              j’anime des <a href="https://ia.antonyaddy.com/" target="_blank" rel="noopener" className="text-ink">ateliers d’IA générative</a>.
+              Je crée aussi des sites web avec <a href="https://thevitrine.fr/" target="_blank" rel="noopener" className="text-ink">The Vitrine</a>.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link to="/qui-je-suis" className="btn btn-dark">Mon parcours</Link>

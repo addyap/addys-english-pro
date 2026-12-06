@@ -78,7 +78,7 @@ const About = () => {
       <PageHero
         eyebrow="La personne derrière les formations"
         title="Qui je suis"
-        lede="Britannique natif, certifié FPA : formateur d'anglais, créateur de sites et d'outils numériques, et animateur d'ateliers d'IA générative, sur la Côte d'Azur et à distance."
+        lede="Britannique natif, certifié FPA : formateur d'anglais professionnel pour les adultes, sur la Côte d'Azur et à distance."
         actions={
           <>
             <Link to="/contact" className="btn btn-primary btn-lg">Prendre contact</Link>
@@ -105,7 +105,7 @@ const About = () => {
       <Section tone="white" aria-labelledby="about-story">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
           <div>
-            <SectionHeader id="about-story" eyebrow="Mon parcours" title="Trois activités, un même fil" className="!mb-8" />
+            <SectionHeader id="about-story" eyebrow="Mon parcours" title="Former des adultes à l'anglais, mon métier" className="!mb-8" />
             <blockquote className="border-l-[3px] border-signal pl-5">
               <p className="font-heading text-xl font-semibold leading-snug text-ink">Ce que je crois</p>
               <p className="mt-2 leading-relaxed body-muted">
@@ -115,12 +115,9 @@ const About = () => {
           </div>
           <div className="prose-site">
             <p>
-              J'exerce aujourd'hui trois activités complémentaires : la formation en{' '}
-              <strong>anglais professionnel</strong> — détaillée sur ce site —, la{' '}
-              <strong>création de sites et d'outils numériques</strong>{' '}
-              (<a href="https://thevitrine.fr" target="_blank" rel="noopener">The Vitrine · thevitrine.fr</a>){' '}
-              et la <strong>formation à l'IA générative</strong>{' '}
-              (<a href="https://ia.antonyaddy.com/" target="_blank" rel="noopener">ia.antonyaddy.com</a>).
+              Ce site est consacré à la formation en <strong>anglais professionnel</strong>. Je crée aussi des{' '}
+              <strong>sites et des outils numériques</strong>{' '}
+              (<a href="https://thevitrine.fr" target="_blank" rel="noopener">The Vitrine · thevitrine.fr</a>).
             </p>
             <p>
               <strong>Britannique de naissance</strong>, je vis et travaille en France depuis plus de 25 ans. J'enseigne l'anglais à des adultes dans des contextes professionnels exigeants : entreprises, écoles de commerce, organismes de formation, et accompagnement de personnes en reconversion ou en recherche d'emploi.

@@ -19,10 +19,13 @@ const trainingTitles = new Set([
   'Préparation aux entretiens en anglais'
 ]);
 
-// English training, AI workshops (ia.antonyaddy.com) and a catch-all. Website projects go to
-// The Vitrine (see the note under the choices). `value` is what reaches the
-// notification email's subject line; `key` is what links use to pre-select it:
+// English training and a catch-all. Website projects go to The Vitrine (see
+// the note under the choices). `value` is what reaches the notification
+// email's subject line; `key` is what links use to pre-select it:
 // /contact?sujet=anglais|ia.
+// 'ia' is unlisted: this site is about English only, but ia.antonyaddy.com
+// (a separate business) sends its visitors here with ?sujet=ia, so the AI
+// subject is shown only to visitors who arrive that way (see UNLISTED_SUBJECTS).
 const SUBJECTS = [
   {
     key: 'anglais',
@@ -63,6 +66,9 @@ const SUBJECTS = [
 
 // Heading for visitors who arrive from a service-specific link, so the page
 // acknowledges what they chose instead of restarting with the general offer.
+// Subjects shown only when the visitor's link pre-selected them.
+const UNLISTED_SUBJECTS = new Set<string>(['ia']);
+
 const ARRIVAL_INTROS: Record<string, { title: string; lead: string }> = {
   anglais: {
     title: 'Votre projet de formation en anglais',
@@ -87,15 +93,16 @@ const Contact = () => {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": "Contact - Antony Addy",
-    "description": "Contactez Antony Addy pour une formation en anglais, la création d'un site web ou d'un outil sur mesure, ou un atelier d'IA générative",
+    "description": "Contactez Antony Addy pour une formation en anglais, la création d'un site web ou d'un outil sur mesure",
     "url": "https://www.antonyaddy.com/contact"
   };
 
   useScrollTracking('/contact');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const whatsappLink = useWhatsAppLink();
   const [arrivalKey, setArrivalKey] = useState<string | null>(null);
+  // Visitors sent by ia.antonyaddy.com get the AI WhatsApp message.
+  const whatsappLink = useWhatsAppLink(arrivalKey === 'ia' ? 'ia' : 'default');
 
   const [formData, setFormData] = useState({
     prenom: '',
@@ -328,10 +335,10 @@ const Contact = () => {
       <SEOHead 
         title="Contact : formation en anglais, devis gratuit"
         description="Formation ou cours d'anglais à Fréjus, Saint-Raphaël ou à distance : contactez Antony Addy. Premier échange gratuit, réponse sous 24 h ouvrées."
-        keywords={["contact formateur anglais", "devis création site web", "contact formateur IA", "devis formation", "WhatsApp", "email formations"]}
+        keywords={["contact formateur anglais", "devis création site web", "devis formation", "WhatsApp", "email formations"]}
         canonicalUrl="https://www.antonyaddy.com/contact"
         image="/og/contact.jpg"
-        imageAlt="Antony Addy — formateur d'anglais, créateur de sites web et formateur en IA générative"
+        imageAlt="Antony Addy — formateur d'anglais et créateur de sites web"
         enableOrgJsonLd
         enableWebSiteJsonLd
         jsonLd={[contactJsonLd, {
@@ -353,7 +360,7 @@ const Contact = () => {
         title={arrivalKey && ARRIVAL_INTROS[arrivalKey] ? ARRIVAL_INTROS[arrivalKey].title : 'Prenons contact'}
         lede={arrivalKey && ARRIVAL_INTROS[arrivalKey]
           ? ARRIVAL_INTROS[arrivalKey].lead
-          : "Premier échange gratuit et sans engagement pour parler d'anglais, d'un outil sur mesure ou d'IA. Je vous réponds sous 24 h ouvrées."}
+          : "Premier échange gratuit et sans engagement pour parler d'anglais ou d'un outil sur mesure. Je vous réponds sous 24 h ouvrées."}
       />
       <section className="section-sm tone-sand">
         <div className="container-site">
@@ -472,7 +479,7 @@ const Contact = () => {
                     Votre demande concerne *
                   </legend>
                   <div className="grid grid-cols-2 gap-3">
-                    {SUBJECTS.map((subject, i) => {
+                    {SUBJECTS.filter((s) => !UNLISTED_SUBJECTS.has(s.key) || arrivalKey === s.key).map((subject, i) => {
                       const checked = formData.sujet === subject.value;
                       return (
                         <label
