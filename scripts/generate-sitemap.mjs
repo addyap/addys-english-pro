@@ -49,8 +49,7 @@ const staticRoutes = [
   { path: "/cours-anglais-a-distance", priority: "0.9", changefreq: "monthly" },
 
   // City landing pages
-  { path: "/cours-anglais-frejus", priority: "0.8", changefreq: "monthly" },
-  { path: "/cours-anglais-saint-raphael", priority: "0.8", changefreq: "monthly" },
+  { path: "/cours-anglais-frejus-saint-raphael", priority: "0.8", changefreq: "monthly" },
   { path: "/cours-anglais-nice", priority: "0.8", changefreq: "monthly" },
   { path: "/cours-anglais-cannes", priority: "0.8", changefreq: "monthly" },
   { path: "/cours-anglais-antibes", priority: "0.8", changefreq: "monthly" },

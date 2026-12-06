@@ -374,7 +374,7 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
       <p>Petit rappel culturel : beaucoup de clients américains ignorent que le service est compris en France. L'expliquer poliment évite les malentendus dans les deux sens.</p>
 
       <h2>Préparer la saison</h2>
-      <p>Le meilleur moment pour former une équipe, c'est avant l'été, pas en plein rush. Quelques séances ciblées sur vos vraies situations (votre carte, vos questions fréquentes, vos procédures) suffisent souvent à changer l'aisance de toute une équipe. J'interviens sur place, notamment à <a href="/cours-anglais-saint-raphael">Saint-Raphaël</a>, <a href="/cours-anglais-cannes">Cannes</a> et <a href="/cours-anglais-nice">Nice</a>, ou à distance.</p>
+      <p>Le meilleur moment pour former une équipe, c'est avant l'été, pas en plein rush. Quelques séances ciblées sur vos vraies situations (votre carte, vos questions fréquentes, vos procédures) suffisent souvent à changer l'aisance de toute une équipe. J'interviens sur place, notamment à <a href="/cours-anglais-frejus-saint-raphael">Saint-Raphaël</a>, <a href="/cours-anglais-cannes">Cannes</a> et <a href="/cours-anglais-nice">Nice</a>, ou à distance.</p>
 
       <h2>En résumé</h2>
       <p>Accueil, commande, allergies, réception, réclamations, addition : maîtrisez une poignée de phrases fiables pour chacune de ces situations et votre clientèle internationale le sentira. Pour former votre équipe, découvrez les <a href="/anglais-entreprise">formations d'anglais en entreprise</a>.</p>

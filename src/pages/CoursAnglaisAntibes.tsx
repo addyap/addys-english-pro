@@ -3,8 +3,7 @@ import CityLandingPage from '@/components/pages/CityLandingPage';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
 
 const OTHER_CITIES = [
-  { name: 'Fréjus', path: '/cours-anglais-frejus' },
-  { name: 'Saint-Raphaël', path: '/cours-anglais-saint-raphael' },
+  { name: 'Fréjus · Saint-Raphaël', path: '/cours-anglais-frejus-saint-raphael' },
   { name: 'Nice', path: '/cours-anglais-nice' },
   { name: 'Cannes', path: '/cours-anglais-cannes' },
   { name: 'Sophia Antipolis', path: '/cours-anglais-sophia-antipolis' },

@@ -150,8 +150,7 @@ const AUDIENCES = [
 ];
 
 const PLACES = [
-  { name: 'Fréjus', href: '/cours-anglais-frejus' },
-  { name: 'Saint-Raphaël', href: '/cours-anglais-saint-raphael' },
+  { name: 'Fréjus · Saint-Raphaël', href: '/cours-anglais-frejus-saint-raphael' },
   { name: 'Cannes', href: '/cours-anglais-cannes' },
   { name: 'Antibes', href: '/cours-anglais-antibes' },
   { name: 'Nice', href: '/cours-anglais-nice' },

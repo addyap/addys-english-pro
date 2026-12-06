@@ -106,7 +106,7 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
           {[
             remote
               ? { label: 'En présentiel', value: 'Via les organismes de formation' }
-              : { label: 'Sur place', value: `${city} et les environs` },
+              : { label: 'Sur place', value: `${city.replace(' et ', ', ')} et alentours` },
             { label: 'À distance', value: remote ? 'En visio, à vos horaires' : 'Partout en France' },
             { label: 'Pour qui', value: 'Entreprises, cadres, particuliers et étudiants' },
           ].map((f) => (

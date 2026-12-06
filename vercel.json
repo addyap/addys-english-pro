@@ -5,6 +5,8 @@
     { "path": "/api/instagram-refresh", "schedule": "17 5 * * 1" }
   ],
   "redirects": [
+    { "source": "/cours-anglais-frejus", "destination": "/cours-anglais-frejus-saint-raphael", "permanent": true },
+    { "source": "/cours-anglais-saint-raphael", "destination": "/cours-anglais-frejus-saint-raphael", "permanent": true },
     { "source": "/creation-site-web-multilingue", "destination": "https://thevitrine.fr/creation-site-internet/", "permanent": true },
     { "source": "/creation-site-web-frejus", "destination": "https://thevitrine.fr/creation-site-internet-frejus-saint-raphael/", "permanent": true },
     { "source": "/creation-site-web-nice-cannes", "destination": "https://thevitrine.fr/creation-site-internet-var-alpes-maritimes/", "permanent": true },

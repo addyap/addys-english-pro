@@ -1,0 +1,59 @@
+import React from 'react';
+import CityLandingPage from '@/components/pages/CityLandingPage';
+import { EXPERIENCE_FLOOR } from '@/lib/utils';
+
+// Fréjus and Saint-Raphaël are one area for in-person lessons, so they share
+// one page. The old /cours-anglais-frejus and /cours-anglais-saint-raphael
+// addresses redirect here (vercel.json).
+
+const OTHER_CITIES = [
+  { name: 'Cannes', path: '/cours-anglais-cannes' },
+  { name: 'Antibes', path: '/cours-anglais-antibes' },
+  { name: 'Nice', path: '/cours-anglais-nice' },
+  { name: 'Sophia Antipolis', path: '/cours-anglais-sophia-antipolis' },
+];
+
+const CoursAnglaisFrejusSaintRaphael = () => (
+  <CityLandingPage
+    launchFilm
+    seo={{
+      title: "Cours d'anglais Fréjus & Saint-Raphaël — Formateur britannique",
+      description: "Cours d'anglais à Fréjus, Saint-Raphaël et dans l'Est-Var avec un formateur britannique certifié FPA. Nouveau dès janvier 2027 : petits groupes. Individuel, entreprise ou visio.",
+      canonical: "https://www.antonyaddy.com/cours-anglais-frejus-saint-raphael",
+      image: "/og/cours-anglais-frejus-saint-raphael.jpg",
+      // FR-83 = Var. The home base: the one page where local signals matter most.
+      geoRegion: "FR-83",
+      geoPlacename: "Fréjus, Saint-Raphaël, Var, France",
+    }}
+    city="Fréjus et Saint-Raphaël"
+    h1="Apprenez l'anglais à Fréjus et Saint-Raphaël avec un formateur britannique"
+    intro="Basé à Fréjus, je donne des cours d'anglais sur mesure à Fréjus, à Saint-Raphaël (centre-ville, Boulouris, Valescure, Agay, Anthéor) et dans l'Est-Var : Roquebrune-sur-Argens, Puget-sur-Argens, Les Adrets-de-l'Estérel. En individuel, en groupe, dans vos locaux, chez vous ou à distance, avec un programme construit autour de vos objectifs. Nouveau dès janvier 2027 : des cours en petits groupes."
+    localSections={[
+      {
+        h2: "L'anglais au travail entre Fréjus et Saint-Raphaël",
+        body: "Entre Port-Fréjus, Port Santa Lucia, le Vieux-Port, les plages et les calanques de l'Estérel, le bassin vit en grande partie au rythme d'une clientèle internationale. Hôtels, restaurants, agences immobilières, métiers du nautisme, commerces et activités de loisirs accueillent chaque saison des visiteurs anglophones, et de nombreux propriétaires étrangers vivent ici à l'année. À côté de cette économie touristique, le tissu local est fait de TPE, de PME et de professions libérales qui échangent de plus en plus avec des clients, fournisseurs ou partenaires à l'étranger.\n\nPour ces métiers, l'anglais se joue dans des situations très concrètes : accueillir un client, présenter un bien ou une prestation, gérer une réservation ou une réclamation, répondre à un e-mail sans y passer une heure, tenir une conversation au téléphone. C'est sur ces situations que je construis les séances, avec le vocabulaire de votre secteur, plutôt qu'autour de règles apprises hors contexte.",
+      },
+      {
+        h2: "Pour les particuliers aussi",
+        body: "Beaucoup de mes apprenants apprennent l'anglais pour eux : voyager sans dépendre d'un traducteur, échanger avec des voisins ou une famille anglophones, reprendre confiance après des années sans pratiquer, ou préparer un TOEIC ou un Cambridge pour un projet professionnel. Le format s'adapte : séances individuelles à domicile, petit groupe entre amis ou collègues, ou visio pour garder la régularité quand l'emploi du temps se resserre en saison.",
+      },
+      {
+        h2: "Un formateur ancré localement, pas un passage ponctuel",
+        body: "Fréjus est ma ville de résidence, à quelques minutes de Saint-Raphaël. Concrètement, cela veut dire une vraie disponibilité, pas de frais de déplacement à rallonge, et une connaissance du terrain : je me déplace facilement dans vos locaux, à votre domicile ou sur un lieu neutre, à Fréjus, à Saint-Raphaël et dans les communes voisines. Cette proximité permet une régularité difficile à obtenir avec un formateur venu de loin.",
+      },
+    ]}
+    whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié Formateur Professionnel d'Adultes (FPA), plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'interviens directement chez vous ou dans vos locaux à Fréjus, à Saint-Raphaël et dans tout l'Est-Var. J'enseigne également à l'École Du Journalisme de Nice.`}
+    howItWorks="Tout commence par un premier échange gratuit pour faire le point sur votre niveau et vos objectifs ; vous pouvez aussi passer le test de positionnement en ligne avant. Je vous propose ensuite un programme et un rythme adaptés, en présentiel à Fréjus, à Saint-Raphaël et alentours, ou à distance. Le planning s'ajuste à vos contraintes, y compris en pleine saison touristique."
+    areaServed={['Fréjus', 'Saint-Raphaël', 'Boulouris', 'Agay', 'Valescure', 'Roquebrune-sur-Argens', 'Puget-sur-Argens', "Les Adrets-de-l'Estérel"]}
+    faqs={[
+      { q: "Proposez-vous des cours en petit groupe ?", a: "Oui, c'est la nouveauté de janvier 2027 : des cours d'anglais en petits groupes à Fréjus et Saint-Raphaël, ouverts aux particuliers comme aux professionnels. Parlons-en lors du premier échange, offert, pour trouver le groupe qui correspond à votre niveau." },
+      { q: "Où vous déplacez-vous ?", a: "À Fréjus, dans toute la commune de Saint-Raphaël, du centre-ville à Boulouris, Valescure, Agay et Anthéor, et dans les communes voisines de l'Est-Var : Roquebrune-sur-Argens, Puget-sur-Argens, Les Adrets-de-l'Estérel." },
+      { q: "Proposez-vous des cours pour les professionnels du tourisme ?", a: "Oui : hôtellerie, restauration, immobilier, nautisme, commerce. Les séances portent sur les situations réelles de votre métier, avec le vocabulaire de votre secteur, et peuvent être organisées hors saison ou en intensif avant l'été." },
+      { q: "Les cours peuvent-ils être pris en charge par mon entreprise ?", a: "Oui. En tant qu'organisme de formation déclaré, je fournis une convention de formation à votre employeur. Ces formations ne sont pas éligibles au CPF : elles sont financées par l'entreprise ou à titre personnel." },
+      { q: "Et si je préfère la distance ?", a: "La distance fonctionne parfaitement, en visio. Beaucoup de clients combinent les deux : présentiel pour démarrer, distance pour la régularité." },
+    ]}
+    otherCities={OTHER_CITIES}
+  />
+);
+
+export default CoursAnglaisFrejusSaintRaphael;

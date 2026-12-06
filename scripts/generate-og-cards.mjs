@@ -34,10 +34,11 @@ const CARDS = [
   { slug: "offres-de-formation", kicker: "Formations", title: "Toutes les formations d'anglais", sub: "Entreprises, cadres, particuliers, étudiants · présentiel ou visio" },
   { slug: "temoignages", kicker: "Avis clients", title: "Ce qu'en disent mes apprenants", sub: "Recommandations LinkedIn de cadres, étudiants et entreprises" },
   { slug: "contact", kicker: "Premier échange gratuit", title: "Parlons de votre formation d'anglais", sub: "Réponse sous 24 h ouvrées" },
-  ...["Fréjus", "Saint-Raphaël", "Nice", "Cannes", "Antibes", "Sophia Antipolis"].map((city) => ({
+  // In person only around Fréjus/Saint-Raphaël (one shared page); elsewhere by visio.
+  { slug: "cours-anglais-frejus-saint-raphael", kicker: "Présentiel ou à distance", title: "Cours d'anglais à Fréjus et Saint-Raphaël", sub: "Avec un formateur britannique certifié FPA" },
+  ...["Nice", "Cannes", "Antibes", "Sophia Antipolis"].map((city) => ({
     slug: `cours-anglais-${city.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, "-")}`,
-    // In person only around Fréjus/Saint-Raphaël; elsewhere lessons are by visio.
-    kicker: ["Fréjus", "Saint-Raphaël"].includes(city) ? "Présentiel ou à distance" : "En visio, en direct",
+    kicker: "En visio, en direct",
     title: `Cours d'anglais à ${city}`,
     sub: "Avec un formateur britannique certifié FPA",
   })),
