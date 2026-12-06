@@ -32,6 +32,63 @@ export interface ArticleData {
 const EXPERIENCE_FLOOR = Math.floor((new Date().getFullYear() - 2005) / 10) * 10;
 
 export const legacyBlogPosts: Record<string, ArticleData> = {
+  'cours-anglais-petit-groupe-frejus-saint-raphael': {
+    title: "Cours d'anglais en petit groupe à Fréjus et Saint-Raphaël, dès janvier 2027",
+    seoTitle: "Cours d'anglais en petit groupe à Fréjus et Saint-Raphaël",
+    content: `
+      <p>Depuis des années, je forme des adultes à l'anglais en individuel, en entreprise et pour les organismes de formation. À partir de janvier 2027, j'ouvre quelque chose de nouveau : des <strong>cours d'anglais en petits groupes à Fréjus et Saint-Raphaël</strong>, ouverts aux particuliers comme aux professionnels. Voici à quoi ils servent, à qui ils s'adressent et comment vous inscrire.</p>
+
+      <h2>Pourquoi un petit groupe ?</h2>
+      <p>Le cours individuel reste le format le plus ciblé. Mais pour beaucoup de gens, ce qui manque le plus, ce n'est pas la grammaire : c'est l'occasion de <strong>parler anglais régulièrement, avec d'autres personnes</strong>. C'est exactement ce que le petit groupe apporte.</p>
+      <ul>
+        <li><strong>Vous parlez beaucoup</strong> : le groupe reste petit, pour que chacun prenne la parole à chaque séance. Rien à voir avec une salle de classe où l'on attend son tour.</li>
+        <li><strong>Plusieurs interlocuteurs</strong> : en vrai, on ne parle pas anglais qu'avec son professeur. Échanger avec d'autres apprenants, c'est s'habituer à des façons de parler différentes, à reformuler, à relancer.</li>
+        <li><strong>Des mises en situation à plusieurs</strong> : une réunion, l'accueil d'un client, une conversation entre voisins, une réservation qui se complique. Ces scènes fonctionnent bien mieux à trois ou quatre qu'en tête-à-tête.</li>
+        <li><strong>On apprend des questions des autres</strong> : la difficulté de votre voisin est souvent la vôtre, même si vous n'osiez pas la poser.</li>
+        <li><strong>La régularité</strong> : un rendez-vous fixe avec un groupe qui vous attend, c'est souvent ce qui fait tenir l'apprentissage sur la durée.</li>
+      </ul>
+
+      <h2>Pour qui ?</h2>
+      <p>Les groupes sont ouverts à tous les adultes qui veulent progresser à l'oral, par exemple :</p>
+      <ul>
+        <li><strong>Les particuliers</strong> qui reprennent l'anglais après des années sans pratiquer, pour voyager, échanger avec des voisins ou une famille anglophones, ou simplement reprendre confiance.</li>
+        <li><strong>Les professionnels du bassin</strong> : hôtellerie, restauration, commerce, immobilier, nautisme, activités de loisirs. Entre Port-Fréjus, Port Santa Lucia et le Vieux-Port, la clientèle anglophone fait partie du quotidien.</li>
+        <li><strong>Les salariés et indépendants</strong> qui utilisent l'anglais au travail, au téléphone, en visio ou par email, et veulent gagner en aisance.</li>
+      </ul>
+
+      <h2>Des groupes par niveau, pas un mélange au hasard</h2>
+      <p>Un groupe ne fonctionne que si chacun y trouve sa place : personne ne doit être perdu, personne ne doit s'ennuyer. Avant de rejoindre un groupe, vous passez le <a href="/test-de-positionnement">test de positionnement gratuit</a>, puis nous faisons un premier échange, offert, pour parler de vos objectifs. Je vous oriente ensuite vers le groupe qui correspond à votre niveau et à ce que vous voulez en faire.</p>
+
+      <h2>Comment se passe une séance</h2>
+      <ul>
+        <li><strong>L'échauffement</strong> : quelques minutes de conversation pour passer en mode anglais. C'est souvent là que je repère les petits réflexes à corriger.</li>
+        <li><strong>La situation du jour</strong> : un thème concret, avec les expressions utiles, puis on le joue, à deux ou à trois, en changeant les rôles.</li>
+        <li><strong>Les corrections</strong> : je note au fil de l'eau sans couper la parole, puis on reprend ensemble ce qui compte. Les erreurs de l'un servent à tout le groupe.</li>
+        <li><strong>Entre deux séances</strong> : une petite mission, et mes <a href="/ressources-en-ligne">plateformes d'entraînement</a> pour l'écoute, la grammaire et le vocabulaire, à votre rythme.</li>
+      </ul>
+
+      <h2>Les informations pratiques</h2>
+      <ul>
+        <li><strong>Où</strong> : en présentiel, à Fréjus et à Saint-Raphaël.</li>
+        <li><strong>Quand</strong> : à partir de janvier 2027. Les jours, horaires et lieux des groupes vous sont précisés lors du premier échange.</li>
+        <li><strong>Tarif</strong> : sur devis, communiqué lors du premier échange.</li>
+        <li><strong>Financement</strong> : ces formations ne sont pas éligibles au CPF. Elles peuvent être financées à titre personnel ou par votre employeur, avec une convention de formation.</li>
+      </ul>
+
+      <h2>Petit groupe ou cours individuel ?</h2>
+      <p>Les deux restent possibles, et ils se complètent. Le cours individuel convient mieux si vous avez une échéance précise (un entretien, une présentation, une certification), un besoin très spécifique à votre métier ou des horaires impossibles à caler. Le petit groupe est idéal pour pratiquer l'oral régulièrement, dans une ambiance détendue. Certains apprenants combinent les deux, et la <a href="/cours-anglais-a-distance">visio</a> reste possible si vous habitez plus loin.</p>
+
+      <h2>Comment vous inscrire</h2>
+      <p>Trois étapes, sans engagement : passez le <a href="/test-de-positionnement">test de positionnement</a>, <a href="/contact?sujet=anglais">écrivez-moi</a> pour réserver votre premier échange offert, et je vous propose le groupe qui vous correspond. Pour tout savoir sur mes cours sur place, voyez aussi la page <a href="/cours-anglais-frejus-saint-raphael">cours d'anglais à Fréjus et Saint-Raphaël</a>.</p>
+      <p>See you in January!</p>
+    `,
+    date: '2026-12-06',
+    author: 'Antony Addy',
+    category: 'Actualités',
+    readTime: '4 min',
+    description: "Nouveau dès janvier 2027 : des cours d'anglais en petits groupes à Fréjus et Saint-Raphaël, avec un formateur britannique certifié. Pour qui, comment ça se passe, comment s'inscrire.",
+    ogImage: '/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png'
+  },
   'anglais-professionnel-competence-cle': {
     title: "L'anglais professionnel, une compétence clé",
     content: `

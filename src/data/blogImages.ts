@@ -4,6 +4,7 @@
  * not photos of real classes. An article without an entry shows no image.
  */
 export const BLOG_IMAGES: Record<string, string> = {
+  'cours-anglais-petit-groupe-frejus-saint-raphael': 'Illustration : quatre adultes discutent autour d’une table pendant un cours d’anglais en petit groupe, un port méditerranéen derrière la fenêtre',
   'anglais-en-reunion': 'Illustration : une réunion d’équipe, une collègue prend la parole',
   'anglais-hotellerie-restauration': 'Illustration : une réceptionniste d’hôtel accueille un voyageur, terrasse et mer en fond',
   'anglais-professionnel-competence-cle': 'Illustration : une professionnelle monte un escalier de livres vers une porte ouverte',
