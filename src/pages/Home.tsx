@@ -335,6 +335,24 @@ const Home = () => {
             </Reveal>
           ))}
         </RevealStagger>
+        {/* Training centres: Antony works for them as a subcontractor. */}
+        <Reveal className="card card-pad mt-4 flex flex-col gap-5 border-l-[3px] border-l-signal sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[.12em] text-red">Organismes de formation</p>
+            <h3 className="h3 mt-2">Un formateur d’anglais pour vos stagiaires</h3>
+            <p className="mt-2 text-[.9375rem] leading-relaxed body-muted">
+              J’interviens en sous-traitance pour les organismes et centres de formation : en présentiel de Fréjus
+              à Toulon et de Fréjus à Nice, ou à distance, en visio.
+            </p>
+          </div>
+          <Link
+            to="/contact?sujet=anglais"
+            className="btn btn-dark shrink-0"
+            onClick={() => trackEvent('home_training_centres_click', { target: '/contact?sujet=anglais' })}
+          >
+            Proposer une intervention <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </Reveal>
         <div className="mt-10">
           <p className="text-sm font-semibold text-ink">En présentiel près de chez vous, ou à distance partout</p>
           <ul className="mt-3 flex flex-wrap gap-2">
