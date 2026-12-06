@@ -1,5 +1,5 @@
 import React from 'react';
-import { YEARS_OF_EXPERIENCE, EXPERIENCE_FLOOR, PRICE_RANGE, CONTENT_LAST_REVIEWED_ISO, formatMonthYearFR } from '@/lib/utils';
+import { EXPERIENCE_FLOOR, PRICE_RANGE, CONTENT_LAST_REVIEWED_ISO, formatMonthYearFR } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 import { PLATFORMS, PLATFORM_COUNT, toolHref, toolOpensNewTab } from '@/data/platforms';
 import { ArrowRight, ArrowUpRight, Headphones, Target } from 'lucide-react';
@@ -107,7 +107,7 @@ const HOME_JSONLD_GRAPH = {
         "Formateur en IA générative",
       ],
       // "depuis 2017" alone read as five years' experience, contradicting the
-      // 21+ figure shown on the page. 2017 is the FPA certification date, not
+      // 20+ figure shown on the page. 2017 is the FPA certification date, not
       // the start of the career.
       description: `Britannique natif, certifié Formateur Professionnel d'Adultes depuis 2017 (${EXPERIENCE_FLOOR}+ ans d'enseignement de l'anglais), également créateur de sites web et d'outils pédagogiques, et formateur en IA générative. Côte d'Azur et à distance.`,
       knowsAbout: [
@@ -222,7 +222,7 @@ const Home = () => {
           </Reveal>
           <Reveal className="grid grid-cols-2 gap-6 border-t border-ink/10 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             <div>
-              <p className="font-heading text-5xl font-bold tracking-tight text-ink">{YEARS_OF_EXPERIENCE}+</p>
+              <p className="font-heading text-5xl font-bold tracking-tight text-ink">{EXPERIENCE_FLOOR}+</p>
               <p className="mt-1 text-sm body-muted">années à former des adultes</p>
             </div>
             <div>

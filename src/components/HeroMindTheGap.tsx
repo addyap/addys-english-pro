@@ -36,8 +36,8 @@ export default function HeroMindTheGap() {
 
           <p className="lede mt-5 max-w-xl">
             Entre l’anglais que vous parlez aujourd’hui et celui dont vous avez besoin, je
-            m’occupe du trajet. Formations sur mesure avec un formateur britannique certifié
-            basé à Fréjus : en présentiel dans le Var et les Alpes-Maritimes, ou à distance.
+            m’occupe du trajet. Formations sur mesure avec un formateur britannique certifié,
+            en présentiel dans le Var et les Alpes-Maritimes, ou à distance.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

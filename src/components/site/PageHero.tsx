@@ -1,7 +1,7 @@
 import React from 'react';
 import { MapPin } from 'lucide-react';
 import { Eyebrow } from './primitives';
-import { YEARS_OF_EXPERIENCE } from '@/lib/utils';
+import { EXPERIENCE_FLOOR } from '@/lib/utils';
 import { RoundelBadge3D } from './RoundelBadge3D';
 
 /*
@@ -98,7 +98,7 @@ export const TrainerCard: React.FC<{
         <p className="font-heading text-lg font-bold text-ink">Antony Addy</p>
         <p className="text-sm body-muted">{caption ?? 'Formateur britannique · certifié FPA'}</p>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[.8125rem] font-medium text-ink">
-          <li>{YEARS_OF_EXPERIENCE}+ ans d'expérience</li>
+          <li>{EXPERIENCE_FLOOR}+ ans d'expérience</li>
           <li className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-red" aria-hidden="true" />Fréjus · Var</li>
           <li>Présentiel &amp; distance</li>
         </ul>

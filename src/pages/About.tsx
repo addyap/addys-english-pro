@@ -1,5 +1,5 @@
 import React from 'react';
-import { YEARS_OF_EXPERIENCE, EXPERIENCE_FLOOR } from '@/lib/utils';
+import { EXPERIENCE_FLOOR } from '@/lib/utils';
 import { Globe, MapPin, Headphones, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
@@ -169,7 +169,7 @@ const About = () => {
             <h3 className="h3">Certifications</h3>
             <CheckList className="mt-4 text-[.9375rem] text-ink" items={[
               'Titre professionnel FPA (niveau 5, 2017)',
-              `${YEARS_OF_EXPERIENCE}+ années d'enseignement en France`,
+              `${EXPERIENCE_FLOOR}+ années d'enseignement en France`,
               'Anglophone natif (Royaume-Uni)',
             ]} />
           </div>
