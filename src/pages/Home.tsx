@@ -456,7 +456,7 @@ const Home = () => {
       <Section tone="sand" size="sm" aria-label="À propos de ce site">
         <p className="max-w-4xl text-sm leading-relaxed body-muted">
           Antony Addy propose des <strong className="font-semibold text-ink">formations d’anglais pour adultes</strong> adaptées aux professionnels,
-          en présentiel à Fréjus, Saint-Raphaël et alentours, pour les organismes de formation de Toulon à Nice, et à distance partout en France et dans le monde.
+          en présentiel à Fréjus, Saint-Raphaël et alentours, pour les organismes de formation (en présentiel de Toulon à Nice ou en visio), et à distance partout en France et dans le monde.
           Britannique natif basé à Fréjus, certifié Formateur Professionnel d’Adultes depuis 2017 et fort de plus de {EXPERIENCE_FLOOR} ans d’enseignement (notamment à l’EDJ Nice), il accompagne particuliers,
           cadres, entreprises et centres de formation dans l’amélioration de leurs compétences en anglais professionnel.{' '}
           <Link to="/offres-de-formation" className="text-link text-ink">Découvrir les formations</Link>{' · '}

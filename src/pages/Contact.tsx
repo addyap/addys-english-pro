@@ -677,7 +677,7 @@ const Contact = () => {
                       <p className="font-semibold text-ink">Zone d'intervention</p>
                       <p className="body-muted">
                         Présentiel : Fréjus, Saint-Raphaël et alentours<br />
-                        Organismes de formation : de Toulon à Nice<br />
+                        Organismes de formation : présentiel de Toulon à Nice ou visio<br />
                         Distanciel : France entière et international
                       </p>
                     </div>

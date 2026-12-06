@@ -324,7 +324,7 @@ const Training = () => {
           <div className="card card-pad">
             <MapPin className="h-6 w-6 text-red" aria-hidden="true" />
             <h3 className="h3 mt-4">En présentiel</h3>
-            <p className="mt-2 body-muted">Fréjus, Saint-Raphaël et alentours. Pour les organismes de formation : de Toulon à Nice.</p>
+            <p className="mt-2 body-muted">Fréjus, Saint-Raphaël et alentours. Pour les organismes de formation : en présentiel de Toulon à Nice, ou en visio.</p>
             <p className="mt-3 text-sm text-ink">Séances individuelles ou petits groupes · Rythme flexible, selon vos besoins</p>
           </div>
         </div>

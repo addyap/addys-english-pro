@@ -181,7 +181,7 @@ const About = () => {
           <div className="card card-pad">
             <h3 className="h3">Zone d'intervention</h3>
             <p className="mt-4 flex items-start gap-2 text-[.9375rem] text-ink"><Globe className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">En ligne</strong> : partout en France et à l'étranger</span></p>
-            <p className="mt-3 flex items-start gap-2 text-[.9375rem] text-ink"><MapPin className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">En présentiel</strong> : Fréjus, Saint-Raphaël et alentours ; de Toulon à Nice pour les organismes de formation</span></p>
+            <p className="mt-3 flex items-start gap-2 text-[.9375rem] text-ink"><MapPin className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">En présentiel</strong> : Fréjus, Saint-Raphaël et alentours ; de Toulon à Nice (ou en visio) pour les organismes de formation</span></p>
           </div>
         </div>
       </Section>
