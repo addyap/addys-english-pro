@@ -23,6 +23,7 @@ import { useScrollTracking } from '@/hooks/useScrollTracking';
 import { grammarBlogPosts } from '@/data/grammarBlogPosts';
 import { legacyBlogPosts, type ArticleData } from '@/data/legacyBlogPosts';
 import { getRelatedContent, getExerciseLink, getReadingLink } from '@/utils/blogInternalLinks';
+import { BLOG_IMAGES } from '@/data/blogImages';
 
 const BlogArticle = () => {
   const { id } = useParams();
@@ -134,6 +135,20 @@ const BlogArticle = () => {
                 <span>{article.readTime} de lecture</span>
               </p>
               </div>
+              {id && BLOG_IMAGES[id] && (
+                <div className="photo mt-10 aspect-[16/9] shadow-[var(--shadow-card)]">
+                  <img
+                    src={`/blog/${id}-1600.webp`}
+                    srcSet={`/blog/${id}-800.webp 800w, /blog/${id}-1600.webp 1600w`}
+                    sizes="(max-width: 800px) 100vw, 768px"
+                    alt={BLOG_IMAGES[id]}
+                    width={1600}
+                    height={900}
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              )}
             </div>
           </header>
 
