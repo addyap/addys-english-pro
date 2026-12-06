@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { CheckCircle, Globe, MapPin, Phone, Clock3, CalendarClock, ClipboardCheck, Euro, Accessibility, BriefcaseBusiness, Gem, Stethoscope, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { CheckCircle, Globe, MapPin, Clock3, CalendarClock, ClipboardCheck, Euro, Accessibility, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import { Reveal } from '@/components/motion/Reveal';
@@ -278,41 +278,8 @@ const Training = () => {
         </div>
       </Section>
 
-      {/* Formations professionnelles spécialisées (AI-powered practice). */}
-      <Section tone="white" id="formations-professionnelles" aria-labelledby="training-pro-title">
-        <SectionHeader
-          id="training-pro-title"
-          eyebrow="Entraînement métier"
-          title="Formations professionnelles spécialisées"
-          lede="Entraînez-vous à votre métier avec un partenaire IA qui adapte le vocabulaire, le ton et les scénarios à votre secteur."
-          action={
-            <a href="https://www.anglaisadistance.fr/dialogues" target="_blank" rel="noopener" className="link-arrow">
-              Tous les contextes <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          }
-        />
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {[
-            { ctx: 'ACOM', icon: BriefcaseBusiness, t: 'ACOM — Salons & commerce international', d: 'Accueil visiteurs, prospection B2B, négociation.' },
-            { ctx: 'VPL', icon: Gem, t: 'VPL — Vente luxe', d: 'Conseil clientèle haut de gamme en boutique.' },
-            { ctx: 'AD', icon: Phone, t: 'Assistant de Direction', d: 'Téléphone professionnel, prise de message, agenda.' },
-            { ctx: 'MEDICAL', icon: Stethoscope, t: 'Secrétaire Médicale', d: 'Accueil patient, prise de rendez-vous, réassurance.' },
-          ].map((c) => (
-            <li key={c.ctx}>
-              <a href={`https://www.anglaisadistance.fr/dialogues?ctx=${c.ctx}`} target="_blank" rel="noopener" className="card card-link flex h-full items-start gap-4 p-5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-signal/10 text-red"><c.icon className="h-5 w-5" aria-hidden="true" /></span>
-                <span>
-                  <span className="inline-flex items-center gap-1 font-heading font-semibold text-ink">{c.t} <ArrowUpRight className="h-4 w-4 body-muted" aria-hidden="true" /></span>
-                  <span className="mt-1 block text-sm body-muted">{c.d}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
       {/* Où et comment */}
-      <Section tone="sand" aria-labelledby="training-where">
+      <Section tone="white" aria-labelledby="training-where">
         <SectionHeader id="training-where" eyebrow="Où et comment" title="En ligne ou en présentiel" />
         <div className="grid gap-5 md:grid-cols-2">
           <div className="card card-pad">
