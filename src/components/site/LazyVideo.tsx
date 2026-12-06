@@ -1,11 +1,13 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 /*
- * Video that costs nothing until it matters: preload="none" means only the
- * poster loads with the page; the file is fetched when it starts playing,
- * muted, once it's in view. Visitors who ask for reduced motion get the poster
- * and controls, never autoplay. Prerendered HTML is a plain <video> with a
- * poster, so it works without JavaScript too.
+ * Video that costs nothing until it matters. The poster is only set once the
+ * video comes within ~800 px of the screen (a poster attribute otherwise
+ * downloads with the page, competing with the hero on a slow phone, even for
+ * a video that is hidden at that screen size). preload="none" means the file
+ * itself is fetched only when it starts playing, muted, once it's in view.
+ * Visitors who ask for reduced motion get the poster and controls, never
+ * autoplay. Without JavaScript it is a plain <video> with controls.
  */
 export const LazyVideo: React.FC<{
   src: string;
@@ -20,6 +22,17 @@ export const LazyVideo: React.FC<{
   style?: React.CSSProperties;
 }> = ({ src, poster, width, height, label, loop = false, controls = true, className = '', style }) => {
   const ref = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const approach = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setNear(true); approach.disconnect(); }
+    }, { rootMargin: '800px 0px' });
+    approach.observe(video);
+    return () => approach.disconnect();
+  }, []);
 
   useEffect(() => {
     const video = ref.current;
@@ -40,7 +53,7 @@ export const LazyVideo: React.FC<{
       style={style}
       width={width}
       height={height}
-      poster={poster}
+      poster={near ? poster : undefined}
       muted
       playsInline
       loop={loop}
