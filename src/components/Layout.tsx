@@ -273,10 +273,10 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
 
       <main id="main-content" className="min-w-0 overflow-x-clip">{children}</main>
 
-      <footer className="bg-[hsl(230_52%_9%)] text-sm text-white/70">
+      <footer className="site-footer bg-[hsl(230_52%_9%)] text-sm text-white/70">
         <div className="container-site py-14 sm:py-16">
-          <div className="grid gap-10 [overflow-wrap:anywhere] md:grid-cols-12 [&>*]:min-w-0">
-            <div className="md:col-span-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 [overflow-wrap:anywhere] md:grid-cols-12 md:gap-10 [&>*]:min-w-0">
+            <div className="col-span-2 md:col-span-4">
               <Link to="/" aria-label="Antony Addy — Accueil" className="inline-block">
                 <img src="/brand/antony-addy-logo-white.svg" alt="Antony Addy" width="125" height="64" loading="lazy" className="h-14 w-auto" />
               </Link>

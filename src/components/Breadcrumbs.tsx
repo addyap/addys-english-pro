@@ -173,14 +173,15 @@ export default function Breadcrumbs({ customTitle, customSection }: BreadcrumbsP
         aria-label="Fil d'Ariane" 
         className="tone-paper border-b border-[hsl(var(--ink)/.08)]"
       >
-        <div className="container-site py-3">
+        {/* Links are 44px tall (a comfortable thumb target); the bar itself stays the same height. */}
+        <div className="container-site">
           <ol className="flex flex-wrap items-center gap-1 text-[.8125rem] text-muted-foreground">
             {crumbs.map((crumb, index) => {
               const isLast = index === crumbs.length - 1;
               const isFirst = index === 0;
 
               return (
-                <li key={crumb.path + index} className="flex items-center gap-1">
+                <li key={crumb.path + index} className="flex min-h-11 items-center gap-1">
                   {index > 0 && (
                     <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
                   )}
@@ -195,7 +196,7 @@ export default function Breadcrumbs({ customTitle, customSection }: BreadcrumbsP
                   ) : (
                     <Link
                       to={crumb.path}
-                      className="hover:text-primary transition-colors flex items-center gap-1"
+                      className="hover:text-primary transition-colors flex min-h-11 items-center gap-1"
                     >
                       {isFirst && <Home className="h-3.5 w-3.5" aria-hidden="true" />}
                       <span>{crumb.name}</span>
