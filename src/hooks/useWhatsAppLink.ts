@@ -1,4 +1,4 @@
-type WhatsAppContext = "default" | "anglais" | "plain" | "score";
+type WhatsAppContext = "default" | "anglais" | "ia" | "plain" | "score";
 
 /**
  * WhatsApp link for a CTA. It points at the protected hand-off
@@ -6,7 +6,8 @@ type WhatsAppContext = "default" | "anglais" | "plain" | "score";
  * is not in the page, the bundle or the repository, so scrapers can't harvest
  * it. The hand-off sends a person who clicked straight on to WhatsApp, with
  * the prefilled message for `context`:
- * "default" (any of the three services: English, AI, websites), "anglais"
+ * "default" (English or websites), "ia" (AI enquiries, for visitors sent by
+ * ia.antonyaddy.com), "anglais"
  * (English training), "plain" (no prefilled text), or "score"
  * (test-de-positionnement result report).
  */
