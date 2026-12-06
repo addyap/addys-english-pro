@@ -224,10 +224,10 @@ const Home = () => {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <Reveal>
             <Eyebrow>Antony Addy Formations</Eyebrow>
-            <h2 id="home-approach" className="h2 mt-3">L’anglais qui vous met en mouvement</h2>
+            <h2 id="home-approach" className="h2 mt-3">Pas de règles à réciter, des situations réelles</h2>
             <p className="lede mt-5">
-              Britannique natif, certifié Formateur Professionnel d’Adultes. Je ne vous fais pas réciter des règles : je vous mets en
-              situation. Réunions, présentations, emails, appels. En présentiel à Fréjus, Saint-Raphaël et alentours ou à distance, et entre deux
+              Britannique natif, certifié Formateur Professionnel d’Adultes, je construis chaque séance autour de ce que vous
+              faites vraiment en anglais : réunions, présentations, emails, appels. En présentiel à Fréjus, Saint-Raphaël et alentours ou à distance, et entre deux
               séances avec les outils que j’ai conçus pour vous.
             </p>
             <ul className="mt-6 flex flex-wrap gap-2">
