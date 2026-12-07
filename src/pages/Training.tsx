@@ -273,6 +273,7 @@ const Training = () => {
             <li><Link to="/anglais-cadres" className="chip">Cadres &amp; dirigeants</Link></li>
             <li><Link to="/anglais-particuliers" className="chip">Particuliers</Link></li>
             <li><Link to="/anglais-etudiants" className="chip">Étudiants</Link></li>
+            <li><Link to="/cours-anglais-petit-groupe" className="chip">Petit groupe</Link></li>
             <li><Link to="/cours-anglais-a-distance" className="chip">À distance</Link></li>
           </ul>
         </div>

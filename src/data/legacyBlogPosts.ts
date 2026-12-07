@@ -79,7 +79,7 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
       <p>Les deux restent possibles, et ils se complètent. Le cours individuel convient mieux si vous avez une échéance précise (un entretien, une présentation, une certification), un besoin très spécifique à votre métier ou des horaires impossibles à caler. Le petit groupe est idéal pour pratiquer l'oral régulièrement, dans une ambiance détendue. Certains apprenants combinent les deux, et la <a href="/cours-anglais-a-distance">visio</a> reste possible si vous habitez plus loin.</p>
 
       <h2>Comment vous inscrire</h2>
-      <p>Trois étapes, sans engagement : passez le <a href="/test-de-positionnement">test de positionnement</a>, <a href="/contact?sujet=anglais">écrivez-moi</a> pour réserver votre premier échange offert, et je vous propose le groupe qui vous correspond. Pour tout savoir sur mes cours sur place, voyez aussi la page <a href="/cours-anglais-frejus-saint-raphael">cours d'anglais à Fréjus et Saint-Raphaël</a>.</p>
+      <p>Trois étapes, sans engagement : passez le <a href="/test-de-positionnement">test de positionnement</a>, <a href="/contact?sujet=anglais">écrivez-moi</a> pour réserver votre premier échange offert, et je vous propose le groupe qui vous correspond. Le programme, le format et les modalités sont détaillés sur la page <a href="/cours-anglais-petit-groupe">cours d'anglais en petit groupe</a>. Pour tout savoir sur mes cours sur place, voyez aussi la page <a href="/cours-anglais-frejus-saint-raphael">cours d'anglais à Fréjus et Saint-Raphaël</a>.</p>
       <p>See you in January!</p>
     `,
     date: '2026-12-06',

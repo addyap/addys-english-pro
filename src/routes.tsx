@@ -67,6 +67,7 @@ export const routes: RouteRecord[] = [
 
           // Per-city landing pages
           { path: "/cours-anglais-frejus-saint-raphael", lazy: page(() => import("./pages/CoursAnglaisFrejusSaintRaphael")), entry: "src/pages/CoursAnglaisFrejusSaintRaphael.tsx" },
+          { path: "/cours-anglais-petit-groupe", lazy: page(() => import("./pages/CoursAnglaisPetitGroupe")), entry: "src/pages/CoursAnglaisPetitGroupe.tsx" },
           { path: "/cours-anglais-a-distance", lazy: page(() => import("./pages/CoursAnglaisDistance")), entry: "src/pages/CoursAnglaisDistance.tsx" },
           { path: "/cours-anglais-nice", lazy: page(() => import("./pages/CoursAnglaisNice")), entry: "src/pages/CoursAnglaisNice.tsx" },
           { path: "/cours-anglais-cannes", lazy: page(() => import("./pages/CoursAnglaisCannes")), entry: "src/pages/CoursAnglaisCannes.tsx" },
