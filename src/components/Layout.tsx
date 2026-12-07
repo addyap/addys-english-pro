@@ -20,6 +20,7 @@ interface LayoutProps {
 
 const FORMATION_LINKS = [
   { name: 'Toutes les formations', href: '/offres-de-formation', desc: 'Programmes, modalités et tarifs' },
+  { name: 'Cours en petit groupe', href: '/cours-anglais-petit-groupe', desc: 'Fréjus et Saint-Raphaël, dès janvier 2027' },
   { name: 'Cours à distance', href: '/cours-anglais-a-distance', desc: "En visio, partout en France et à l'étranger" },
 ];
 
@@ -289,6 +290,7 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
               <ul className="space-y-2.5">
                 <li><Link to="/offres-de-formation" className="hover:text-white">Toutes les formations</Link></li>
                 {AUDIENCE_LINKS.map((a) => <li key={a.href}><Link to={a.href} className="hover:text-white">{a.name}</Link></li>)}
+                <li><Link to="/cours-anglais-petit-groupe" className="hover:text-white">Petit groupe</Link></li>
                 <li><Link to="/cours-anglais-a-distance" className="hover:text-white">À distance</Link></li>
               </ul>
             </nav>

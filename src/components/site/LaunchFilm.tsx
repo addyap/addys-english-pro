@@ -14,7 +14,7 @@ import { LAUNCH_FILM_TRANSCRIPT as TRANSCRIPT } from '@/data/launchFilm';
  * it, for people who can't watch or listen.
  */
 /** The blog article announcing the January 2027 small groups. */
-const SMALL_GROUPS_ARTICLE = '/blog/cours-anglais-petit-groupe-frejus-saint-raphael';
+const SMALL_GROUPS_ARTICLE = '/cours-anglais-petit-groupe';
 
 /** Heading and pitch per context: the remote page talks about visio, not two towns. */
 const COPY = {

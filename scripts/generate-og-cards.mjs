@@ -28,6 +28,7 @@ const CARDS = [
   { slug: "cours-anglais-a-distance", kicker: "En visio · partout", title: "Cours d'anglais à distance", sub: "En direct avec votre formateur, pas une application" },
   { slug: "anglais-entreprise", kicker: "Entreprises", title: "Formation d'anglais en entreprise", sub: "Pour vos équipes, sur site ou à distance" },
   { slug: "anglais-cadres", kicker: "Cadres & dirigeants", title: "Coaching d'anglais individuel", sub: "Confidentiel, à votre rythme et selon vos enjeux" },
+  { slug: "cours-anglais-petit-groupe", kicker: "Nouveau · janvier 2027", title: "Cours d'anglais en petit groupe", sub: "4 personnes au plus · Fréjus et Saint-Raphaël" },
   { slug: "anglais-particuliers", kicker: "Particuliers", title: "Cours d'anglais pour adultes", sub: "À votre rythme, selon vos objectifs" },
   { slug: "anglais-etudiants", kicker: "Étudiants", title: "Cours d'anglais pour étudiants", sub: "Examens, TOEIC, Cambridge et entretiens" },
   { slug: "qui-je-suis", kicker: "Qui je suis", title: "Antony Addy, formateur d'anglais britannique", sub: `Certifié FPA · plus de ${Math.floor((new Date().getFullYear() - 2005) / 10) * 10} ans à former des adultes` },
