@@ -1,176 +1,234 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle, Mail, RotateCcw } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { QUESTIONS, QUESTIONS_PER_LEVEL } from '@/data/positioningTest';
 import {
-  LEVELS,
-  LEVEL_INFO,
-  QUESTIONS,
-  QUESTIONS_PER_LEVEL,
-  levelReached,
-  shouldStopAfter,
-  type Level,
-  type LevelScores,
-} from '@/data/positioningTest';
-import { solveFormChallenge, type PowSolution } from '@/lib/formPow';
+  decodeEnrolled,
+  grammarLevel,
+  grammarScores,
+  nextGrammarLevel,
+  pickListening,
+  pickPrompts,
+  pickReading,
+  startLevel,
+} from '@/data/positioningLogic';
 import { trackEvent } from '@/lib/analytics';
+import ProfileStep from './ProfileStep';
+import GrammarStep from './GrammarStep';
+import ComprehensionStep from './ComprehensionStep';
+import OralStep from './OralStep';
+import ResultStep from './ResultStep';
+import { card } from './shared';
+import { initialState, loadState, saveState, type Phase, type TestState } from './state';
 
 /*
- * The free CECRL positioning test, self-hosted (it replaced a Kahoot challenge
- * that kept expiring). Runs entirely in the browser: answers never leave the
- * page unless the visitor asks for their result by email.
+ * The free positioning test, v2: profile, adaptive grammar, reading,
+ * listening and a recorded oral that Antony reviews. Progress is saved in the
+ * browser so a reload doesn't lose answers; recordings live in memory only.
+ * See docs/test-de-positionnement-blueprint.md.
  */
 
-const STORAGE_KEY = 'aa-positioning-test-v1';
-const POW_MIN_WAIT_MS = 2500;
+const ADVANCE_MS = 280;
 
-type Phase = 'intro' | 'quiz' | 'result';
-interface Saved { phase: Phase; index: number; answers: Record<string, number> }
+const PHASE_LABEL: Partial<Record<Phase, string>> = {
+  profile: 'au profil',
+  grammar: 'à la grammaire',
+  reading: 'à la lecture',
+  listening: "à l'écoute",
+  oral: "à l'oral",
+};
 
-// Stable per-question shuffle, so the correct answer (options[0] in the data)
-// lands in a different place each time but identically on server and client.
-function seededOrder(id: string): number[] {
-  let h = 2166136261;
-  for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-  const order = [0, 1, 2, 3];
-  for (let i = order.length - 1; i > 0; i--) {
-    h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
-    const j = h % (i + 1);
-    [order[i], order[j]] = [order[j], order[i]];
-  }
-  return order;
-}
-
-function load(): Saved | null {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const s = JSON.parse(raw) as Saved;
-    return s && typeof s.index === 'number' && s.answers ? s : null;
-  } catch {
-    return null;
-  }
-}
-function save(s: Saved | null) {
-  try {
-    if (s) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
-    else window.localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    /* private mode or blocked storage: the test still works, it just won't resume */
-  }
-}
-
-/** Score per level; null for levels the visitor never reached. */
-function scoresFrom(answers: Record<string, number>): LevelScores {
-  const out = {} as LevelScores;
-  for (const level of LEVELS) {
-    const qs = QUESTIONS.filter((q) => q.level === level);
-    const answered = qs.filter((q) => answers[q.id] !== undefined);
-    out[level] = answered.length < qs.length ? null : answered.filter((q) => answers[q.id] === 0).length;
-  }
-  return out;
+/** Fills in the learner's details from Antony's ?inscrit= link. */
+function withEnrolled(s: TestState, code: string | null): TestState {
+  const e = decodeEnrolled(code);
+  if (!e) return s;
+  return {
+    ...s,
+    enrolledCode: code,
+    profile: { ...s.profile, enrolled: true, enrolledName: e.name, enrolledCompany: e.company, enrolledCourse: e.course },
+  };
 }
 
 const PositioningQuiz: React.FC = () => {
-  const [phase, setPhase] = React.useState<Phase>('intro');
-  const [index, setIndex] = React.useState(0);
-  // Map of question id → index into that question's options (0 = correct).
-  const [answers, setAnswers] = React.useState<Record<string, number>>({});
-  const [resumable, setResumable] = React.useState<Saved | null>(null);
+  const [s, setS] = React.useState<TestState>(initialState);
+  const [resumable, setResumable] = React.useState<TestState | null>(null);
+  const enrolledCode = React.useRef<string | null>(null);
+  const stateRef = React.useRef(s);
+  stateRef.current = s;
   const topRef = React.useRef<HTMLDivElement>(null);
   const advanceTimer = React.useRef<number | null>(null);
 
   React.useEffect(() => {
-    const s = load();
-    if (s && s.phase === 'result') {
-      setPhase('result');
-      setAnswers(s.answers);
-      setIndex(s.index);
-    } else if (s && s.phase === 'quiz' && Object.keys(s.answers).length > 0) {
-      setResumable(s);
-    }
+    const code = new URLSearchParams(window.location.search).get('inscrit');
+    enrolledCode.current = decodeEnrolled(code) ? code : null;
+    const saved = loadState();
+    if (saved?.phase === 'result') setS(withEnrolled(saved, enrolledCode.current));
+    else if (saved && saved.phase !== 'intro') setResumable(saved);
     return () => { if (advanceTimer.current) window.clearTimeout(advanceTimer.current); };
   }, []);
 
   React.useEffect(() => {
-    if (phase !== 'intro') save({ phase, index, answers });
-  }, [phase, index, answers]);
+    if (s.phase !== 'intro') saveState(s);
+  }, [s]);
 
   const scrollTop = () => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const go = (next: TestState) => {
+    setS(next);
+    scrollTop();
+  };
 
-  const start = (resume?: Saved) => {
+  const start = (resume?: TestState) => {
     if (resume) {
-      setAnswers(resume.answers);
-      setIndex(resume.index);
-      trackEvent('positioning_test_resume', { index: resume.index });
+      trackEvent('positioning_test_resume', { phase: resume.phase });
+      go(withEnrolled(resume, enrolledCode.current));
     } else {
-      setAnswers({});
-      setIndex(0);
-      trackEvent('positioning_test_start');
+      trackEvent('positioning_test_start', { enrolled: !!enrolledCode.current });
+      go(withEnrolled({ ...initialState(), phase: 'profile', startedAt: Date.now() }, enrolledCode.current));
     }
     setResumable(null);
-    setPhase('quiz');
-    scrollTop();
   };
 
   const restart = () => {
-    save(null);
-    setAnswers({});
-    setIndex(0);
-    setPhase('intro');
+    saveState(null);
+    setS(initialState());
+    setResumable(null);
     scrollTop();
   };
 
-  const finish = (final: Record<string, number>) => {
-    const level = levelReached(scoresFrom(final));
-    trackEvent('positioning_test_finish', { level: level ?? 'pre-A1', answered: Object.keys(final).length });
-    setPhase('result');
-    scrollTop();
+  const section = (name: string, extra: Record<string, unknown> = {}) =>
+    trackEvent('positioning_test_section', { section: name, ...extra });
+
+  // ── Profile ──
+  const profileDone = () => {
+    section('profile', { selfAssessment: s.profile.selfAssessment, enrolled: s.profile.enrolled });
+    go({ ...s, phase: 'grammar', grammarPath: [startLevel(s.profile.selfAssessment)], grammarIndex: 0, grammarAnswers: {} });
   };
 
-  const choose = (optionIndex: number) => {
-    const q = QUESTIONS[index];
-    const next = { ...answers, [q.id]: optionIndex };
-    setAnswers(next);
+  // ── Grammar: one level of 10 at a time, then up or down ──
+  const grammarLvl = s.grammarPath[s.grammarPath.length - 1];
+
+  const chooseGrammar = (optionIndex: number) => {
+    const cur = stateRef.current;
+    const level = cur.grammarPath[cur.grammarPath.length - 1];
+    const q = QUESTIONS.filter((x) => x.level === level)[cur.grammarIndex];
+    setS({ ...cur, grammarAnswers: { ...cur.grammarAnswers, [q.id]: optionIndex } });
     if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
     advanceTimer.current = window.setTimeout(() => {
-      const endOfLevel = (index + 1) % QUESTIONS_PER_LEVEL === 0;
-      if (endOfLevel) {
-        const score = scoresFrom(next)[q.level] ?? 0;
-        trackEvent('positioning_test_level', { level: q.level, score });
-        if (shouldStopAfter(score) || index + 1 >= QUESTIONS.length) return finish(next);
+      const now = stateRef.current;
+      if (now.grammarIndex + 1 < QUESTIONS_PER_LEVEL) {
+        setS({ ...now, grammarIndex: now.grammarIndex + 1 });
+        return;
       }
-      setIndex(index + 1);
-    }, 280);
+      const scores = grammarScores(now.grammarAnswers);
+      trackEvent('positioning_test_level', { level, score: scores[level] ?? 0 });
+      const next = nextGrammarLevel(scores, level);
+      if (next) {
+        setS({ ...now, grammarPath: [...now.grammarPath, next], grammarIndex: 0 });
+        return;
+      }
+      const reached = grammarLevel(scores);
+      section('grammar', { level: reached ?? 'pre-A1', levels: now.grammarPath.length });
+      go({
+        ...now,
+        phase: 'reading',
+        readingIds: pickReading(reached),
+        listeningIds: pickListening(reached),
+        compStep: 0,
+        compAnswers: {},
+        plays: {},
+      });
+    }, ADVANCE_MS);
   };
 
-  const back = () => { if (index > 0) setIndex(index - 1); };
+  const grammarBack = () => {
+    if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+    if (s.grammarIndex > 0) setS({ ...s, grammarIndex: s.grammarIndex - 1 });
+  };
+
+  // ── Reading and listening: two items each ──
+  const compNext = (skill: 'reading' | 'listening') => {
+    if (s.compStep === 0) return go({ ...s, compStep: 1 });
+    section(skill);
+    if (skill === 'reading') return go({ ...s, phase: 'listening', compStep: 0 });
+    go({ ...s, phase: 'oral', oralPrompts: s.oralPrompts ?? pickPrompts() });
+  };
+
+  const compIds = s.phase === 'reading' ? s.readingIds : s.phase === 'listening' ? s.listeningIds : null;
 
   return (
     <div ref={topRef} className="scroll-mt-24">
-      {phase === 'intro' && <Intro onStart={() => start()} resumable={resumable} onResume={start} />}
-      {phase === 'quiz' && (
-        <QuestionCard index={index} selected={answers[QUESTIONS[index].id]} onChoose={choose} onBack={back} />
+      {s.phase === 'intro' && <Intro resumable={resumable} onStart={() => start()} onResume={start} />}
+
+      {s.phase === 'profile' && (
+        <ProfileStep
+          profile={s.profile}
+          enrolledName={s.enrolledCode ? s.profile.enrolledName : null}
+          onChange={(profile) => setS({ ...s, profile })}
+          onDone={profileDone}
+        />
       )}
-      {phase === 'result' && <Result answers={answers} onRestart={restart} />}
+
+      {s.phase === 'grammar' && grammarLvl && (
+        <GrammarStep
+          level={grammarLvl}
+          index={s.grammarIndex}
+          levelsDone={s.grammarPath.length - 1}
+          selected={s.grammarAnswers[QUESTIONS.filter((x) => x.level === grammarLvl)[s.grammarIndex]?.id]}
+          onChoose={chooseGrammar}
+          onBack={grammarBack}
+        />
+      )}
+
+      {(s.phase === 'reading' || s.phase === 'listening') && compIds && (
+        <ComprehensionStep
+          key={`${s.phase}-${s.compStep}`}
+          skill={s.phase}
+          itemId={compIds[s.compStep]}
+          step={s.compStep}
+          answers={s.compAnswers}
+          plays={s.plays[compIds[s.compStep]] ?? 0}
+          onAnswer={(qid, o) => setS((cur) => ({ ...cur, compAnswers: { ...cur.compAnswers, [qid]: o } }))}
+          onPlayStart={() => setS((cur) => {
+            const id = compIds[cur.compStep];
+            return { ...cur, plays: { ...cur.plays, [id]: (cur.plays[id] ?? 0) + 1 } };
+          })}
+          onNext={() => compNext(s.phase as 'reading' | 'listening')}
+        />
+      )}
+
+      {s.phase === 'oral' && (
+        <OralStep
+          state={s}
+          onSent={() => {
+            section('oral', { status: 'sent' });
+            go({ ...s, phase: 'result', oralStatus: 'sent', emailSent: true });
+          }}
+          onSkip={(reason) => {
+            section('oral', { status: 'skipped', reason });
+            go({ ...s, phase: 'result', oralStatus: 'skipped' });
+          }}
+        />
+      )}
+
+      {s.phase === 'result' && (
+        <ResultStep state={s} onEmailed={() => setS({ ...s, emailSent: true })} onRestart={restart} />
+      )}
     </div>
   );
 };
 
-const card = 'card p-6 sm:p-8';
-
-const Intro: React.FC<{ onStart: () => void; resumable: Saved | null; onResume: (s: Saved) => void }> = ({ onStart, resumable, onResume }) => (
+const Intro: React.FC<{ resumable: TestState | null; onStart: () => void; onResume: (s: TestState) => void }> = ({ resumable, onStart, onResume }) => (
   <div className={`${card} text-center`}>
     <h2 className="text-2xl sm:text-3xl font-bold text-primary font-heading mb-3">Prêt à commencer ?</h2>
     <p className="text-muted-foreground font-body mb-6 max-w-lg mx-auto">
-      {QUESTIONS.length} questions à choix multiples, de plus en plus difficiles. Le test s'arrête
-      de lui-même quand les questions dépassent votre niveau. Répondez sans dictionnaire&nbsp;:
-      si vous ne savez pas, choisissez la réponse qui vous semble la plus naturelle.
+      Environ 20 minutes, en cinq parties&nbsp;: votre profil, la grammaire et le vocabulaire (le test
+      s'adapte à vos réponses), un peu de lecture, deux extraits audio, puis trois questions à l'oral.
+      Répondez sans dictionnaire&nbsp;: si vous ne savez pas, dites-le.
     </p>
     <div className="flex flex-col sm:flex-row gap-3 justify-center">
       {resumable ? (
         <>
           <button type="button" onClick={() => onResume(resumable)} className="btn-quiz-primary">
-            Reprendre à la question {resumable.index + 1} <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            Reprendre {PHASE_LABEL[resumable.phase] ?? ''} <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </button>
           <button type="button" onClick={onStart} className="btn-quiz-secondary">
             Recommencer depuis le début
@@ -183,232 +241,9 @@ const Intro: React.FC<{ onStart: () => void; resumable: Saved | null; onResume: 
       )}
     </div>
     <p className="mt-5 text-xs text-muted-foreground font-body">
-      Gratuit · Sans inscription · Résultat immédiat · Vos réponses restent sur votre appareil
+      Gratuit · Sans inscription · Vous pouvez interrompre et reprendre sur le même appareil
     </p>
   </div>
 );
-
-const QuestionCard: React.FC<{
-  index: number;
-  selected: number | undefined;
-  onChoose: (i: number) => void;
-  onBack: () => void;
-}> = ({ index, selected, onChoose, onBack }) => {
-  const q = QUESTIONS[index];
-  const order = React.useMemo(() => seededOrder(q.id), [q.id]);
-  const headingRef = React.useRef<HTMLParagraphElement>(null);
-  const [before, after] = q.prompt.split('___');
-  const progress = Math.round((index / QUESTIONS.length) * 100);
-
-  // Move focus to each new question so keyboard and screen-reader users follow.
-  React.useEffect(() => { headingRef.current?.focus(); }, [index]);
-
-  return (
-    <div className={card}>
-      <div className="flex items-center justify-between text-xs sm:text-sm text-muted-foreground font-body mb-2">
-        <span>Question {index + 1} / {QUESTIONS.length}</span>
-        <span className="font-semibold text-primary">Niveau {q.level}</span>
-      </div>
-      <div className="h-2 rounded-full bg-muted overflow-hidden mb-6" role="progressbar"
-        aria-valuemin={0} aria-valuemax={QUESTIONS.length} aria-valuenow={index}
-        aria-label="Progression du test">
-        <div className="h-full bg-accent transition-all duration-300" style={{ width: `${progress}%` }} />
-      </div>
-
-      <p ref={headingRef} tabIndex={-1} className="text-xl sm:text-2xl font-semibold text-primary font-heading mb-6 leading-snug outline-none" lang="en">
-        {before}
-        <span className="inline-block min-w-[4.5rem] border-b-2 border-accent mx-1 align-baseline" aria-label="blanc à compléter">&nbsp;</span>
-        {after}
-      </p>
-
-      <div className="grid sm:grid-cols-2 gap-3" role="group" aria-label="Choisissez la bonne réponse">
-        {order.map((optIdx) => {
-          const isSel = selected === optIdx;
-          return (
-            <button
-              key={optIdx}
-              type="button"
-              lang="en"
-              aria-pressed={isSel}
-              onClick={() => onChoose(optIdx)}
-              className={`text-left px-4 py-3.5 rounded-xl border-2 font-body text-base transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
-                isSel ? 'border-accent bg-accent/10 text-primary font-semibold' : 'border-border hover:border-primary/40 hover:bg-muted/60 text-foreground'
-              }`}
-            >
-              {q.options[optIdx]}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="mt-6 flex items-center justify-between">
-        <button type="button" onClick={onBack} disabled={index === 0}
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary disabled:opacity-0 font-body">
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Question précédente
-        </button>
-        <span className="text-xs text-muted-foreground font-body">Cliquez sur une réponse pour continuer</span>
-      </div>
-    </div>
-  );
-};
-
-const Result: React.FC<{ answers: Record<string, number>; onRestart: () => void }> = ({ answers, onRestart }) => {
-  const scores = React.useMemo(() => scoresFrom(answers), [answers]);
-  const level = levelReached(scores);
-  const nextLevel: Level | null = level === null ? 'A1' : (LEVELS[LEVELS.indexOf(level) + 1] ?? null);
-  const contactHref = `/contact?sujet=anglais&test=1&niveau=${encodeURIComponent(level ?? 'pre-A1')}`;
-
-  return (
-    <div className={card}>
-      <p className="text-sm font-semibold uppercase tracking-wider text-accent font-body mb-2">Votre résultat</p>
-      <h2 className="text-3xl sm:text-4xl font-bold text-primary font-heading mb-1">
-        {level ? `Niveau ${level}` : 'Niveau A1 en cours'}
-      </h2>
-      <p className="text-lg text-muted-foreground font-body mb-4">
-        {level ? LEVEL_INFO[level].label : 'Débutant'}
-      </p>
-      <p className="text-foreground font-body leading-relaxed mb-6">
-        {level
-          ? LEVEL_INFO[level].summary
-          : "Les bases sont encore à construire, et c'est un très bon point de départ : un programme progressif vous fera gagner en confiance rapidement."}
-        {nextLevel && <> Prochaine étape&nbsp;: <strong>{nextLevel}</strong>.</>}
-      </p>
-
-      <ul className="space-y-2 mb-6" aria-label="Score par niveau">
-        {LEVELS.map((l) => {
-          const s = scores[l];
-          return (
-            <li key={l} className="flex items-center gap-3 text-sm font-body">
-              <span className="w-10 font-semibold text-primary">{l}</span>
-              <span className="flex-1 h-2.5 rounded-full bg-muted overflow-hidden">
-                <span className={`block h-full ${s !== null && s >= 7 ? 'bg-ink' : 'bg-accent/60'}`}
-                  style={{ width: `${((s ?? 0) / QUESTIONS_PER_LEVEL) * 100}%` }} />
-              </span>
-              <span className="w-24 text-right text-muted-foreground">
-                {s === null ? 'non abordé' : `${s} / ${QUESTIONS_PER_LEVEL}`}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-
-      <p className="text-xs text-muted-foreground font-body italic mb-6">
-        Ce test mesure la grammaire et le vocabulaire. Il donne une indication fiable de votre niveau,
-        mais pas de votre aisance à l'oral : c'est ce que j'évalue lors du premier échange.
-      </p>
-
-      <div className="flex flex-col sm:flex-row gap-3 mb-8">
-        <Link to={contactHref} onClick={() => trackEvent('positioning_test_result_cta', { target: 'contact', level: level ?? 'pre-A1' })}
-          className="btn-quiz-primary">
-          Faire le point avec moi, gratuitement <ArrowRight className="h-5 w-5" aria-hidden="true" />
-        </Link>
-        <button type="button" onClick={onRestart} className="btn-quiz-secondary">
-          <RotateCcw className="h-4 w-4" aria-hidden="true" /> Refaire le test
-        </button>
-      </div>
-
-      <ResultEmail level={level} scores={scores} />
-    </div>
-  );
-};
-
-const ResultEmail: React.FC<{ level: Level | null; scores: LevelScores }> = ({ level, scores }) => {
-  const [email, setEmail] = React.useState('');
-  const [recontact, setRecontact] = React.useState(false);
-  const [honeypot, setHoneypot] = React.useState('');
-  const [status, setStatus] = React.useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  const [error, setError] = React.useState('');
-  const powRef = React.useRef<Promise<PowSolution | null> | null>(null);
-  const powStarted = React.useRef(0);
-
-  const startPow = () => {
-    if (powRef.current) return powRef.current;
-    powStarted.current = Date.now();
-    powRef.current = solveFormChallenge();
-    powRef.current.catch(() => undefined);
-    return powRef.current;
-  };
-  // Solve in the background while the visitor reads their result.
-  React.useEffect(() => { startPow(); }, []);
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Vérifiez votre adresse email.');
-      return;
-    }
-    setStatus('sending');
-    setError('');
-    try {
-      const pow = await startPow().catch(() => null);
-      const wait = powStarted.current + POW_MIN_WAIT_MS - Date.now();
-      if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-      const res = await fetch('/api/send-test-result', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), level: level ?? 'pre-A1', scores, recontact, _gotcha: honeypot, pow }),
-      });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        powRef.current = null; // a challenge is single-use
-        throw new Error(
-          data.error === 'email_domain' ? "Cette adresse ne semble pas pouvoir recevoir d'email."
-          : data.error === 'rate_limited' ? 'Trop de tentatives : réessayez dans une minute.'
-          : "L'envoi a échoué. Réessayez, ou écrivez-moi à formations@antonyaddy.com.",
-        );
-      }
-      setStatus('sent');
-      trackEvent('positioning_test_email', { level: level ?? 'pre-A1', recontact });
-    } catch (err) {
-      setStatus('error');
-      setError(err instanceof Error ? err.message : "L'envoi a échoué.");
-    }
-  };
-
-  if (status === 'sent') {
-    return (
-      <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-5 flex gap-3 font-body" role="status">
-        <CheckCircle className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
-        <p className="text-sm text-emerald-900">
-          C'est envoyé. Vérifiez votre boîte de réception (et les indésirables, au cas où).
-          {recontact && ' Je vous recontacte sous 24 h ouvrées.'}
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <form onSubmit={submit} className="rounded-xl bg-muted/60 border border-border p-5 sm:p-6" noValidate>
-      <h3 className="flex items-center gap-2 text-lg font-semibold text-primary font-heading mb-1">
-        <Mail className="h-5 w-5" aria-hidden="true" /> Recevoir mon résultat par email
-      </h3>
-      <p className="text-sm text-muted-foreground font-body mb-4">
-        Votre niveau, le détail par palier et des conseils pour passer au suivant.
-      </p>
-      <div className="flex flex-col sm:flex-row gap-3">
-        <label className="sr-only" htmlFor="pt-email">Adresse email</label>
-        <input id="pt-email" type="email" autoComplete="email" required value={email}
-          onChange={(e) => setEmail(e.target.value)} placeholder="vous@exemple.fr"
-          className="flex-1 rounded-lg border border-border bg-white px-4 py-3 font-body text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" />
-        <button type="submit" disabled={status === 'sending'} className="btn-quiz-primary whitespace-nowrap disabled:opacity-60">
-          {status === 'sending' ? 'Envoi…' : 'Envoyer'}
-        </button>
-      </div>
-      {/* Honeypot: hidden from people, filled in by bots. */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot}
-        onChange={(e) => setHoneypot(e.target.value)} className="hidden" aria-hidden="true" />
-      <label className="mt-3 flex items-start gap-2 text-sm text-foreground font-body cursor-pointer">
-        <input type="checkbox" checked={recontact} onChange={(e) => setRecontact(e.target.checked)} className="mt-1 h-4 w-4 accent-[hsl(var(--accent))]" />
-        <span>J'aimerais qu'Antony me recontacte pour en parler (facultatif).</span>
-      </label>
-      {error && <p className="mt-3 text-sm text-red-700 font-body" role="alert">{error}</p>}
-      <p className="mt-3 text-xs text-muted-foreground font-body">
-        Votre adresse sert uniquement à vous envoyer ce résultat{' '}
-        (et à vous recontacter si vous avez coché la case). Voir la{' '}
-        <Link to="/politique-confidentialite" className="underline underline-offset-2">politique de confidentialité</Link>.
-      </p>
-    </form>
-  );
-};
 
 export default PositioningQuiz;

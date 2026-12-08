@@ -671,6 +671,15 @@
       ]
     },
     {
+      "source": "/test-de-positionnement(/?)",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(self), geolocation=()"
+        }
+      ]
+    },
+    {
       "source": "/((?!(?:sites-web|books|toeic|grammatica|listening|ia)(?:/|$)).*)",
       "headers": [
         {
