@@ -49,12 +49,15 @@ const PrivacyPolicy = () => {
                   comptage.
                 </li>
                 <li>
-                  <strong>Test de positionnement</strong> : vos réponses restent dans votre
-                  navigateur (stockage local, pour reprendre le test plus tard) et ne me sont pas
-                  transmises. Si vous demandez votre résultat par email, votre adresse, le niveau
-                  obtenu et le score par palier servent uniquement à vous l'envoyer (via Resend) et
-                  ne sont pas conservés par le site. Ils ne me sont transmis que si vous cochez la
-                  case demandant à être recontacté.
+                  <strong>Test de positionnement</strong> : si vous faites la partie orale du test,
+                  vos enregistrements, vos réponses au test et votre adresse email me sont envoyés
+                  par email (via Resend), uniquement pour évaluer votre niveau et vous répondre. Ils
+                  sont conservés 3 mois au maximum, puis supprimés. Les autres parties du test ne
+                  quittent pas votre navigateur (stockage local, pour reprendre le test plus tard),
+                  sauf si vous demandez à recevoir votre résultat par email : votre adresse et vos
+                  résultats servent alors à vous l'envoyer, et ne me sont transmis que si vous
+                  cochez la case demandant à être recontacté ou si vous êtes déjà inscrit(e) à une
+                  formation. Rien n'est conservé par le site lui-même.
                 </li>
                 <li><strong>Échanges directs</strong> : les informations que vous communiquez par email ou WhatsApp.</li>
               </ul>
