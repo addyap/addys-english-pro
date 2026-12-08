@@ -57,7 +57,10 @@ const PrivacyPolicy = () => {
                   sauf si vous demandez à recevoir votre résultat par email : votre adresse et vos
                   résultats servent alors à vous l'envoyer, et ne me sont transmis que si vous
                   cochez la case demandant à être recontacté ou si vous êtes déjà inscrit(e) à une
-                  formation. Rien n'est conservé par le site lui-même.
+                  formation. Dans tous les cas où des résultats sont envoyés, je reçois aussi vos
+                  réponses question par question sous forme anonyme (sans adresse, nom ni texte
+                  saisi), uniquement pour repérer les questions trop faciles, trop difficiles ou
+                  ambiguës et améliorer le test. Rien n'est conservé par le site lui-même.
                 </li>
                 <li><strong>Échanges directs</strong> : les informations que vous communiquez par email ou WhatsApp.</li>
               </ul>

@@ -15,9 +15,10 @@
     "audit": "node scripts/audit/index.mjs",
     "audit:wiring": "node scripts/audit/index.mjs wiring",
     "lighthouse": "node scripts/lighthouse-ci.mjs",
-    "test:unit": "bun test ./tests/unit/positioningLogic.unit.ts",
+    "test:unit": "bun test ./tests/unit/positioningLogic.unit.ts ./tests/unit/itemData.unit.ts",
     "audio:listening": "bun scripts/record-listening.ts",
-    "lien:inscrit": "bun scripts/lien-inscrit.ts"
+    "lien:inscrit": "bun scripts/lien-inscrit.ts",
+    "items:analyse": "bun scripts/item-analysis.ts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",

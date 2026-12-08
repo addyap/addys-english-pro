@@ -27,6 +27,11 @@ export interface SendInput {
   enrolledCode: string | null;
   profile: Profile;
   results: TestResults;
+  /**
+   * Question id → option index (0 = correct, -1 = "Je ne sais pas"), for the
+   * anonymous item analysis: the server checks every id against the banks.
+   */
+  answers: { grammar: Record<string, number>; comp: Record<string, number> };
   oral: OralRecording[];
 }
 
@@ -88,6 +93,7 @@ export function usePositioningSender() {
         reading: results.reading,
         listening: results.listening,
       },
+      answers: input.answers,
       oral: input.oral.map(({ task, promptId, seconds, mime }) => ({ task, promptId, seconds, mime })),
     }));
     input.oral.forEach((r, i) => form.append(`rec${i + 1}`, r.blob, `oral-${r.task}.${extFor(r.mime)}`));
