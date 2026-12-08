@@ -18,7 +18,8 @@
     "test:unit": "bun test ./tests/unit/positioningLogic.unit.ts ./tests/unit/itemData.unit.ts",
     "audio:listening": "bun scripts/record-listening.ts",
     "lien:inscrit": "bun scripts/lien-inscrit.ts",
-    "items:analyse": "bun scripts/item-analysis.ts"
+    "items:analyse": "bun scripts/item-analysis.ts",
+    "oral:transcribe": "bun scripts/oral-transcribe.ts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",

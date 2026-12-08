@@ -52,7 +52,9 @@ const PrivacyPolicy = () => {
                   <strong>Test de positionnement</strong> : si vous faites la partie orale du test,
                   vos enregistrements, vos réponses au test et votre adresse email me sont envoyés
                   par email (via Resend), uniquement pour évaluer votre niveau et vous répondre. Ils
-                  sont conservés 3 mois au maximum, puis supprimés. Les autres parties du test ne
+                  sont conservés 3 mois au maximum, puis supprimés. Pour m'aider à les évaluer, je
+                  peux les transcrire en texte sur mon propre ordinateur, sans les envoyer à aucun
+                  service extérieur ; c'est moi qui les écoute et qui décide de votre niveau. Les autres parties du test ne
                   quittent pas votre navigateur (stockage local, pour reprendre le test plus tard),
                   sauf si vous demandez à recevoir votre résultat par email : votre adresse et vos
                   résultats servent alors à vous l'envoyer, et ne me sont transmis que si vous
