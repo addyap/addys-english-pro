@@ -125,6 +125,7 @@ const ResultEmail: React.FC<{ state: TestState; enrolled: boolean; onEmailed: ()
         enrolledCode: state.enrolledCode,
         profile: state.profile,
         results: resultsOf(state),
+        answers: { grammar: state.grammarAnswers, comp: state.compAnswers },
         oral: [],
       });
       setStatus('sent');

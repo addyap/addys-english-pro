@@ -1,4 +1,5 @@
-import { NOTIFY_TO } from "./_lib/contact-emails";
+import { C, NOTIFY_TO, esc, layout } from "./_lib/contact-emails";
+import { itemCsv, parseItemAnswers } from "./_lib/item-data";
 import { allowedOrigin, corsHeaders, emailDomainAcceptsMail, verifySolution } from "./_lib/form-guard";
 import {
   antonyEmailV2,
@@ -213,6 +214,7 @@ async function handleV2(body: Record<string, unknown>, form: FormData, email: st
   const oral = parseOral(body.oral);
   const profile = parseProfile(body.profile);
   const recontact = body.recontact === true;
+  const answers = parseItemAnswers(body.answers, [...reading, ...listening].map((x) => x.id));
 
   // Recordings: exactly one file per oral entry, audio only, small.
   const files: File[] = [];
@@ -244,15 +246,31 @@ async function handleV2(body: Record<string, unknown>, form: FormData, email: st
     oral,
   };
 
+  // Anonymous answers for the item analysis (api/_lib/item-data.ts).
+  const date = new Date().toISOString().slice(0, 10);
+  const items = itemCsv({
+    testId: crypto.randomUUID().slice(0, 8),
+    date,
+    answers,
+    takerGrammar: level,
+    takerReading: sum(reading),
+    takerListening: sum(listening),
+    enrolled: enrolled !== null,
+  });
+  const itemsAttachment = items.rows
+    ? [{ filename: `test-items-${date}.csv`, content: toBase64(new TextEncoder().encode(items.csv).buffer as ArrayBuffer) }]
+    : [];
+
   // Antony's copy first: when there are recordings it is the one that matters.
   const notifyAntony = oral.length > 0 || enrolled !== null || recontact;
   if (notifyAntony) {
-    const attachments = await Promise.all(files.map(async (f, i) => {
+    const recordings = await Promise.all(files.map(async (f, i) => {
       const o = oral[i];
       const ext = EXT[o.mime.split("/")[1]] ?? "webm";
       return { filename: `oral-${o.task}-${o.promptId}.${ext}`, content: toBase64(await f.arrayBuffer()) };
     }));
-    const a = antonyEmailV2({ email, profile, enrolled, recontact, result, source: new URL(origin).hostname });
+    const attachments = [...recordings, ...itemsAttachment];
+    const a = antonyEmailV2({ email, profile, enrolled, recontact, result, source: new URL(origin).hostname, itemsAttached: itemsAttachment.length > 0 });
     const sent = await sendEmail({
       from: `Test de positionnement <contact@${FROM_DOMAIN}>`,
       to: [NOTIFY_TO],
@@ -283,7 +301,41 @@ async function handleV2(body: Record<string, unknown>, form: FormData, email: st
     if (!notifyAntony) return json(500, { error: "send_failed" });
   }
 
+  // Antony got no email for this test: send him the anonymous answers alone.
+  // Nothing personal in it, so no reply_to. Non-fatal: the learner is served.
+  if (!notifyAntony && itemsAttachment.length) {
+    const d = dataEmail(level, items.rows);
+    const data = await sendEmail({
+      from: `Test de positionnement <contact@${FROM_DOMAIN}>`,
+      to: [NOTIFY_TO],
+      subject: d.subject,
+      html: d.html,
+      text: d.text,
+      attachments: itemsAttachment,
+    });
+    if (!data.ok) console.warn("Resend item-data email error (non-fatal):", data.json);
+  }
+
   return json(200, { success: true });
+}
+
+/** The short "données anonymes" email: a fixed subject prefix, easy to filter into a folder. */
+function dataEmail(level: string, rows: number) {
+  const subject = `Test de positionnement — données anonymes — ${level === "pre-A1" ? "pré-A1" : level}`;
+  const line = `Réponses anonymes d'un test (${rows} questions), sans email ni nom, pour l'analyse des questions. La personne a demandé son résultat par email sans demander de rappel.`;
+  const how = "Pour l'analyse : enregistrez les fichiers CSV dans un dossier, puis lancez « bun scripts/item-analysis.ts <dossier> ».";
+  return {
+    subject,
+    html: layout({
+      preheader: line,
+      body: `
+      <p style="margin:0 0 12px;color:${C.ink};font-weight:700;">Données anonymes · ${esc(level)}</p>
+      <p style="margin:0 0 12px;">${esc(line)}</p>
+      <p style="margin:0;font-size:13px;color:${C.muted};">${esc(how)}</p>`,
+      footer: "Envoyé automatiquement par le test de positionnement. Aucune donnée personnelle.",
+    }),
+    text: [line, "", how].join("\n"),
+  };
 }
 
 /** The v1 test's request: { email, level, scores, recontact }. */

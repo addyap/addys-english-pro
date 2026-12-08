@@ -187,6 +187,7 @@ const OralStep: React.FC<{
         enrolledCode: state.enrolledCode,
         profile: state.profile,
         results: resultsOf(state),
+        answers: { grammar: state.grammarAnswers, comp: state.compAnswers },
         oral: [...all].sort((a, b) => a.task - b.task),
       });
       streamRef.current?.getTracks().forEach((t) => t.stop());

@@ -265,6 +265,8 @@ export function antonyEmailV2(d: {
   recontact: boolean;
   result: V2Result;
   source: string;
+  /** True when the anonymous item CSV is attached (api/_lib/item-data.ts). */
+  itemsAttached?: boolean;
 }) {
   const { profile: p, result: r, enrolled } = d;
   const h = headline(r.level);
@@ -337,7 +339,8 @@ export function antonyEmailV2(d: {
       <p style="margin:0 0 8px;font-size:13px;color:${C.muted};">Notez chaque critère A1 / A2 / B1 / B1+ / B2 / C1. Le niveau à l'oral est là où tombent la plupart des notes.</p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${MARKING_GRID.map((g) => row(g.criterion, g.listenFor)).join("")}</table>` : ""}
       <p style="margin:24px 0 0;">Répondre à : <a href="mailto:${encodeURIComponent(d.email)}" style="color:${C.accent};font-weight:600;">${esc(d.email)}</a></p>
-      ${r.oral.length ? `<p style="margin:12px 0 0;font-weight:700;color:${C.accent};">Enregistrements à supprimer après le ${esc(deleteDate)}.</p>` : ""}`,
+      ${r.oral.length ? `<p style="margin:12px 0 0;font-weight:700;color:${C.accent};">Enregistrements à supprimer après le ${esc(deleteDate)}.</p>` : ""}
+      ${d.itemsAttached ? `<p style="margin:12px 0 0;font-size:13px;color:${C.muted};">Pièce jointe test-items-….csv : réponses anonymes, pour l'analyse des questions (scripts/item-analysis.ts).</p>` : ""}`,
     footer: `Reçu via le test de positionnement de ${esc(d.source)}. Le visiteur a reçu ses résultats écrits par email.`,
   });
 
@@ -361,6 +364,7 @@ export function antonyEmailV2(d: {
     "",
     `Répondre à : ${d.email}`,
     ...(r.oral.length ? [`Enregistrements à supprimer après le ${deleteDate}.`] : []),
+    ...(d.itemsAttached ? ["Pièce jointe test-items-….csv : réponses anonymes, pour l'analyse des questions (scripts/item-analysis.ts)."] : []),
   ].join("\n");
 
   return { subject, html, text };
