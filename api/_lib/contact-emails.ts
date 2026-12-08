@@ -1,9 +1,11 @@
 // Email templates for api/send-contact-email.ts.
 //
 // Table-based layout with inline styles: the only markup Gmail, Outlook and
-// Apple Mail all render consistently. No remote images (often blocked by
-// default), so the brand is carried by colour and type. Every email also has a
-// plain-text part, which mail clients and spam filters both expect.
+// Apple Mail all render consistently. The one image is the logo, as a PNG
+// (mail clients don't show SVG) served from the site; its alt text is styled
+// so the header still reads "Antony Addy" when images are blocked. Colours are
+// the site's tokens (src/index.css). Every email also has a plain-text part,
+// which mail clients and spam filters both expect.
 //
 // Underscore folder: Vercel does not turn files under api/_lib into routes.
 
@@ -12,18 +14,20 @@ export const NOTIFY_TO = "formations@antonyaddy.com";
 // The protected hand-off (api/whatsapp.ts): the number never appears in an email.
 export const WHATSAPP = "https://www.antonyaddy.com/whatsapp";
 
+/** The site's colour tokens (src/index.css), as hex for email clients. */
 export const C = {
-  page: "#f4f2ee",
+  page: "#f3efe8",    // --sand
   card: "#ffffff",
-  navy: "#0b1030",
-  ink: "#1a1a4d",
-  text: "#3f4463",
-  muted: "#6b7085",
-  line: "#e6e3dc",
-  soft: "#f8f6f2",
-  accent: "#c8352a",
-  gold: "#f6a463",
+  navy: "#111731",    // --ink: dark buttons and badges
+  ink: "#111731",     // --ink: headings
+  text: "#2b3150",    // --ink-soft
+  muted: "#4b4f63",   // --muted-foreground
+  line: "#e0dad2",    // --border
+  soft: "#faf8f5",    // --paper
+  accent: "#ba372c",  // --red
+  accentTint: "#f8ebea", // --red at 10 % on white
 };
+export const LOGO = { src: `${SITE}/brand/antony-addy-logo.png`, width: 96, height: 52 };
 export const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
 export const esc = (s: unknown) =>
@@ -77,9 +81,13 @@ export function layout({ preheader, body, footer }: { preheader: string; body: s
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.page}" style="background:${C.page};">
   <tr><td align="center" style="padding:32px 12px;">
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
-      <tr><td bgcolor="${C.navy}" style="background:${C.navy};border-radius:12px 12px 0 0;padding:22px 32px;">
-        <div style="font-family:${FONT};font-size:20px;font-weight:700;color:#ffffff;letter-spacing:-0.01em;">Antony Addy</div>
-        <div style="font-family:${FONT};font-size:12px;font-weight:600;color:${C.gold};letter-spacing:0.12em;text-transform:uppercase;margin-top:4px;">Anglais · IA · Sites web</div>
+      <tr><td bgcolor="${C.card}" style="background:${C.card};border-top:3px solid ${C.accent};border-bottom:1px solid ${C.line};border-radius:12px 12px 0 0;padding:20px 32px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td valign="middle"><a href="${SITE}" style="text-decoration:none;"><img src="${LOGO.src}" width="${LOGO.width}" height="${LOGO.height}" alt="Antony Addy" style="display:block;border:0;outline:none;width:${LOGO.width}px;height:${LOGO.height}px;font-family:${FONT};font-size:18px;font-weight:800;line-height:24px;color:${C.ink};"></a></td>
+          <td valign="middle" style="padding-left:14px;">
+            <div style="border-left:1px solid ${C.line};padding-left:14px;font-family:${FONT};font-size:12px;font-weight:500;line-height:1.35;letter-spacing:0.02em;color:${C.muted};">Formations<br>en anglais</div>
+          </td>
+        </tr></table>
       </td></tr>
       <tr><td bgcolor="${C.card}" style="background:${C.card};padding:32px;font-family:${FONT};font-size:15px;line-height:1.6;color:${C.text};">
         ${body}
@@ -132,7 +140,7 @@ export function confirmationEmail(sujet: string) {
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:32px 0 0;border-top:1px solid ${C.line};width:100%;">
         <tr><td style="padding-top:20px;">
           <div style="font-weight:700;color:${C.ink};">Antony Addy</div>
-          <div style="color:${C.muted};font-size:13px;">Formateur d'anglais et d'IA générative · Création de sites web</div>
+          <div style="color:${C.muted};font-size:13px;">Formateur d'anglais britannique, certifié FPA</div>
           <div style="font-size:13px;margin-top:6px;"><a href="mailto:${NOTIFY_TO}" style="color:${C.accent};">${NOTIFY_TO}</a> · <a href="${SITE}" style="color:${C.accent};">antonyaddy.com</a></div>
         </td></tr>
       </table>`,
@@ -151,7 +159,7 @@ export function confirmationEmail(sujet: string) {
     `Une question urgente ? WhatsApp : ${WHATSAPP}`,
     "",
     "Antony Addy",
-    "Formateur d'anglais et d'IA générative · Création de sites web",
+    "Formateur d'anglais britannique, certifié FPA",
     `${NOTIFY_TO} · ${SITE}`,
     "",
     "—",
@@ -179,7 +187,7 @@ export function notificationEmail(d: { prenom: string; nom: string; email: strin
   const html = layout({
     preheader: `${fullName} — ${d.message.slice(0, 110)}`,
     body: `
-      <div style="display:inline-block;padding:5px 12px;border-radius:999px;background:#fbe9e7;color:${C.accent};font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;">${esc(d.sujet)}</div>
+      <div style="display:inline-block;padding:5px 12px;border-radius:999px;background:${C.accentTint};color:${C.accent};font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;">${esc(d.sujet)}</div>
       <h1 style="margin:14px 0 20px;font-size:22px;line-height:1.3;font-weight:700;color:${C.ink};">Nouvelle demande de ${esc(fullName)}</h1>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;">
         ${row("Nom", esc(fullName))}
