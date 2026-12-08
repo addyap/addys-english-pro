@@ -14,6 +14,7 @@ import {
   grammarScores,
   nextGrammarLevel,
   oralPlan,
+  overallEstimate,
   pickPair,
   recommendation,
   startLevel,
@@ -138,6 +139,31 @@ describe('oral', () => {
     const ids = ORAL_TASKS.flatMap((t) => t.prompts.map((p) => p.id));
     expect(new Set(ids).size).toBe(ids.length);
     for (const t of ORAL_TASKS) expect(t.prompts.length).toBeGreaterThan(0);
+  });
+});
+
+describe('estimated overall level', () => {
+  test('starts from grammar, drops a notch only when both comprehension skills are weak', () => {
+    expect(overallEstimate('B1+', 'a-travailler', 'a-travailler')).toMatchObject({ level: 'B1', note: 'abaisse' });
+    expect(overallEstimate('A1', 'a-travailler', 'a-travailler')).toMatchObject({ level: null, note: 'abaisse' });
+    expect(overallEstimate(null, 'a-travailler', 'a-travailler')).toMatchObject({ level: null, note: 'abaisse' });
+    const fragile = overallEstimate('B2', 'au-niveau', 'a-travailler');
+    expect(fragile).toMatchObject({ level: 'B2', note: 'fragile' });
+    expect(fragile.reason).toContain("l'écoute");
+    expect(overallEstimate('B1', 'au-niveau', 'au-niveau')).toMatchObject({ level: 'B1', note: 'confirme' });
+    expect(overallEstimate('B1', 'en-progression', 'au-niveau')).toMatchObject({ level: 'B1', note: 'coherent' });
+  });
+
+  test('never goes above the grammar level', () => {
+    const labels = ['au-niveau', 'en-progression', 'a-travailler'] as const;
+    for (const level of [null, ...LEVELS]) {
+      for (const r of labels) for (const l of labels) {
+        const est = overallEstimate(level, r, l).level;
+        const rank = (x: Level | null) => (x === null ? -1 : LEVELS.indexOf(x));
+        expect(rank(est)).toBeLessThanOrEqual(rank(level));
+        expect(rank(level) - rank(est)).toBeLessThanOrEqual(1);
+      }
+    }
   });
 });
 

@@ -6,7 +6,7 @@
 
 import { C, NOTIFY_TO, SITE, WHATSAPP, button, esc, layout } from "./contact-emails";
 import { LEVELS, LEVEL_INFO, QUESTIONS_PER_LEVEL, type Level, type LevelScores } from "../../src/data/positioningTest";
-import { COMP_LABELS, type CompLabel } from "../../src/data/positioningLogic";
+import { COMP_LABELS, overallEstimate, type CompLabel } from "../../src/data/positioningLogic";
 import { MARKING_GRID, ORAL_PROMPTS, KEEP_MONTHS } from "../../src/data/positioningOral";
 import {
   BLOCKERS, CERTIFICATIONS, CERT_WHEN, GOALS, SELF_ASSESSMENT, SITUATIONS, labelOf, type Profile,
@@ -291,6 +291,12 @@ export function antonyEmailV2(d: {
 
   const tested = LEVELS.filter((l) => r.scores[l] !== null).map((l) => `${l} ${r.scores[l]}/${QUESTIONS_PER_LEVEL}`).join(", ");
   const items = (xs: ItemResult[]) => xs.map((x) => `${x.id} ${x.score}/3`).join(", ");
+  const est = overallEstimate(r.level === "pre-A1" ? null : r.level, r.readingLabel, r.listeningLabel);
+  const estLevel = est.level ?? "pré-A1";
+  const estTag = { confirme: "", coherent: "", fragile: " (fragile)", abaisse: " (revu à la baisse)" }[est.note];
+  const estimateNote = r.oral.length
+    ? "Point de départ, à confirmer avec l'oral. Non montré à l'apprenant."
+    : "Sans oral : à confirmer lors du premier échange. Non montré à l'apprenant.";
   const resultRows: [string, string][] = [
     ["Grammaire et vocabulaire", `${levelShort}${tested ? ` (${tested})` : ""}`],
     ["Lecture", `${items(r.reading)} → ${COMP_LABELS[r.readingLabel].title.toLowerCase()}`],
@@ -316,6 +322,12 @@ export function antonyEmailV2(d: {
       <p style="margin:0 0 6px;color:${C.muted};font-size:14px;">${esc(who)}</p>
       ${h2("Profil")}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${profileRows.map(([k, v]) => row(k, v)).join("")}</table>
+      <div style="margin:22px 0 0;padding:14px 18px;border-radius:8px;background:${C.soft};border-left:3px solid ${C.navy};">
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:${C.muted};">Estimation globale</div>
+        <div style="margin:2px 0 4px;font-size:20px;font-weight:700;color:${C.ink};">${esc(estLevel)}${esc(estTag)}</div>
+        <div style="font-size:14px;color:${C.text};">${esc(est.reason)}</div>
+        <div style="margin-top:6px;font-size:12px;color:${C.muted};">${esc(estimateNote)}</div>
+      </div>
       ${h2("Résultats")}
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${resultRows.map(([k, v]) => row(k, v)).join("")}</table>
       ${h2(r.oral.length ? `Oral — ${r.oral.length} enregistrement(s) en pièce jointe` : "Oral — non fait")}
@@ -335,6 +347,10 @@ export function antonyEmailV2(d: {
     "",
     "PROFIL",
     ...profileRows.map(([k, v]) => `${k} : ${v || "—"}`),
+    "",
+    `ESTIMATION GLOBALE : ${estLevel}${estTag}`,
+    est.reason,
+    estimateNote,
     "",
     "RÉSULTATS",
     ...resultRows.map(([k, v]) => `${k} : ${v}`),

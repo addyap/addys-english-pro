@@ -128,6 +128,55 @@ export function itemScore(item: { questions: { id: string }[] }, answers: Record
   return item.questions.filter((q) => answers[q.id] === 0).length;
 }
 
+// ── Estimated overall level (Antony's email only) ─────────────────────────
+
+export type OverallNote = 'confirme' | 'coherent' | 'fragile' | 'abaisse';
+
+export interface OverallEstimate {
+  /** null = below A1. */
+  level: Level | null;
+  note: OverallNote;
+  /** One line, in French, saying how the estimate was reached. */
+  reason: string;
+}
+
+const SKILL_NAMES = { reading: 'la lecture', listening: "l'écoute" } as const;
+
+/**
+ * A starting point for Antony, not a result shown to the learner. The grammar
+ * level is the only one whose ceiling is tested, so it is the base. Reading
+ * and listening (6 questions each) can pull it down a notch when both are
+ * weak, or flag it as fragile when one is, but never raise it.
+ * Unvalidated until the pilot (see the blueprint).
+ */
+export function overallEstimate(level: Level | null, reading: CompLabel, listening: CompLabel): OverallEstimate {
+  const name = level ?? 'pré-A1';
+  const weak = (['reading', 'listening'] as const).filter((s) => (s === 'reading' ? reading : listening) === 'a-travailler');
+
+  if (weak.length === 2) {
+    const i = level === null ? -1 : LEVELS.indexOf(level);
+    const lower = i > 0 ? LEVELS[i - 1] : null;
+    return {
+      level: lower,
+      note: 'abaisse',
+      reason: level === null
+        ? 'Grammaire pré-A1, et lecture et écoute à travailler.'
+        : `Grammaire ${name}, mais lecture et écoute à travailler : un niveau en dessous.`,
+    };
+  }
+  if (weak.length === 1) {
+    return {
+      level,
+      note: 'fragile',
+      reason: `Grammaire ${name}, mais ${SKILL_NAMES[weak[0]]} est à travailler : niveau fragile, à vérifier à l'oral.`,
+    };
+  }
+  if (reading === 'au-niveau' && listening === 'au-niveau') {
+    return { level, note: 'confirme', reason: `Grammaire ${name}, confirmée par la lecture et l'écoute.` };
+  }
+  return { level, note: 'coherent', reason: `Grammaire ${name} ; lecture et écoute en progression ou au niveau.` };
+}
+
 // ── Oral ────────────────────────────────────────────────────────────────────
 
 /** Task 3 (opinion) is skipped below A2; French help is shown below B1. */
