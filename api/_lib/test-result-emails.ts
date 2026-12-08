@@ -92,7 +92,7 @@ export function resultEmail(level: ResultLevel, scores: LevelScores) {
           <td style="padding:5px 8px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
               <td bgcolor="${C.line}" style="background:${C.line};border-radius:5px;height:10px;line-height:10px;font-size:0;">
-                <div style="width:${r.pct}%;height:10px;border-radius:5px;background:${r.pass ? "#10b981" : C.gold};"></div>
+                <div style="width:${r.pct}%;height:10px;border-radius:5px;background:${r.pass ? C.ink : C.accent};"></div>
               </td>
             </tr></table>
           </td>
@@ -147,7 +147,7 @@ export function testLeadEmail(email: string, level: ResultLevel, scores: LevelSc
   const html = layout({
     preheader: `${email} a obtenu ${h.title} et souhaite être recontacté.`,
     body: `
-      <div style="display:inline-block;padding:5px 12px;border-radius:999px;background:#fbe9e7;color:${C.accent};font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;">Test de positionnement</div>
+      <div style="display:inline-block;padding:5px 12px;border-radius:999px;background:${C.accentTint};color:${C.accent};font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;">Test de positionnement</div>
       <h1 style="margin:14px 0 8px;font-size:22px;line-height:1.3;font-weight:700;color:${C.ink};">${esc(h.title)} · ${esc(h.label)}</h1>
       <p style="margin:0 0 18px;"><a href="mailto:${encodeURIComponent(email)}" style="color:${C.accent};font-weight:600;">${esc(email)}</a> a terminé le test et souhaite être recontacté.</p>
       <p style="margin:0 0 20px;color:${C.text};font-size:14px;">${rows.map((r) => `${r.level}&nbsp;: ${r.value}`).join(" · ")}</p>
@@ -181,7 +181,7 @@ const signature = `
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:32px 0 0;border-top:1px solid ${C.line};width:100%;">
         <tr><td style="padding-top:20px;">
           <div style="font-weight:700;color:${C.ink};">Antony Addy</div>
-          <div style="color:${C.muted};font-size:13px;">Formateur d'anglais certifié</div>
+          <div style="color:${C.muted};font-size:13px;">Formateur d'anglais britannique, certifié FPA</div>
           <div style="font-size:13px;margin-top:6px;"><a href="mailto:${NOTIFY_TO}" style="color:${C.accent};">${NOTIFY_TO}</a> · <a href="${SITE}" style="color:${C.accent};">antonyaddy.com</a></div>
         </td></tr>
       </table>`;
@@ -248,7 +248,7 @@ export function resultEmailV2(r: V2Result, enrolled: boolean) {
     "",
     "À très vite,",
     "Antony Addy",
-    "Formateur d'anglais certifié",
+    "Formateur d'anglais britannique, certifié FPA",
     "",
     "—",
     "Vous recevez cet email parce que cette adresse a été saisie dans le test de positionnement d'antonyaddy.com. Si ce n'est pas vous, ignorez-le simplement.",
@@ -317,7 +317,7 @@ export function antonyEmailV2(d: {
   const html = layout({
     preheader: `${levelShort} · ${who}${r.oral.length ? ` · ${r.oral.length} enregistrement(s)` : ""}`,
     body: `
-      ${enrolled ? `<div style="margin:0 0 16px;padding:12px 16px;border-radius:8px;background:#fff4e5;border:1px solid ${C.gold};color:${C.ink};font-weight:700;">Positionnement à l'entrée — à archiver (Qualiopi)</div>` : ""}
+      ${enrolled ? `<div style="margin:0 0 16px;padding:12px 16px;border-radius:8px;background:${C.accentTint};border:1px solid ${C.accent};color:${C.ink};font-weight:700;">Positionnement à l'entrée — à archiver (Qualiopi)</div>` : ""}
       <h1 style="margin:0 0 4px;font-size:22px;line-height:1.3;font-weight:700;color:${C.ink};">${esc(h.title)} · ${esc(h.label)}</h1>
       <p style="margin:0 0 6px;color:${C.muted};font-size:14px;">${esc(who)}</p>
       ${h2("Profil")}
