@@ -46,6 +46,17 @@ jobs:
       - name: 🧹 Lint
         run: npx eslint .
 
+      # The unit tests use bun's test runner. They cover the placement test's
+      # scoring and levels, and the anonymous per-question data. Before the
+      # build, so a broken score fails fast.
+      - name: 🥟 Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3'
+
+      - name: 🧪 Unit tests
+        run: npm run test:unit
+
       - name: 🛠️ Build website
         run: npm run build
 
