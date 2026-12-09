@@ -2,7 +2,8 @@ import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { QUESTIONS, QUESTIONS_PER_LEVEL, type Level } from '@/data/positioningTest';
 import { DONT_KNOW } from '@/data/positioningLogic';
-import { SectionSteps, card, optionClass, seededOrder } from './shared';
+import { SectionSteps, card } from './shared';
+import { optionClass, seededOrder } from './choices';
 
 /** One question of the adaptive grammar section; the parent decides what comes next. */
 const GrammarStep: React.FC<{
