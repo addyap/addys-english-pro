@@ -613,7 +613,7 @@ const Contact = () => {
                 </p>
                 <a
                   href={whatsappLink}
-                  className="btn btn-light"
+                  className="btn btn-whatsapp"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Ouvrir WhatsApp pour me contacter (nouvel onglet)"

@@ -206,7 +206,7 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
               target="_blank"
               rel="noopener noreferrer"
               onClick={trackWA('header')}
-              className="btn btn-outline btn-sm !px-3 sm:!px-4"
+              className="btn btn-whatsapp btn-sm !px-3 sm:!px-4"
               aria-label="WhatsApp (nouvel onglet)"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
