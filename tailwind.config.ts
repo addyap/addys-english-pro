@@ -6,6 +6,9 @@ import typography from "@tailwindcss/typography";
 
 export default {
 	darkMode: ["class"],
+	// Only apply hover: styles on devices that can hover, so a tapped element
+	// on a phone doesn't keep a "sticky" hover highlight.
+	future: { hoverOnlyWhenSupported: true },
 	content: [
 		"./pages/**/*.{ts,tsx}",
 		"./components/**/*.{ts,tsx}",

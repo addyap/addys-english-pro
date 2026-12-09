@@ -44,7 +44,9 @@ const GrammarStep: React.FC<{
         {after}
       </p>
 
-      <div className="grid sm:grid-cols-2 gap-3" role="group" aria-label="Choisissez la bonne réponse">
+      {/* Keyed by question so each one gets fresh buttons: reused ones carried the
+          last tap's hover/focus look onto the next question, like a pre-selected answer. */}
+      <div key={q.id} className="grid sm:grid-cols-2 gap-3" role="group" aria-label="Choisissez la bonne réponse">
         {order.map((optIdx) => (
           <button key={optIdx} type="button" lang="en" aria-pressed={selected === optIdx}
             onClick={() => onChoose(optIdx)} className={optionClass(selected === optIdx)}>
