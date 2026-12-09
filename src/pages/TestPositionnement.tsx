@@ -129,7 +129,7 @@ const TestPositionnement = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('whatsapp_score_cta_click', { page: 'test-de-positionnement', target: whatsappScoreLink })}
-              className="btn btn-primary btn-lg"
+              className="btn btn-whatsapp btn-lg"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" /> Envoyer mon niveau sur WhatsApp
             </a>

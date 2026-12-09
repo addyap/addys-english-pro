@@ -47,7 +47,7 @@ export const CtaBand: React.FC<{
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline-light btn-lg"
+              className="btn btn-whatsapp btn-lg"
               onClick={() => trackEvent('whatsapp_cta_click', { page, location: 'cta-band', target: whatsappLink, prefilled: true })}
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp

@@ -189,6 +189,10 @@
   .btn-light:hover { background: hsl(var(--sand)); }
   .btn-outline-light { border-color: hsl(0 0% 100% / .35); color: #fff; }
   .btn-outline-light:hover { border-color: #fff; background: hsl(0 0% 100% / .08); }
+  /* WhatsApp's own green. Ink text, not white: white on #25D366 is 2:1,
+     ink is 8.9:1. */
+  .btn-whatsapp { background: #25D366; color: hsl(var(--ink)); }
+  .btn-whatsapp:hover { background: #1EBE5D; }
 
   .link-arrow {
     display: inline-flex; align-items: center; gap: .4rem; min-height: 44px;
