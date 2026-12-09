@@ -128,8 +128,8 @@ const ProfileStep: React.FC<{
       {!enrolledName && (
         <Question n={6} id="pq-enrolled" title="Vous êtes déjà inscrit(e) à une formation avec Antony ?">
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="pq-enrolled">
-            <Pill selected={!p.enrolled} onClick={() => set({ enrolled: false })}>Non, je découvre</Pill>
-            <Pill selected={p.enrolled} onClick={() => set({ enrolled: true })}>Oui</Pill>
+            <Pill selected={p.enrolled === false} onClick={() => set({ enrolled: false })}>Non, je découvre</Pill>
+            <Pill selected={p.enrolled === true} onClick={() => set({ enrolled: true })}>Oui</Pill>
           </div>
           {p.enrolled && (
             <div className="mt-4 grid gap-3 sm:grid-cols-3">

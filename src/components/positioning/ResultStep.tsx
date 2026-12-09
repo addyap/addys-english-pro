@@ -23,7 +23,7 @@ const ResultStep: React.FC<{ state: TestState; onEmailed: () => void; onRestart:
   const r = React.useMemo(() => resultsOf(state), [state]);
   const level = r.grammar.level;
   const levelKey = level ?? 'pre-A1';
-  const enrolled = state.profile.enrolled;
+  const enrolled = !!state.profile.enrolled;
   const rec = recommendation(level, state.profile.certification);
   const recText = recommendationText(rec, state.profile.certification);
   const headingRef = React.useRef<HTMLHeadingElement>(null);
