@@ -78,7 +78,8 @@ export interface Profile {
   certWhen: string | null;
   selfAssessment: string | null;
   blockers: string[];
-  enrolled: boolean;
+  /** null until the learner answers, so neither option starts pre-selected. */
+  enrolled: boolean | null;
   enrolledName: string;
   enrolledCompany: string;
   enrolledCourse: string;
@@ -93,7 +94,7 @@ export const EMPTY_PROFILE: Profile = {
   certWhen: null,
   selfAssessment: null,
   blockers: [],
-  enrolled: false,
+  enrolled: null,
   enrolledName: '',
   enrolledCompany: '',
   enrolledCourse: '',
