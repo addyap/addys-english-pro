@@ -9,7 +9,7 @@ import { PageHero, TrainerCard } from '@/components/site/PageHero';
 import { Section, SectionHeader, FaqList, Eyebrow } from '@/components/site/primitives';
 import { QuoteRow } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
-import { PRICE_RANGE } from '@/lib/utils';
+import { BUSINESS_NODE } from '@/lib/seo/business';
 
 /** `link` shows under the answer on the page; the FAQ JSON-LD keeps the plain text. */
 export interface CityFAQ { q: string; a: string; link?: { to: string; label: string } }
@@ -41,29 +41,31 @@ export interface CityPageProps {
   photos?: CityPhoto[];
 }
 
-const ADDRESS = {
-  '@type': 'PostalAddress',
-  streetAddress: '135 rue Henri Vadon',
-  addressLocality: 'Fréjus',
-  postalCode: '83600',
-  addressRegion: 'Provence-Alpes-Côte d\'Azur',
-  addressCountry: 'FR',
-};
-
 export const CityLandingPage: React.FC<CityPageProps> = ({
   seo, city, h1, intro, localSections = [], whoIAm, howItWorks, areaServed, faqs, otherCities, launchFilm = false, remote = false, photos = [],
 }) => {
-  const localBusinessJsonLd = {
+  const page = seo.canonical.replace(/^https?:\/\/[^/]+/, '') || '/';
+
+  // A Service offered in this city by the one business (src/lib/seo/business.ts),
+  // not a LocalBusiness of its own. Each city page used to declare a separate
+  // "Antony Addy — Cours d'anglais <city>" business at the Fréjus address: seven
+  // businesses with one address and different names, which is the NAP
+  // inconsistency local ranking penalises, and against Google's guidance to mark
+  // up a LocalBusiness only where the business actually has a location.
+  const serviceJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': `https://www.antonyaddy.com${seo.canonical.replace(/^https?:\/\/[^/]+/, '')}#localbusiness`,
-    name: `Antony Addy — Cours d'anglais ${city}`,
+    '@type': 'Service',
+    '@id': `https://www.antonyaddy.com${page === '/' ? '' : page}#service`,
+    name: `Cours d'anglais ${city}`,
+    serviceType: "Formation d'anglais professionnel",
     description: seo.description,
     url: seo.canonical,
-    email: 'formations@antonyaddy.com',
-    address: ADDRESS,
+    provider: BUSINESS_NODE,
     areaServed: areaServed.map(a => ({ '@type': 'City', name: a })),
-    priceRange: PRICE_RANGE,
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: 'https://www.antonyaddy.com/contact',
+    },
   };
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -75,7 +77,6 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
     })),
   };
 
-  const page = seo.canonical.replace(/^https?:\/\/[^/]+/, '') || '/';
 
   return (
     <>
@@ -86,7 +87,7 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
         image={seo.image}
         geoRegion={seo.geoRegion}
         geoPlacename={seo.geoPlacename}
-        jsonLd={launchFilm ? [localBusinessJsonLd, faqJsonLd, LAUNCH_FILM_JSONLD] : [localBusinessJsonLd, faqJsonLd]}
+        jsonLd={launchFilm ? [serviceJsonLd, faqJsonLd, LAUNCH_FILM_JSONLD] : [serviceJsonLd, faqJsonLd]}
       />
 
       <PageHero

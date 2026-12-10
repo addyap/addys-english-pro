@@ -4,7 +4,7 @@ import { CheckCircle, Globe, MapPin, Clock3, CalendarClock, ClipboardCheck, Euro
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import { Reveal } from '@/components/motion/Reveal';
-import { CourseSchema } from '@/lib/seo/structuredData';
+import { BUSINESS_NODE, PERSON_ID, POSTAL_ADDRESS } from '@/lib/seo/business';
 import { formatMonthYearFR } from '@/lib/utils';
 import { PLATFORM_COUNT } from '@/data/platforms';
 import { useScrollTracking, useTimeTracking } from '@/hooks/useScrollTracking';
@@ -19,16 +19,17 @@ import { TRAINING_STEPS } from '@/data/trainingSteps';
 const Training = () => {
   useScrollTracking('training');
   useTimeTracking('training');
+  // One Course node (a second, near-identical one used to follow it), taught
+  // by the business the home page declares (src/lib/seo/business.ts).
   const trainingJsonLd = {
     "@context": "https://schema.org",
     "@type": "Course",
+    "@id": "https://www.antonyaddy.com/offres-de-formation#course",
     "name": "Formations d'anglais professionnel",
-    "description": "Formations d'anglais personnalisées pour adultes, en ligne ou en présentiel",
-    "provider": {
-      "@type": "Person",
-      "name": "Antony Addy",
-      "jobTitle": "Formateur Professionnel d'Adultes certifié"
-    },
+    "description": "Formations personnalisées en anglais professionnel pour adultes, en ligne partout en France et dans le monde ou en présentiel à Fréjus, Saint-Raphaël et alentours.",
+    "url": "https://www.antonyaddy.com/offres-de-formation",
+    "provider": BUSINESS_NODE,
+    "instructor": { "@type": "Person", "@id": PERSON_ID, "name": "Antony Addy" },
     "hasCourseInstance": [
       {
         "@type": "CourseInstance",
@@ -40,14 +41,8 @@ const Training = () => {
         "courseMode": "onsite",
         "location": {
           "@type": "Place",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "135 rue Henri Vadon",
-            "addressLocality": "Fréjus",
-            "postalCode": "83600",
-            "addressRegion": "Provence-Alpes-Côte d'Azur",
-            "addressCountry": "FR"
-          }
+          "name": "Fréjus, Saint-Raphaël et alentours",
+          "address": POSTAL_ADDRESS
         }
       }
     ],
@@ -179,14 +174,6 @@ const Training = () => {
         /* FAQPage removed: this page renders no visible Q&A, and Google requires
            FAQ answers to appear on the page. See the note in Home.tsx. */
         jsonLd={trainingJsonLd}
-      />
-      <CourseSchema
-        name="Formations d'anglais professionnel"
-        description="Formations personnalisées en anglais professionnel pour adultes, en ligne partout en France et dans le monde ou en présentiel à Fréjus, Saint-Raphaël et alentours."
-        provider={{
-          name: "Antony Addy",
-          url: "https://www.antonyaddy.com"
-        }}
       />
       
       <PageHero

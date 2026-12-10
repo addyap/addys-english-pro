@@ -14,6 +14,7 @@ import TrainingLine from '@/components/site/TrainingLine';
 import LaunchFilm from '@/components/site/LaunchFilm';
 import LogoMarquee from '@/components/site/LogoMarquee';
 import InstagramSection from '@/components/site/InstagramSection';
+import { BUSINESS_EMAIL, BUSINESS_NAME, BUSINESS_SAME_AS, PERSON_NAME, POSTAL_ADDRESS } from '@/lib/seo/business';
 import { FLUENTORY_BRAND_ID, FLUENTORY_BRAND_JSONLD } from '@/lib/seo/fluentoryBrand';
 import { trackEvent } from '@/lib/analytics';
 import { featuredTestimonials } from '@/data/testimonials';
@@ -24,7 +25,7 @@ import { featuredTestimonials } from '@/data/testimonials';
 
 // Client logos (static row in the Passagers section)
 const CLIENT_LOGOS = [
-  { src: "/lovable-uploads/a3da9e3b-1f6c-447a-b308-2ca44d071c67.png", alt: "Logo IGY Vieux-Port de Cannes, partenaire formation anglais", name: "IGY Vieux-Port de Cannes" },
+  { src: "/lovable-uploads/igy-vieux-port-cannes-logo-128.webp", alt: "Logo IGY Vieux-Port de Cannes, partenaire formation anglais", name: "IGY Vieux-Port de Cannes" },
   { src: "/lovable-uploads/694fcb0f-d52b-44f3-8cbc-6c1a051e416b.webp", alt: "Logo de l'Association ITEC, organisme de formation partenaire", name: "ITEC" },
   { src: "/lovable-uploads/6668f20c-7d63-477f-a5be-856e631eaaef.webp", alt: "Logo ESCCOM, école de commerce partenaire formations anglais", name: "ESCCOM" },
   { src: "/lovable-uploads/69034832-a004-43a5-b367-f4726a4d126a.webp", alt: "Logo Ingeneria Project, entreprise partenaire pour formations d'anglais professionnel", name: "Ingeneria" },
@@ -43,14 +44,23 @@ const CLIENT_LOGOS = [
 // resolved to the real value: email formations@ (not the placeholder contact@),
 // logo /icon-512.png and image /og/antonyaddy-anglais.jpg (the hub social card; the
 // old /og/antonyaddy-card.png 404s and /assets/logo-512.png was a text stub).
+const OFFER_PAGES: Array<[string, string]> = [
+  ["Formation d'anglais pour les entreprises", "/anglais-entreprise"],
+  ["Anglais professionnel pour cadres", "/anglais-cadres"],
+  ["Cours d'anglais pour particuliers", "/anglais-particuliers"],
+  ["Anglais pour étudiants", "/anglais-etudiants"],
+  ["Cours d'anglais à distance", "/cours-anglais-a-distance"],
+  ["Cours d'anglais en petit groupe", "/cours-anglais-petit-groupe"],
+];
+
 const HOME_JSONLD_GRAPH = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "ProfessionalService",
       "@id": "https://www.antonyaddy.com/#business",
-      name: "Antony Addy",
-      alternateName: "Antony Addy — English Training",
+      name: BUSINESS_NAME,
+      alternateName: [PERSON_NAME, "Antony Addy — English Training"],
       description: "Services de formation en anglais professionnel, coaching linguistique et cours particuliers dispensés par un formateur natif britannique certifié FPA",
       slogan: "Formations claires, flexibles et efficaces en anglais professionnel",
       url: "https://www.antonyaddy.com",
@@ -59,15 +69,7 @@ const HOME_JSONLD_GRAPH = {
       email: "formations@antonyaddy.com",
       priceRange: PRICE_RANGE,
       inLanguage: "fr",
-      address: {
-        "@type": "PostalAddress",
-        "@id": "https://www.antonyaddy.com/#address",
-        streetAddress: "135 rue Henri Vadon",
-        addressLocality: "Fréjus",
-        postalCode: "83600",
-        addressRegion: "Provence-Alpes-Côte d'Azur",
-        addressCountry: "FR",
-      },
+      address: POSTAL_ADDRESS,
       areaServed: [
         { "@type": "AdministrativeArea", name: "Var" },
         { "@type": "AdministrativeArea", name: "Alpes-Maritimes" },
@@ -91,7 +93,29 @@ const HOME_JSONLD_GRAPH = {
       // pointed at an account that is not Antony's — a `sameAs` is an identity
       // assertion, so pointing it at someone else's profile actively misleads
       // the entity resolution it exists to help.
-      sameAs: ["https://www.linkedin.com/in/antonyaddy"],
+      sameAs: BUSINESS_SAME_AS,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: BUSINESS_EMAIL,
+        url: "https://www.antonyaddy.com/contact",
+        availableLanguage: ["French", "English"],
+      },
+      // What the business offers, one entry per offer page. No prices: every
+      // quote is "sur devis".
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Formations d'anglais",
+        itemListElement: OFFER_PAGES.map(([name, path]) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name,
+            url: `https://www.antonyaddy.com${path}`,
+            provider: { "@id": "https://www.antonyaddy.com/#business" },
+          },
+        })),
+      },
     },
     FLUENTORY_BRAND_JSONLD,
     {
