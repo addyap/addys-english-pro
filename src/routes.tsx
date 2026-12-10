@@ -6,6 +6,14 @@ import { AppShell, LayoutShell } from "./AppShell";
 import NotFound from "./pages/NotFound";
 import RouteError from "./components/RouteError";
 
+// Blog data for /blog and /blog/:id, imported once and cached. getStaticPaths runs before
+// any page renders and starts the import; the loader then reuses the promise,
+// so no import() runs while an article renders. Modules imported during a
+// render are modulepreloaded by vite-react-ssg, and these hold the full text of
+// every post. Loaders run only at build time (one JSON file per article).
+let blogArticleData: Promise<typeof import("./data/blogArticle")> | undefined;
+const blogArticleModule = () => (blogArticleData ??= import("./data/blogArticle"));
+
 /** Helper: lazy-load a page module whose default export is the component. */
 const page = (loader: () => Promise<{ default: React.ComponentType }>) =>
   () => loader().then((m) => ({ Component: m.default }));
@@ -27,27 +35,29 @@ export const routes: RouteRecord[] = [
           { path: "/temoignages", lazy: page(() => import("./pages/Testimonials")), entry: "src/pages/Testimonials.tsx" },
           { path: "/contact", lazy: page(() => import("./pages/Contact")), entry: "src/pages/Contact.tsx" },
           { path: "/thank-you", lazy: page(() => import("./pages/ThankYou")), entry: "src/pages/ThankYou.tsx" },
-          { path: "/blog", lazy: page(() => import("./pages/Blog")), entry: "src/pages/Blog.tsx" },
+          {
+            path: "/blog",
+            lazy: page(() => import("./pages/Blog")),
+            entry: "src/pages/Blog.tsx",
+            // Build-time only: listing fields, not every article's text.
+            loader: async () => (await blogArticleModule()).loadBlogIndex(),
+          },
           {
             path: "/blog/:id",
             lazy: page(() => import("./pages/BlogArticle")),
             entry: "src/pages/BlogArticle.tsx",
+            // Build-time only: each article's data is written to its own JSON.
+            loader: async ({ params }) => (await blogArticleModule()).loadBlogArticle(params.id),
             // Prerender one static HTML file per article. BlogArticle renders
             // both sets, so both must be listed here or the omitted ones 404 on
             // direct access while in-app navigation still works.
             //
             // Imported lazily: getStaticPaths only runs at build time, and a
             // static import here put the full text of every article into the
-            // bundle that every page downloads.
+            // bundle that every page downloads. See blogArticleModule above.
             getStaticPaths: async () => {
-              const [{ grammarBlogPosts }, { legacyBlogPosts }] = await Promise.all([
-                import("./data/grammarBlogPosts"),
-                import("./data/legacyBlogPosts"),
-              ]);
-              return [
-                ...grammarBlogPosts.map((p) => `/blog/${p.id}`),
-                ...Object.keys(legacyBlogPosts).map((id) => `/blog/${id}`),
-              ];
+              const { listBlogArticleIds } = await blogArticleModule();
+              return (await listBlogArticleIds()).map((id) => `/blog/${id}`);
             },
           },
           { path: "/mentions-legales", lazy: page(() => import("./pages/LegalNotices")), entry: "src/pages/LegalNotices.tsx" },

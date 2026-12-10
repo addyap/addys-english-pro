@@ -7,8 +7,8 @@ import React, { useEffect, useRef, useState } from 'react';
  * included (VP9-alpha video doesn't).
  *
  * The prerendered HTML is the landed still (14 KB), so the page loads no
- * slower. Once the page is idle, the animation is fetched as a blob, and it
- * is swapped in when the badge is on screen: a fresh object URL makes the browser start it from frame
+ * slower. Once the badge is near the screen and the page is idle, the
+ * animation is fetched as a blob, and it is swapped in when the badge is on screen: a fresh object URL makes the browser start it from frame
  * one (it plays once and ends on the same pose as the still). Visitors who ask
  * for reduced motion, or who are saving data, keep the still.
  */
@@ -26,12 +26,17 @@ export const RoundelBadge3D: React.FC<{ className?: string; alt?: string }> = ({
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (conn?.saveData) return;
 
-    // Fetch once the page is idle; play once the badge is on screen (on a
+    // The animation is ~750 KB, so fetch it only for a badge that is shown and
+    // near the screen, once the page is idle; play once it is on screen (on a
     // phone it sits below the first screen, so it waits for the scroll).
+    // PageHero renders a desktop and a mobile badge and hides one with CSS: a
+    // display:none badge never intersects, so it never downloads anything.
     let url: string | undefined;
     let visible = false;
     let done = false;
     let cancelled = false;
+    let idleId: number | undefined;
+    let timerId: number | undefined;
     const play = () => {
       if (!done && url && visible) {
         done = true;
@@ -53,12 +58,23 @@ export const RoundelBadge3D: React.FC<{ className?: string; alt?: string }> = ({
         })
         .catch(() => {});
     };
-    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-    const id = idle ? idle(start, { timeout: 2500 }) : window.setTimeout(start, 1200);
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect();
+      if (w.requestIdleCallback) idleId = w.requestIdleCallback(start, { timeout: 2500 });
+      else timerId = window.setTimeout(start, 1200);
+    }, { rootMargin: '600px 0px' });
+    near.observe(img);
     return () => {
       cancelled = true;
       seen.disconnect();
-      if (!idle) window.clearTimeout(id);
+      near.disconnect();
+      if (idleId !== undefined) w.cancelIdleCallback?.(idleId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
       if (url) URL.revokeObjectURL(url);
     };
   }, []);

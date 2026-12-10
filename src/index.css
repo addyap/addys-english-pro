@@ -366,8 +366,27 @@ html.js .reveal[data-inview="true"] { opacity: 1; transform: none; }
    home page needs no extra render-blocking CSS request.
    ===================================================================== */
 
-/* The "gap" in "gap." closes as the page opens. */
-.mtg-gap { display: inline-block; animation: mtg-close .9s cubic-bezier(.16,1,.3,1) .2s both; }
+/* The gap in "prochain départ." closes as the page opens. Letter-spacing
+   changes layout, and the wide start used to wrap onto an extra line, so
+   everything below jumped ~70 px when it closed (CLS). The animation now runs
+   on an overlay that takes no space (::after, text from data-text, hidden
+   from screen readers by the "/ ''" alt text). The real text keeps its final
+   spacing underneath, transparent until the overlay lands, then takes over. */
+.mtg-gap { display: inline-block; position: relative; animation: mtg-ink 1.1s steps(1, end) both; }
+.mtg-gap::after {
+  content: attr(data-text) / '';
+  position: absolute; left: 0; top: 0;
+  /* One line, like the landed text: while wide it runs past the column
+     (the hero clips overflow) instead of wrapping onto the line below. */
+  white-space: nowrap;
+  color: hsl(var(--red)); pointer-events: none;
+  animation: mtg-close .9s cubic-bezier(.16,1,.3,1) .2s both, mtg-hand-off 1.1s steps(1, end) both;
+}
+/* Below ~346 px the landed text itself wraps ("prochain / départ."), so the
+   overlay wraps between the words too. */
+@media (max-width: 345px) { .mtg-gap::after { white-space: normal; } }
+@keyframes mtg-ink { from { color: transparent; } }
+@keyframes mtg-hand-off { to { visibility: hidden; } }
 @keyframes mtg-close { from { letter-spacing: .25em; opacity: 0; } to { letter-spacing: -.04em; opacity: 1; } }
 
 .mtg-line {

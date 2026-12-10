@@ -45,13 +45,15 @@ const AUDIT_TARGETS = [
     name: "grammarBlogPosts",
     file: "src/data/grammarBlogPosts.ts",
     exportName: "grammarBlogPosts",
-    // grammarBlogPosts is re-exported as `grammarArticles` — Blog.tsx imports
+    // grammarBlogPosts is re-exported as `grammarArticles` — the index uses
     // that derived name, not the original. Both count as evidence of wiring.
     derivedExports: ["grammarArticles"],
     shape: "array",
     idField: "id",
     urlPattern: "/blog/:id",
-    indexPages: ["src/pages/Blog.tsx"],
+    // Blog.tsx lists posts from its route loader, loadBlogIndex() in
+    // blogArticle.ts, which import()s this file and maps every post.
+    indexPages: ["src/data/blogArticle.ts"],
     wiring: "iterated",
   },
   {
@@ -61,8 +63,9 @@ const AUDIT_TARGETS = [
     // Record<id, ArticleData>: the key is the id, not a field on the value.
     shape: "record",
     urlPattern: "/blog/:id",
-    // Blog.tsx derives its index from Object.entries(legacyBlogPosts).
-    indexPages: ["src/pages/Blog.tsx"],
+    // Blog.tsx lists posts from its route loader, loadBlogIndex() in
+    // blogArticle.ts, which import()s this file and maps Object.entries().
+    indexPages: ["src/data/blogArticle.ts"],
     wiring: "iterated",
   },
   {
@@ -117,6 +120,18 @@ function itemIds(data, target) {
 
 function urlFor(pattern, id) {
   return pattern.replace(/:[^/]+/g, String(id));
+}
+
+// A dynamic import() of the dataset file also counts: route loaders load
+// data that way so pages don't bundle it (see src/routes.tsx).
+function importsDatasetDynamically(fileSrc, datasetFile) {
+  const base = datasetFile.split("/").pop().replace(/\.[cm]?[jt]sx?$/, "");
+  const re = /import\(\s*["'`]([^"'`]+)["'`]\s*\)/g;
+  let m;
+  while ((m = re.exec(fileSrc)) !== null) {
+    if (m[1].split("/").pop().replace(/\.[cm]?[jt]sx?$/, "") === base) return true;
+  }
+  return false;
 }
 
 function importsSymbol(fileSrc, symbols) {
@@ -234,8 +249,10 @@ async function auditDataset(target, sitemapSet, routeRegexes) {
 
     if (target.wiring === "iterated" || target.wiring === "both") {
       const symbols = [target.exportName, ...(target.derivedExports ?? [])];
-      const anyImports = indexSrcs.some((e) =>
-        importsSymbol(e.src, symbols),
+      const anyImports = indexSrcs.some(
+        (e) =>
+          importsSymbol(e.src, symbols) ||
+          importsDatasetDynamically(e.src, target.file),
       );
       if (!anyImports) {
         findings.push(
