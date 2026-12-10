@@ -66,7 +66,7 @@ export default function HeroMindTheGap() {
 
           <h1 id="mtg-title" className="mt-5">
             <span className="display block text-ink">
-              Votre anglais, <span className="mtg-gap text-red">prochain départ.</span>
+              Votre anglais, <span className="mtg-gap text-red" data-text="prochain départ.">prochain départ.</span>
             </span>
             <span className="mt-4 block font-heading text-[clamp(1.35rem,2.6vw,1.9rem)] font-semibold leading-tight tracking-tight text-ink">
               L’anglais professionnel qui vous fait avancer.

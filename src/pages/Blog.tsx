@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
-import { Link } from 'react-router-dom';
+import { Link, useLoaderData } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
@@ -9,38 +9,17 @@ import BlogSearch from '../components/BlogSearch';
 import { PageHero } from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
 import { useScrollTracking, useTimeTracking } from '@/hooks/useScrollTracking';
-import { grammarArticles } from '@/data/grammarBlogPosts';
-import { legacyBlogPosts } from '@/data/legacyBlogPosts';
+import type { BlogListItem } from '@/data/blogArticle';
 import { runDevAudit } from '@/utils/blogInternalLinks';
 
 const Blog = () => {
   useScrollTracking('blog');
   useTimeTracking('blog');
   
-  // Derived from legacyBlogPosts, not retyped. These three were hardcoded here
-  // with titles that did not match the articles themselves — the index offered
-  // "Pourquoi l'anglais professionnel est une compétence essentielle en 2025"
-  // and the page it opened was headed "L'anglais pro : compétence clé en 2025".
-  // All three diverged. One source now feeds both.
-  const baseArticles = useMemo(
-    () =>
-      Object.entries(legacyBlogPosts).map(([id, post]) => ({
-        id,
-        title: post.title,
-        excerpt: post.description,
-        date: post.date,
-        author: post.author,
-        category: post.category,
-        readTime: post.readTime,
-      })),
-    [],
-  );
-
-  // Combine base articles with grammar articles - memoized
-  const articles = useMemo(() => 
-    [...baseArticles, ...grammarArticles].sort((a, b) => 
-      new Date(b.date).getTime() - new Date(a.date).getTime()
-    ), [baseArticles]);
+  // Listing fields of every post, newest first, from the route loader
+  // (loadBlogIndex in src/data/blogArticle.ts, run at build time), so this
+  // page no longer downloads the full text of every article.
+  const articles = useLoaderData() as BlogListItem[];
 
   // Derived from the newest post rather than hardcoded. The literal that used to
   // sit in dateModified said 2026-01-17 while the most recent article was dated

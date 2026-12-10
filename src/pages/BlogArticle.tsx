@@ -11,7 +11,7 @@ const sanitize: (html: string) => string =
   typeof window !== 'undefined' && typeof dpAny.sanitize === 'function'
     ? (html) => dpAny.sanitize!(html)
     : (html) => html;
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useLoaderData, Link } from 'react-router-dom';
 import { ArrowLeft, BookOpen, GraduationCap, ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import ReadingProgress from '../components/ReadingProgress';
@@ -20,8 +20,7 @@ import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import SocialShare from '../components/SocialShare';
 import { ArticleSchema } from '@/lib/seo/structuredData';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
-import { grammarBlogPosts } from '@/data/grammarBlogPosts';
-import { legacyBlogPosts, type ArticleData } from '@/data/legacyBlogPosts';
+import type { BlogArticleData } from '@/data/blogArticle';
 import { getRelatedContent, getExerciseLink, getReadingLink } from '@/utils/blogInternalLinks';
 import { BLOG_IMAGES } from '@/data/blogImages';
 
@@ -30,34 +29,9 @@ const BlogArticle = () => {
   const articleRef = useRef<HTMLDivElement>(null);
   useScrollTracking(`/blog/${id}`);
 
-  // Convert grammar blog posts to the expected format
-  const grammarArticlesMap = grammarBlogPosts.reduce((acc, post) => {
-    acc[post.id] = {
-      title: post.title,
-      content: post.content,
-      date: post.date,
-      author: post.author,
-      category: post.category,
-      readTime: post.readTime,
-      description: post.description,
-      ogImage: post.ogImage
-    };
-    return acc;
-  }, {} as Record<string, ArticleData>);
-
-
-  // Merge base articles with grammar articles
-  const articles: Record<string, ArticleData> = { ...legacyBlogPosts, ...grammarArticlesMap };
-
-  const article = id ? articles[id] : null;
-
-  // Get related posts (excluding current article)
-  const getRelatedPosts = () => {
-    const allArticles = Object.entries(articles).filter(([key]) => key !== id);
-    return allArticles.slice(0, 3);
-  };
-
-  const relatedPosts = getRelatedPosts();
+  // Only this article and three related titles, from the route loader
+  // (src/data/blogArticle.ts), not every post's full text.
+  const { article, related: relatedPosts } = useLoaderData() as BlogArticleData;
 
   if (!article) {
     return (
