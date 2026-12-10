@@ -32,6 +32,9 @@ export const LAUNCH_FILM_JSONLD = {
   author: { '@type': 'Person', name: 'Antony Addy', url: 'https://www.antonyaddy.com/qui-je-suis' },
 };
 
+/** The film's own watch page: Google indexes a video only where it is the main content. */
+export const LAUNCH_FILM_PATH = '/video/formations-anglais-2027';
+
 /** The film's VideoObject for one page, with `url` set to that page's canonical
  *  address (Google's Rich Results Test flags a VideoObject with no `url`). */
 export function launchFilmJsonLd(pageUrl: string) {

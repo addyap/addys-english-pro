@@ -5,7 +5,7 @@ import { Reveal } from '@/components/motion/Reveal';
 import { Section, Eyebrow } from '@/components/site/primitives';
 import LazyVideo from '@/components/site/LazyVideo';
 import { trackEvent } from '@/lib/analytics';
-import { LAUNCH_FILM_TRANSCRIPT as TRANSCRIPT } from '@/data/launchFilm';
+import { LAUNCH_FILM_TRANSCRIPT as TRANSCRIPT, LAUNCH_FILM_PATH } from '@/data/launchFilm';
 
 /*
  * The January 2027 launch film (rendered in video/, Promo-Film), as a section:
@@ -87,7 +87,16 @@ export const LaunchFilm: React.FC<{
               className="h-full w-full object-cover"
             />
           </div>
-          <figcaption className="photo-caption">Le film, sous-titré · 1 min</figcaption>
+          <figcaption className="photo-caption">
+            Le film, sous-titré · 1 min ·{' '}
+            <Link
+              to={LAUNCH_FILM_PATH}
+              className="underline underline-offset-2"
+              onClick={() => trackEvent('launch_film_page_click', { page, target: LAUNCH_FILM_PATH })}
+            >
+              Voir le film en grand
+            </Link>
+          </figcaption>
         </Reveal>
       </div>
     </Section>
