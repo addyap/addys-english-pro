@@ -161,6 +161,22 @@ jobs:
           # Cleanup
           kill $SERVER_PID 2>/dev/null || true
 
+      # axe-core on one page per template, at desktop and phone width, plus the
+      # open phone menu: fails on any WCAG 2.0/2.1/2.2 A or AA violation. Same
+      # served build as the link check above, so it sees what visitors get.
+      - name: ♿ Accessibility (axe-core)
+        run: |
+          node scripts/serve-dist.mjs &
+          SERVER_PID=$!
+          for _ in $(seq 1 60); do
+            if curl -sf -o /dev/null http://localhost:4173/; then break; fi
+            sleep 1
+          done
+          STATUS=0
+          npx playwright test a11y.spec.ts || STATUS=$?
+          kill $SERVER_PID 2>/dev/null || true
+          exit $STATUS
+
       # The layer the two checks above skip by design: they never leave the
       # origin, so a link to a retired anglaisadistance.fr / afpa.fr page ships
       # unnoticed (which is exactly what happened, repeatedly). This crawls

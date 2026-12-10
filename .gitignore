@@ -44,3 +44,7 @@ audit-report.json
 # Unused logo export
 /public/brand/fluentory-logo.jpg
 /proposition-petits-groupes/
+
+# Playwright output
+/test-results/
+/playwright-report/
