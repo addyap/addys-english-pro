@@ -21,8 +21,9 @@ const GrammarStep: React.FC<{
   const [before, after] = q.prompt.split('___');
   const first = levelsDone === 0 && index === 0;
 
-  // Move focus to each new question so keyboard and screen-reader users follow.
-  React.useEffect(() => { if (!first) headingRef.current?.focus(); }, [q.id, first]);
+  // Move focus to each new question so keyboard and screen-reader users follow. The first
+  // one arrives with the section, while the card scrolls smoothly into view: don't jump it.
+  React.useEffect(() => { headingRef.current?.focus({ preventScroll: first }); }, [q.id, first]);
 
   return (
     <div className={card}>

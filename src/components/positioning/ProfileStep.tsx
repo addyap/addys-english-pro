@@ -50,6 +50,9 @@ const ProfileStep: React.FC<{
   const set = (patch: Partial<Profile>) => onChange({ ...p, ...patch });
   const [missing, setMissing] = React.useState(false);
   const selfRef = React.useRef<HTMLDivElement>(null);
+  const headingRef = React.useRef<HTMLHeadingElement>(null);
+  // "Commencer le test" disappears with the intro; give focus to the new section instead of <body>.
+  React.useEffect(() => { headingRef.current?.focus({ preventScroll: true }); }, []);
   const hasCert = p.certification !== null && p.certification !== 'aucune';
 
   const submit = () => {
@@ -65,7 +68,7 @@ const ProfileStep: React.FC<{
   return (
     <div className={card}>
       <SectionSteps current="profile" />
-      <h2 className="font-heading text-2xl font-bold text-primary">
+      <h2 ref={headingRef} tabIndex={-1} className="font-heading text-2xl font-bold text-primary outline-none">
         {enrolledName ? `Bonjour ${enrolledName}` : 'Votre profil'}
       </h2>
       <p className="mt-1 mb-6 text-muted-foreground font-body">Quelques questions rapides pour adapter le test à votre situation.</p>
