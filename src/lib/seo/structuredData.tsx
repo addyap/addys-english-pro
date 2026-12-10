@@ -1,5 +1,5 @@
 import React from 'react';
-import { BUSINESS_ID, BUSINESS_NAME, PERSON_ID } from './business';
+import { BUSINESS_ID, BUSINESS_NAME, PERSON_ID, PERSON_NAME } from './business';
 
 interface ArticleSchemaProps {
   headline: string;
@@ -36,7 +36,7 @@ export const ArticleSchema: React.FC<ArticleSchemaProps> = ({
     dateModified: dateModified || datePublished,
     author: {
       '@type': 'Person',
-      ...(author.name === BUSINESS_NAME && { '@id': PERSON_ID }),
+      ...(author.name === PERSON_NAME && { '@id': PERSON_ID }),
       name: author.name,
       ...(author.url && { url: author.url }),
     },

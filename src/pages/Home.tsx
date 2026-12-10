@@ -14,7 +14,7 @@ import TrainingLine from '@/components/site/TrainingLine';
 import LaunchFilm from '@/components/site/LaunchFilm';
 import LogoMarquee from '@/components/site/LogoMarquee';
 import InstagramSection from '@/components/site/InstagramSection';
-import { BUSINESS_EMAIL, BUSINESS_SAME_AS, POSTAL_ADDRESS } from '@/lib/seo/business';
+import { BUSINESS_EMAIL, BUSINESS_NAME, BUSINESS_SAME_AS, PERSON_NAME, POSTAL_ADDRESS } from '@/lib/seo/business';
 import { FLUENTORY_BRAND_ID, FLUENTORY_BRAND_JSONLD } from '@/lib/seo/fluentoryBrand';
 import { trackEvent } from '@/lib/analytics';
 import { featuredTestimonials } from '@/data/testimonials';
@@ -59,8 +59,8 @@ const HOME_JSONLD_GRAPH = {
     {
       "@type": "ProfessionalService",
       "@id": "https://www.antonyaddy.com/#business",
-      name: "Antony Addy",
-      alternateName: "Antony Addy — English Training",
+      name: BUSINESS_NAME,
+      alternateName: [PERSON_NAME, "Antony Addy — English Training"],
       description: "Services de formation en anglais professionnel, coaching linguistique et cours particuliers dispensés par un formateur natif britannique certifié FPA",
       slogan: "Formations claires, flexibles et efficaces en anglais professionnel",
       url: "https://www.antonyaddy.com",

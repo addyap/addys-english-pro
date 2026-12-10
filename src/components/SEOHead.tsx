@@ -253,7 +253,7 @@ export default function SEOHead(props: SEOProps) {
         <></>
       </Helmet>
 
-      {enableOrgJsonLd && <OrgJsonLd siteName={siteName} />}
+      {enableOrgJsonLd && <OrgJsonLd />}
       {enableWebSiteJsonLd && (
         <WebSiteJsonLd siteName={siteName} url={finalCanonicalUrl} />
       )}

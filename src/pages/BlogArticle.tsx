@@ -19,6 +19,7 @@ import CtaBand from '@/components/site/CtaBand';
 import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import SocialShare from '../components/SocialShare';
 import { ArticleSchema } from '@/lib/seo/structuredData';
+import { BUSINESS_NAME } from '@/lib/seo/business';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
 import type { BlogArticleData } from '@/data/blogArticle';
 import { getRelatedContent, getExerciseLink, getReadingLink } from '@/utils/blogInternalLinks';
@@ -85,7 +86,7 @@ const BlogArticle = () => {
         image={blogCardImage}
         datePublished={article.date}
         author={{ name: article.author, url: 'https://www.antonyaddy.com/qui-je-suis' }}
-        publisher={{ name: 'Antony Addy', logo: 'https://www.antonyaddy.com/brand/antony-addy-logo.png' }}
+        publisher={{ name: BUSINESS_NAME, logo: 'https://www.antonyaddy.com/brand/antony-addy-logo.png' }}
       />
       <ReadingProgress />
       

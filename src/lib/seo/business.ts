@@ -18,7 +18,13 @@ export const PERSON_ID = `${SITE_URL}/#antony-addy`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const ADDRESS_ID = `${SITE_URL}/#address`;
 
-export const BUSINESS_NAME = 'Antony Addy';
+/**
+ * The trading name, exactly as on the Google Business Profile, invoices and
+ * signage. Google checks the profile name against what the website states.
+ */
+export const BUSINESS_NAME = "Antony Addy - Formations d'Anglais";
+/** The person behind the business; also the website's short brand name. */
+export const PERSON_NAME = 'Antony Addy';
 export const BUSINESS_EMAIL = 'formations@antonyaddy.com';
 export const BUSINESS_LOGO = `${SITE_URL}/brand/antony-addy-logo.png`;
 /** Identity links. LinkedIn only: a sameAs asserts "this is the same entity". */
@@ -44,6 +50,7 @@ export const BUSINESS_NODE = {
   '@type': 'ProfessionalService',
   '@id': BUSINESS_ID,
   name: BUSINESS_NAME,
+  alternateName: PERSON_NAME,
   url: SITE_URL,
   logo: BUSINESS_LOGO,
   email: BUSINESS_EMAIL,

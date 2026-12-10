@@ -16,11 +16,10 @@ export function RawJsonLd({ json }: { json: unknown }) {
  * points at one entity (src/lib/seo/business.ts). It used to declare a fresh
  * Organization with an empty sameAs on every page.
  */
-export function OrgJsonLd({ siteName }: { siteName?: string }) {
-  const json = siteName && siteName !== BUSINESS_SUMMARY_JSONLD.name
-    ? { ...BUSINESS_SUMMARY_JSONLD, name: siteName }
-    : BUSINESS_SUMMARY_JSONLD;
-  return <RawJsonLd json={json} />;
+export function OrgJsonLd() {
+  // Always the trading name: the site's short brand ("Antony Addy", used in
+  // page titles) is not the business name the Google Business Profile shows.
+  return <RawJsonLd json={BUSINESS_SUMMARY_JSONLD} />;
 }
 
 /**
