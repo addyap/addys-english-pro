@@ -120,6 +120,7 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const whatsappLink = useWhatsAppLink();
   const year = new Date().getFullYear();
 
@@ -135,6 +136,23 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  // The open phone menu covers the page below the header. Make that page inert meanwhile, so
+  // Tab (and a screen reader's swipe) can't wander into content hidden behind the menu.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!menuOpen || !header?.parentElement) return;
+    const behind = Array.from(header.parentElement.children).filter((el) => el !== header && !el.hasAttribute('inert'));
+    behind.forEach((el) => el.setAttribute('inert', ''));
+    // Widening past the `nav` breakpoint (tailwind.config) hides the menu by CSS: close it too.
+    const wide = window.matchMedia('(min-width: 80em)');
+    const onWide = () => { if (wide.matches) setMenuOpen(false); };
+    wide.addEventListener('change', onWide);
+    return () => {
+      behind.forEach((el) => el.removeAttribute('inert'));
+      wide.removeEventListener('change', onWide);
+    };
   }, [menuOpen]);
 
   const trackWA = (loc: string) => () =>
@@ -156,7 +174,7 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
       <ScrollProgressBar />
       <RemembranceBanner />
 
-      <header className="sticky top-0 z-header border-b border-[hsl(var(--ink)/.08)] bg-[hsl(var(--paper)/.92)] backdrop-blur-md">
+      <header ref={headerRef} className="sticky top-0 z-header border-b border-[hsl(var(--ink)/.08)] bg-[hsl(var(--paper)/.92)] backdrop-blur-md">
         <div className="container-site flex min-h-[72px] items-center justify-between gap-6 lg:min-h-[80px]">
           <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="Antony Addy — Accueil">
             <img src="/brand/antony-addy-logo.svg" alt="Antony Addy" width="86" height="44" className="h-10 w-auto lg:h-11" />
