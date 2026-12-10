@@ -119,6 +119,9 @@ const BlogArticle = () => {
                     width={1600}
                     height={900}
                     decoding="async"
+                    // The hero photo is the article's largest paint: fetch it first.
+                    loading="eager"
+                    {...{ fetchpriority: 'high' }}
                     className="h-full w-full object-cover"
                   />
                 </div>

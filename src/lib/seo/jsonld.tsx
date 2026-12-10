@@ -1,5 +1,6 @@
 
 import React from "react";
+import { BUSINESS_ID, BUSINESS_SUMMARY_JSONLD, SITE_URL, WEBSITE_ID } from "./business";
 
 export function RawJsonLd({ json }: { json: unknown }) {
   return (
@@ -10,35 +11,41 @@ export function RawJsonLd({ json }: { json: unknown }) {
   );
 }
 
-/** Organization JSON-LD — keep values identical to what you used before */
+/**
+ * The business, by the same @id as the home page's full node, so every page
+ * points at one entity (src/lib/seo/business.ts). It used to declare a fresh
+ * Organization with an empty sameAs on every page.
+ */
 export function OrgJsonLd({ siteName }: { siteName?: string }) {
-  const json = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteName ?? "Antony Addy",
-    url: "https://www.antonyaddy.com",
-    logo: "https://www.antonyaddy.com/brand/antony-addy-logo.png",
-    sameAs: [],
-  };
+  const json = siteName && siteName !== BUSINESS_SUMMARY_JSONLD.name
+    ? { ...BUSINESS_SUMMARY_JSONLD, name: siteName }
+    : BUSINESS_SUMMARY_JSONLD;
   return <RawJsonLd json={json} />;
 }
 
-/** WebSite JSON-LD */
+/**
+ * The website, by the home page's @id. Its search box is the blog search,
+ * which reads ?q= (BlogSearch.tsx). The SearchAction used to point at
+ * "<this page>?q=", a search that exists nowhere else on the site.
+ */
 export function WebSiteJsonLd({
   siteName,
-  url,
 }: {
   siteName?: string;
-  url: string;
+  /** Kept for callers; the website node always describes the whole site. */
+  url?: string;
 }) {
   const json = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: siteName ?? "Antony Addy",
-    url,
+    url: SITE_URL,
+    inLanguage: "fr",
+    publisher: { "@id": BUSINESS_ID },
     potentialAction: {
       "@type": "SearchAction",
-      target: `${url}?q={search_term_string}`,
+      target: `${SITE_URL}/blog?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };

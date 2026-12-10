@@ -10,10 +10,13 @@ import React, { useEffect, useRef, useState } from 'react';
  * slower. Once the badge is near the screen and the page is idle, the
  * animation is fetched as a blob, and it is swapped in when the badge is on screen: a fresh object URL makes the browser start it from frame
  * one (it plays once and ends on the same pose as the still). Visitors who ask
- * for reduced motion, or who are saving data, keep the still.
+ * for reduced motion, or who are saving data, keep the still, and so do badges
+ * drawn small (see MIN_ANIMATED_WIDTH).
  */
 const STILL = '/brand/antony-addy-formations-roundel-3d-still.webp';
 const ANIMATED = '/brand/antony-addy-formations-roundel-3d.webp';
+/** Narrower than this (CSS px), the badge never fetches the animation. */
+const MIN_ANIMATED_WIDTH = 100;
 
 export const RoundelBadge3D: React.FC<{ className?: string; alt?: string }> = ({ className = '', alt = 'Antony Addy Formations' }) => {
   const [src, setSrc] = useState(STILL);
@@ -25,6 +28,11 @@ export const RoundelBadge3D: React.FC<{ className?: string; alt?: string }> = ({
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (conn?.saveData) return;
+    // Small badges (the phone hero's 56–96 px corner badge) keep the still: at
+    // that size the turn is barely visible, and it cost every phone visitor
+    // ~750 KB, more than the rest of the page together. The badges drawn at
+    // 112 px and up (desktop hero, blog index, 404) still animate.
+    if (img.getBoundingClientRect().width < MIN_ANIMATED_WIDTH) return;
 
     // The animation is ~750 KB, so fetch it only for a badge that is shown and
     // near the screen, once the page is idle; play once it is on screen (on a

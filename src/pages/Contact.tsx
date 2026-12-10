@@ -4,6 +4,7 @@ import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { MessageSquare, Mail, Phone, MapPin, Clock, CheckCircle2, AlertCircle, Loader2, Instagram, Facebook } from 'lucide-react';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '@/data/instagram';
 import { FACEBOOK_HANDLE, FACEBOOK_URL } from '@/data/facebook';
+import { BUSINESS_EMAIL, BUSINESS_NODE } from '@/lib/seo/business';
 import SEOHead from '../components/SEOHead';
 import { trackFormSubmission, trackFormError, trackWhatsAppClick, trackEmailClick, trackEvent } from '@/lib/analytics';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
@@ -90,12 +91,27 @@ const ARRIVAL_INTROS: Record<string, { title: string; lead: string }> = {
 };
 
 const Contact = () => {
+  // One ContactPage (there used to be two), about the business the home page
+  // declares, with its contact point (src/lib/seo/business.ts).
   const contactJsonLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
+    "@id": "https://www.antonyaddy.com/contact#page",
     "name": "Contact - Antony Addy",
     "description": "Contactez Antony Addy pour une formation en anglais, la création d'un site web ou d'un outil sur mesure",
-    "url": "https://www.antonyaddy.com/contact"
+    "url": "https://www.antonyaddy.com/contact",
+    "inLanguage": "fr",
+    "mainEntity": {
+      ...BUSINESS_NODE,
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": BUSINESS_EMAIL,
+        "url": "https://www.antonyaddy.com/contact",
+        "availableLanguage": ["French", "English"],
+        "areaServed": "FR"
+      }
+    }
   };
 
   useScrollTracking('/contact');
@@ -340,19 +356,8 @@ const Contact = () => {
         canonicalUrl="https://www.antonyaddy.com/contact"
         image="/og/contact.jpg"
         imageAlt="Antony Addy — formateur d'anglais et créateur de sites web"
-        enableOrgJsonLd
         enableWebSiteJsonLd
-        jsonLd={[contactJsonLd, {
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          mainEntity: {
-            "@type": "ContactPoint",
-            contactType: "Customer Service",
-            email: "formations@antonyaddy.com",
-            availableLanguage: ["French", "English"],
-            areaServed: "FR"
-          }
-        }]}
+        jsonLd={contactJsonLd}
       />
       
       <PageHero

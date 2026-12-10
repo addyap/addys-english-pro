@@ -2,7 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { EXPERIENCE_FLOOR, PRICE_RANGE, CONTENT_LAST_REVIEWED_ISO } from '@/lib/utils';
+import { BUSINESS_SUMMARY_JSONLD } from '@/lib/seo/business';
+import { EXPERIENCE_FLOOR, CONTENT_LAST_REVIEWED_ISO } from '@/lib/utils';
 import { testimonials } from '@/data/testimonials';
 import { PLATFORM_COUNT } from '@/data/platforms';
 import ClassPhoto from '../components/ClassPhoto';
@@ -26,29 +27,8 @@ const Testimonials = () => {
   // method and a date per review. Do not reintroduce ratings unless they come
   // from a real rated source (Google Business Profile, Trustpilot, Pages Jaunes),
   // in which case use that platform's own widget instead.
-  const businessSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": "https://www.antonyaddy.com/#business",
-    "name": "Antony Addy",
-    "description": "Formations d'anglais professionnel par un formateur britannique certifié FPA",
-    "url": "https://www.antonyaddy.com",
-    "address": {
-      "@type": "PostalAddress",
-      "@id": "https://www.antonyaddy.com/#address",
-      "streetAddress": "135 rue Henri Vadon",
-      "addressLocality": "Fréjus",
-      "postalCode": "83600",
-      "addressRegion": "Provence-Alpes-Côte d'Azur",
-      "addressCountry": "FR"
-    },
-    "areaServed": [
-      { "@type": "AdministrativeArea", "name": "Var" },
-      { "@type": "AdministrativeArea", "name": "Alpes-Maritimes" },
-      { "@type": "Country", "name": "France" }
-    ],
-    "priceRange": PRICE_RANGE
-  };
+  // The business, by the home page's @id (src/lib/seo/business.ts).
+  const businessSchema = BUSINESS_SUMMARY_JSONLD;
 
   // Plain list of quotations — no @type: Review, so no rating is implied.
   const testimonialsJsonLd = {
@@ -75,7 +55,6 @@ const Testimonials = () => {
         keywords={["témoignages formation anglais", "avis Antony Addy", "retours clients", "satisfaction apprenants", "avis formation anglais"]}
         canonicalUrl="https://www.antonyaddy.com/temoignages"
         dateModified={CONTENT_LAST_REVIEWED_ISO}
-        enableOrgJsonLd
         enableWebSiteJsonLd
         image="/og/temoignages.jpg"
         imageAlt="Témoignages clients formations anglais Antony Addy"
