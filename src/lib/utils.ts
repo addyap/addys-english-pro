@@ -43,8 +43,25 @@ const FRENCH_MONTHS = [
  */
 export const CONTENT_LAST_REVIEWED = "2026-11-29";
 
+/**
+ * A `YYYY-MM-DD` date as a full ISO 8601 timestamp at 10:00 Paris time, with
+ * the right offset for that day (+01:00 in winter, +02:00 in summer). Google's
+ * Rich Results Test flags a bare date in datePublished / dateModified as an
+ * invalid datetime with no time zone. A value that already has a time is
+ * returned unchanged.
+ */
+export function parisDateTime(date: string): string {
+  if (date.includes("T")) return date;
+  // Paris offset at noon UTC that day: never on the DST switch hour (01:00 UTC).
+  const name = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Paris", timeZoneName: "longOffset" })
+    .formatToParts(new Date(`${date}T12:00:00Z`))
+    .find((p) => p.type === "timeZoneName")?.value; // "GMT+01:00"
+  const offset = name && name !== "GMT" ? name.slice(3) : "+00:00";
+  return `${date}T10:00:00${offset}`;
+}
+
 /** `CONTENT_LAST_REVIEWED` as an ISO 8601 timestamp, for schema.org dateModified. */
-export const CONTENT_LAST_REVIEWED_ISO = `${CONTENT_LAST_REVIEWED}T10:00:00+01:00`;
+export const CONTENT_LAST_REVIEWED_ISO = parisDateTime(CONTENT_LAST_REVIEWED);
 
 /** Format a `YYYY-MM-DD` date as "Août 2026" for display. */
 export function formatMonthYearFR(isoDate: string = CONTENT_LAST_REVIEWED): string {

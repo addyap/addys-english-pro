@@ -15,7 +15,7 @@
     "audit": "node scripts/audit/index.mjs",
     "audit:wiring": "node scripts/audit/index.mjs wiring",
     "lighthouse": "node scripts/lighthouse-ci.mjs",
-    "test:unit": "bun test ./tests/unit/positioningLogic.unit.ts ./tests/unit/itemData.unit.ts",
+    "test:unit": "bun test ./tests/unit/positioningLogic.unit.ts ./tests/unit/itemData.unit.ts ./tests/unit/parisDateTime.unit.ts",
     "audio:listening": "bun scripts/record-listening.ts",
     "lien:inscrit": "bun scripts/lien-inscrit.ts",
     "items:analyse": "bun scripts/item-analysis.ts",
