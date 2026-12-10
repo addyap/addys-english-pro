@@ -38,6 +38,7 @@ for (const path of [
   "/anglais-entreprise",
   "/cours-anglais-nice",
   "/ressources-en-ligne",
+  "/video/formations-anglais-2027",
   "/temoignages",
   "/thank-you?sujet=anglais",
   "/creation-site-web-multilingue",

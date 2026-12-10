@@ -48,6 +48,8 @@ const staticRoutes = [
   { path: "/anglais-etudiants", priority: "0.9", changefreq: "monthly" },
   { path: "/cours-anglais-a-distance", priority: "0.9", changefreq: "monthly" },
   { path: "/cours-anglais-petit-groupe", priority: "0.9", changefreq: "monthly" },
+  // The launch film's watch page (Google indexes a video only on its own page)
+  { path: "/video/formations-anglais-2027", priority: "0.7", changefreq: "yearly" },
 
   // City landing pages
   { path: "/cours-anglais-frejus-saint-raphael", priority: "0.8", changefreq: "monthly" },
