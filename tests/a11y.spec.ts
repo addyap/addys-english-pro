@@ -4,11 +4,15 @@ import { AxeBuilder } from "@axe-core/playwright";
 
 const BASE = process.env.PW_BASE_URL || "http://localhost:4173";
 
-async function checkA11y(page: Page, path: string) {
+// WCAG 2.0, 2.1 and 2.2 at levels A and AA.
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+async function checkA11y(page: Page, path: string, open?: (page: Page) => Promise<void>) {
   // networkidle: let hydration and the hero intro settle so axe sees the
   // page a visitor actually interacts with, not the first paint.
   await page.goto(BASE + path, { waitUntil: "networkidle" });
-  const results = await new AxeBuilder({ page }).withTags(["wcag2a","wcag2aa"]).analyze();
+  if (open) await open(page);
+  const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const violations = results.violations || [];
   if (violations.length) {
     console.log(`\nA11y violations on ${path}:`);
@@ -46,3 +50,12 @@ for (const path of [
     await checkA11y(page, path);
   });
 }
+
+// The phone menu covers the page while open; check the state a visitor tabs through.
+test("the open phone menu passes axe", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await checkA11y(page, "/", async (p) => {
+    await p.getByRole("button", { name: "Ouvrir le menu" }).click();
+    await p.locator("#mobile-navigation").waitFor();
+  });
+});
