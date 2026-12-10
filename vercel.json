@@ -6,6 +6,13 @@
   ],
   "redirects": [
     { "source": "/cours-anglais-frejus", "destination": "/cours-anglais-frejus-saint-raphael", "permanent": true },
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/legal", "destination": "/mentions-legales", "permanent": true },
+    { "source": "/pricing", "destination": "/offres-de-formation", "permanent": true },
+    { "source": "/ressources-", "destination": "/ressources-en-ligne", "permanent": true },
+    { "source": "/mock-test", "destination": "/toeic/mock-test", "permanent": true },
+    { "source": "/listening-reading", "destination": "/toeic/listening-reading", "permanent": true },
+    { "source": "/progress", "destination": "/toeic/progress", "permanent": true },
     { "source": "/cours-anglais-saint-raphael", "destination": "/cours-anglais-frejus-saint-raphael", "permanent": true },
     { "source": "/creation-site-web-multilingue", "destination": "https://thevitrine.fr/creation-site-internet/", "permanent": true },
     { "source": "/creation-site-web-frejus", "destination": "https://thevitrine.fr/creation-site-internet-frejus-saint-raphael/", "permanent": true },
