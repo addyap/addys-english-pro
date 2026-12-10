@@ -30,3 +30,9 @@ export const LAUNCH_FILM_JSONLD = {
   transcript: LAUNCH_FILM_TRANSCRIPT.join(' '),
   author: { '@type': 'Person', name: 'Antony Addy' },
 };
+
+/** The film's VideoObject for one page, with `url` set to that page's canonical
+ *  address (Google's Rich Results Test flags a VideoObject with no `url`). */
+export function launchFilmJsonLd(pageUrl: string) {
+  return { ...LAUNCH_FILM_JSONLD, url: pageUrl };
+}
