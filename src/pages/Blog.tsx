@@ -4,7 +4,7 @@ import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import { Link, useLoaderData } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { EXPERIENCE_FLOOR } from '@/lib/utils';
+import { EXPERIENCE_FLOOR, parisDateTime } from '@/lib/utils';
 import BlogSearch from '../components/BlogSearch';
 import { PageHero } from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
@@ -25,7 +25,7 @@ const Blog = () => {
   // sit in dateModified said 2026-01-17 while the most recent article was dated
   // 2026-07-13 — six months of publishing that the index told Google to ignore.
   const lastPublished = useMemo(
-    () => (articles[0]?.date ? `${articles[0].date}T10:00:00+01:00` : undefined),
+    () => (articles[0]?.date ? parisDateTime(articles[0].date) : undefined),
     [articles],
   );
 

@@ -18,6 +18,7 @@ import ReadingProgress from '../components/ReadingProgress';
 import CtaBand from '@/components/site/CtaBand';
 import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import SocialShare from '../components/SocialShare';
+import { parisDateTime } from '@/lib/utils';
 import { ArticleSchema } from '@/lib/seo/structuredData';
 import { BUSINESS_NAME } from '@/lib/seo/business';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
@@ -61,7 +62,7 @@ const BlogArticle = () => {
     imageHeight: 630,
     imageAlt: `${article.title} — blog d'Antony Addy`,
     type: "article" as const,
-    datePublished: article.date,
+    datePublished: parisDateTime(article.date),
     section: article.category,
     keywords: [
       "article anglais",
@@ -84,7 +85,7 @@ const BlogArticle = () => {
         headline={article.title}
         description={article.description}
         image={blogCardImage}
-        datePublished={article.date}
+        datePublished={parisDateTime(article.date)}
         author={{ name: article.author, url: 'https://www.antonyaddy.com/qui-je-suis' }}
         publisher={{ name: BUSINESS_NAME, logo: 'https://www.antonyaddy.com/brand/antony-addy-logo.png' }}
       />
