@@ -28,7 +28,8 @@ export const LAUNCH_FILM_JSONLD = {
   duration: 'PT1M1S',
   inLanguage: 'fr-FR',
   transcript: LAUNCH_FILM_TRANSCRIPT.join(' '),
-  author: { '@type': 'Person', name: 'Antony Addy' },
+  // A Person with no url is flagged by Google's Rich Results Test ("Missing field 'url'").
+  author: { '@type': 'Person', name: 'Antony Addy', url: 'https://www.antonyaddy.com/qui-je-suis' },
 };
 
 /** The film's VideoObject for one page, with `url` set to that page's canonical
