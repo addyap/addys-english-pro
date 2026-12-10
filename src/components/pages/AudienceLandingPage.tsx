@@ -1,6 +1,6 @@
 import React from 'react';
 import LaunchFilm from '@/components/site/LaunchFilm';
-import { LAUNCH_FILM_JSONLD } from '@/data/launchFilm';
+import { launchFilmJsonLd } from '@/data/launchFilm';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
@@ -51,7 +51,7 @@ export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
 
   return (
     <>
-      <SEOHead title={seo.title} description={seo.description} canonicalUrl={seo.canonical} image={seo.image} jsonLd={launchFilm ? [faqJsonLd, LAUNCH_FILM_JSONLD] : faqJsonLd} />
+      <SEOHead title={seo.title} description={seo.description} canonicalUrl={seo.canonical} image={seo.image} jsonLd={launchFilm ? [faqJsonLd, launchFilmJsonLd(seo.canonical)] : faqJsonLd} />
 
       <PageHero
         eyebrow={eyebrow}

@@ -1,6 +1,6 @@
 import React from 'react';
 import LaunchFilm from '@/components/site/LaunchFilm';
-import { LAUNCH_FILM_JSONLD } from '@/data/launchFilm';
+import { launchFilmJsonLd } from '@/data/launchFilm';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
@@ -87,7 +87,7 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
         image={seo.image}
         geoRegion={seo.geoRegion}
         geoPlacename={seo.geoPlacename}
-        jsonLd={launchFilm ? [serviceJsonLd, faqJsonLd, LAUNCH_FILM_JSONLD] : [serviceJsonLd, faqJsonLd]}
+        jsonLd={launchFilm ? [serviceJsonLd, faqJsonLd, launchFilmJsonLd(seo.canonical)] : [serviceJsonLd, faqJsonLd]}
       />
 
       <PageHero
