@@ -161,10 +161,13 @@ jobs:
           # Cleanup
           kill $SERVER_PID 2>/dev/null || true
 
-      # axe-core on one page per template, at desktop and phone width, plus the
-      # open phone menu: fails on any WCAG 2.0/2.1/2.2 A or AA violation. Same
-      # served build as the link check above, so it sees what visitors get.
-      - name: ♿ Accessibility (axe-core)
+      # Every Playwright spec in tests/, against the same served build as the
+      # link check above, so it sees what visitors get:
+      # - a11y: axe-core on one page per template, desktop and phone, plus the
+      #   open phone menu; fails on any WCAG 2.0/2.1/2.2 A or AA violation
+      # - hydration: React must hydrate the prerendered HTML, not discard it
+      # - blog-filter-links: article links still work after filtering the blog
+      - name: 🎭 Browser tests (accessibility, hydration, blog filter)
         run: |
           node scripts/serve-dist.mjs &
           SERVER_PID=$!
@@ -173,7 +176,7 @@ jobs:
             sleep 1
           done
           STATUS=0
-          npx playwright test a11y.spec.ts || STATUS=$?
+          npx playwright test || STATUS=$?
           kill $SERVER_PID 2>/dev/null || true
           exit $STATUS
 
