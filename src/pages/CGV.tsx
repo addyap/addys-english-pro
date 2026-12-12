@@ -50,7 +50,7 @@ const CGV = () => {
             <li><strong>SIRET :</strong> 483 178 893 00028</li>
             <li><strong>Code NAF/APE :</strong> 8559B — Autres enseignements</li>
             <li><strong>Numéro de Déclaration d'Activité (NDA) :</strong> 93830738883 — enregistrée auprès de la DREETS Provence-Alpes-Côte d'Azur</li>
-            <li><strong>Téléphone :</strong> <PhoneNumber /></li>
+            <li><strong>Téléphone :</strong> <PhoneNumber location="cgv" /></li>
             <li><strong>Courriel :</strong> formations@antonyaddy.com</li>
           </ul>
           <p className="text-sm italic">

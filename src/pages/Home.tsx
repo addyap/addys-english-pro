@@ -15,7 +15,7 @@ import LaunchFilm from '@/components/site/LaunchFilm';
 import LogoMarquee from '@/components/site/LogoMarquee';
 import InstagramSection from '@/components/site/InstagramSection';
 import {
-  BUSINESS_EMAIL, BUSINESS_ID, BUSINESS_IDENTIFIERS, BUSINESS_MAP, BUSINESS_NAME, BUSINESS_SAME_AS,
+  BUSINESS_EMAIL, BUSINESS_ID, BUSINESS_IDENTIFIERS, BUSINESS_MAP, BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_SAME_AS,
   BUSINESS_TYPE, OPENING_HOURS, PERSON_NAME, PERSON_NODE, POSTAL_ADDRESS, WEBSITE_NODE,
 } from '@/lib/seo/business';
 import { FLUENTORY_BRAND_ID, FLUENTORY_BRAND_JSONLD } from '@/lib/seo/fluentoryBrand';
@@ -68,7 +68,8 @@ const HOME_JSONLD_GRAPH = {
       url: "https://www.antonyaddy.com",
       logo: "https://www.antonyaddy.com/brand/antony-addy-logo.png",
       image: "https://www.antonyaddy.com/og/antonyaddy-anglais.jpg",
-      email: "formations@antonyaddy.com",
+      email: BUSINESS_EMAIL,
+      telephone: BUSINESS_PHONE,
       priceRange: PRICE_RANGE,
       address: POSTAL_ADDRESS,
       hasMap: BUSINESS_MAP,
@@ -93,6 +94,7 @@ const HOME_JSONLD_GRAPH = {
         "@type": "ContactPoint",
         contactType: "customer service",
         email: BUSINESS_EMAIL,
+        telephone: BUSINESS_PHONE,
         url: "https://www.antonyaddy.com/contact",
         availableLanguage: ["French", "English"],
       },

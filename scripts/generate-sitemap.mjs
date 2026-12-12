@@ -42,7 +42,7 @@ const staticRoutes = [
   { path: "/qui-je-suis", lastmod: "2026-12-12" },
   { path: "/offres-de-formation", lastmod: "2026-12-12" },
   { path: "/temoignages", lastmod: "2026-12-10" },
-  { path: "/contact", lastmod: "2026-12-10" },
+  { path: "/contact", lastmod: "2026-12-12" },
   { path: "/blog", lastmod: "2026-12-12" },
 
   // Audience landing pages
@@ -69,7 +69,7 @@ const staticRoutes = [
   // Legal
   { path: "/mentions-legales", lastmod: "2026-12-12" },
   { path: "/politique-confidentialite", lastmod: "2026-12-08" },
-  { path: "/cgv", lastmod: "2026-12-06" },
+  { path: "/cgv", lastmod: "2026-12-12" },
 ];
 
 
