@@ -16,12 +16,16 @@ import '@/styles/christmas.css';
  *   - falling snow and a gold sparkle trail behind the pointer, neither of
  *     which ever takes clicks, both off for reduced motion.
  *
- * Gated on the client like RemembranceBanner: nothing renders on the server
- * or first paint, so there's no hydration mismatch, and the theme switches
- * itself off at midnight on 2 January without a rebuild.
+ * The band is in the prerendered HTML, hidden by christmas.css until
+ * `html.xmas` is set. A small script in the <head> of index.html sets that
+ * class before first paint, so the band never pushes the page down after it
+ * has loaded (it used to: layout shift 0.143 on phones, over Google's 0.1).
+ * The theme still switches itself off at midnight on 2 January without a
+ * rebuild. Keep the dates here and in index.html the same.
  *
- * TEMPORARY: delete this file, src/styles/christmas.css and the two
- * ChristmasTheme lines in Layout.tsx after the holidays.
+ * TEMPORARY: delete this file, src/styles/christmas.css, the two
+ * ChristmasTheme lines in Layout.tsx and the "Christmas theme" script in
+ * index.html after the holidays.
  */
 const START = Date.parse('2026-12-01T00:00:00+01:00');
 const END = Date.parse('2027-01-02T00:00:00+01:00'); // exclusive
@@ -261,8 +265,6 @@ export default function ChristmasTheme() {
 
   useSparkleTrail(active && snow);
 
-  if (!active) return null;
-
   const toggleSnow = () => {
     setSnow((on) => {
       try { localStorage.setItem(SNOW_KEY, on ? '1' : '0'); } catch { /* private mode */ }
@@ -280,7 +282,7 @@ export default function ChristmasTheme() {
           <Tree className="hidden h-14 w-12 shrink-0 sm:block" />
           <div className="min-w-0">
             <p className="xmas-band__chip">
-              <Star className="h-3 w-3" /> {chip} <Star className="h-3 w-3" />
+              <Star className="h-3 w-3" /> {chip || '\u00A0'} <Star className="h-3 w-3" />
             </p>
             <p className="xmas-band__title">
               Joyeux Noël <Star className="xmas-band__title-star" /> Merry Christmas
@@ -312,7 +314,7 @@ export default function ChristmasTheme() {
           ))}
         </span>
       </section>
-      {snow && <Snow />}
+      {active && snow && <Snow />}
     </>
   );
 }

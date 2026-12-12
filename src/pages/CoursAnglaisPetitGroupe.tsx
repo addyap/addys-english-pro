@@ -389,7 +389,7 @@ const CoursAnglaisPetitGroupe = () => {
         <SectionHeader id="faq" eyebrow="FAQ" title="Questions fréquentes" />
         <FaqList items={FAQS} />
         <p className="mt-8 text-sm body-muted">
-          Pour aller plus loin : <Link to="/blog/cours-anglais-petit-groupe-frejus-saint-raphael" className="text-link">pourquoi un petit groupe, et pour qui</Link>.
+          Pour aller plus loin : <Link to="/blog/cours-anglais-petit-groupe-frejus-saint-raphael" className="text-link">petit groupe ou cours individuel, que choisir ?</Link>.
         </p>
       </Section>
 

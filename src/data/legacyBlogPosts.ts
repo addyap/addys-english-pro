@@ -33,12 +33,23 @@ const EXPERIENCE_FLOOR = Math.floor((new Date().getFullYear() - 2005) / 10) * 10
 
 export const legacyBlogPosts: Record<string, ArticleData> = {
   'cours-anglais-petit-groupe-frejus-saint-raphael': {
-    title: "Cours d'anglais en petit groupe à Fréjus et Saint-Raphaël, dès janvier 2027",
-    seoTitle: "Cours d'anglais en petit groupe à Fréjus et Saint-Raphaël",
+    // The course page (/cours-anglais-petit-groupe) targets "cours d'anglais en
+    // petit groupe à Fréjus". This article answers another question, so the two
+    // don't compete in search.
+    title: "Petit groupe ou cours individuel : que choisir pour progresser en anglais ?",
+    seoTitle: "Cours d'anglais : petit groupe ou individuel ?",
     content: `
-      <p>Depuis des années, je forme des adultes à l'anglais en individuel, en entreprise et pour les organismes de formation. À partir de janvier 2027, j'ouvre quelque chose de nouveau : des <strong>cours d'anglais en petits groupes à Fréjus et Saint-Raphaël</strong>, ouverts aux particuliers comme aux professionnels. Voici à quoi ils servent, à qui ils s'adressent et comment vous inscrire.</p>
+      <p>Depuis des années, je forme des adultes à l'anglais en individuel, en entreprise et pour les organismes de formation. À partir de janvier 2027, j'ouvre aussi des <a href="/cours-anglais-petit-groupe">cours d'anglais en petit groupe à Fréjus et Saint-Raphaël</a>, pour les particuliers comme pour les professionnels. Alors, petit groupe ou cours individuel ? Voici ce que chaque format apporte, et comment choisir.</p>
 
-      <h2>Pourquoi un petit groupe ?</h2>
+      <h2>Petit groupe ou cours individuel : la réponse courte</h2>
+      <p>Les deux restent possibles, et ils se complètent.</p>
+      <ul>
+        <li><strong>Le cours individuel</strong> convient mieux si vous avez une échéance précise (un entretien, une présentation, une certification), un besoin très spécifique à votre métier ou des horaires impossibles à caler.</li>
+        <li><strong>Le petit groupe</strong> est idéal pour pratiquer l'oral régulièrement, dans une ambiance détendue.</li>
+      </ul>
+      <p>Certains apprenants combinent les deux, et la <a href="/cours-anglais-a-distance">visio</a> reste possible si vous habitez plus loin.</p>
+
+      <h2>Ce que le petit groupe apporte</h2>
       <p>Le cours individuel reste le format le plus ciblé. Mais pour beaucoup de gens, ce qui manque le plus, ce n'est pas la grammaire : c'est l'occasion de <strong>parler anglais régulièrement, avec d'autres personnes</strong>. C'est exactement ce que le petit groupe apporte.</p>
       <ul>
         <li><strong>Vous parlez beaucoup</strong> : le groupe reste petit, pour que chacun prenne la parole à chaque séance. Rien à voir avec une salle de classe où l'on attend son tour.</li>
@@ -48,7 +59,7 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
         <li><strong>La régularité</strong> : un rendez-vous fixe avec un groupe qui vous attend, c'est souvent ce qui fait tenir l'apprentissage sur la durée.</li>
       </ul>
 
-      <h2>Pour qui ?</h2>
+      <h2>À qui convient le petit groupe ?</h2>
       <p>Les groupes sont ouverts à tous les adultes qui veulent progresser à l'oral, par exemple :</p>
       <ul>
         <li><strong>Les particuliers</strong> qui reprennent l'anglais après des années sans pratiquer, pour voyager, échanger avec des voisins ou une famille anglophones, ou simplement reprendre confiance.</li>
@@ -75,18 +86,15 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
         <li><strong>Financement</strong> : ces formations ne sont pas éligibles au CPF. Elles peuvent être financées à titre personnel ou par votre employeur, avec une convention de formation.</li>
       </ul>
 
-      <h2>Petit groupe ou cours individuel ?</h2>
-      <p>Les deux restent possibles, et ils se complètent. Le cours individuel convient mieux si vous avez une échéance précise (un entretien, une présentation, une certification), un besoin très spécifique à votre métier ou des horaires impossibles à caler. Le petit groupe est idéal pour pratiquer l'oral régulièrement, dans une ambiance détendue. Certains apprenants combinent les deux, et la <a href="/cours-anglais-a-distance">visio</a> reste possible si vous habitez plus loin.</p>
-
       <h2>Comment vous inscrire</h2>
       <p>Trois étapes, sans engagement : passez le <a href="/test-de-positionnement">test de positionnement</a>, <a href="/contact?sujet=anglais">écrivez-moi</a> pour réserver votre premier échange offert, et je vous propose le groupe qui vous correspond. Le programme, le format et les modalités sont détaillés sur la page <a href="/cours-anglais-petit-groupe">cours d'anglais en petit groupe</a>. Pour tout savoir sur mes cours sur place, voyez aussi la page <a href="/cours-anglais-frejus-saint-raphael">cours d'anglais à Fréjus et Saint-Raphaël</a>.</p>
       <p>See you in January!</p>
     `,
     date: '2026-12-06',
     author: 'Antony Addy',
-    category: 'Actualités',
+    category: "Apprendre l'anglais",
     readTime: '4 min',
-    description: "Nouveau dès janvier 2027 : des cours d'anglais en petits groupes à Fréjus et Saint-Raphaël, avec un formateur britannique certifié. Pour qui, comment ça se passe, comment s'inscrire.",
+    description: "Cours d'anglais en petit groupe ou en individuel ? Ce que chaque format apporte, à qui il convient et comment choisir, par un formateur britannique certifié.",
     ogImage: '/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png'
   },
   'anglais-professionnel-competence-cle': {
@@ -471,7 +479,7 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
       <p>Avant de réviser, situez-vous. Le <a href="/test-de-positionnement">test de positionnement gratuit</a> vous donne un premier repère du A1 au C1 en une vingtaine de minutes. Un test blanc TOEIC complet vous donnera ensuite un score de départ précis. L'écart entre ce score et votre objectif détermine tout le reste : quelques semaines de méthode, ou quelques mois de remise à niveau.</p>
 
       <h2>Étape 2 : apprendre le format</h2>
-      <p>Une bonne partie des points perdus ne vient pas du niveau, mais du format : le temps qui manque en lecture, les pièges récurrents de la partie 2, les questions qu'on lit trop tard en partie 3. Connaître chaque partie, ses pièges et la bonne stratégie de temps peut faire gagner des dizaines de points sans progresser d'un mot en anglais.</p>
+      <p>Une bonne partie des points perdus ne vient pas du niveau, mais du format : le temps qui manque en lecture, les pièges récurrents de la partie 2, les questions qu'on lit trop tard en partie 3. Connaître chaque partie, ses pièges et la bonne stratégie de temps peut faire gagner des dizaines de points sans progresser d'un mot en anglais. Pour vous familiariser avec les épreuves, j'ai créé <a href="/toeic">ToeicPath, un entraînement au TOEIC</a> en ligne, gratuit pendant son lancement et sans compte.</p>
 
       <h2>Étape 3 : travailler vos points faibles</h2>
       <ul>
@@ -481,7 +489,7 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
       </ul>
 
       <h2>Étape 4 : des tests blancs, en conditions réelles</h2>
-      <p>Faites au moins deux ou trois tests blancs complets, chronométrés, d'une traite. C'est le seul moyen de tenir deux heures de concentration et de mesurer vos progrès. Analysez chaque erreur : faute de niveau, piège du format ou manque de temps ?</p>
+      <p>Faites au moins deux ou trois tests blancs complets, chronométrés, d'une traite. Vous pouvez commencer par le <a href="/toeic/mock-test">test blanc TOEIC en ligne de ToeicPath</a>. C'est le seul moyen de tenir deux heures de concentration et de mesurer vos progrès. Analysez chaque erreur : faute de niveau, piège du format ou manque de temps ?</p>
 
       <h2>Combien de temps faut-il ?</h2>
       <p>Tout dépend de l'écart à combler. Gagner une centaine de points avec une méthode ciblée est réaliste en quelques semaines de travail régulier ; passer d'un niveau B1 à un niveau B2 demande davantage, car il faut réellement progresser en anglais, pas seulement en technique.</p>

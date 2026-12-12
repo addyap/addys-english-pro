@@ -18,6 +18,9 @@ const categoryPostMap: Record<string, string[]> = {
   'Grammaire & Vocabulaire': ['erreurs-francophones'],
   'Conseils carrière': ['anglais-professionnel-competence-cle'],
   'Communication': ['oral-vs-ecrit', 'email-professionnel-en-anglais', 'presentation-en-anglais', 'entretien-embauche-en-anglais', 'anglais-telephone-visio'],
+  'Certifications': ['preparer-le-toeic', 'entretien-embauche-en-anglais'],
+  "Apprendre l'anglais": ['cours-anglais-en-visio', 'cours-anglais-petit-groupe-frejus-saint-raphael'],
+  'Anglais métier': ['anglais-hotellerie-restauration', 'anglais-telephone-visio'],
 };
 
 // Cornerstone posts for ultimate fallback
@@ -39,6 +42,10 @@ const blogTitles: Record<string, string> = {
   'anglais-professionnel-competence-cle': "L'anglais professionnel au travail",
   'erreurs-francophones': 'Les erreurs fréquentes des francophones',
   'oral-vs-ecrit': 'Anglais oral vs écrit',
+  'preparer-le-toeic': 'Préparer le TOEIC : par où commencer',
+  'cours-anglais-en-visio': "Cours d'anglais en visio : comment ça se passe",
+  'cours-anglais-petit-groupe-frejus-saint-raphael': 'Petit groupe ou cours individuel : que choisir ?',
+  'anglais-hotellerie-restauration': "L'anglais dans l'hôtellerie et la restauration",
 };
 
 /**
@@ -113,6 +120,10 @@ export function getRelatedContent(postId: string, category: string): RelatedCont
     practiceSection = `Les déterminants et articles sont essentiels pour construire des phrases correctes. Entraînez-vous avec nos exercices interactifs pour ancrer ces règles. La lecture régulière renforce également votre intuition grammaticale.`;
   } else if (category === 'Conseils carrière' || category === 'Communication') {
     practiceSection = `Pour progresser en anglais professionnel, combinez théorie et pratique. Nos exercices couvrent le vocabulaire des affaires et les structures formelles. La lecture de textes professionnels renforce également votre compréhension du registre approprié.`;
+  } else if (category === 'Certifications') {
+    practiceSection = `Entraînez-vous avec ToeicPath, ma plateforme de préparation au TOEIC : les quatre compétences, des exercices ciblés et un test blanc. Complétez avec des dialogues professionnels pour habituer votre oreille.`;
+  } else if (category === 'Anglais métier' || category === "Apprendre l'anglais") {
+    practiceSection = `Entre deux séances ou en autonomie, la régularité compte plus que la durée. Consolidez vos bases de grammaire avec des exercices corrigés, et travaillez votre oreille avec des dialogues professionnels.`;
   } else {
     practiceSection = `Pour consolider vos acquis sur ${exerciseContext}, passez à la pratique avec nos exercices interactifs. Chaque exercice propose 10 questions avec corrections détaillées. Nos textes de compréhension écrite vous permettent de voir ces points de grammaire en contexte.`;
   }
@@ -163,6 +174,9 @@ const exerciseLinkVariants: Record<string, { href: string; label: string }[]> = 
   'Grammaire - Déterminants': [
     { href: 'https://www.antonyaddy.com/grammatica/section/articles-determiners', label: 'exercices sur les déterminants' },
     { href: 'https://www.antonyaddy.com/grammatica/section/articles-determiners', label: 'exercices de grammaire' },
+  ],
+  'Certifications': [
+    { href: 'https://www.antonyaddy.com/toeic', label: 'exercices TOEIC' },
   ],
   'default': [
     { href: 'https://www.antonyaddy.com/grammatica', label: 'exercices interactifs' },
