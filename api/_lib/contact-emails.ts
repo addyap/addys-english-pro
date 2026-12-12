@@ -50,7 +50,7 @@ export const SUBJECTS: Record<string, { label: string; cta: string; url: string 
   "Sites web & outils": {
     label: "un site web ou un outil sur mesure",
     cta: "Voir des réalisations",
-    url: "https://www.antonyaddy.com/sites-web",
+    url: "https://thevitrine.fr/#work",
   },
   Autre: {
     label: "votre projet",
