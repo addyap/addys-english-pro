@@ -375,7 +375,10 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
 
           <div className="mt-6 flex flex-col gap-4 text-xs leading-relaxed text-white/55 md:flex-row md:justify-between">
             <div className="max-w-3xl space-y-1.5">
-              <p>© {year} Antony Addy · Déclaration d'activité n° 93830738883 auprès de la DREETS PACA. Cet enregistrement ne vaut pas agrément de l'État.</p>
+              {/* The HTML is prerendered, so after 1 January it still holds last
+                  year until the next build. Without suppressHydrationWarning that
+                  one mismatch makes React throw away and redraw the whole page. */}
+              <p>© <span suppressHydrationWarning>{year}</span> Antony Addy · Déclaration d'activité n° 93830738883 auprès de la DREETS PACA. Cet enregistrement ne vaut pas agrément de l'État.</p>
               <p>Hébergeur : Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis · <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">vercel.com</a> · Site réalisé par <a href="https://thevitrine.fr/" target="_blank" rel="noopener" className="underline hover:text-white">The Vitrine</a></p>
             </div>
             <nav aria-label="Informations légales" className="flex shrink-0 flex-wrap gap-x-4 gap-y-2">
