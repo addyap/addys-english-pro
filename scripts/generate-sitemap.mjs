@@ -41,7 +41,7 @@ const staticRoutes = [
   { path: "/", lastmod: "2026-12-12" },
   { path: "/qui-je-suis", lastmod: "2026-12-12" },
   { path: "/offres-de-formation", lastmod: "2026-12-12" },
-  { path: "/temoignages", lastmod: "2026-12-10" },
+  { path: "/temoignages", lastmod: "2026-12-12" },
   { path: "/contact", lastmod: "2026-12-12" },
   { path: "/blog", lastmod: "2026-12-12" },
 

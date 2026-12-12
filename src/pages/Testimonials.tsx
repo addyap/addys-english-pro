@@ -2,7 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { BUSINESS_SUMMARY_JSONLD } from '@/lib/seo/business';
+import { BUSINESS_MAP, BUSINESS_SUMMARY_JSONLD, GOOGLE_REVIEW_URL } from '@/lib/seo/business';
+import { trackEvent } from '@/lib/analytics';
 import { EXPERIENCE_FLOOR, CONTENT_LAST_REVIEWED_ISO } from '@/lib/utils';
 import { testimonials } from '@/data/testimonials';
 import { PLATFORM_COUNT } from '@/data/platforms';
@@ -103,6 +104,35 @@ const Testimonials = () => {
               <QuoteCard t={t} />
             </div>
           ))}
+        </div>
+        {/* Links only: no Google score or review count here, which would go stale
+            and needs the L.111-7-2 wording. The invitation goes to every learner,
+            with nothing offered in return, as Google requires. */}
+        <div className="card card-pad mt-8 lg:flex lg:items-center lg:justify-between lg:gap-10">
+          <div className="max-w-xl">
+            <h2 className="h3">Vous avez suivi une formation avec moi ?</h2>
+            <p className="mt-2 body-muted">Partagez votre expérience sur Google : quelques phrases suffisent, et elles aident les prochains apprenants à choisir.</p>
+          </div>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
+            <a
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+              onClick={() => trackEvent('google_review_click', { page: 'testimonials', target: 'write' })}
+            >
+              Laisser un avis <ArrowUpRight className="h-4 w-4" aria-hidden="true" /><span className="sr-only"> sur Google (nouvel onglet)</span>
+            </a>
+            <a
+              href={BUSINESS_MAP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+              onClick={() => trackEvent('google_review_click', { page: 'testimonials', target: 'read' })}
+            >
+              Voir les avis Google <ArrowUpRight className="h-4 w-4" aria-hidden="true" /><span className="sr-only"> (nouvel onglet)</span>
+            </a>
+          </div>
         </div>
         <p className="mt-8 body-muted">
           Découvrez mes <Link to="/offres-de-formation" className="text-link text-ink">formations d'anglais personnalisées</Link> ou entraînez-vous sur mes{' '}
