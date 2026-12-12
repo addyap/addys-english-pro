@@ -39,15 +39,3 @@ export const ScrollProgressBar = memo(() => {
     />
   );
 });
-
-export const Accordion = ({ title, children }: { title: string; children: React.ReactNode }) => {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="mb-4 border-b pb-2">
-      <button onClick={() => setOpen(!open)} className="w-full text-left text-lg font-semibold text-primary">
-        {title}
-      </button>
-      {open && <div className="mt-2 text-muted-foreground">{children}</div>}
-    </div>
-  );
-};
