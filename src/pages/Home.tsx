@@ -14,7 +14,10 @@ import TrainingLine from '@/components/site/TrainingLine';
 import LaunchFilm from '@/components/site/LaunchFilm';
 import LogoMarquee from '@/components/site/LogoMarquee';
 import InstagramSection from '@/components/site/InstagramSection';
-import { BUSINESS_EMAIL, BUSINESS_NAME, BUSINESS_SAME_AS, PERSON_NAME, POSTAL_ADDRESS } from '@/lib/seo/business';
+import {
+  BUSINESS_EMAIL, BUSINESS_ID, BUSINESS_IDENTIFIERS, BUSINESS_MAP, BUSINESS_NAME, BUSINESS_SAME_AS,
+  BUSINESS_TYPE, OPENING_HOURS, PERSON_NAME, PERSON_NODE, POSTAL_ADDRESS, WEBSITE_NODE,
+} from '@/lib/seo/business';
 import { FLUENTORY_BRAND_ID, FLUENTORY_BRAND_JSONLD } from '@/lib/seo/fluentoryBrand';
 import { trackEvent } from '@/lib/analytics';
 import { featuredTestimonials } from '@/data/testimonials';
@@ -35,9 +38,8 @@ const CLIENT_LOGOS = [
 // Single consolidated JSON-LD @graph for the homepage. Replaces the previous
 // 9 separate blocks (Organization ×2, WebSite ×2, Person ×2, ProfessionalService
 // ×2, FAQPage) that redundantly re-declared the same business, address and
-// service areas. One canonical business node (ProfessionalService — a
-// LocalBusiness/Organization subtype, so no separate Organization node is
-// needed) for the English arm, one WebSite and one Person, linked by @id.
+// service areas. One canonical business node (BUSINESS_TYPE — LocalBusiness is
+// an Organization subtype, so no separate Organization node is needed) for the English arm, one WebSite and one Person, linked by @id.
 // Generative-AI training is a separate business (ia.antonyaddy.com, its own
 // structured data), so it is not declared here. Every real fact
 // from the old markup is preserved; only duplicates are removed. Conflicts were
@@ -57,8 +59,8 @@ const HOME_JSONLD_GRAPH = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
-      "@id": "https://www.antonyaddy.com/#business",
+      "@type": BUSINESS_TYPE,
+      "@id": BUSINESS_ID,
       name: BUSINESS_NAME,
       alternateName: [PERSON_NAME, "Antony Addy — English Training"],
       description: "Services de formation en anglais professionnel, coaching linguistique et cours particuliers dispensés par un formateur natif britannique certifié FPA",
@@ -68,24 +70,17 @@ const HOME_JSONLD_GRAPH = {
       image: "https://www.antonyaddy.com/og/antonyaddy-anglais.jpg",
       email: "formations@antonyaddy.com",
       priceRange: PRICE_RANGE,
-      inLanguage: "fr",
       address: POSTAL_ADDRESS,
+      hasMap: BUSINESS_MAP,
+      openingHoursSpecification: OPENING_HOURS,
+      identifier: BUSINESS_IDENTIFIERS,
       areaServed: [
         { "@type": "AdministrativeArea", name: "Var" },
         { "@type": "AdministrativeArea", name: "Alpes-Maritimes" },
         { "@type": "Country", name: "France" },
         "Worldwide (remote)",
       ],
-      availableLanguage: ["fr", "en"],
-      serviceType: [
-        "Formation d'anglais professionnel",
-        "Coaching linguistique",
-        "Cours particuliers d'anglais",
-      ],
-      availableChannel: [
-        { "@type": "ServiceChannel", serviceType: "En présentiel", availableLanguage: ["fr", "en"] },
-        { "@type": "ServiceChannel", serviceType: "À distance", availableLanguage: ["fr", "en"] },
-      ],
+      knowsLanguage: ["fr", "en"],
       founder: { "@id": "https://www.antonyaddy.com/#antony-addy" },
       // Fluentory's Instagram is on the Brand node below, not here.
       brand: { "@id": FLUENTORY_BRAND_ID },
@@ -118,45 +113,8 @@ const HOME_JSONLD_GRAPH = {
       },
     },
     FLUENTORY_BRAND_JSONLD,
-    {
-      "@type": "Person",
-      "@id": "https://www.antonyaddy.com/#antony-addy",
-      name: "Antony Addy",
-      jobTitle: [
-        "Formateur d'anglais professionnel",
-        "Créateur de sites web et d'outils pédagogiques",
-      ],
-      // "depuis 2017" alone read as five years' experience, contradicting the
-      // 20+ figure shown on the page. 2017 is the FPA certification date, not
-      // the start of the career.
-      description: `Britannique natif, certifié Formateur Professionnel d'Adultes depuis 2017 (${EXPERIENCE_FLOOR}+ ans d'enseignement de l'anglais), également créateur de sites web et d'outils pédagogiques. Côte d'Azur et à distance.`,
-      knowsAbout: [
-        "Anglais professionnel",
-        "Coaching linguistique",
-        "Création de sites web",
-        "Création d'outils pédagogiques",
-      ],
-      url: "https://www.antonyaddy.com",
-      image: "https://www.antonyaddy.com/og/antonyaddy-anglais.jpg",
-      knowsLanguage: ["fr", "en"],
-      address: { "@id": "https://www.antonyaddy.com/#address" },
-      worksFor: { "@id": "https://www.antonyaddy.com/#business" },
-      sameAs: ["https://www.linkedin.com/in/antonyaddy"],
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://www.antonyaddy.com/#website",
-      name: "Antony Addy — Formation en anglais professionnel",
-      url: "https://www.antonyaddy.com",
-      description: "Formation en anglais professionnel avec Antony Addy, formateur britannique certifié FPA : entreprises, cadres, particuliers et étudiants, sur la Côte d'Azur et à distance.",
-      inLanguage: "fr",
-      publisher: { "@id": "https://www.antonyaddy.com/#business" },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: "https://www.antonyaddy.com/blog?q={search_term_string}",
-        "query-input": "required name=search_term_string",
-      },
-    },
+    PERSON_NODE,
+    WEBSITE_NODE,
     // No FAQPage node. The one that used to sit here declared a question and
     // answer that appear nowhere in the rendered page — Google requires FAQ
     // content to be visible, and FAQ rich results were withdrawn for sites like
@@ -195,7 +153,7 @@ const Home = () => {
     <>
       <SEOHead
         title="Formation anglais professionnel — Côte d'Azur et à distance"
-        description="Formations d'anglais sur mesure pour entreprises, cadres et particuliers, avec un formateur britannique certifié FPA. En présentiel à Fréjus et Saint-Raphaël, ou à distance."
+        description="Formations d'anglais à Fréjus, Saint-Raphaël et à distance, avec un formateur britannique certifié FPA. Entreprises, cadres, particuliers : sur mesure."
         canonicalUrl="https://www.antonyaddy.com/"
         datePublished="2025-01-15T10:00:00+01:00"
         dateModified={CONTENT_LAST_REVIEWED_ISO}

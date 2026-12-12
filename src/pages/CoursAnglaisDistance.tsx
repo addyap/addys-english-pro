@@ -38,6 +38,9 @@ const CoursAnglaisDistance = () => (
       { q: "Mon entreprise peut-elle financer une formation à distance ?", a: "Oui. En tant qu'organisme de formation déclaré, je fournis une convention de formation à votre employeur, exactement comme en présentiel. Ces formations ne sont pas éligibles au CPF : elles sont financées par l'entreprise ou à titre personnel." },
       { q: "Comment connaître mon niveau avant de commencer ?", a: "Le test de positionnement gratuit en ligne vous donne un premier repère du A1 au C1 en une vingtaine de minutes. Je le complète lors du premier échange, à l'oral." },
     ]}
+    articles={[
+      { to: "/blog/cours-anglais-en-visio", label: "Cours d'anglais en visio : comment ça se passe" },
+    ]}
     closingPitch="Vous voulez progresser en anglais sans contrainte de lieu, avec un vrai formateur ? Parlons de vos objectifs lors d'un premier échange gratuit en visio."
     ctaHref="/contact?sujet=anglais"
     ctaLabel="Réserver mon premier échange gratuit"

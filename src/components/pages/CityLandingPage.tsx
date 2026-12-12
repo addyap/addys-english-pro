@@ -1,6 +1,5 @@
 import React from 'react';
 import LaunchFilm from '@/components/site/LaunchFilm';
-import { launchFilmJsonLd } from '@/data/launchFilm';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
@@ -9,7 +8,7 @@ import { PageHero, TrainerCard } from '@/components/site/PageHero';
 import { Section, SectionHeader, FaqList, Eyebrow } from '@/components/site/primitives';
 import { QuoteRow } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
-import { BUSINESS_NODE } from '@/lib/seo/business';
+import { serviceJsonLd } from '@/lib/seo/business';
 
 /** `link` shows under the answer on the page; the FAQ JSON-LD keeps the plain text. */
 export interface CityFAQ { q: string; a: string; link?: { to: string; label: string } }
@@ -52,21 +51,12 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
   // businesses with one address and different names, which is the NAP
   // inconsistency local ranking penalises, and against Google's guidance to mark
   // up a LocalBusiness only where the business actually has a location.
-  const serviceJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': `https://www.antonyaddy.com${page === '/' ? '' : page}#service`,
+  const service = serviceJsonLd({
+    page,
     name: `Cours d'anglais ${city}`,
-    serviceType: "Formation d'anglais professionnel",
     description: seo.description,
-    url: seo.canonical,
-    provider: BUSINESS_NODE,
-    areaServed: areaServed.map(a => ({ '@type': 'City', name: a })),
-    availableChannel: {
-      '@type': 'ServiceChannel',
-      serviceUrl: 'https://www.antonyaddy.com/contact',
-    },
-  };
+    areaServed: areaServed.map((a) => ({ '@type': 'City', name: a })),
+  });
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -87,7 +77,7 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
         image={seo.image}
         geoRegion={seo.geoRegion}
         geoPlacename={seo.geoPlacename}
-        jsonLd={launchFilm ? [serviceJsonLd, faqJsonLd, launchFilmJsonLd(seo.canonical)] : [serviceJsonLd, faqJsonLd]}
+        jsonLd={[service, faqJsonLd]}
       />
 
       <PageHero

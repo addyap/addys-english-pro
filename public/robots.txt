@@ -2,8 +2,8 @@
 User-agent: *
 Allow: /
 
-# Private / non-indexable
-Disallow: /thank-you
+# Private / non-indexable. /thank-you is not listed: it carries a noindex tag,
+# which a crawler can only read on a page it may open.
 Disallow: /auth
 Disallow: /admin
 # WhatsApp hand-off: only for people who click, never for crawlers.

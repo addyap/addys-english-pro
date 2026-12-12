@@ -8,6 +8,7 @@ import { Section, SectionHeader, FaqList, Eyebrow, CheckList } from '@/component
 import { QuoteCard } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
 import { testimonials } from '@/data/testimonials';
+import { serviceJsonLd } from '@/lib/seo/business';
 
 /*
  * The small-group course (from January 2027), as a page. Same content as the
@@ -17,6 +18,13 @@ import { testimonials } from '@/data/testimonials';
 
 const PAGE = '/cours-anglais-petit-groupe';
 const CONTACT = '/contact?sujet=anglais';
+
+const service = serviceJsonLd({
+  page: PAGE,
+  name: "Cours d'anglais en petit groupe",
+  description: "Cours d'anglais en présentiel pour adultes, quatre personnes au plus : un cycle de 10 séances de 1 h 30, avec un formateur britannique certifié FPA.",
+  areaServed: [{ '@type': 'City', name: 'Fréjus' }, { '@type': 'City', name: 'Saint-Raphaël' }],
+});
 
 const FACTS = [
   { value: '10', label: 'séances par cycle' },
@@ -222,10 +230,10 @@ const CoursAnglaisPetitGroupe = () => {
     <>
       <SEOHead
         title="Cours d'anglais en petit groupe — Fréjus & Saint-Raphaël"
-        description="Cours d'anglais en petit groupe pour adultes à Fréjus et Saint-Raphaël : 4 personnes au plus, 10 séances de 1 h 30, avec un formateur britannique certifié FPA. Dès janvier 2027."
+        description="Cours d'anglais en petit groupe à Fréjus et Saint-Raphaël, dès janvier 2027 : 4 adultes au plus, 10 séances de 1 h 30, formateur britannique certifié."
         canonicalUrl={`https://www.antonyaddy.com${PAGE}`}
         image="/og/cours-anglais-petit-groupe.jpg"
-        jsonLd={faqJsonLd}
+        jsonLd={[service, faqJsonLd]}
       />
 
       <PageHero

@@ -41,19 +41,16 @@ const UNIQUENESS_EXEMPT = new Set([
 ]);
 
 // Pages that are not user-facing content and therefore have no SEO surface
-// worth auditing: monitoring endpoints, internal-only redirect placeholders,
+// worth auditing: internal-only redirect placeholders,
 // and conversion-confirmation pages carrying a deliberate `noindex`. Skipping
 // them here — rather than tolerating a floor of harmless failures — keeps
 // real regressions visible against a clean baseline.
 const NON_INDEXABLE_ROUTES = new Set([
-  "/health",
-  "/status",
   "/thank-you",
   "/404", // catch-all NotFound; prerendered by SSG but noindex by design
   // Redirect shims: their prerendered HTML is intentionally empty because
   // React Router's <Navigate> replaces them on mount.
   "/politique-de-confidentialite",
-  "/sitemap-page",
 ]);
 
 function findBuildDir() {

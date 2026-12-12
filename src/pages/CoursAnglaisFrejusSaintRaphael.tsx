@@ -18,7 +18,7 @@ const CoursAnglaisFrejusSaintRaphael = () => (
     launchFilm
     seo={{
       title: "Cours d'anglais Fréjus & Saint-Raphaël — Formateur britannique",
-      description: "Cours d'anglais à Fréjus, Saint-Raphaël et dans l'Est-Var avec un formateur britannique certifié FPA. Nouveau dès janvier 2027 : petits groupes. Individuel, entreprise ou visio.",
+      description: "Cours d'anglais à Fréjus et Saint-Raphaël avec un formateur britannique certifié FPA : individuel, entreprise et, dès janvier 2027, petits groupes.",
       canonical: "https://www.antonyaddy.com/cours-anglais-frejus-saint-raphael",
       image: "/og/cours-anglais-frejus-saint-raphael.jpg",
       // FR-83 = Var. The home base: the one page where local signals matter most.
@@ -26,7 +26,7 @@ const CoursAnglaisFrejusSaintRaphael = () => (
       geoPlacename: "Fréjus, Saint-Raphaël, Var, France",
     }}
     city="Fréjus et Saint-Raphaël"
-    h1="Apprenez l'anglais à Fréjus et Saint-Raphaël avec un formateur britannique"
+    h1="Cours d'anglais à Fréjus et Saint-Raphaël, avec un formateur britannique"
     intro="Basé à Fréjus, je donne des cours d'anglais sur mesure à Fréjus, à Saint-Raphaël (centre-ville, Boulouris, Valescure, Agay, Anthéor) et dans l'Est-Var : Roquebrune-sur-Argens, Puget-sur-Argens, Les Adrets-de-l'Estérel. En individuel, en groupe, dans vos locaux, chez vous ou à distance, avec un programme construit autour de vos objectifs. Nouveau dès janvier 2027 : des cours en petits groupes."
     localSections={[
       {

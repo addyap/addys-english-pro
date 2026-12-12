@@ -6,8 +6,8 @@ import { Eyebrow } from '@/components/site/primitives';
 import { TrainerCard } from '@/components/site/PageHero';
 
 /*
- * Homepage hero, "Votre anglais, prochain départ". The headline is the promise; the line under it
- * is the route picker — the same red line and station dots used across the
+ * Homepage hero, "Votre anglais, prochain départ". The slogan is the promise, the h1 the
+ * offer; the line under them is the route picker — the same red line and station dots used across the
  * site for steps and eyebrows. CSS-only motion (plays from the prerendered
  * HTML), removed entirely under prefers-reduced-motion.
  */
@@ -64,13 +64,12 @@ export default function HeroMindTheGap() {
         <div className="min-w-0">
           <Eyebrow>Formateur d’anglais britannique · Fréjus · à distance</Eyebrow>
 
-          <h1 id="mtg-title" className="mt-5">
-            <span className="display block text-ink">
-              Votre anglais, <span className="mtg-gap text-red" data-text="prochain départ.">prochain départ.</span>
-            </span>
-            <span className="mt-4 block font-heading text-[clamp(1.35rem,2.6vw,1.9rem)] font-semibold leading-tight tracking-tight text-ink">
-              L’anglais professionnel qui vous fait avancer.
-            </span>
+          {/* The slogan is the large line; the h1 says what is offered, and where. */}
+          <p className="display mt-5 text-ink">
+            Votre anglais, <span className="mtg-gap text-red" data-text="prochain départ.">prochain départ.</span>
+          </p>
+          <h1 id="mtg-title" className="mt-4 font-heading text-[clamp(1.35rem,2.6vw,1.9rem)] font-semibold leading-tight tracking-tight text-ink">
+            Formations d’anglais professionnel à Fréjus, Saint-Raphaël et à distance
           </h1>
 
           <p className="lede mt-5 max-w-xl">

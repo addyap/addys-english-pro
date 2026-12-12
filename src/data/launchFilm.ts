@@ -15,7 +15,7 @@ export const LAUNCH_FILM_TRANSCRIPT = [
 
 /**
  * schema.org VideoObject for the film, so Google can list it in video results.
- * Pages that show the film add it to their JSON-LD.
+ * Only the film's own page declares it (FilmFormations2027.tsx).
  */
 export const LAUNCH_FILM_JSONLD = {
   '@context': 'https://schema.org',

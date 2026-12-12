@@ -1,5 +1,6 @@
 import React from 'react';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
+import { NDA_NUMBER, PERSON_NODE } from '@/lib/seo/business';
 import { Globe, MapPin, Headphones, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
@@ -10,29 +11,26 @@ import { Section, SectionHeader, CheckList, Eyebrow } from '@/components/site/pr
 import CtaBand from '@/components/site/CtaBand';
 import InstagramSection from '@/components/site/InstagramSection';
 
+/** The official public register of training providers (Ministère du Travail). */
+const OF_REGISTER = 'https://www.data.gouv.fr/datasets/liste-publique-des-organismes-de-formation-l-6351-7-1-du-code-du-travail';
+
+const CAREER: [when: string, what: string][] = [
+  ['2005', 'Je commence à enseigner l’anglais à des adultes en France.'],
+  ['2017', 'J’obtiens le titre professionnel de Formateur Professionnel d’Adultes (FPA).'],
+  ['Aujourd’hui', 'Je forme des salariés, des cadres, des particuliers et des étudiants, notamment à l’École Du Journalisme de Nice et en école de commerce.'],
+  ['Janvier 2027', 'J’ouvre des cours en petit groupe à Fréjus et Saint-Raphaël, quatre personnes au plus.'],
+];
+
 const About = () => {
-  const aboutJsonLd = {
+  // One ProfilePage about the one Person the home page and every article name
+  // (src/lib/seo/business.ts).
+  const profileJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Antony Addy",
-    "jobTitle": "Formateur Professionnel d'Adultes certifié",
-    "description": `Formateur d'anglais professionnel avec plus de ${EXPERIENCE_FLOOR} ans d'expérience`,
-    "url": "https://www.antonyaddy.com/qui-je-suis",
-    "email": "formations@antonyaddy.com",
-    "areaServed": [
-      { "@type": "AdministrativeArea", "name": "Var" },
-      { "@type": "AdministrativeArea", "name": "Alpes-Maritimes" },
-      { "@type": "Country", "name": "France" }
-    ],
-    "knowsLanguage": ["fr", "en"],
-    "hasOccupation": {
-      "@type": "Occupation",
-      "name": "English Language Trainer",
-      "occupationLocation": {
-        "@type": "AdministrativeArea",
-        "name": "Fréjus, Saint-Raphaël et alentours, France"
-      }
-    }
+    "@type": "ProfilePage",
+    "@id": "https://www.antonyaddy.com/qui-je-suis#webpage",
+    url: "https://www.antonyaddy.com/qui-je-suis",
+    inLanguage: "fr",
+    mainEntity: PERSON_NODE,
   };
 
   return <>
@@ -47,23 +45,7 @@ const About = () => {
         imageAlt="Antony Addy, formateur d'anglais certifié FPA"
         enableOrgJsonLd
         enableWebSiteJsonLd
-        jsonLd={[aboutJsonLd, {
-          "@context": "https://schema.org",
-          "@type": "AboutPage",
-          mainEntity: {
-            "@type": "Person",
-            name: "Antony Addy",
-            jobTitle: "Formateur Professionnel d'Adultes certifié",
-            description: `Formateur britannique natif avec plus de ${EXPERIENCE_FLOOR} ans d'expérience dans l'enseignement de l'anglais professionnel`,
-            nationality: "British",
-            knowsLanguage: ["en", "fr"],
-            hasCredential: {
-              "@type": "EducationalOccupationalCredential",
-              credentialCategory: "Certification",
-              name: "Formateur Professionnel d'Adultes (FPA)"
-            }
-          }
-        }]}
+        jsonLd={profileJsonLd}
         /* The FAQPage block that used to sit here has been removed. Its second
            answer claimed a "licence en langues et civilisations étrangères" and a
            "spécialisation TOEIC" that appear nowhere in the visible page — Google
@@ -77,7 +59,7 @@ const About = () => {
       
       <PageHero
         eyebrow="La personne derrière les formations"
-        title="Qui je suis"
+        title="Antony Addy, formateur d’anglais britannique à Fréjus"
         lede="Britannique natif, certifié FPA : formateur d'anglais professionnel pour les adultes, sur la Côte d'Azur et à distance."
         actions={
           <>
@@ -130,6 +112,17 @@ const About = () => {
             </p>
           </div>
         </div>
+        <div className="mt-14">
+          <h3 className="h3">Les grandes étapes</h3>
+          <ol className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {CAREER.map(([when, what]) => (
+              <li key={when} className="border-t-[3px] border-signal pt-4">
+                <p className="font-heading text-lg font-semibold text-ink">{when}</p>
+                <p className="mt-2 text-[.9375rem] body-muted">{what}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Section>
 
       <Section id="portrait-audio" tone="ink" aria-labelledby="portrait-audio-title">
@@ -169,6 +162,11 @@ const About = () => {
               `${EXPERIENCE_FLOOR}+ années d'enseignement en France`,
               'Anglophone natif (Royaume-Uni)',
             ]} />
+            <p className="mt-5 text-sm body-muted">
+              Organisme de formation déclaré sous le n° {NDA_NUMBER}, à retrouver dans la{' '}
+              <a href={OF_REGISTER} target="_blank" rel="noopener" className="text-link text-ink">liste publique officielle</a>.
+              Cet enregistrement ne vaut pas agrément de l’État.
+            </p>
           </div>
           <div className="card card-pad">
             <h3 className="h3">Spécialisations</h3>

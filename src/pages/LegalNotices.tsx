@@ -118,8 +118,7 @@ const LegalNotices = () => {
                 formulaire de contact sont utilisées
                 exclusivement pour répondre à votre demande et ne sont ni
                 vendues ni louées. Elles sont uniquement traitées par mes
-                prestataires techniques (hébergement, envoi d'emails, mesure
-                d'audience sans cookie, base de données anti-spam). Le détail
+                prestataires techniques (hébergement, envoi d'emails, base de données anti-spam). Le détail
                 figure dans ma{' '}
                 <Link to="/politique-confidentialite" className="underline underline-offset-2">
                   politique de confidentialité

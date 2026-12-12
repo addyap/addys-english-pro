@@ -99,10 +99,9 @@ const AUDIT_TARGETS = [
 // Routes that intentionally do not belong in the sitemap. Anything else in
 // routes.tsx but absent from public/sitemap.xml is a real drift.
 const SITEMAP_EXCLUDED = new Set([
-  "/thank-you", // conversion confirmation, disallowed in robots
+  "/thank-you", // conversion confirmation, noindex
   "/blog/:id",  // dynamic; per-item URLs are added separately
   "/politique-de-confidentialite", // internal redirect, canonical is the other spelling
-  "/sitemap-page", // internal redirect to /
 ]);
 
 // Sitemap URLs that shouldn't have a route declaration (e.g. root). Empty for

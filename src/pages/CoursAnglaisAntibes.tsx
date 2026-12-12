@@ -21,7 +21,7 @@ const CoursAnglaisAntibes = () => (
       geoPlacename: "Antibes, Alpes-Maritimes, France",
     }}
     city="Antibes"
-    h1="Apprenez l'anglais à Antibes avec un formateur britannique"
+    h1="Cours d'anglais à Antibes, en visio avec un formateur britannique"
     intro="Des cours d'anglais sur mesure pour Antibes, Juan-les-Pins et le bassin antibois, en visio, en direct avec votre formateur, et conçus autour de votre situation et de vos objectifs. En présentiel, j'interviens pour les organismes de formation."
     localSections={[
       {
