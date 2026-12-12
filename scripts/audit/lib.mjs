@@ -101,11 +101,3 @@ export async function loadDataModule(relativePath) {
 export function finding(audit, severity, code, message, extra = {}) {
   return { audit, severity, code, message, ...extra };
 }
-
-/** Convenience: split findings by severity for reporting. */
-export function bySeverity(findings) {
-  const errors = findings.filter((f) => f.severity === "error");
-  const warns = findings.filter((f) => f.severity === "warn");
-  const infos = findings.filter((f) => f.severity === "info");
-  return { errors, warns, infos };
-}
