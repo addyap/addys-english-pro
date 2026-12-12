@@ -37,7 +37,6 @@ const routeConfig: Record<string, { label: string; section?: string; sectionPath
   '/dashboard': { label: 'Tableau de bord' },
   '/mentions-legales': { label: 'Mentions légales' },
   '/politique-confidentialite': { label: 'Politique de confidentialité' },
-  '/sitemap-page': { label: 'Plan du site' },
   '/auth': { label: 'Connexion' },
   '/install': { label: 'Installer' },
 };

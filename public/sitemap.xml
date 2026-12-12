@@ -2,189 +2,142 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.antonyaddy.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/qui-je-suis</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/offres-de-formation</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/temoignages</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/anglais-entreprise</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/anglais-cadres</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/anglais-particuliers</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/anglais-etudiants</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/cours-anglais-a-distance</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/cours-anglais-petit-groupe</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/video/formations-anglais-2027</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/cours-anglais-frejus-saint-raphael</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/cours-anglais-nice</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/cours-anglais-cannes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/cours-anglais-antibes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/cours-anglais-sophia-antipolis</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/test-de-positionnement</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/ressources-en-ligne</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/mentions-legales</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/politique-confidentialite</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/cgv</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/email-professionnel-en-anglais</loc>
     <lastmod>2026-07-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/presentation-en-anglais</loc>
     <lastmod>2026-07-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/entretien-embauche-en-anglais</loc>
     <lastmod>2026-07-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/anglais-telephone-visio</loc>
     <lastmod>2026-07-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/cours-anglais-petit-groupe-frejus-saint-raphael</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/anglais-professionnel-competence-cle</loc>
     <lastmod>2026-01-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/erreurs-francophones</loc>
     <lastmod>2026-01-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/oral-vs-ecrit</loc>
     <lastmod>2026-01-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/cours-anglais-en-visio</loc>
     <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/anglais-hotellerie-restauration</loc>
     <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/preparer-le-toeic</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.antonyaddy.com/blog/anglais-en-reunion</loc>
     <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
 </urlset>

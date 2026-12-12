@@ -21,6 +21,8 @@ export interface ArticleData {
   readTime: string;
   description: string;
   ogImage: string;
+  /** Day the text was last really revised (`YYYY-MM-DD`), if after `date`. */
+  updated?: string;
   /** Shorter <title> when `title` would be cut off in search results (~60 chars). */
   seoTitle?: string;
 }
@@ -91,6 +93,7 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
       <p>See you in January!</p>
     `,
     date: '2026-12-06',
+    updated: '2026-12-12',
     author: 'Antony Addy',
     category: "Apprendre l'anglais",
     readTime: '4 min',
@@ -498,6 +501,7 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
       <p>Situez-vous, apprenez le format, ciblez vos points faibles, entraînez-vous en conditions réelles. Je prépare au TOEIC, au Linguaskill et aux examens Cambridge, en présentiel ou à distance, avec un plan construit autour de votre score cible : découvrez les <a href="/offres-de-formation">formations proposées</a>.</p>
     `,
     date: '2026-11-29',
+    updated: '2026-12-12',
     author: 'Antony Addy',
     category: 'Certifications',
     readTime: '6 min',

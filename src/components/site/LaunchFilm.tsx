@@ -5,13 +5,15 @@ import { Reveal } from '@/components/motion/Reveal';
 import { Section, Eyebrow } from '@/components/site/primitives';
 import LazyVideo from '@/components/site/LazyVideo';
 import { trackEvent } from '@/lib/analytics';
-import { LAUNCH_FILM_TRANSCRIPT as TRANSCRIPT, LAUNCH_FILM_PATH } from '@/data/launchFilm';
+import { LAUNCH_FILM_PATH } from '@/data/launchFilm';
 
 /*
  * The January 2027 launch film (rendered in video/, Promo-Film), as a section:
  * the pitch on one side, the vertical film on the other. It plays muted once
- * on screen (its subtitles are burned in) and the full transcript sits under
- * it, for people who can't watch or listen.
+ * on screen (its subtitles are burned in). The full transcript, for people who
+ * can't watch or listen, is on the film's own page, one link away: repeated on
+ * every page it was up to a fifth of their text. Same reason only that page
+ * declares the VideoObject: Google indexes a video on one watch page.
  */
 /** The blog article announcing the January 2027 small groups. */
 const SMALL_GROUPS_ARTICLE = '/cours-anglais-petit-groupe';
@@ -67,14 +69,9 @@ export const LaunchFilm: React.FC<{
               </Link>
             )}
           </div>
-          <details className="mt-8 max-w-prose text-sm body-muted">
-            <summary className="cursor-pointer font-semibold text-ink">Lire la transcription du film</summary>
-            <div className="mt-3 space-y-2">
-              {TRANSCRIPT.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </div>
-          </details>
+          <p className="mt-8 text-sm body-muted">
+            <Link to={`${LAUNCH_FILM_PATH}#transcription`} className="text-link text-ink">Lire la transcription du film</Link>
+          </p>
         </Reveal>
         <Reveal as="figure" variant="right" className="mx-auto w-full max-w-[300px] sm:max-w-[320px]">
           <div className="photo aspect-[9/16] shadow-[var(--shadow-floating)]">

@@ -1,6 +1,6 @@
 
 import React from "react";
-import { BUSINESS_ID, BUSINESS_SUMMARY_JSONLD, SITE_URL, WEBSITE_ID } from "./business";
+import { BUSINESS_SUMMARY_JSONLD, WEBSITE_NODE } from "./business";
 
 export function RawJsonLd({ json }: { json: unknown }) {
   return (
@@ -22,33 +22,9 @@ export function OrgJsonLd() {
   return <RawJsonLd json={BUSINESS_SUMMARY_JSONLD} />;
 }
 
-/**
- * The website, by the home page's @id. Its search box is the blog search,
- * which reads ?q= (BlogSearch.tsx). The SearchAction used to point at
- * "<this page>?q=", a search that exists nowhere else on the site.
- */
-export function WebSiteJsonLd({
-  siteName,
-}: {
-  siteName?: string;
-  /** Kept for callers; the website node always describes the whole site. */
-  url?: string;
-}) {
-  const json = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": WEBSITE_ID,
-    name: siteName ?? "Antony Addy",
-    url: SITE_URL,
-    inLanguage: "fr",
-    publisher: { "@id": BUSINESS_ID },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/blog?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
-  };
-  return <RawJsonLd json={json} />;
+/** The website: the same node, with the same name, on every page. */
+export function WebSiteJsonLd() {
+  return <RawJsonLd json={{ "@context": "https://schema.org", ...WEBSITE_NODE }} />;
 }
 
 /** Breadcrumb JSON-LD */

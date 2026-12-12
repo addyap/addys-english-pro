@@ -36,6 +36,10 @@ const AnglaisEntreprise = () => (
       { q: "Pouvez-vous adapter le contenu à notre secteur ?", a: "Oui, c'est la base de mon approche. Vocabulaire technique, situations métier, documents internes — tout est intégré au programme dès la phase de conception." },
     ]}
     showcase={<ClassPhoto heading="Une formation collective en entreprise" />}
+    articles={[
+      { to: "/blog/anglais-en-reunion", label: "L'anglais en réunion : les phrases pour prendre la parole" },
+      { to: "/blog/anglais-hotellerie-restauration", label: "L'anglais dans l'hôtellerie et la restauration" },
+    ]}
     closingPitch="Vous voulez faire monter vos équipes en compétence sur l'anglais professionnel ? Décrivez-moi votre contexte et je vous propose un cadre de formation adapté."
   />
 );

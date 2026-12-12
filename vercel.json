@@ -142,7 +142,7 @@
     },
     {
       "source": "/services",
-      "destination": "/",
+      "destination": "/offres-de-formation",
       "permanent": true
     },
     {
@@ -151,8 +151,13 @@
       "permanent": true
     },
     {
-      "source": "/videos",
+      "source": "/sitemap-page",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/videos",
+      "destination": "/video/formations-anglais-2027",
       "permanent": true
     },
     {

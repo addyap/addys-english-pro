@@ -37,6 +37,10 @@ const AnglaisEtudiants = () => (
       { q: "Cours réguliers ou intensifs ?", a: "Selon votre situation. Régulier pendant l'année universitaire, intensif avant une certification ou un départ à l'étranger. On peut basculer d'un format à l'autre selon les périodes." },
       { q: "Intervenez-vous auprès des écoles et des universités elles-mêmes ?", a: "Oui. J'interviens comme formateur pour des écoles de commerce, des écoles spécialisées et des organismes de formation, dans le cadre de leurs propres dispositifs. Voir la page entreprise pour ce type de collaboration." },
     ]}
+    articles={[
+      { to: "/blog/preparer-le-toeic", label: "Préparer le TOEIC : par où commencer" },
+      { to: "/blog/entretien-embauche-en-anglais", label: "Réussir un entretien d'embauche en anglais" },
+    ]}
     closingPitch="Une certification à passer, un semestre à l'étranger en vue, ou l'anglais qui devient l'enjeu de votre filière ? Parlons de votre projet."
     ctaLabel="Demander un premier échange gratuit"
   />

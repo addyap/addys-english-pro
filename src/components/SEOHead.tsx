@@ -254,9 +254,7 @@ export default function SEOHead(props: SEOProps) {
       </Helmet>
 
       {enableOrgJsonLd && <OrgJsonLd />}
-      {enableWebSiteJsonLd && (
-        <WebSiteJsonLd siteName={siteName} url={finalCanonicalUrl} />
-      )}
+      {enableWebSiteJsonLd && <WebSiteJsonLd />}
       {breadcrumbItems && breadcrumbItems.length > 0 && (
         <BreadcrumbJsonLd items={breadcrumbItems} />
       )}

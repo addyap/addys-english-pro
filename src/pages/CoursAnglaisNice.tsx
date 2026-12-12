@@ -21,7 +21,7 @@ const CoursAnglaisNice = () => (
       geoPlacename: "Nice, Alpes-Maritimes, France",
     }}
     city="Nice"
-    h1="Apprenez l'anglais à Nice avec un formateur britannique"
+    h1="Cours d'anglais à Nice, en visio avec un formateur britannique"
     intro="Des cours d'anglais sur mesure pour les entreprises, cadres, particuliers et étudiants de Nice et de la métropole, en visio, en direct avec votre formateur. En présentiel, j'interviens à Nice pour les organismes de formation et les écoles, notamment l'École Du Journalisme de Nice."
     localSections={[
       {

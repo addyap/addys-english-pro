@@ -18,7 +18,7 @@ import ReadingProgress from '../components/ReadingProgress';
 import CtaBand from '@/components/site/CtaBand';
 import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import SocialShare from '../components/SocialShare';
-import { parisDateTime } from '@/lib/utils';
+import { EXPERIENCE_FLOOR, parisDateTime } from '@/lib/utils';
 import { ArticleSchema } from '@/lib/seo/structuredData';
 import { BUSINESS_NAME } from '@/lib/seo/business';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
@@ -63,6 +63,7 @@ const BlogArticle = () => {
     imageAlt: `${article.title} — blog d'Antony Addy`,
     type: "article" as const,
     datePublished: parisDateTime(article.date),
+    dateModified: parisDateTime(article.updated ?? article.date),
     section: article.category,
     keywords: [
       "article anglais",
@@ -86,6 +87,7 @@ const BlogArticle = () => {
         description={article.description}
         image={blogCardImage}
         datePublished={parisDateTime(article.date)}
+        dateModified={parisDateTime(article.updated ?? article.date)}
         author={{ name: article.author, url: 'https://www.antonyaddy.com/qui-je-suis' }}
         publisher={{ name: BUSINESS_NAME, logo: 'https://www.antonyaddy.com/brand/antony-addy-logo.png' }}
       />
@@ -182,6 +184,28 @@ const BlogArticle = () => {
                   </aside>
                 );
               })()}
+
+              {/* Who wrote it, and why they can be trusted on the subject. */}
+              <div className="mt-10 flex items-start gap-4 border-t border-ink/10 pt-8 sm:gap-5">
+                <img
+                  src="/photos/antony-addy-desk-480.webp"
+                  alt="Antony Addy à son bureau"
+                  width={480}
+                  height={480}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-16 w-16 shrink-0 rounded-full object-cover sm:h-20 sm:w-20"
+                />
+                <div className="min-w-0">
+                  <p className="font-heading font-semibold text-ink">Écrit par Antony Addy</p>
+                  <p className="mt-1 text-[.9375rem] body-muted">
+                    Formateur d’anglais britannique à Fréjus, certifié Formateur Professionnel d’Adultes en 2017, avec plus de {EXPERIENCE_FLOOR} ans d’enseignement auprès d’adultes.
+                  </p>
+                  <Link to="/qui-je-suis" className="link-arrow text-sm">
+                    Mon parcours <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
 
               <div className="mt-10 border-t border-ink/10 pt-6">
                 <p className="mb-3 text-sm font-semibold text-ink">Partager cet article</p>

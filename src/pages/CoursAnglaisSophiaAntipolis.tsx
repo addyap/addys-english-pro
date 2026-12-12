@@ -21,7 +21,7 @@ const CoursAnglaisSophiaAntipolis = () => (
       geoPlacename: "Sophia Antipolis, Alpes-Maritimes, France",
     }}
     city="Sophia Antipolis"
-    h1="Anglais professionnel à Sophia Antipolis avec un formateur britannique"
+    h1="Cours d'anglais à Sophia Antipolis, en visio avec un formateur britannique"
     intro="Des cours d'anglais sur mesure pour les professionnels et entreprises de Sophia Antipolis, premier technopôle d'Europe, en visio : un format particulièrement adapté aux équipes internationales et aux environnements technologiques. En présentiel, j'interviens pour les organismes de formation."
     localSections={[
       {

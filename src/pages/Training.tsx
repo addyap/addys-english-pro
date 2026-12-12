@@ -33,8 +33,7 @@ const Training = () => {
     "hasCourseInstance": [
       {
         "@type": "CourseInstance",
-        "courseMode": "online",
-        "courseWorkload": "PT20H"
+        "courseMode": "online"
       },
       {
         "@type": "CourseInstance",
@@ -45,15 +44,7 @@ const Training = () => {
           "address": POSTAL_ADDRESS
         }
       }
-    ],
-    "offers": {
-      "@type": "Offer",
-      "category": "Professional Training",
-      "eligibleRegion": {
-        "@type": "Place",
-        "name": "France"
-      }
-    }
+    ]
   };
 
   const formations = [

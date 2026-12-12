@@ -57,8 +57,14 @@ export async function loadBlogArticle(id: string | undefined): Promise<BlogArtic
   );
   const articles: Record<string, ArticleData> = { ...legacyBlogPosts, ...grammarArticles };
 
-  const related = Object.entries(articles)
-    .filter(([key]) => key !== id)
+  // Up to two articles of the same category, then others. Counting from this
+  // article's place in the list (and wrapping round) spreads the links over the
+  // whole blog; taking the first three sent them all to the same few.
+  const entries = Object.entries(articles);
+  const at = entries.findIndex(([key]) => key === id);
+  const ring = [...entries.slice(at + 1), ...entries.slice(0, Math.max(at, 0))];
+  const sameCategory = ring.filter(([, p]) => p.category === articles[id ?? '']?.category).slice(0, 2);
+  const related = [...sameCategory, ...ring.filter((e) => !sameCategory.includes(e))]
     .slice(0, 3)
     .map(([key, post]): RelatedPost => [key, { title: post.title, category: post.category }]);
 

@@ -34,6 +34,10 @@ const AnglaisCadres = () => (
       { q: "Peut-on commencer par une session d'évaluation ?", a: "Oui, c'est même recommandé. Une première session permet de poser le diagnostic, comprendre vos enjeux, et définir ensemble un cadre de travail réaliste." },
       { q: "Confidentialité ?", a: "Totale, par défaut. Aucune mention de votre nom, de votre entreprise, ni des sujets travaillés ne sera communiquée à un tiers." },
     ]}
+    articles={[
+      { to: "/blog/presentation-en-anglais", label: "Réussir une présentation en anglais" },
+      { to: "/blog/anglais-en-reunion", label: "L'anglais en réunion : les phrases pour prendre la parole" },
+    ]}
     closingPitch="Vous avez besoin d'un accompagnement en anglais à la hauteur de votre poste ? Échangeons sur votre contexte et vos objectifs."
   />
 );

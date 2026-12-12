@@ -33,47 +33,49 @@ const legacyPosts = Object.entries(legacyModule.legacyBlogPosts ?? {}).map(
 
 // Static marketing/legal routes (lifted verbatim from src/routes.tsx).
 // External-redirect / 404 routes are intentionally excluded.
+//
+// lastmod is the day the page's content last really changed. Bump it by hand
+// when you revise a page: Google ignores the field on sites where it moves
+// without the page changing. No priority or changefreq: Google ignores both.
 const staticRoutes = [
-  { path: "/", priority: "1.0", changefreq: "weekly" },
-  { path: "/qui-je-suis", priority: "0.9", changefreq: "monthly" },
-  { path: "/offres-de-formation", priority: "0.9", changefreq: "weekly" },
-  { path: "/temoignages", priority: "0.8", changefreq: "monthly" },
-  { path: "/contact", priority: "0.9", changefreq: "monthly" },
-  { path: "/blog", priority: "0.8", changefreq: "weekly" },
+  { path: "/", lastmod: "2026-12-12" },
+  { path: "/qui-je-suis", lastmod: "2026-12-12" },
+  { path: "/offres-de-formation", lastmod: "2026-12-12" },
+  { path: "/temoignages", lastmod: "2026-12-10" },
+  { path: "/contact", lastmod: "2026-12-10" },
+  { path: "/blog", lastmod: "2026-12-12" },
 
   // Audience landing pages
-  { path: "/anglais-entreprise", priority: "0.9", changefreq: "monthly" },
-  { path: "/anglais-cadres", priority: "0.9", changefreq: "monthly" },
-  { path: "/anglais-particuliers", priority: "0.9", changefreq: "monthly" },
-  { path: "/anglais-etudiants", priority: "0.9", changefreq: "monthly" },
-  { path: "/cours-anglais-a-distance", priority: "0.9", changefreq: "monthly" },
-  { path: "/cours-anglais-petit-groupe", priority: "0.9", changefreq: "monthly" },
+  { path: "/anglais-entreprise", lastmod: "2026-12-12" },
+  { path: "/anglais-cadres", lastmod: "2026-12-12" },
+  { path: "/anglais-particuliers", lastmod: "2026-12-12" },
+  { path: "/anglais-etudiants", lastmod: "2026-12-12" },
+  { path: "/cours-anglais-a-distance", lastmod: "2026-12-12" },
+  { path: "/cours-anglais-petit-groupe", lastmod: "2026-12-12" },
   // The launch film's watch page (Google indexes a video only on its own page)
-  { path: "/video/formations-anglais-2027", priority: "0.7", changefreq: "yearly" },
+  { path: "/video/formations-anglais-2027", lastmod: "2026-12-10" },
 
   // City landing pages
-  { path: "/cours-anglais-frejus-saint-raphael", priority: "0.8", changefreq: "monthly" },
-  { path: "/cours-anglais-nice", priority: "0.8", changefreq: "monthly" },
-  { path: "/cours-anglais-cannes", priority: "0.8", changefreq: "monthly" },
-  { path: "/cours-anglais-antibes", priority: "0.8", changefreq: "monthly" },
-  { path: "/cours-anglais-sophia-antipolis", priority: "0.8", changefreq: "monthly" },
+  { path: "/cours-anglais-frejus-saint-raphael", lastmod: "2026-12-12" },
+  { path: "/cours-anglais-nice", lastmod: "2026-12-12" },
+  { path: "/cours-anglais-cannes", lastmod: "2026-12-12" },
+  { path: "/cours-anglais-antibes", lastmod: "2026-12-12" },
+  { path: "/cours-anglais-sophia-antipolis", lastmod: "2026-12-12" },
 
   // Free resources
-  { path: "/test-de-positionnement", priority: "0.8", changefreq: "monthly" },
-  { path: "/ressources-en-ligne", priority: "0.7", changefreq: "monthly" },
+  { path: "/test-de-positionnement", lastmod: "2026-12-09" },
+  { path: "/ressources-en-ligne", lastmod: "2026-12-02" },
 
   // Legal
-  { path: "/mentions-legales", priority: "0.3", changefreq: "yearly" },
-  { path: "/politique-confidentialite", priority: "0.3", changefreq: "yearly" },
-  { path: "/cgv", priority: "0.3", changefreq: "yearly" },
+  { path: "/mentions-legales", lastmod: "2026-12-12" },
+  { path: "/politique-confidentialite", lastmod: "2026-12-08" },
+  { path: "/cgv", lastmod: "2026-12-06" },
 ];
 
 
 const blogRoutes = [...grammarBlogPosts, ...legacyPosts].map((p) => ({
   path: `/blog/${p.id}`,
-  priority: "0.7",
-  changefreq: "monthly",
-  lastmod: p.date && /^\d{4}-\d{2}-\d{2}/.test(p.date) ? p.date : undefined,
+  lastmod: [p.updated, p.date].find((d) => d && /^\d{4}-\d{2}-\d{2}/.test(d)),
 }));
 
 const all = [...staticRoutes, ...blogRoutes];
@@ -88,8 +90,6 @@ const urls = all
       `    <loc>${escape(BASE + r.path)}</loc>`,
     ];
     if (r.lastmod) lines.push(`    <lastmod>${r.lastmod}</lastmod>`);
-    if (r.changefreq) lines.push(`    <changefreq>${r.changefreq}</changefreq>`);
-    if (r.priority) lines.push(`    <priority>${r.priority}</priority>`);
     lines.push("  </url>");
     return lines.join("\n");
   })
@@ -111,8 +111,8 @@ const robots = `# Robots.txt for antonyaddy.com
 User-agent: *
 Allow: /
 
-# Private / non-indexable
-Disallow: /thank-you
+# Private / non-indexable. /thank-you is not listed: it carries a noindex tag,
+# which a crawler can only read on a page it may open.
 Disallow: /auth
 Disallow: /admin
 # WhatsApp hand-off: only for people who click, never for crawlers.

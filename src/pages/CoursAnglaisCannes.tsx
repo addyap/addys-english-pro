@@ -21,7 +21,7 @@ const CoursAnglaisCannes = () => (
       geoPlacename: "Cannes, Alpes-Maritimes, France",
     }}
     city="Cannes"
-    h1="Apprenez l'anglais à Cannes avec un formateur britannique"
+    h1="Cours d'anglais à Cannes, en visio avec un formateur britannique"
     intro="Des cours d'anglais sur mesure pour Cannes et le bassin cannois (Mougins, Mandelieu, Le Cannet), en visio, en direct avec votre formateur, et adaptés à votre profil et vos objectifs. En présentiel, j'interviens pour les organismes de formation."
     localSections={[
       {

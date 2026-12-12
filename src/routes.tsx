@@ -85,9 +85,6 @@ export const routes: RouteRecord[] = [
           { path: "/cours-anglais-antibes", lazy: page(() => import("./pages/CoursAnglaisAntibes")), entry: "src/pages/CoursAnglaisAntibes.tsx" },
           { path: "/cours-anglais-sophia-antipolis", lazy: page(() => import("./pages/CoursAnglaisSophiaAntipolis")), entry: "src/pages/CoursAnglaisSophiaAntipolis.tsx" },
 
-          // Internal: legacy sitemap bookmark → home
-          { path: "/sitemap-page", element: <Navigate to="/" replace /> },
-
           // CLOE & all external redirects are handled by vercel.json (301 at edge)
 
 
