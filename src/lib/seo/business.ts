@@ -11,10 +11,10 @@ import { EXPERIENCE_FLOOR } from '@/lib/utils';
  * Organization or LocalBusiness, so search engines see one business, not
  * one per page.
  *
- * No telephone: the number is kept out of the HTML on purpose (see
- * src/components/PhoneNumber.tsx and api/whatsapp.ts).
+ * The telephone is public (Antony's call, 2026-12-12): it is on the Google
+ * Business Profile and in the launch film, so the site shows the same number.
  *
- * No geo either: the Google Business Profile is a service-area one that hides
+ * No geo: the Google Business Profile is a service-area one that hides
  * the street address, so it shows no exact point to match.
  */
 export const SITE_URL = 'https://www.antonyaddy.com';
@@ -52,6 +52,9 @@ export const BUSINESS_IDENTIFIERS = [
 /** The person behind the business; also the website's short brand name. */
 export const PERSON_NAME = 'Antony Addy';
 export const BUSINESS_EMAIL = 'formations@antonyaddy.com';
+/** The phone number, as on the Google Business Profile: to dial, and to read. */
+export const BUSINESS_PHONE = '+33649829826';
+export const BUSINESS_PHONE_DISPLAY = '06 49 82 98 26';
 export const BUSINESS_LOGO = `${SITE_URL}/brand/antony-addy-logo.png`;
 /** Identity links. LinkedIn only: a sameAs asserts "this is the same entity". */
 export const BUSINESS_SAME_AS = ['https://www.linkedin.com/in/antonyaddy'];
@@ -80,6 +83,7 @@ export const BUSINESS_NODE = {
   url: SITE_URL,
   logo: BUSINESS_LOGO,
   email: BUSINESS_EMAIL,
+  telephone: BUSINESS_PHONE,
   address: POSTAL_ADDRESS,
   sameAs: BUSINESS_SAME_AS,
 };

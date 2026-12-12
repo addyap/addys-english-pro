@@ -4,7 +4,7 @@ import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { MessageSquare, Mail, Phone, MapPin, Clock, CheckCircle2, AlertCircle, Loader2, Instagram, Facebook } from 'lucide-react';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '@/data/instagram';
 import { FACEBOOK_HANDLE, FACEBOOK_URL } from '@/data/facebook';
-import { BUSINESS_EMAIL, BUSINESS_NODE } from '@/lib/seo/business';
+import { BUSINESS_EMAIL, BUSINESS_PHONE, BUSINESS_NODE } from '@/lib/seo/business';
 import SEOHead from '../components/SEOHead';
 import { trackFormSubmission, trackFormError, trackWhatsAppClick, trackEmailClick, trackEvent } from '@/lib/analytics';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
@@ -107,6 +107,7 @@ const Contact = () => {
         "@type": "ContactPoint",
         "contactType": "customer service",
         "email": BUSINESS_EMAIL,
+        "telephone": BUSINESS_PHONE,
         "url": "https://www.antonyaddy.com/contact",
         "availableLanguage": ["French", "English"],
         "areaServed": "FR"
@@ -657,7 +658,7 @@ const Contact = () => {
                     <Phone className="h-5 w-5 shrink-0 text-red mr-3 mt-0.5" aria-hidden="true" />
                     <div>
                       <p className="font-semibold text-ink">Téléphone</p>
-                      <PhoneNumber className="text-link text-ink" />
+                      <PhoneNumber location="contact" className="text-link text-ink" />
                     </div>
                   </div>
 

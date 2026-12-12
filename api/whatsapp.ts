@@ -5,8 +5,9 @@ export const config = { runtime: "edge" };
 // The single way into WhatsApp from every antonyaddy.com page, section, app and
 // email: links point at www.antonyaddy.com/whatsapp?c=<context>, never at
 // wa.me/<number>. The number lives only in the WHATSAPP_NUMBER environment
-// variable (the repository is public, so it must not be in the code), and it
-// is handed out only to a person who actually clicked:
+// variable, and the hand-off is only for a person who actually clicked. (The
+// phone number itself is public on the site since 2026-12-12, see
+// src/lib/seo/business.ts; this still keeps bots out of the WhatsApp chat.)
 //
 //   1. GET from a real, user-activated browser navigation (the browser sets
 //      Sec-Fetch-User: ?1 only when a person clicked or tapped) → 302 to WhatsApp.
@@ -14,8 +15,6 @@ export const config = { runtime: "edge" };
 //      small "Continue to WhatsApp" page instead. Its button POSTs back here,
 //      and a POST is redirected only when its Origin is one of our sites.
 //   3. Known bots never get the number, and each IP is rate-limited.
-//   4. ?phone=1 serves the number as text for the legal pages' "show number"
-//      button: same-origin fetches only, same limits.
 //
 // Every response is no-store and noindex, and robots.txt disallows /whatsapp.
 
@@ -84,13 +83,6 @@ function waUrl(context: string): string | null {
   return `https://wa.me/${n}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
 
-/** "33612345678" → "+33 6 12 34 56 78" (French mobile layout; others left grouped). */
-function display(n: string): string {
-  return n.startsWith("33") && n.length === 11
-    ? `+33 ${n[2]} ${n.slice(3, 5)} ${n.slice(5, 7)} ${n.slice(7, 9)} ${n.slice(9, 11)}`
-    : `+${n}`;
-}
-
 const PRIVATE = {
   "Cache-Control": "no-store, max-age=0",
   "X-Robots-Tag": "noindex, nofollow, noarchive",
@@ -141,16 +133,6 @@ export default async function handler(request: Request): Promise<Response> {
 
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response(null, { status: 405, headers: { Allow: "GET, POST", ...PRIVATE } });
-  }
-
-  // Legal pages' "show number" button: a same-origin fetch from our own page.
-  if (url.searchParams.get("phone") === "1") {
-    const sameSite = h("sec-fetch-site") === "same-origin" || h("sec-fetch-site") === "same-site";
-    if (isBot || !sameSite || h("sec-fetch-mode") === "navigate" || rateLimited(ip)) {
-      return new Response(JSON.stringify({ error: "forbidden" }), { status: 403, headers: { "Content-Type": "application/json", ...PRIVATE } });
-    }
-    const n = number();
-    return new Response(JSON.stringify({ display: display(n), tel: `+${n}` }), { headers: { "Content-Type": "application/json", ...PRIVATE } });
   }
 
   const context = (url.searchParams.get("c") ?? "default").slice(0, 20);

@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { t } from '@/i18n';
-import { MessageCircle, Menu, X, ChevronDown, ExternalLink, Mail, MapPin, ArrowRight } from 'lucide-react';
+import { MessageCircle, Menu, X, ChevronDown, ExternalLink, Mail, MapPin, Phone, ArrowRight } from 'lucide-react';
 import { FORMATIONS, opensNewTab } from '@/data/formations';
 import { MY_TOOLS, toolHref, toolOpensNewTab } from '@/data/platforms';
 import { ScrollProgressBar } from '@/components/Effects';
 import RemembranceBanner from '@/components/RemembranceBanner';
+import PhoneNumber from '@/components/PhoneNumber';
 import ChristmasTheme from '@/components/ChristmasTheme'; // TEMPORARY: remove after the holidays
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { trackEvent } from '@/lib/analytics';
@@ -297,7 +298,7 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
       <footer className="site-footer bg-[hsl(230_52%_9%)] text-sm text-white/70">
         <div className="container-site py-14 sm:py-16">
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 [overflow-wrap:anywhere] md:grid-cols-12 md:gap-10 [&>*]:min-w-0">
-            <div className="col-span-2 md:col-span-4">
+            <div className="col-span-2 md:col-span-12 lg:col-span-4">
               <Link to="/" aria-label="Antony Addy — Accueil" className="inline-block">
                 <img src="/brand/antony-addy-logo-white.svg" alt="Antony Addy" width="125" height="64" loading="lazy" className="h-14 w-auto" />
               </Link>
@@ -305,7 +306,7 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
               <p className="mt-4 flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--red-bright))]" aria-hidden="true" />Fréjus, Saint-Raphaël et alentours · À distance partout</p>
             </div>
 
-            <nav className="md:col-span-2" aria-label="Formations">
+            <nav className="md:col-span-3 lg:col-span-2" aria-label="Formations">
               <h3 className="mb-4 font-heading text-base font-semibold text-white">Formations</h3>
               <ul className="space-y-2.5">
                 <li><Link to="/offres-de-formation" className="hover:text-white">Toutes les formations</Link></li>
@@ -315,14 +316,14 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
               </ul>
             </nav>
 
-            <nav className="md:col-span-2" aria-label="Près de chez vous">
+            <nav className="md:col-span-3 lg:col-span-2" aria-label="Près de chez vous">
               <h3 className="mb-4 font-heading text-base font-semibold text-white">Près de chez vous</h3>
               <ul className="space-y-2.5">
                 {CITY_LINKS.map((c) => <li key={c.href}><Link to={c.href} className="hover:text-white">{c.name}</Link></li>)}
               </ul>
             </nav>
 
-            <nav className="md:col-span-2" aria-label="Ressources">
+            <nav className="md:col-span-3 lg:col-span-2" aria-label="Ressources">
               <h3 className="mb-4 font-heading text-base font-semibold text-white">Ressources</h3>
               <ul className="space-y-2.5">
                 <li><Link to="/test-de-positionnement" className="hover:text-white">Test de niveau</Link></li>
@@ -333,9 +334,10 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
               </ul>
             </nav>
 
-            <div className="md:col-span-2">
+            <div className="md:col-span-3 lg:col-span-2">
               <h3 className="mb-4 font-heading text-base font-semibold text-white">Contact</h3>
               <ul className="space-y-2.5">
+                <li className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0" aria-hidden="true" /><PhoneNumber location="footer" className="font-semibold text-white hover:underline" /></li>
                 <li><a href="mailto:formations@antonyaddy.com" className="inline-flex items-center gap-2 hover:text-white"><Mail className="h-4 w-4 shrink-0" aria-hidden="true" />Email</a></li>
                 <li><a href={whatsappLink} target="_blank" rel="noopener noreferrer" onClick={trackWA('footer')} className="inline-flex items-center gap-2 hover:text-white"><MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />WhatsApp</a></li>
                 <li><a href="https://linkedin.com/in/antonyaddy" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">LinkedIn <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a></li>

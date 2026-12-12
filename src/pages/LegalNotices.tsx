@@ -27,7 +27,7 @@ const LegalNotices = () => {
               <p className="mb-2"><strong>SIRET :</strong> 48317889300028</p>
               <p className="mb-2"><strong>Code NAF/APE :</strong> 8559B — Autres enseignements</p>
               <p className="mb-2"><strong>TVA :</strong> TVA non applicable, art. 293 B du CGI</p>
-              <p className="mb-2"><strong>Téléphone :</strong> <PhoneNumber /></p>
+              <p className="mb-2"><strong>Téléphone :</strong> <PhoneNumber location="mentions-legales" /></p>
               <p className="mb-2">
                 <strong>Courriel :</strong>{" "}
                 <a href="mailto:formations@antonyaddy.com" className="font-medium underline">
