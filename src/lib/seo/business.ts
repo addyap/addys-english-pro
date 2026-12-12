@@ -35,6 +35,8 @@ export const BUSINESS_NAME = "Antony Addy - Formations d'Anglais";
 export const BUSINESS_TYPE = ['LocalBusiness', 'EducationalOrganization'];
 /** The business's Google Maps listing. */
 export const BUSINESS_MAP = 'https://www.google.com/maps?cid=15363895125902441218';
+/** Opens the "write a review" form of that same listing. */
+export const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJL_QGt354D4gRAjvFMTeFN9U';
 /** Same hours as the Contact page and the Google Business Profile. */
 export const OPENING_HOURS = {
   '@type': 'OpeningHoursSpecification',
