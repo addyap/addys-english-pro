@@ -23,7 +23,7 @@ interface LayoutProps {
 const FORMATION_LINKS = [
   { name: 'Toutes les formations', href: '/offres-de-formation', desc: 'Programmes, modalités et tarifs' },
   { name: 'Cours en petit groupe', href: '/cours-anglais-petit-groupe', desc: 'Fréjus et Saint-Raphaël, dès janvier 2027' },
-  { name: 'Cours à distance', href: '/cours-anglais-a-distance', desc: "En visio, partout en France et à l'étranger" },
+  { name: 'Cours à distance', href: '/cours-anglais-a-distance', desc: "En visio, partout en France" },
 ];
 
 const AUDIENCE_LINKS = [
@@ -303,7 +303,18 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
                 <img src="/brand/antony-addy-logo-white.svg" alt="Antony Addy" width="125" height="64" loading="lazy" className="h-14 w-auto" />
               </Link>
               <p className="mt-5 max-w-sm leading-relaxed">{t('footer.tagline', { years: EXPERIENCE_FLOOR })}</p>
-              <p className="mt-4 flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--red-bright))]" aria-hidden="true" />Fréjus, Saint-Raphaël et alentours · À distance partout</p>
+              <ul className="mt-4 grid max-w-sm gap-2.5 leading-snug">
+                {[
+                  ['Cours en présentiel', 'Fréjus, Saint-Raphaël et alentours'],
+                  ['Centres de formation et écoles privées', 'de Toulon à Nice'],
+                  ['Cours à distance', 'partout en France'],
+                ].map(([what, where]) => (
+                  <li key={what} className="flex items-start gap-2">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--red-bright))]" aria-hidden="true" />
+                    <span>{what}&nbsp;: <span className="inline-block text-white">{where}</span></span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <nav className="md:col-span-3 lg:col-span-2" aria-label="Formations">

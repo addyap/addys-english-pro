@@ -38,7 +38,7 @@ const SUBJECTS = [
     hints: [
       'Votre niveau actuel (ou votre score au test de positionnement)',
       'Votre objectif : réunions, présentations, entretien, certification…',
-      'Pour vous ou une équipe, en présentiel (Fréjus, Saint-Raphaël et alentours) ou à distance',
+      'Pour vous ou une équipe, en présentiel (Fréjus, Saint-Raphaël et alentours) ou à distance partout en France',
     ],
     placeholder: "Ex. : je dois animer des réunions en anglais d'ici trois mois. Niveau intermédiaire, à distance de préférence.",
   },
@@ -600,7 +600,7 @@ const Contact = () => {
               </form>
               
               <p className="text-sm body-muted mt-4 text-center">
-                Réponse sous 24 h ouvrées • Présentiel Fréjus, Saint-Raphaël et alentours • Distanciel France entière et international
+                Réponse sous 24 h ouvrées • Présentiel Fréjus, Saint-Raphaël et alentours • À distance partout en France
               </p>
             </div>
 
@@ -700,8 +700,8 @@ const Contact = () => {
                       <p className="font-semibold text-ink">Zone d'intervention</p>
                       <p className="body-muted">
                         Présentiel : Fréjus, Saint-Raphaël et alentours<br />
-                        Organismes de formation : présentiel de Toulon à Nice ou visio<br />
-                        Distanciel : France entière et international
+                        Centres de formation et écoles privées : de Toulon à Nice<br />
+                        À distance : partout en France
                       </p>
                     </div>
                   </div>

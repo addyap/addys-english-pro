@@ -101,7 +101,7 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
         <dl className="grid gap-6 sm:grid-cols-3">
           {[
             remote
-              ? { label: 'En présentiel', value: 'Via les organismes de formation' }
+              ? { label: 'En présentiel', value: 'Centres de formation et écoles privées' }
               : { label: 'Sur place', value: `${city.replace(' et ', ', ')} et alentours` },
             { label: 'À distance', value: remote ? 'En visio, à vos horaires' : 'Partout en France' },
             { label: 'Pour qui', value: 'Entreprises, cadres, particuliers et étudiants' },
@@ -225,7 +225,7 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
           {otherCities.map((c) => (
             <li key={c.path}><Link to={c.path} className="chip">{c.name}</Link></li>
           ))}
-          <li><Link to="/cours-anglais-a-distance" className="chip">À distance, partout</Link></li>
+          <li><Link to="/cours-anglais-a-distance" className="chip">À distance, partout en France</Link></li>
         </ul>
       </Section>
 

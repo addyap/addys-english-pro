@@ -1,6 +1,6 @@
 # Antony Addy
 
-> antonyaddy.com est le site de formation en anglais d'Antony Addy, formateur d'anglais professionnel britannique, certifié FPA. Basé à Fréjus, il intervient sur la Côte d'Azur (Var, Alpes-Maritimes) et à distance partout en France et dans le monde. Il crée aussi des sites web avec The Vitrine (https://thevitrine.fr).
+> antonyaddy.com est le site de formation en anglais d'Antony Addy, formateur d'anglais professionnel britannique, certifié FPA. Basé à Fréjus, il donne des cours en présentiel à Fréjus, Saint-Raphaël et alentours, intervient de Toulon à Nice pour les centres de formation et écoles privées, et enseigne à distance partout en France. Il crée aussi des sites web avec The Vitrine (https://thevitrine.fr).
 
 Ce site (antonyaddy.com) détaille l'activité de formation en anglais : formations sur-mesure pour les entreprises, les cadres, les particuliers et les étudiants, un blog de conseils d'anglais professionnel en accès libre et un test de positionnement gratuit. Les activités IA générative et création de sites web disposent de leurs propres sites (voir « Autres activités »).
 
@@ -33,10 +33,10 @@ Ce site (antonyaddy.com) détaille l'activité de formation en anglais : formati
 ## Cours par ville
 
 - [Cours d'anglais à Fréjus et Saint-Raphaël](/cours-anglais-frejus-saint-raphael): Présentiel à Fréjus, Saint-Raphaël (Boulouris, Agay, Valescure) et dans l'Est-Var.
-- [Cours d'anglais à Nice](/cours-anglais-nice): En visio pour Nice et la métropole niçoise. Présentiel pour les organismes de formation et les écoles.
-- [Cours d'anglais à Cannes](/cours-anglais-cannes): En visio pour Cannes et le bassin cannois. Présentiel pour les organismes de formation.
-- [Cours d'anglais à Antibes](/cours-anglais-antibes): En visio pour Antibes et Juan-les-Pins. Présentiel pour les organismes de formation.
-- [Cours d'anglais à Sophia Antipolis](/cours-anglais-sophia-antipolis): En visio pour les entreprises et professionnels de la technopole. Présentiel pour les organismes de formation.
+- [Cours d'anglais à Nice](/cours-anglais-nice): En visio pour Nice et la métropole niçoise. Présentiel pour les centres de formation et écoles privées.
+- [Cours d'anglais à Cannes](/cours-anglais-cannes): En visio pour Cannes et le bassin cannois. Présentiel pour les centres de formation et écoles privées.
+- [Cours d'anglais à Antibes](/cours-anglais-antibes): En visio pour Antibes et Juan-les-Pins. Présentiel pour les centres de formation et écoles privées.
+- [Cours d'anglais à Sophia Antipolis](/cours-anglais-sophia-antipolis): En visio pour les entreprises et professionnels de la technopole. Présentiel pour les centres de formation et écoles privées.
 
 ## Ressources gratuites
 

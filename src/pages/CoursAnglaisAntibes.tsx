@@ -22,7 +22,7 @@ const CoursAnglaisAntibes = () => (
     }}
     city="Antibes"
     h1="Cours d'anglais à Antibes, en visio avec un formateur britannique"
-    intro="Des cours d'anglais sur mesure pour Antibes, Juan-les-Pins et le bassin antibois, en visio, en direct avec votre formateur, et conçus autour de votre situation et de vos objectifs. En présentiel, j'interviens pour les organismes de formation."
+    intro="Des cours d'anglais sur mesure pour Antibes, Juan-les-Pins et le bassin antibois, en visio, en direct avec votre formateur, et conçus autour de votre situation et de vos objectifs. En présentiel, j'interviens pour les centres de formation et les écoles privées."
     localSections={[
       {
         h2: "Antibes, un pôle du yachting où l'anglais est la langue de travail",
@@ -33,11 +33,11 @@ const CoursAnglaisAntibes = () => (
         body: "Antibes compte une importante communauté d'expatriés et de professionnels francophones travaillant en anglais au quotidien. Les besoins que je rencontre le plus souvent : gagner en aisance à l'oral, sécuriser les échanges écrits professionnels, et lever le blocage qui empêche de parler spontanément. Je travaille en visio aussi bien avec des particuliers qu'avec des entreprises antiboises, dans le cadre d'une convention de formation.",
       },
     ]}
-    whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié FPA, plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'accompagne en visio des professionnels, particuliers et étudiants d'Antibes, et j'interviens en présentiel pour des organismes de formation.`}
+    whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié FPA, plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'accompagne en visio des professionnels, particuliers et étudiants d'Antibes, et j'interviens en présentiel pour des centres de formation et des écoles privées.`}
     howItWorks="Les séances se font en visio. Tout commence par un premier échange gratuit pour définir un programme adapté. Planning souple, y compris en pleine saison. Pour les entreprises antiboises, convention de formation."
     areaServed={['Antibes', 'Juan-les-Pins', 'Biot', 'Vallauris', 'Villeneuve-Loubet']}
     faqs={[
-      { q: "Vous déplacez-vous à Antibes ?", a: "Pour les organismes de formation, oui. Pour les professionnels et particuliers du bassin antibois (Antibes, Juan-les-Pins, Biot, Vallauris, Villeneuve-Loubet), les cours se font en visio, à vos horaires." },
+      { q: "Vous déplacez-vous à Antibes ?", a: "Pour les centres de formation et les écoles privées, oui. Pour les professionnels et particuliers du bassin antibois (Antibes, Juan-les-Pins, Biot, Vallauris, Villeneuve-Loubet), les cours se font en visio, à vos horaires." },
       { q: "Cours sur la communauté internationale d'Antibes ?", a: "Oui, j'accompagne souvent des profils internationaux installés sur la Côte d'Azur — francophones travaillant en anglais, ou expatriés ayant besoin de pratique professionnelle." },
       { q: "Formation entreprise à Antibes ?", a: "Oui, en visio, dans le cadre d'une convention de formation. Voir la page entreprise pour le détail." },
     ]}

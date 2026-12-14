@@ -22,7 +22,7 @@ const CoursAnglaisSophiaAntipolis = () => (
     }}
     city="Sophia Antipolis"
     h1="Cours d'anglais à Sophia Antipolis, en visio avec un formateur britannique"
-    intro="Des cours d'anglais sur mesure pour les professionnels et entreprises de Sophia Antipolis, premier technopôle d'Europe, en visio : un format particulièrement adapté aux équipes internationales et aux environnements technologiques. En présentiel, j'interviens pour les organismes de formation."
+    intro="Des cours d'anglais sur mesure pour les professionnels et entreprises de Sophia Antipolis, premier technopôle d'Europe, en visio : un format particulièrement adapté aux équipes internationales et aux environnements technologiques. En présentiel, j'interviens pour les centres de formation et les écoles privées."
     localSections={[
       {
         h2: "Le premier technopôle d'Europe fonctionne en anglais",
@@ -39,7 +39,7 @@ const CoursAnglaisSophiaAntipolis = () => (
     faqs={[
       { q: "Travaillez-vous avec des équipes tech / R&D ?", a: "Oui, c'est une grande partie de mon activité sur Sophia. Standups, présentations techniques, communication écrite (specs, docs, code review) — j'adapte le contenu à votre stack et à vos process." },
       { q: "Formats possibles pour une équipe internationale ?", a: "Sessions individuelles ou ateliers collectifs, en visio : idéal pour les équipes mixtes France / autres pays. Convention de formation classique." },
-      { q: "Intervention dans nos locaux ?", a: "Les formations pour les entreprises de Sophia Antipolis se font en visio. En présentiel, j'interviens pour les organismes de formation." },
+      { q: "Intervention dans nos locaux ?", a: "Les formations pour les entreprises de Sophia Antipolis se font en visio. En présentiel, j'interviens pour les centres de formation et les écoles privées." },
     ]}
     otherCities={OTHER_CITIES}
   />

@@ -22,7 +22,7 @@ const CoursAnglaisNice = () => (
     }}
     city="Nice"
     h1="Cours d'anglais à Nice, en visio avec un formateur britannique"
-    intro="Des cours d'anglais sur mesure pour les entreprises, cadres, particuliers et étudiants de Nice et de la métropole, en visio, en direct avec votre formateur. En présentiel, j'interviens à Nice pour les organismes de formation et les écoles, notamment l'École Du Journalisme de Nice."
+    intro="Des cours d'anglais sur mesure pour les entreprises, cadres, particuliers et étudiants de Nice et de la métropole, en visio, en direct avec votre formateur. En présentiel, j'interviens à Nice pour les centres de formation et les écoles privées, notamment l'École Du Journalisme de Nice."
     localSections={[
       {
         h2: "Pourquoi l'anglais est incontournable à Nice",
@@ -33,11 +33,11 @@ const CoursAnglaisNice = () => (
         body: "Nice concentre un grand nombre d'établissements du supérieur, et l'anglais y est devenu déterminant : examens, certifications, mobilité internationale, entretiens et poursuite d'études. J'enseigne notamment à l'École Du Journalisme de Nice, et j'accompagne en visio des étudiants — universités, écoles de commerce, prépas — sur l'anglais académique comme sur l'anglais professionnel qui fera la différence à l'embauche.",
       },
     ]}
-    whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié FPA, plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'enseigne aussi à l'École Du Journalisme de Nice, et j'interviens à Nice pour des organismes de formation.`}
+    whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié FPA, plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'enseigne aussi à l'École Du Journalisme de Nice, et j'interviens à Nice pour des centres de formation et des écoles privées.`}
     howItWorks="Les séances se font en visio, sur ordinateur, tablette ou téléphone. Tout commence par un premier échange gratuit pour faire le point sur votre niveau et vos objectifs ; je vous propose ensuite un programme et un rythme adaptés. Planning souple, y compris tôt le matin ou en fin de journée pour les cadres."
     areaServed={['Nice', 'Saint-Laurent-du-Var', 'Cagnes-sur-Mer', 'Villefranche-sur-Mer', 'Beaulieu-sur-Mer']}
     faqs={[
-      { q: "Vous déplacez-vous à Nice ?", a: "Pour les organismes de formation et les écoles, oui. Pour les entreprises, cadres, particuliers et étudiants niçois, les cours se font en visio : même formateur, même programme sur mesure, sans trajet." },
+      { q: "Vous déplacez-vous à Nice ?", a: "Pour les centres de formation et les écoles privées, oui. Pour les entreprises, cadres, particuliers et étudiants niçois, les cours se font en visio : même formateur, même programme sur mesure, sans trajet." },
       { q: "Travaillez-vous avec des entreprises niçoises ?", a: "Oui, à distance, dans le cadre d'une convention de formation. Voir la page entreprise pour le détail." },
       { q: "Cours étudiants à Nice ?", a: "Oui : j'enseigne à l'École Du Journalisme de Nice, et j'accompagne en visio des étudiants d'universités, d'écoles et de prépas." },
     ]}

@@ -29,7 +29,7 @@ export const FORMATIONS: Formation[] = [
     navLabel: 'Anglais professionnel',
     title: 'Anglais professionnel',
     tagline:
-      "Coaching et formations d'anglais pour professionnels, cadres et entreprises — présentiel à Fréjus et Saint-Raphaël ou à distance.",
+      "Coaching et formations d'anglais pour professionnels, cadres et entreprises — présentiel à Fréjus, Saint-Raphaël et alentours, ou à distance partout en France.",
     href: '/',
     external: false,
     icon: 'Globe',

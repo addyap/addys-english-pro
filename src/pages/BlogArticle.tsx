@@ -240,7 +240,7 @@ const BlogArticle = () => {
         <CtaBand
           page="blog-article"
           title="Passez à l'anglais professionnel."
-          lede={<>Je conçois des formations d'anglais sur mesure autour de vos situations réelles : réunions, présentations, emails, entretiens. En visio ou en présentiel à Fréjus, Saint-Raphaël et alentours. Vous êtes{' '}
+          lede={<>Je conçois des formations d'anglais sur mesure autour de vos situations réelles : réunions, présentations, emails, entretiens. En présentiel à Fréjus, Saint-Raphaël et alentours, ou à distance partout en France. Vous êtes{' '}
             <Link to="/anglais-entreprise" className="text-link text-white">une entreprise</Link>,{' '}
             <Link to="/anglais-cadres" className="text-link text-white">un cadre</Link> ou{' '}
             <Link to="/anglais-particuliers" className="text-link text-white">un particulier</Link> ?</>}

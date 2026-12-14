@@ -39,28 +39,28 @@ const legacyPosts = Object.entries(legacyModule.legacyBlogPosts ?? {}).map(
 // without the page changing. No priority or changefreq: Google ignores both.
 const staticRoutes = [
   { path: "/", lastmod: "2026-12-14" },
-  { path: "/qui-je-suis", lastmod: "2026-12-12" },
-  { path: "/offres-de-formation", lastmod: "2026-12-12" },
+  { path: "/qui-je-suis", lastmod: "2026-12-14" },
+  { path: "/offres-de-formation", lastmod: "2026-12-14" },
   { path: "/temoignages", lastmod: "2026-12-12" },
-  { path: "/contact", lastmod: "2026-12-12" },
+  { path: "/contact", lastmod: "2026-12-14" },
   { path: "/blog", lastmod: "2026-12-12" },
 
   // Audience landing pages
   { path: "/anglais-entreprise", lastmod: "2026-12-12" },
-  { path: "/anglais-cadres", lastmod: "2026-12-12" },
-  { path: "/anglais-particuliers", lastmod: "2026-12-12" },
-  { path: "/anglais-etudiants", lastmod: "2026-12-12" },
-  { path: "/cours-anglais-a-distance", lastmod: "2026-12-12" },
+  { path: "/anglais-cadres", lastmod: "2026-12-14" },
+  { path: "/anglais-particuliers", lastmod: "2026-12-14" },
+  { path: "/anglais-etudiants", lastmod: "2026-12-14" },
+  { path: "/cours-anglais-a-distance", lastmod: "2026-12-14" },
   { path: "/cours-anglais-petit-groupe", lastmod: "2026-12-12" },
   // The launch film's watch page (Google indexes a video only on its own page)
   { path: "/video/formations-anglais-2027", lastmod: "2026-12-10" },
 
   // City landing pages
   { path: "/cours-anglais-frejus-saint-raphael", lastmod: "2026-12-12" },
-  { path: "/cours-anglais-nice", lastmod: "2026-12-12" },
-  { path: "/cours-anglais-cannes", lastmod: "2026-12-12" },
-  { path: "/cours-anglais-antibes", lastmod: "2026-12-12" },
-  { path: "/cours-anglais-sophia-antipolis", lastmod: "2026-12-12" },
+  { path: "/cours-anglais-nice", lastmod: "2026-12-14" },
+  { path: "/cours-anglais-cannes", lastmod: "2026-12-14" },
+  { path: "/cours-anglais-antibes", lastmod: "2026-12-14" },
+  { path: "/cours-anglais-sophia-antipolis", lastmod: "2026-12-14" },
 
   // Free resources
   { path: "/test-de-positionnement", lastmod: "2026-12-09" },

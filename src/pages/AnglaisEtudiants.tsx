@@ -33,9 +33,9 @@ const AnglaisEtudiants = () => (
     ]}
     faqs={[
       { q: "Préparez-vous à des certifications spécifiques ?", a: "Oui : TOEIC, Cambridge (B2 First, C1 Advanced), Linguaskill, CLOE et autres sur demande. Le programme est calé sur le format et les exigences de l'épreuve visée." },
-      { q: "Présentiel ou distance ?", a: "Les deux sont possibles. Beaucoup d'étudiants choisissent la distance pour la souplesse, surtout pendant les partiels ou une période de stage." },
+      { q: "Présentiel ou distance ?", a: "Les deux sont possibles : en présentiel à Fréjus, Saint-Raphaël et alentours, ou à distance partout en France. Beaucoup d'étudiants choisissent la distance pour la souplesse, surtout pendant les partiels ou une période de stage." },
       { q: "Cours réguliers ou intensifs ?", a: "Selon votre situation. Régulier pendant l'année universitaire, intensif avant une certification ou un départ à l'étranger. On peut basculer d'un format à l'autre selon les périodes." },
-      { q: "Intervenez-vous auprès des écoles et des universités elles-mêmes ?", a: "Oui. J'interviens comme formateur pour des écoles de commerce, des écoles spécialisées et des organismes de formation, dans le cadre de leurs propres dispositifs. Voir la page entreprise pour ce type de collaboration." },
+      { q: "Intervenez-vous auprès des écoles et des universités elles-mêmes ?", a: "Oui. J'interviens comme formateur pour des écoles de commerce, des écoles privées et des centres de formation, en présentiel de Toulon à Nice, dans le cadre de leurs propres dispositifs. Voir la page entreprise pour ce type de collaboration." },
     ]}
     articles={[
       { to: "/blog/preparer-le-toeic", label: "Préparer le TOEIC : par où commencer" },
