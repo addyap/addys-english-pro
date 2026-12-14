@@ -79,7 +79,6 @@ const HOME_JSONLD_GRAPH = {
         { "@type": "AdministrativeArea", name: "Var" },
         { "@type": "AdministrativeArea", name: "Alpes-Maritimes" },
         { "@type": "Country", name: "France" },
-        "Worldwide (remote)",
       ],
       knowsLanguage: ["fr", "en"],
       founder: { "@id": "https://www.antonyaddy.com/#antony-addy" },
