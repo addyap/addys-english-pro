@@ -69,7 +69,7 @@ const staticRoutes = [
   // Legal
   { path: "/mentions-legales", lastmod: "2026-12-12" },
   { path: "/politique-confidentialite", lastmod: "2026-12-08" },
-  { path: "/cgv", lastmod: "2026-12-12" },
+  { path: "/cgv", lastmod: "2026-12-14" },
 ];
 
 

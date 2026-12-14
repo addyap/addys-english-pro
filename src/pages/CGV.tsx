@@ -17,7 +17,7 @@ import { MEDIATOR } from "@/config/mediator";
  * every January — you could no longer prove which version a client accepted when
  * they signed. Update this line in the same commit as any change to the articles.
  */
-const CGV_VERSION_DATE = '18 août 2026';
+const CGV_VERSION_DATE = '14 décembre 2026';
 const CGV = () => {
   return (
     <>
@@ -71,7 +71,7 @@ const CGV = () => {
           </ul>
           <p>
             Les prestations sont dispensées en présentiel à Fréjus, Saint-Raphaël et alentours (de Toulon
-            à Nice pour les organismes de formation, qui peuvent aussi choisir la visio), et à distance partout en France et à l'international.
+            à Nice pour les centres et organismes de formation et les écoles privées, qui peuvent aussi choisir la visio), et à distance partout en France et à l'international.
           </p>
 
           <h2>Article 4 — Accessibilité et situation de handicap</h2>
