@@ -62,21 +62,22 @@ export default function HeroMindTheGap() {
     <section className="mtg tone-paper relative overflow-hidden border-b border-ink/10" aria-labelledby="mtg-title">
       <div className="container-site grid items-center gap-12 pb-12 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16 lg:pb-16 lg:pt-20">
         <div className="min-w-0">
-          <Eyebrow>Formateur d’anglais britannique · Fréjus · à distance</Eyebrow>
+          <Eyebrow>Formateur d’anglais britannique · certifié FPA</Eyebrow>
 
-          {/* The slogan is the large line; the h1 says what is offered, and where. */}
+          {/* The slogan is the large line; the h1 says what is offered. No town in the
+              h1: it made visitors elsewhere think the lessons were not for them.
+              /cours-anglais-frejus-saint-raphael targets the local searches. */}
           <p className="display mt-5 text-ink">
             Votre anglais, <span className="mtg-gap text-red" data-text="prochain départ.">prochain départ.</span>
           </p>
           <h1 id="mtg-title" className="mt-4 font-heading text-[clamp(1.35rem,2.6vw,1.9rem)] font-semibold leading-tight tracking-tight text-ink">
-            Formations d’anglais professionnel à Fréjus, Saint-Raphaël et à distance
+            Formations d’anglais professionnel sur mesure, où que vous soyez
           </h1>
 
           <p className="lede mt-5 max-w-xl">
             Entre l’anglais que vous parlez aujourd’hui et celui dont vous avez besoin, je
-            m’occupe du trajet. Formations sur mesure avec un formateur britannique certifié :
-            en présentiel à Fréjus, Saint-Raphaël et alentours, en visio partout ailleurs, et en
-            sous-traitance pour les organismes de formation, en présentiel de Toulon à Nice ou en visio.
+            m’occupe du trajet : en visio partout en France et à l’étranger, ou en présentiel à
+            Fréjus, Saint-Raphaël et alentours.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

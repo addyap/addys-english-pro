@@ -38,7 +38,7 @@ const legacyPosts = Object.entries(legacyModule.legacyBlogPosts ?? {}).map(
 // when you revise a page: Google ignores the field on sites where it moves
 // without the page changing. No priority or changefreq: Google ignores both.
 const staticRoutes = [
-  { path: "/", lastmod: "2026-12-12" },
+  { path: "/", lastmod: "2026-12-14" },
   { path: "/qui-je-suis", lastmod: "2026-12-12" },
   { path: "/offres-de-formation", lastmod: "2026-12-12" },
   { path: "/temoignages", lastmod: "2026-12-12" },
