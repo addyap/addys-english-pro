@@ -1,5 +1,5 @@
 import type React from "react";
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, GraduationCap, MapPin, Video } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { trackEvent } from '@/lib/analytics';
 import { Eyebrow } from '@/components/site/primitives';
@@ -17,6 +17,14 @@ const STATIONS = [
   { key: 'cadres', label: 'Cadres & dirigeants', detail: 'Coaching individuel', href: '/anglais-cadres' },
   { key: 'entreprises', label: 'Entreprises', detail: 'Vos équipes', href: '/anglais-entreprise' },
   { key: 'distance', label: 'À distance', detail: 'En visio, partout', href: '/cours-anglais-a-distance' },
+] as const;
+
+/** Where Antony works, in his own terms. Keep all three, stated plainly: naming
+ *  only the towns, or only "partout", misleads visitors. */
+const AREAS = [
+  { icon: MapPin, what: 'Cours en présentiel', where: 'Fréjus, Saint-Raphaël et alentours' },
+  { icon: GraduationCap, what: 'Centres de formation et écoles privées', where: 'de Toulon à Nice' },
+  { icon: Video, what: 'Cours à distance', where: 'partout en France' },
 ] as const;
 
 /** A two-cab train, the same at both ends, so it never has to turn round.
@@ -64,21 +72,25 @@ export default function HeroMindTheGap() {
         <div className="min-w-0">
           <Eyebrow>Formateur d’anglais britannique · certifié FPA</Eyebrow>
 
-          {/* The slogan is the large line; the h1 says what is offered. No town in the
-              h1: it made visitors elsewhere think the lessons were not for them.
-              /cours-anglais-frejus-saint-raphael targets the local searches. */}
+          {/* The slogan is the large line; the h1 says what is offered; the list says where. */}
           <p className="display mt-5 text-ink">
             Votre anglais, <span className="mtg-gap text-red" data-text="prochain départ.">prochain départ.</span>
           </p>
           <h1 id="mtg-title" className="mt-4 font-heading text-[clamp(1.35rem,2.6vw,1.9rem)] font-semibold leading-tight tracking-tight text-ink">
-            Formations d’anglais professionnel sur mesure, où que vous soyez
+            Formations d’anglais professionnel, en présentiel et à distance
           </h1>
 
-          <p className="lede mt-5 max-w-xl">
-            Entre l’anglais que vous parlez aujourd’hui et celui dont vous avez besoin, je
-            m’occupe du trajet : en visio partout en France et à l’étranger, ou en présentiel à
-            Fréjus, Saint-Raphaël et alentours.
-          </p>
+          <ul className="mt-6 max-w-xl space-y-3.5">
+            {AREAS.map(({ icon: Icon, what, where }) => (
+              <li key={what} className="flex items-start gap-3 leading-snug">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-red" aria-hidden="true" />
+                <span>
+                  <span className="body-muted">{what}&nbsp;: </span>
+                  <strong className="inline-block font-semibold text-ink">{where}</strong>
+                </span>
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link

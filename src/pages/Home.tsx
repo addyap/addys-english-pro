@@ -155,7 +155,7 @@ const Home = () => {
     <>
       <SEOHead
         title="Formation anglais professionnel — Côte d'Azur et à distance"
-        description="Formations d'anglais professionnel sur mesure avec un formateur britannique certifié FPA : en visio partout en France, en présentiel à Fréjus et Saint-Raphaël."
+        description="Formations d'anglais : cours à Fréjus, Saint-Raphaël et alentours, centres de formation et écoles privées de Toulon à Nice, à distance partout en France."
         canonicalUrl="https://www.antonyaddy.com/"
         datePublished="2025-01-15T10:00:00+01:00"
         dateModified={CONTENT_LAST_REVIEWED_ISO}
