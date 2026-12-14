@@ -22,7 +22,7 @@ const CoursAnglaisCannes = () => (
     }}
     city="Cannes"
     h1="Cours d'anglais à Cannes, en visio avec un formateur britannique"
-    intro="Des cours d'anglais sur mesure pour Cannes et le bassin cannois (Mougins, Mandelieu, Le Cannet), en visio, en direct avec votre formateur, et adaptés à votre profil et vos objectifs. En présentiel, j'interviens pour les organismes de formation."
+    intro="Des cours d'anglais sur mesure pour Cannes et le bassin cannois (Mougins, Mandelieu, Le Cannet), en visio, en direct avec votre formateur, et adaptés à votre profil et vos objectifs. En présentiel, j'interviens pour les centres de formation et les écoles privées."
     localSections={[
       {
         h2: "Cannes, une ville d'événements internationaux",
@@ -33,11 +33,11 @@ const CoursAnglaisCannes = () => (
         body: "Beaucoup de mes clients du bassin cannois cherchent une montée en puissance avant une échéance précise : un salon, une prise de parole, une série de rendez-vous internationaux. Je propose des formats intensifs de préparation, centrés sur la prise de parole, la négociation et l'anglais de la relation client. Le planning s'adapte aux périodes de forte activité — y compris tôt le matin ou en fin de journée — et la formule distance permet de garder le rythme même en pleine saison événementielle.",
       },
     ]}
-    whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié FPA, plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'accompagne en visio des entreprises, cadres et particuliers du bassin cannois, et j'interviens en présentiel pour des organismes de formation.`}
+    whoIAm={`Antony Addy, formateur d'anglais natif britannique, certifié FPA, plus de ${EXPERIENCE_FLOOR} ans d'expérience. Basé à Fréjus, j'accompagne en visio des entreprises, cadres et particuliers du bassin cannois, et j'interviens en présentiel pour des centres de formation et des écoles privées.`}
     howItWorks="Les séances se font en visio. Tout commence par un premier échange gratuit, puis un programme construit autour de votre situation. Planning souple, particulièrement utile pendant les périodes de forte activité événementielle à Cannes."
     areaServed={['Cannes', 'Mougins', 'Mandelieu-la-Napoule', 'Le Cannet', 'Vallauris']}
     faqs={[
-      { q: "Vous déplacez-vous à Cannes ?", a: "Pour les organismes de formation, oui. Pour les entreprises, cadres et particuliers du bassin cannois (Cannes, Mougins, Mandelieu, Le Cannet), les cours se font en visio : même programme sur mesure, sans trajet." },
+      { q: "Vous déplacez-vous à Cannes ?", a: "Pour les centres de formation et les écoles privées, oui. Pour les entreprises, cadres et particuliers du bassin cannois (Cannes, Mougins, Mandelieu, Le Cannet), les cours se font en visio : même programme sur mesure, sans trajet." },
       { q: "Préparation à des événements professionnels (festivals, salons) ?", a: "Oui, je prépare régulièrement des clients à des prises de parole, négociations ou interactions clients dans le cadre d'événements internationaux." },
       { q: "Cours pour particuliers à Cannes ?", a: "Oui, en visio, à vos horaires." },
     ]}

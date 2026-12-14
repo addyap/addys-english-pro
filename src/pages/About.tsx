@@ -36,7 +36,7 @@ const About = () => {
   return <>
       <SEOHead 
         title="Qui je suis : formateur d'anglais britannique"
-        description={`Britannique natif, certifié Formateur Professionnel d'Adultes, ${EXPERIENCE_FLOOR}+ ans à former des adultes à l'anglais professionnel. Basé à Fréjus, présentiel ou à distance.`}
+        description={`Britannique natif, certifié Formateur Professionnel d'Adultes, ${EXPERIENCE_FLOOR}+ ans à former des adultes à l'anglais professionnel. Présentiel à Fréjus, à distance partout en France.`}
         keywords={["Antony Addy", "formateur anglais", "FPA certifié", "britannique natif", "Var", "Alpes-Maritimes", "Fréjus"]}
         canonicalUrl="https://www.antonyaddy.com/qui-je-suis"
         image="/og/qui-je-suis.jpg"
@@ -60,7 +60,7 @@ const About = () => {
       <PageHero
         eyebrow="La personne derrière les formations"
         title="Antony Addy, formateur d’anglais britannique à Fréjus"
-        lede="Britannique natif, certifié FPA : formateur d'anglais professionnel pour les adultes, sur la Côte d'Azur et à distance."
+        lede="Britannique natif, certifié FPA : formateur d'anglais professionnel pour les adultes, en présentiel et à distance."
         actions={
           <>
             <Link to="/contact" className="btn btn-primary btn-lg">Prendre contact</Link>
@@ -178,8 +178,8 @@ const About = () => {
           </div>
           <div className="card card-pad">
             <h3 className="h3">Zone d'intervention</h3>
-            <p className="mt-4 flex items-start gap-2 text-[.9375rem] text-ink"><Globe className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">En ligne</strong> : partout en France et à l'étranger</span></p>
-            <p className="mt-3 flex items-start gap-2 text-[.9375rem] text-ink"><MapPin className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">En présentiel</strong> : Fréjus, Saint-Raphaël et alentours ; de Toulon à Nice (ou en visio) pour les organismes de formation</span></p>
+            <p className="mt-4 flex items-start gap-2 text-[.9375rem] text-ink"><Globe className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">À distance</strong> : partout en France</span></p>
+            <p className="mt-3 flex items-start gap-2 text-[.9375rem] text-ink"><MapPin className="mt-1 h-4 w-4 shrink-0 text-red" aria-hidden="true" /><span><strong className="font-semibold">En présentiel</strong> : Fréjus, Saint-Raphaël et alentours ; de Toulon à Nice pour les centres de formation et les écoles privées</span></p>
           </div>
         </div>
       </Section>

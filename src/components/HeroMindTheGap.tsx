@@ -16,7 +16,7 @@ const STATIONS = [
   { key: 'particuliers', label: 'Particuliers', detail: 'À votre rythme', href: '/anglais-particuliers' },
   { key: 'cadres', label: 'Cadres & dirigeants', detail: 'Coaching individuel', href: '/anglais-cadres' },
   { key: 'entreprises', label: 'Entreprises', detail: 'Vos équipes', href: '/anglais-entreprise' },
-  { key: 'distance', label: 'À distance', detail: 'En visio, partout', href: '/cours-anglais-a-distance' },
+  { key: 'distance', label: 'À distance', detail: 'Partout en France', href: '/cours-anglais-a-distance' },
 ] as const;
 
 /** Where Antony works, in his own terms. Keep all three, stated plainly: naming

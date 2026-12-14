@@ -138,7 +138,7 @@ const PLACES = [
   { name: 'Antibes', href: '/cours-anglais-antibes' },
   { name: 'Nice', href: '/cours-anglais-nice' },
   { name: 'Sophia Antipolis', href: '/cours-anglais-sophia-antipolis' },
-  { name: 'À distance, partout', href: '/cours-anglais-a-distance' },
+  { name: 'À distance, partout en France', href: '/cours-anglais-a-distance' },
 ];
 
 const Home = () => {
@@ -210,7 +210,7 @@ const Home = () => {
             <h2 id="home-approach" className="h2 mt-3">Pas de règles à réciter, des situations réelles</h2>
             <p className="lede mt-5">
               Britannique natif, certifié Formateur Professionnel d’Adultes, je construis chaque séance autour de ce que vous
-              faites vraiment en anglais : réunions, présentations, emails, appels. En présentiel à Fréjus, Saint-Raphaël et alentours ou à distance, et entre deux
+              faites vraiment en anglais : réunions, présentations, emails, appels. En présentiel à Fréjus, Saint-Raphaël et alentours, ou à distance partout en France, et entre deux
               séances avec les outils que j’ai conçus pour vous.
             </p>
             <ul className="mt-6 flex flex-wrap gap-2">
@@ -273,11 +273,11 @@ const Home = () => {
         {/* Training centres: Antony works for them as a subcontractor. */}
         <Reveal className="card card-pad mt-4 flex flex-col gap-5 border-l-[3px] border-l-signal sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[.12em] text-red">Organismes de formation</p>
+            <p className="text-xs font-semibold uppercase tracking-[.12em] text-red">Centres de formation et écoles privées</p>
             <h3 className="h3 mt-2">Un formateur d’anglais pour vos stagiaires</h3>
             <p className="mt-2 text-[.9375rem] leading-relaxed body-muted">
-              J’interviens en sous-traitance pour les organismes et centres de formation : en présentiel de
-              Toulon à Nice, ou à distance, en visio.
+              J’interviens en sous-traitance pour les centres de formation, les écoles privées et autres établissements :
+              en présentiel de Toulon à Nice, ou à distance.
             </p>
           </div>
           <Link
@@ -289,7 +289,7 @@ const Home = () => {
           </Link>
         </Reveal>
         <div className="mt-10">
-          <p className="text-sm font-semibold text-ink">En présentiel à Fréjus, Saint-Raphaël et alentours · ailleurs, en visio</p>
+          <p className="text-sm font-semibold text-ink">En présentiel à Fréjus, Saint-Raphaël et alentours · à distance partout en France</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {PLACES.map((p) => (
               <li key={p.href}><Link to={p.href} className="chip">{p.name}</Link></li>
@@ -416,7 +416,7 @@ const Home = () => {
       <Section tone="sand" size="sm" aria-label="À propos de ce site">
         <p className="max-w-4xl text-sm leading-relaxed body-muted">
           Antony Addy propose des <strong className="font-semibold text-ink">formations d’anglais pour adultes</strong> adaptées aux professionnels,
-          en présentiel à Fréjus, Saint-Raphaël et alentours, pour les organismes de formation (en présentiel de Toulon à Nice ou en visio), et à distance partout en France et dans le monde.
+          en présentiel à Fréjus, Saint-Raphaël et alentours, de Toulon à Nice pour les centres de formation et les écoles privées, et à distance partout en France.
           Britannique natif basé à Fréjus, certifié Formateur Professionnel d’Adultes depuis 2017 et fort de plus de {EXPERIENCE_FLOOR} ans d’enseignement (notamment à l’EDJ Nice), il accompagne particuliers,
           cadres, entreprises et centres de formation dans l’amélioration de leurs compétences en anglais professionnel.{' '}
           <Link to="/offres-de-formation" className="text-link text-ink">Découvrir les formations</Link>{' · '}

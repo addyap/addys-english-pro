@@ -109,7 +109,7 @@ export const PERSON_NODE = {
     "Créateur de sites web et d'outils pédagogiques",
   ],
   // 2017 is the FPA certification date, not the start of the career.
-  description: `Britannique natif, certifié Formateur Professionnel d'Adultes depuis 2017 (${EXPERIENCE_FLOOR}+ ans d'enseignement de l'anglais), également créateur de sites web et d'outils pédagogiques. Côte d'Azur et à distance.`,
+  description: `Britannique natif, certifié Formateur Professionnel d'Adultes depuis 2017 (${EXPERIENCE_FLOOR}+ ans d'enseignement de l'anglais), également créateur de sites web et d'outils pédagogiques. Cours en présentiel à Fréjus, Saint-Raphaël et alentours, centres de formation et écoles privées de Toulon à Nice, à distance partout en France.`,
   url: `${SITE_URL}/qui-je-suis`,
   image: `${SITE_URL}/photos/antony-addy-desk-800.webp`,
   nationality: { '@type': 'Country', name: 'Royaume-Uni' },

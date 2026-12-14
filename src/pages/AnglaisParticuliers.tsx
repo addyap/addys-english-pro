@@ -12,7 +12,7 @@ const AnglaisParticuliers = () => (
       image: "/og/anglais-particuliers.jpg",
     }}
     h1="Cours d'anglais pour particuliers"
-    sub="Cours sur-mesure pour adultes, à votre rythme et selon vos objectifs personnels. En présentiel à Fréjus, Saint-Raphaël et alentours, ou à distance."
+    sub="Cours sur-mesure pour adultes, à votre rythme et selon vos objectifs personnels. En présentiel à Fréjus, Saint-Raphaël et alentours, ou à distance partout en France."
     pourQui="Je travaille avec des adultes de tous niveaux et de tous profils : ceux qui reprennent l'anglais après des années sans pratique, ceux qui veulent gagner en confiance pour voyager, ceux qui préparent un déménagement ou un projet professionnel, ceux qui veulent simplement apprendre une langue qu'ils aiment. Chaque parcours est unique."
     comment={[
       "Le premier échange, gratuit, sert à faire connaissance et à comprendre où vous en êtes : votre niveau actuel, vos objectifs personnels, vos préférences d'apprentissage, le temps que vous pouvez y consacrer. Pas de test scolaire stressant — une vraie conversation.",
@@ -31,7 +31,7 @@ const AnglaisParticuliers = () => (
     faqs={[
       { q: "Quel niveau faut-il avoir pour commencer ?", a: "Aucun prérequis. Je travaille avec tous les niveaux, du grand débutant au niveau avancé. Le programme s'adapte exactement à votre point de départ." },
       { q: "À quel rythme se passent les cours ?", a: "À votre rythme. Hebdomadaire, bimensuel, ou intensif selon votre projet et votre disponibilité. On définit ensemble le rythme qui tient dans la durée." },
-      { q: "Présentiel ou distance ?", a: "Les deux sont possibles, selon votre préférence. Le présentiel se fait à Fréjus, Saint-Raphaël et alentours ; la distance fonctionne partout en France et dans le monde." },
+      { q: "Présentiel ou distance ?", a: "Les deux sont possibles, selon votre préférence. Le présentiel se fait à Fréjus, Saint-Raphaël et alentours ; la distance fonctionne partout en France." },
       { q: "Combien de temps pour progresser ?", a: "Variable, cela dépend de votre engagement et de vos objectifs. Une progression visible se mesure généralement sur quelques mois d'engagement régulier — mais les premiers résultats sont souvent ressentis dès les premières séances." },
     ]}
     articles={[
