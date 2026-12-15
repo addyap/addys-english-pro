@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import { Reveal } from '@/components/motion/Reveal';
 import { PageHero, TrainerCard } from '@/components/site/PageHero';
+import AssistantLink from '@/components/AssistantLink';
 import { Section, SectionHeader, CheckList, FaqList, Eyebrow } from '@/components/site/primitives';
 import { QuoteRow } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
@@ -75,7 +76,12 @@ export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
         }
         note="Premier échange gratuit · Réponse sous 24 h ouvrées"
         aside={<TrainerCard priority />}
-      />
+      >
+        <div className="assistant-links mt-3">
+          <AssistantLink />
+          <AssistantLink mode="test_oral" />
+        </div>
+      </PageHero>
 
       {/* The promise in three lines, then who it's for. */}
       <Section tone="white" aria-labelledby="pour-qui">

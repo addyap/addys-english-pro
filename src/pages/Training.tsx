@@ -10,6 +10,7 @@ import { PLATFORM_COUNT } from '@/data/platforms';
 import { useScrollTracking, useTimeTracking } from '@/hooks/useScrollTracking';
 import { trackEvent } from '@/lib/analytics';
 import { PageHero, TrainerCard } from '@/components/site/PageHero';
+import AssistantLink from '@/components/AssistantLink';
 import { Section, SectionHeader, FactGrid, Eyebrow } from '@/components/site/primitives';
 import CtaBand from '@/components/site/CtaBand';
 import LazyVideo from '@/components/site/LazyVideo';
@@ -180,7 +181,12 @@ const Training = () => {
           </>
         }
         aside={<TrainerCard priority />}
-      />
+      >
+        <div className="assistant-links mt-3">
+          <AssistantLink />
+          <AssistantLink mode="test_oral" />
+        </div>
+      </PageHero>
 
       <Section tone="white" size="sm" aria-labelledby="training-summary-title">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">

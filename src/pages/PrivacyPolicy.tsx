@@ -70,8 +70,11 @@ const PrivacyPolicy = () => {
                   acceptez les conditions affichées, vous échangez avec un assistant automatique (IA).
                   Ce que vous dites ou écrivez est transcrit et traité par ElevenLabs pour vous
                   répondre. Votre voix n'est pas enregistrée ; la transcription est conservée 90 jours
-                  au maximum, puis supprimée. Je peux la lire pour donner suite à votre demande. Rien
-                  n'est chargé depuis ElevenLabs tant que vous n'avez pas cliqué sur le bouton.
+                  au maximum, puis supprimée. À la fin de chaque échange, je reçois par email un
+                  résumé et, si vous les avez donnés pour être recontacté(e), votre prénom et vos
+                  coordonnées. L'assistant connaît la page sur laquelle vous vous trouvez, pour
+                  adapter ses réponses. Rien n'est chargé depuis ElevenLabs tant que vous n'avez
+                  pas cliqué sur un bouton de l'assistant.
                 </li>
               </ul>
 
