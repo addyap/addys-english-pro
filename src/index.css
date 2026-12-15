@@ -686,3 +686,22 @@ html.js .reveal[data-inview="true"] { opacity: 1; transform: none; }
   .voice-assistant__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 @media print { .voice-assistant { display: none; } }
+
+/* Phones: the floating button appears once the hero has scrolled away. */
+@media (max-width: 639px) {
+  .voice-assistant:not([data-scrolled]) { opacity: 0; pointer-events: none; transform: translateY(8px); }
+  .voice-assistant { transition: opacity .2s, transform .2s; }
+}
+@media (prefers-reduced-motion: reduce) { .voice-assistant { transition: none; } }
+
+/* Inline assistant calls (AssistantLink.tsx): quiet, like .link-arrow. */
+.assistant-link {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font: 600 .9rem/1.2 'Inter', sans-serif; color: hsl(var(--red-deep));
+  text-decoration: underline; text-decoration-color: hsl(var(--red-deep) / .3);
+  text-underline-offset: 4px; text-align: left;
+}
+.assistant-link:hover { text-decoration-color: currentColor; }
+.assistant-link:focus-visible { outline: 3px solid hsl(var(--red)); outline-offset: 3px; border-radius: 4px; }
+.assistant-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; row-gap: .25rem; }

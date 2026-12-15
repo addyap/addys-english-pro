@@ -404,7 +404,7 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
         </div>
       </footer>
 
-      <VoiceAssistant />
+      <VoiceAssistant suppressed={menuOpen} />
     </div>
   );
 };

@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import { Reveal } from '@/components/motion/Reveal';
 import { PageHero, TrainerCard } from '@/components/site/PageHero';
+import AssistantLink from '@/components/AssistantLink';
 import { Section, SectionHeader, FaqList, Eyebrow, CheckList } from '@/components/site/primitives';
 import { QuoteCard } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
@@ -260,6 +261,11 @@ const CoursAnglaisPetitGroupe = () => {
             </div>
           ))}
         </dl>
+
+        <div className="assistant-links mt-3">
+          <AssistantLink />
+          <AssistantLink mode="test_oral" />
+        </div>
       </PageHero>
 
       <Section tone="white" aria-labelledby="parcours">

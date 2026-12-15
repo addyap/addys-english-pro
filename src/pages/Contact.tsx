@@ -10,6 +10,7 @@ import { trackFormSubmission, trackFormError, trackWhatsAppClick, trackEmailClic
 import { useScrollTracking } from '@/hooks/useScrollTracking';
 import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
 import { PageHero } from '@/components/site/PageHero';
+import AssistantLink from '@/components/AssistantLink';
 import { solveFormChallenge, type PowSolution } from '@/lib/formPow';
 
 const trainingTitles = new Set([
@@ -368,7 +369,11 @@ const Contact = () => {
         lede={arrivalKey && ARRIVAL_INTROS[arrivalKey]
           ? ARRIVAL_INTROS[arrivalKey].lead
           : "Premier échange gratuit et sans engagement pour parler d'anglais ou d'un outil sur mesure. Je vous réponds sous 24 h ouvrées."}
-      />
+      >
+        <div className="assistant-links mt-4">
+          <AssistantLink>Une question avant d'écrire ? Demandez à l'assistant</AssistantLink>
+        </div>
+      </PageHero>
       <section className="section-sm tone-sand">
         <div className="container-site">
 

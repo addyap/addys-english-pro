@@ -7,6 +7,7 @@ import { useScrollTracking, useTimeTracking } from '@/hooks/useScrollTracking';
 import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
 import { trackEvent } from '@/lib/analytics';
 import { PageHero } from '@/components/site/PageHero';
+import AssistantLink from '@/components/AssistantLink';
 import { Section, SectionHeader, Eyebrow } from '@/components/site/primitives';
 import PositioningQuiz from '@/components/positioning/PositioningQuiz';
 import { LEVELS, LEVEL_INFO, QUESTIONS_PER_LEVEL, PASS_MARK } from '@/data/positioningTest';
@@ -75,6 +76,9 @@ const TestPositionnement = () => {
             </li>
           ))}
         </ul>
+        <div className="assistant-links mt-4">
+          <AssistantLink mode="test_oral">Pas le temps ? Faites un aperçu oral en 2 minutes avec l'assistant</AssistantLink>
+        </div>
       </PageHero>
 
       <section id="test" className="section-sm tone-sand scroll-mt-16">

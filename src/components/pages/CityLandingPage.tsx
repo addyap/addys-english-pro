@@ -5,6 +5,7 @@ import { ArrowRight, MapPin } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import { Reveal, RevealStagger } from '@/components/motion/Reveal';
 import { PageHero, TrainerCard } from '@/components/site/PageHero';
+import AssistantLink from '@/components/AssistantLink';
 import { Section, SectionHeader, FaqList, Eyebrow } from '@/components/site/primitives';
 import { QuoteRow } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
@@ -94,7 +95,12 @@ export const CityLandingPage: React.FC<CityPageProps> = ({
         }
         note="Premier échange gratuit · Réponse sous 24 h ouvrées"
         aside={<TrainerCard priority />}
-      />
+      >
+        <div className="assistant-links mt-3">
+          <AssistantLink />
+          <AssistantLink mode="test_oral" />
+        </div>
+      </PageHero>
 
       {/* In brief */}
       <Section tone="white" size="sm" aria-label="La formation en bref">
