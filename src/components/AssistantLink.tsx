@@ -1,5 +1,5 @@
 import { Mic, MessageCircleQuestion } from 'lucide-react';
-import { openVoiceAssistant, preloadVoiceAssistant, type AssistantMode } from '@/lib/voiceAssistant';
+import { VOICE_ASSISTANT_ENABLED, openVoiceAssistant, preloadVoiceAssistant, type AssistantMode } from '@/lib/voiceAssistant';
 
 /**
  * Inline call to the site assistant (VoiceAssistant.tsx). A real <button>,
@@ -15,6 +15,7 @@ const AssistantLink = ({
   children?: React.ReactNode;
   className?: string;
 }) => {
+  if (!VOICE_ASSISTANT_ENABLED) return null;
   const Icon = mode === 'test_oral' ? Mic : MessageCircleQuestion;
   const warm = () => { preloadVoiceAssistant().catch(() => {}); };
   const label = children ?? (mode === 'test_oral'

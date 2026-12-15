@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Mic, Loader2 } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
-import { VOICE_ASSISTANT_OPEN_EVENT as OPEN_EVENT, preloadVoiceAssistant, type AssistantMode } from '@/lib/voiceAssistant';
+import { VOICE_ASSISTANT_ENABLED, VOICE_ASSISTANT_OPEN_EVENT as OPEN_EVENT, preloadVoiceAssistant, type AssistantMode } from '@/lib/voiceAssistant';
 
 /**
  * Voice assistant (ElevenLabs agent "antonyaddy.com - Assistant (FR)").
@@ -178,7 +178,7 @@ const VoiceAssistant = ({ suppressed = false }: Props) => {
     el.style.display = hide ? 'none' : '';
   }, [pathname, suppressed, hiddenRoute, applyContext]);
 
-  if (status === 'open' || hiddenRoute || suppressed) return null;
+  if (!VOICE_ASSISTANT_ENABLED || status === 'open' || hiddenRoute || suppressed) return null;
 
   return (
     <div className="voice-assistant" data-scrolled={scrolled ? '' : undefined} role="region" aria-label="Assistant">

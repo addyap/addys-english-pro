@@ -1,4 +1,11 @@
 /** Opens the site assistant (src/components/VoiceAssistant.tsx) from anywhere. */
+
+/**
+ * Master switch. false hides the floating button and every inline link.
+ * Turned off on 15 Dec 2026: ElevenLabs Starter credits used up until the
+ * monthly reset on 31 Dec. Set back to true once credits are available.
+ */
+export const VOICE_ASSISTANT_ENABLED = false;
 export const VOICE_ASSISTANT_OPEN_EVENT = 'voice-assistant:open';
 
 export type AssistantMode = 'assistant' | 'test_oral';
