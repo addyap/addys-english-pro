@@ -645,3 +645,44 @@ html.js .reveal[data-inview="true"] { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .steps-train { transition: none; }
 }
+
+/* =====================================================================
+   Voice assistant launcher (VoiceAssistant.tsx). Ink pill like .btn-dark,
+   with a red mic disc; once clicked, the ElevenLabs widget (styled with
+   the same tokens in its agent config) takes over the same corner.
+   ===================================================================== */
+.voice-assistant {
+  position: fixed; right: 16px; bottom: 16px; z-index: 90;
+  display: flex; flex-direction: column; align-items: flex-end; gap: .5rem;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.voice-assistant__btn {
+  display: inline-flex; align-items: center; gap: .7rem;
+  min-height: 56px; padding: .45rem 1.25rem .45rem .45rem; border-radius: 999px;
+  background: hsl(var(--ink)); color: #fff; border: 1.5px solid hsl(var(--ink));
+  font: 600 .9rem/1.15 'Inter', sans-serif; text-align: left; cursor: pointer;
+  box-shadow: var(--shadow-floating);
+  transition: background-color .18s, transform .18s;
+}
+.voice-assistant__btn:hover { background: hsl(var(--ink-soft)); }
+.voice-assistant__btn:active { transform: translateY(1px); }
+.voice-assistant__btn:focus-visible { outline: 3px solid hsl(var(--red)); outline-offset: 3px; }
+.voice-assistant__icon {
+  display: grid; place-items: center; flex: none;
+  width: 44px; height: 44px; border-radius: 999px;
+  background: hsl(var(--red)); color: #fff;
+}
+.voice-assistant__label { display: flex; flex-direction: column; }
+.voice-assistant__kicker { font-weight: 500; font-size: .75rem; color: hsl(0 0% 100% / .72); }
+.voice-assistant__error {
+  max-width: 260px; margin: 0; padding: .6rem .85rem; border-radius: var(--radius);
+  background: #fff; color: hsl(var(--ink)); border: 1px solid hsl(var(--border));
+  font-size: .85rem; box-shadow: var(--shadow-card);
+}
+.voice-assistant__error a { color: hsl(var(--red-deep)); font-weight: 600; }
+/* Phones: icon only, so it never covers content. */
+@media (max-width: 639px) {
+  .voice-assistant__btn { padding: .45rem; }
+  .voice-assistant__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media print { .voice-assistant { display: none; } }

@@ -9,6 +9,7 @@ import RemembranceBanner from '@/components/RemembranceBanner';
 import PhoneNumber from '@/components/PhoneNumber';
 import ChristmasTheme from '@/components/ChristmasTheme'; // TEMPORARY: remove after the holidays
 import Breadcrumbs from '@/components/Breadcrumbs';
+import VoiceAssistant from '@/components/VoiceAssistant';
 import { trackEvent } from '@/lib/analytics';
 import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
@@ -402,6 +403,8 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
           </div>
         </div>
       </footer>
+
+      <VoiceAssistant />
     </div>
   );
 };
