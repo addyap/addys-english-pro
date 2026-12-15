@@ -1,5 +1,5 @@
 import { Mic, MessageCircleQuestion } from 'lucide-react';
-import { openVoiceAssistant, type AssistantMode } from '@/lib/voiceAssistant';
+import { openVoiceAssistant, preloadVoiceAssistant, type AssistantMode } from '@/lib/voiceAssistant';
 
 /**
  * Inline call to the site assistant (VoiceAssistant.tsx). A real <button>,
@@ -16,11 +16,19 @@ const AssistantLink = ({
   className?: string;
 }) => {
   const Icon = mode === 'test_oral' ? Mic : MessageCircleQuestion;
+  const warm = () => { preloadVoiceAssistant().catch(() => {}); };
   const label = children ?? (mode === 'test_oral'
     ? "Testez votre anglais à l'oral en 2 minutes"
     : "Une question ? Demandez à l'assistant");
   return (
-    <button type="button" onClick={() => openVoiceAssistant(mode)} className={`assistant-link ${className}`}>
+    <button
+      type="button"
+      onClick={() => openVoiceAssistant(mode)}
+      onPointerEnter={warm}
+      onFocus={warm}
+      onTouchStart={warm}
+      className={`assistant-link ${className}`}
+    >
       <Icon className="h-4 w-4" aria-hidden="true" />
       <span>{label}</span>
     </button>
