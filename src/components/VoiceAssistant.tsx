@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Mic, Loader2 } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
-import { VOICE_ASSISTANT_OPEN_EVENT as OPEN_EVENT, type AssistantMode } from '@/lib/voiceAssistant';
+import { VOICE_ASSISTANT_OPEN_EVENT as OPEN_EVENT, preloadVoiceAssistant, type AssistantMode } from '@/lib/voiceAssistant';
 
 /**
  * Voice assistant (ElevenLabs agent "antonyaddy.com - Assistant (FR)").
@@ -126,7 +126,7 @@ const VoiceAssistant = ({ suppressed = false }: Props) => {
     setStatus('loading');
     trackEvent('voice_assistant_open', { page: window.location.pathname, mode });
     try {
-      await import('@elevenlabs/convai-widget-embed');
+      await preloadVoiceAssistant();
       // A different mode needs a fresh conversation: replace the widget.
       if (elRef.current && modeRef.current !== mode) {
         elRef.current.remove();
@@ -190,6 +190,9 @@ const VoiceAssistant = ({ suppressed = false }: Props) => {
       <button
         type="button"
         onClick={() => open('assistant')}
+        onPointerEnter={() => { preloadVoiceAssistant().catch(() => {}); }}
+        onFocus={() => { preloadVoiceAssistant().catch(() => {}); }}
+        onTouchStart={() => { preloadVoiceAssistant().catch(() => {}); }}
         className="voice-assistant__btn"
         aria-busy={status === 'loading'}
         aria-label="Une question ? Parler ou écrire à l'assistant"
