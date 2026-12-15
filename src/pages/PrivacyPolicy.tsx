@@ -65,6 +65,14 @@ const PrivacyPolicy = () => {
                   ambiguës et améliorer le test. Rien n'est conservé par le site lui-même.
                 </li>
                 <li><strong>Échanges directs</strong> : les informations que vous communiquez par email ou WhatsApp.</li>
+                <li>
+                  <strong>Assistant vocal</strong> : si vous cliquez sur « Parler à l'assistant » et
+                  acceptez les conditions affichées, vous échangez avec un assistant automatique (IA).
+                  Ce que vous dites ou écrivez est transcrit et traité par ElevenLabs pour vous
+                  répondre. Votre voix n'est pas enregistrée ; la transcription est conservée 90 jours
+                  au maximum, puis supprimée. Je peux la lire pour donner suite à votre demande. Rien
+                  n'est chargé depuis ElevenLabs tant que vous n'avez pas cliqué sur le bouton.
+                </li>
               </ul>
 
               <h2 className="text-xl font-semibold text-foreground mt-8 mb-3">Finalité et base légale</h2>
@@ -84,6 +92,7 @@ const PrivacyPolicy = () => {
                 <li><strong>Vercel Inc.</strong> (États-Unis) — hébergement du site.</li>
                 <li><strong>Resend</strong> — acheminement des emails de notification et de confirmation.</li>
                 <li><strong>Supabase</strong> — base de données hébergeant le compteur anti-spam décrit ci-dessus (adresses IP uniquement, à durée de vie très courte).</li>
+                <li><strong>ElevenLabs</strong> — assistant vocal du site (reconnaissance vocale, réponses et synthèse vocale), uniquement si vous l'utilisez.</li>
               </ul>
               <p className="mb-6">
                 Certains de ces prestataires sont situés hors de l'Union européenne ; les transferts éventuels sont
