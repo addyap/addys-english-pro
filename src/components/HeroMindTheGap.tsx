@@ -14,9 +14,10 @@ import AssistantLink from '@/components/AssistantLink';
  */
 
 const STATIONS = [
-  { key: 'particuliers', label: 'Particuliers', detail: 'À votre rythme', href: '/anglais-particuliers' },
-  { key: 'cadres', label: 'Cadres & dirigeants', detail: 'Coaching individuel', href: '/anglais-cadres' },
+  // The 2027 lead offers first. Particuliers and étudiants are in "Pour qui" lower down.
+  { key: 'groupes', label: 'Petits groupes', detail: 'Dès janvier 2027', href: '/cours-anglais-petit-groupe' },
   { key: 'entreprises', label: 'Entreprises', detail: 'Vos équipes', href: '/anglais-entreprise' },
+  { key: 'cadres', label: 'Cadres & dirigeants', detail: 'Coaching individuel', href: '/anglais-cadres' },
   { key: 'distance', label: 'À distance', detail: 'Partout en France', href: '/cours-anglais-a-distance' },
 ] as const;
 
