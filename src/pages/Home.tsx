@@ -286,7 +286,8 @@ const Home = () => {
               </Link>
             </div>
           </Reveal>
-          {/* A real class (CAPG, Grasse, Nov 2026), not a stock image. */}
+          {/* A real class (CAPG, Grasse, Nov 2026), not a stock image. CAPG is ITEC's
+              client: Antony taught the course for ITEC, so the caption credits it. */}
           <Reveal as="figure" variant="scale">
             <div className="photo aspect-[1600/913] shadow-[var(--shadow-floating)]">
               <img
@@ -297,7 +298,7 @@ const Home = () => {
                 width="1600" height="913" loading="lazy" decoding="async"
               />
             </div>
-            <figcaption className="photo-caption">Fin de formation · CAPG, Grasse · novembre 2026</figcaption>
+            <figcaption className="photo-caption">Fin de formation · CAPG, Grasse, avec l’Association ITEC · novembre 2026</figcaption>
           </Reveal>
         </div>
       </Section>
