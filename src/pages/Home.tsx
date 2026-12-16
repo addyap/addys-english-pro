@@ -1,8 +1,9 @@
 import React from 'react';
 import { EXPERIENCE_FLOOR, PRICE_RANGE, CONTENT_LAST_REVIEWED_ISO, formatMonthYearFR } from '@/lib/utils';
 import { Link } from 'react-router-dom';
-import { PLATFORMS, PLATFORM_COUNT, toolHref, toolOpensNewTab } from '@/data/platforms';
-import { ArrowRight, ArrowUpRight, Headphones, Target } from 'lucide-react';
+import { PLATFORM_COUNT } from '@/data/platforms';
+import { GROUP_SESSIONS, formatStartDate } from '@/data/groupSessions';
+import { ArrowRight, Headphones, Target } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import HeroMindTheGap from '../components/HeroMindTheGap';
 import { useScrollTracking, useTimeTracking } from '@/hooks/useScrollTracking';
@@ -13,7 +14,6 @@ import CtaBand from '@/components/site/CtaBand';
 import TrainingLine from '@/components/site/TrainingLine';
 import LaunchFilm from '@/components/site/LaunchFilm';
 import LogoMarquee from '@/components/site/LogoMarquee';
-import InstagramSection from '@/components/site/InstagramSection';
 import {
   BUSINESS_EMAIL, BUSINESS_ID, BUSINESS_IDENTIFIERS, BUSINESS_MAP, BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_SAME_AS,
   BUSINESS_TYPE, OPENING_HOURS, PERSON_NAME, PERSON_NODE, POSTAL_ADDRESS, WEBSITE_NODE,
@@ -198,6 +198,69 @@ const Home = () => {
         </div>
       </Section>
 
+      {/* The two offers 2027 is built on: small groups (individuals, Fréjus and
+          Saint-Raphaël) and in-company training. Everything else is in "Pour qui". */}
+      <Section aria-labelledby="home-offers">
+        <SectionHeader
+          id="home-offers"
+          eyebrow="En 2027"
+          title="Deux façons de vous y mettre"
+          lede="En groupe de quatre près de chez vous, ou sur mesure pour vos équipes."
+        />
+        <RevealStagger className="grid gap-5 lg:grid-cols-2">
+          <Reveal className="card card-pad flex h-full flex-col border-t-[3px] border-t-signal">
+            <p className="text-xs font-semibold uppercase tracking-[.12em] text-red">Nouveau · dès janvier 2027</p>
+            <h3 className="h3 mt-2">Cours en petit groupe à Fréjus et Saint-Raphaël</h3>
+            <p className="mt-3 flex-1 leading-relaxed body-muted">
+              Quatre personnes au plus, dix séances d’1 h 30, une fois par semaine. Pour remettre votre anglais
+              en route et parler, vraiment, dès la première séance.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              <li className="chip chip-static">4 personnes au plus</li>
+              <li className="chip chip-static">10 × 1 h 30</li>
+              <li className="chip chip-static">Groupes par niveau</li>
+            </ul>
+            {GROUP_SESSIONS.length > 0 && (
+              <p className="mt-4 text-sm font-semibold text-ink">
+                Prochain départ : le {formatStartDate([...GROUP_SESSIONS].sort((a, b) => a.debut.localeCompare(b.debut))[0].debut)}
+              </p>
+            )}
+            <div className="mt-6">
+              <Link
+                to="/cours-anglais-petit-groupe"
+                className="btn btn-primary"
+                onClick={() => trackEvent('home_offer_click', { offer: 'petit-groupe', target: '/cours-anglais-petit-groupe' })}
+              >
+                Voir les groupes <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal className="card card-pad flex h-full flex-col border-t-[3px] border-t-ink">
+            <p className="text-xs font-semibold uppercase tracking-[.12em] text-red">Entreprises</p>
+            <h3 className="h3 mt-2">Une formation sur mesure pour vos équipes</h3>
+            <p className="mt-3 flex-1 leading-relaxed body-muted">
+              Un programme construit autour de ce que vos équipes font vraiment en anglais : réunions, appels,
+              emails, clients. Dans vos locaux ou en visio, avec une convention de formation. CPF, OPCO ou
+              France Travail possibles via l’Association ITEC, organisme certifié Qualiopi.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              <li className="chip chip-static">Convention de formation</li>
+              <li className="chip chip-static">Présentiel ou visio</li>
+              <li className="chip chip-static">Bilan et attestation</li>
+            </ul>
+            <div className="mt-6">
+              <Link
+                to="/anglais-entreprise"
+                className="btn btn-dark"
+                onClick={() => trackEvent('home_offer_click', { offer: 'entreprise', target: '/anglais-entreprise' })}
+              >
+                Former mes équipes <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
+        </RevealStagger>
+      </Section>
+
       {/* New from January 2027: the launch film. */}
       <LaunchFilm page="home" tone="sand" />
 
@@ -297,50 +360,6 @@ const Home = () => {
         </div>
       </Section>
 
-      {/* Fluentory: the tools between sessions. Most are separate apps forwarded
-          under this domain (vercel.json), so plain <a>, not <Link>. */}
-      <Section tone="white" aria-labelledby="home-tools">
-        <SectionHeader
-          id="home-tools"
-          eyebrow="Fluentory · Entre deux séances"
-          title="On continue, même sans moi"
-          lede="J’ai conçu ces plateformes pour que mes apprenants progressent aussi en dehors du cours : gratuites pendant leur lancement, à leur rythme, dans la langue de chacun."
-          action={<ArrowLink to="/ressources-en-ligne">Les {PLATFORM_COUNT} plateformes</ArrowLink>}
-        />
-        <Link
-          to="/ressources-en-ligne"
-          className="photo block aspect-[1640/624] shadow-[var(--shadow-card)]"
-          onClick={() => trackEvent('home_fluentory_banner_click', { target: '/ressources-en-ligne' })}
-        >
-          <img src="/fluentory/fluentory-banner.webp" alt={`Fluentory, English in Context : ${PLATFORM_COUNT} plateformes gratuites pour progresser en anglais`} width={1640} height={624} loading="lazy" decoding="async" />
-        </Link>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PLATFORMS.map((p) => (
-            <li key={p.name}>
-              <a
-                href={toolHref(p)}
-                target={toolOpensNewTab(p) ? '_blank' : undefined}
-                rel={toolOpensNewTab(p) ? 'noopener' : undefined}
-                onClick={() => trackEvent('home_tool_click', { platform: p.name })}
-                className="card card-link group flex h-full flex-col overflow-hidden"
-              >
-                <div className="aspect-[16/10] overflow-hidden border-b border-ink/10 bg-sand">
-                  <img src={p.image} alt={`Page d'accueil de ${p.name}`} width="960" height="600" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div className="flex flex-1 flex-col p-4">
-                  <span className="text-[.6875rem] font-semibold uppercase tracking-[.12em] text-red">{p.tag}</span>
-                  <strong className="mt-1 inline-flex items-center gap-1 font-heading text-[1.0625rem] text-ink">
-                    {p.name}
-                    {toolOpensNewTab(p) && <ArrowUpRight className="h-4 w-4 body-muted" aria-hidden="true" />}
-                  </strong>
-                  <p className="mt-1 line-clamp-2 text-sm body-muted">{p.raison}</p>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
       {/* What learners say. */}
       <Section tone="sand" aria-labelledby="home-quotes">
         <SectionHeader
@@ -408,8 +427,28 @@ const Home = () => {
         </div>
       </Section>
 
-      {/* Fluentory on Instagram: curated posts, served from this site. */}
-      <InstagramSection page="home" tone="white" />
+      {/* Fluentory: the free tools between sessions. A support for the offer,
+          not an offer, so one compact band (the platforms are on /ressources-en-ligne,
+          the Instagram feed on /qui-je-suis). */}
+      <Section tone="white" size="sm" aria-labelledby="home-tools">
+        <div className="card flex flex-col gap-5 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[.12em] text-red">Fluentory · Entre deux séances</p>
+            <h2 id="home-tools" className="h3 mt-2">On continue, même sans moi</h2>
+            <p className="mt-2 text-[.9375rem] leading-relaxed body-muted">
+              {PLATFORM_COUNT} plateformes que j’ai conçues pour que mes apprenants progressent aussi en dehors
+              du cours : écoute, oral, lecture, grammaire, préparation au TOEIC et au CLOE. Gratuites pendant leur lancement.
+            </p>
+          </div>
+          <Link
+            to="/ressources-en-ligne"
+            className="btn btn-outline shrink-0"
+            onClick={() => trackEvent('home_fluentory_banner_click', { target: '/ressources-en-ligne' })}
+          >
+            Découvrir Fluentory <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </Section>
 
       {/* E-E-A-T: summary, references and freshness. */}
       <Section tone="sand" size="sm" aria-label="À propos de ce site">

@@ -555,9 +555,9 @@ html.js .reveal[data-inview="true"] { opacity: 1; transform: none; }
 .mtg-track:has(.mtg-line li:nth-child(5) a:is(:hover, :focus-visible)) .mtg-train { --at: 4; }
 
 .mtg-track:has(.mtg-line li:nth-child(-n+4) a:is(:hover, :focus-visible)) .mtg-board-default { opacity: 0; transform: translateY(-.4em); }
-.mtg-track:has(.mtg-line li:nth-child(1) a:is(:hover, :focus-visible)) [data-stop="particuliers"],
-.mtg-track:has(.mtg-line li:nth-child(2) a:is(:hover, :focus-visible)) [data-stop="cadres"],
-.mtg-track:has(.mtg-line li:nth-child(3) a:is(:hover, :focus-visible)) [data-stop="entreprises"],
+.mtg-track:has(.mtg-line li:nth-child(1) a:is(:hover, :focus-visible)) [data-stop="groupes"],
+.mtg-track:has(.mtg-line li:nth-child(2) a:is(:hover, :focus-visible)) [data-stop="entreprises"],
+.mtg-track:has(.mtg-line li:nth-child(3) a:is(:hover, :focus-visible)) [data-stop="cadres"],
 .mtg-track:has(.mtg-line li:nth-child(4) a:is(:hover, :focus-visible)) [data-stop="distance"] { opacity: 1; transform: none; }
 
 /* Phones: the line turns vertical, like a station map. */
