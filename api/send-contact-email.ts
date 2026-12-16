@@ -1,4 +1,5 @@
 import { SUBJECTS, confirmationEmail, notificationEmail } from "./_lib/contact-emails";
+import { isContactSource } from "../src/data/contactSources";
 import { allowedOrigin, corsHeaders, emailDomainAcceptsMail, readTyping, spamReason, verifySolution } from "./_lib/form-guard";
 
 export const config = { runtime: "edge" };
@@ -41,6 +42,8 @@ interface ContactEmailRequest {
   email: string;
   sujet?: string;
   message: string;
+  /** Optional "Comment m'avez-vous connu ?" answer (src/data/contactSources.ts). */
+  connu?: string;
   _gotcha?: string;
   /** Proof-of-work solution: the challenge from /api/form-challenge plus the found number. */
   pow?: unknown;
@@ -104,6 +107,8 @@ export default async function handler(request: Request): Promise<Response> {
     // Only the form's own subjects are trusted into the email subject line.
     const sujet = SUBJECTS[stripHeader(body.sujet)] ? stripHeader(body.sujet) : "Autre";
     const message = (body.message ?? "").toString().trim();
+    // Optional; only the form's own answers reach the email.
+    const connu = isContactSource(body.connu) ? body.connu : undefined;
 
     if (prenom.length > MAX_FIELD || nom.length > MAX_FIELD || email.length > 254 ||
         sujet.length > MAX_FIELD || message.length > MAX_MESSAGE) {
@@ -134,7 +139,7 @@ export default async function handler(request: Request): Promise<Response> {
     // Which site the form was on — useful once the subdomains share this API.
     const source = new URL(origin).hostname;
 
-    const notice = notificationEmail({ prenom, nom, email, sujet, message, source });
+    const notice = notificationEmail({ prenom, nom, email, sujet, message, source, connu });
     const notification = await sendEmail({
       from: `${prenom} ${nom} via antonyaddy.com <contact@${FROM_DOMAIN}>`,
       to: [NOTIFY_TO],

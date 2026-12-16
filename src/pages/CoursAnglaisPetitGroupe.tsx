@@ -8,8 +8,11 @@ import AssistantLink from '@/components/AssistantLink';
 import { Section, SectionHeader, FaqList, Eyebrow, CheckList } from '@/components/site/primitives';
 import { QuoteCard } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
+import { trackEvent } from '@/lib/analytics';
 import { testimonials } from '@/data/testimonials';
 import { serviceJsonLd } from '@/lib/seo/business';
+import { CPF_ANSWER } from '@/data/funding';
+import { GROUP_SESSIONS, placesLeft, formatStartDate, type GroupSession } from '@/data/groupSessions';
 
 /*
  * The small-group course (from January 2027), as a page. Same content as the
@@ -78,11 +81,44 @@ const TERMS: [string, string][] = [
 const FAQS = [
   { q: 'Combien coûte un cycle en petit groupe ?', a: 'Le tarif est communiqué sur devis, lors du premier échange (offert). Il comprend les 10 séances de 1 h 30 et peut être réglé en plusieurs fois. Un tarif de lancement est prévu pour les premiers groupes de 2027.' },
   { q: 'Quel niveau faut-il pour rejoindre un groupe ?', a: 'Aucun prérequis : les groupes sont constitués par niveau. Le test de positionnement en ligne, puis le premier échange, permettent de vous proposer le groupe où vous serez à l’aise, sans être perdu ni vous ennuyer.' },
-  { q: 'Où et quand ont lieu les séances ?', a: 'En présentiel, à Fréjus et à Saint-Raphaël, à raison d’une séance de 1 h 30 par semaine. Les premiers groupes démarrent en janvier et février 2027 ; jours, horaires et lieux vous sont précisés au premier échange.' },
+  { q: 'Où et quand ont lieu les séances ?', a: `En présentiel, à Fréjus et à Saint-Raphaël, à raison d’une séance de 1 h 30 par semaine. Les premiers groupes démarrent en janvier et février 2027 ; ${GROUP_SESSIONS.length ? 'jours, horaires et lieux des prochains groupes sont indiqués plus haut, dans « Prochains départs ».' : 'jours, horaires et lieux vous sont précisés au premier échange.'}` },
   { q: 'Pourquoi quatre personnes au plus ?', a: 'Pour que chacun parle vraiment. À quatre, chaque participant a environ un quart d’heure d’attention du formateur par séance, en plus du travail à deux. Au-delà, on attend son tour plus qu’on ne parle.' },
-  { q: 'Ces cours sont-ils éligibles au CPF ?', a: 'Non. Ils sont financés à titre personnel, ou par votre employeur avec une convention de formation. TVA non applicable, art. 293 B du CGI.' },
+  { q: 'Puis-je utiliser mon CPF ?', a: `Les groupes eux-mêmes sont financés à titre personnel, ou par votre employeur avec une convention de formation (TVA non applicable, art. 293 B du CGI). ${CPF_ANSWER}` },
   { q: 'Que se passe-t-il si je manque une séance ?', a: 'Elle peut être rattrapée dans un autre groupe du même niveau, selon les places disponibles.' },
 ];
+
+/** One upcoming group: when, where, level, and the places still open. */
+function GroupCard({ g }: { g: GroupSession }) {
+  const left = placesLeft(g);
+  const full = left === 0;
+  return (
+    <li className="card card-pad flex h-full flex-col">
+      <p className="text-xs font-semibold uppercase tracking-[.12em] text-red">{g.niveau}</p>
+      <h3 className="h3 mt-2">{g.jour}, {g.horaire}</h3>
+      <dl className="mt-3 space-y-1 text-[.9375rem] body-muted">
+        <div><dt className="sr-only">Lieu</dt><dd>{g.lieu}</dd></div>
+        <div><dt className="sr-only">Début</dt><dd>Première séance le {formatStartDate(g.debut)}</dd></div>
+      </dl>
+      <div className="mt-5 flex items-center gap-2" aria-hidden="true">
+        {Array.from({ length: g.places }, (_, i) => (
+          <span key={i} className={`h-3 w-3 rounded-full ${i < g.inscrits ? 'bg-ink' : 'border-2 border-ink/30'}`} />
+        ))}
+      </div>
+      <p className="mt-2 text-sm font-semibold text-ink">
+        {full ? 'Complet' : `${left} place${left > 1 ? 's' : ''} restante${left > 1 ? 's' : ''} sur ${g.places}`}
+      </p>
+      <div className="mt-6 flex-1 content-end">
+        <Link
+          to={`/contact?sujet=anglais&groupe=${encodeURIComponent(g.id)}`}
+          className={`btn ${full ? 'btn-outline' : 'btn-primary'} w-full`}
+          onClick={() => trackEvent('group_session_click', { page: PAGE, groupe: g.id, full })}
+        >
+          {full ? 'Liste d’attente' : 'Réserver ma place'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </li>
+  );
+}
 
 /** The ten stops, as a line you can click along. */
 function CycleLine() {
@@ -249,7 +285,9 @@ const CoursAnglaisPetitGroupe = () => {
             <Link to="/test-de-positionnement" className="btn btn-outline btn-lg">Tester mon niveau</Link>
           </>
         }
-        note="Premiers départs en janvier et février 2027 · Tarif sur devis · Premier échange offert"
+        note={GROUP_SESSIONS.length
+          ? <><a href="#prochains-departs" className="text-link">Voir les prochains départs</a> · Tarif sur devis · Premier échange offert</>
+          : 'Premiers départs en janvier et février 2027 · Tarif sur devis · Premier échange offert'}
         aside={<TrainerCard priority />}
       >
         <dl className="mt-10 grid grid-cols-2 border-t border-[hsl(var(--ink)/.12)] sm:grid-cols-4">
@@ -267,6 +305,20 @@ const CoursAnglaisPetitGroupe = () => {
           <AssistantLink mode="test_oral" />
         </div>
       </PageHero>
+
+      {GROUP_SESSIONS.length > 0 && (
+        <Section tone="sand" aria-labelledby="departs" id="prochains-departs">
+          <SectionHeader
+            id="departs"
+            eyebrow="Prochains départs"
+            title="Choisissez votre groupe"
+            lede="Pas sûr de votre niveau ? Faites le test de positionnement, ou réservez : je vérifie avec vous au premier échange que le groupe vous convient."
+          />
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {GROUP_SESSIONS.map((g) => <GroupCard key={g.id} g={g} />)}
+          </ul>
+        </Section>
+      )}
 
       <Section tone="white" aria-labelledby="parcours">
         <SectionHeader
@@ -368,7 +420,7 @@ const CoursAnglaisPetitGroupe = () => {
                 'Un tarif de lancement pour les groupes de janvier et février 2027',
                 'Paiement en plusieurs fois, rien n’est dû pendant le délai de rétractation',
                 'Financement personnel, ou par votre employeur avec une convention de formation',
-                'Non éligible au CPF · TVA non applicable, art. 293 B du CGI',
+                'CPF, OPCO ou France Travail : possible via l’Association ITEC (certifiée Qualiopi) · TVA non applicable, art. 293 B du CGI',
               ]}
             />
             <Link to={CONTACT} className="btn btn-dark mt-7">

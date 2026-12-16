@@ -170,7 +170,7 @@ export function confirmationEmail(sujet: string) {
 }
 
 /** Notification sent to Antony. All visitor input is escaped. */
-export function notificationEmail(d: { prenom: string; nom: string; email: string; sujet: string; message: string; source?: string }) {
+export function notificationEmail(d: { prenom: string; nom: string; email: string; sujet: string; message: string; source?: string; connu?: string }) {
   const received = new Intl.DateTimeFormat("fr-FR", {
     dateStyle: "full", timeStyle: "short", timeZone: "Europe/Paris",
   }).format(new Date());
@@ -193,6 +193,7 @@ export function notificationEmail(d: { prenom: string; nom: string; email: strin
         ${row("Nom", esc(fullName))}
         ${row("Email", `<a href="mailto:${encodeURIComponent(d.email)}" style="color:${C.accent};">${esc(d.email)}</a>`)}
         ${row("Activité", esc(d.sujet))}
+        ${row("Connu par", esc(d.connu ?? "Non précisé"))}
         ${row("Reçue le", esc(received))}
         ${d.source ? row("Depuis", esc(d.source)) : ""}
       </table>
@@ -209,6 +210,7 @@ export function notificationEmail(d: { prenom: string; nom: string; email: strin
     `Nom : ${fullName}`,
     `Email : ${d.email}`,
     `Activité : ${d.sujet}`,
+    `Connu par : ${d.connu ?? "Non précisé"}`,
     `Reçue le : ${received}`,
     ...(d.source ? [`Depuis : ${d.source}`] : []),
     "",

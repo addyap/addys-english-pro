@@ -16,6 +16,7 @@ import CtaBand from '@/components/site/CtaBand';
 import LazyVideo from '@/components/site/LazyVideo';
 import LaunchFilm from '@/components/site/LaunchFilm';
 import { TRAINING_STEPS } from '@/data/trainingSteps';
+import { FUNDING_LINE, ITEC_URL } from '@/data/funding';
 
 const Training = () => {
   useScrollTracking('training');
@@ -106,7 +107,7 @@ const Training = () => {
     { label: 'Programme', value: 'Sur mesure : objectifs, durée et rythme fixés avec vous' },
     { label: 'Démarrage', value: `Généralement sous ${ACCESS_LEAD_TIME} après le devis` },
     { label: 'Suivi', value: 'Points de progression réguliers, bilan final et attestation' },
-    { label: 'Tarif et financement', value: HOURLY_RATE_FROM ? `À partir de ${HOURLY_RATE_FROM} €/h, sur devis · par l'entreprise ou à titre personnel (hors CPF et OPCO)` : "Sur devis gratuit · par l'entreprise ou à titre personnel (hors CPF et OPCO)" },
+    { label: 'Tarif et financement', value: HOURLY_RATE_FROM ? `À partir de ${HOURLY_RATE_FROM} €/h, sur devis · ${FUNDING_LINE}` : `Sur devis gratuit · ${FUNDING_LINE}` },
   ];
 
   const practicalInfo = [
@@ -324,9 +325,14 @@ const Training = () => {
               à leur rythme et à leur budget.
             </p>
             <p className="card-flat p-5 text-[.9375rem]">
-              À noter : ces formations ne sont pas éligibles au CPF ni aux fonds mutualisés
-              (OPCO, France Travail). Le financement se fait directement par l'entreprise ou à titre
-              personnel — un circuit plus simple et sans dossier administratif.
+              <strong>CPF, OPCO, France Travail : via{' '}
+                <a href={ITEC_URL} target="_blank" rel="noopener noreferrer" className="text-link text-ink">l'Association ITEC</a>.
+              </strong>{' '}
+              Je forme aussi en partenariat avec l'Association ITEC, organisme de formation certifié
+              Qualiopi. Sa formation « Anglais professionnel » prépare la certification CLOE et peut être
+              financée par votre CPF, votre OPCO ou France Travail, selon votre situation et après accord
+              du financeur. ITEC monte le dossier ; c'est moi qui forme. Au premier échange, je vous dis
+              quel circuit vous convient le mieux.
             </p>
           </div>
         </div>

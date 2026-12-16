@@ -85,7 +85,7 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
         <li><strong>Où</strong> : en présentiel, à Fréjus et à Saint-Raphaël.</li>
         <li><strong>Quand</strong> : à partir de janvier 2027. Les jours, horaires et lieux des groupes vous sont précisés lors du premier échange.</li>
         <li><strong>Tarif</strong> : sur devis, communiqué lors du premier échange.</li>
-        <li><strong>Financement</strong> : ces formations ne sont pas éligibles au CPF. Elles peuvent être financées à titre personnel ou par votre employeur, avec une convention de formation.</li>
+        <li><strong>Financement</strong> : les groupes sont financés à titre personnel ou par votre employeur, avec une convention de formation. Pour utiliser votre CPF, votre OPCO ou France Travail, je forme aussi via l'Association ITEC, organisme certifié Qualiopi (formation « Anglais professionnel », certification CLOE).</li>
       </ul>
 
       <h2>Comment vous inscrire</h2>

@@ -12,6 +12,9 @@ import { useWhatsAppLink } from '@/hooks/useWhatsAppLink';
 import { PageHero } from '@/components/site/PageHero';
 import AssistantLink from '@/components/AssistantLink';
 import { solveFormChallenge, type PowSolution } from '@/lib/formPow';
+import { CONTACT_SOURCES } from '@/data/contactSources';
+import { FUNDING_LINE } from '@/data/funding';
+import { GROUP_SESSIONS, describeGroup, placesLeft } from '@/data/groupSessions';
 
 const trainingTitles = new Set([
   'Anglais général',
@@ -129,6 +132,7 @@ const Contact = () => {
     email: '',
     sujet: '',
     message: '',
+    connu: '', // Optional: how they found the site (src/data/contactSources.ts)
     honeypot: '' // Anti-spam field
   });
 
@@ -175,13 +179,19 @@ const Contact = () => {
     const fromTest = subject.key === 'anglais' && searchParams.get('test') === '1';
     // The quiz passes the level it found; only known values reach the message.
     const level = searchParams.get('niveau');
+    // From a "Prochains départs" card on /cours-anglais-petit-groupe.
+    const group = subject.key === 'anglais' ? GROUP_SESSIONS.find((g) => g.id === searchParams.get('groupe')) : undefined;
     const testLevel = level && ['pre-A1', 'A1', 'A2', 'B1', 'B1+', 'B2', 'C1'].includes(level)
       ? (level === 'pre-A1' ? 'A1 en cours' : level) : '';
     setArrivalKey(fromTest ? 'test' : subject.key);
     setFormData((prev) => ({
       ...prev,
       sujet: prev.sujet || subject.value,
-      message: prev.message || (training
+      message: prev.message || (group
+        ? (placesLeft(group) > 0
+          ? `Bonjour, je souhaite réserver une place dans le groupe ${describeGroup(group)}.\n\nMon niveau et mon objectif : `
+          : `Bonjour, je souhaite être inscrit(e) sur la liste d'attente du groupe ${describeGroup(group)}.\n\nMon niveau et mon objectif : `)
+        : training
         ? `Bonjour, je souhaite en savoir plus sur la formation « ${training} ».\n\nMon besoin : `
         : fromTest
           ? `Bonjour, j'ai fait le test de positionnement.\n\nMon résultat : ${testLevel}\nMon objectif : `
@@ -269,6 +279,7 @@ const Contact = () => {
           email: stripHeaderChars(formData.email),
           sujet: stripHeaderChars(formData.sujet),
           message: formData.message.trim(),
+          connu: formData.connu || undefined,
           _gotcha: formData.honeypot,
           pow,
           typing: typingRef.current
@@ -294,7 +305,7 @@ const Contact = () => {
       }
 
       trackFormSubmission('contact', true);
-      trackEvent('contact_submit_success', { page: 'contact' });
+      trackEvent('contact_submit_success', { page: 'contact', connu: formData.connu || 'non précisé' });
 
       setSubmitSuccess(true);
       // Captured before the reset below, so the thank-you page can follow the
@@ -306,6 +317,7 @@ const Contact = () => {
         email: '',
         sujet: '',
         message: '',
+        connu: '',
         honeypot: ''
       });
 
@@ -409,7 +421,7 @@ const Contact = () => {
               <h2 className="h3 mb-1">
                 Envoyez-moi un message
               </h2>
-              <p className="text-sm body-muted mb-6">Tous les champs sont obligatoires ; quelques lignes suffisent.</p>
+              <p className="text-sm body-muted mb-6">Les champs marqués * sont obligatoires ; quelques lignes suffisent.</p>
               
               <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                 {/* Honeypot field - hidden from real users */}
@@ -552,11 +564,29 @@ const Contact = () => {
                       </ul>
                       {selectedSubject.training && (
                         <p className="mt-2 text-xs">
-                          Financement possible par votre entreprise (sur fonds propres) ou à titre personnel. Non éligible au CPF.
+                          Financement : {FUNDING_LINE}.
                         </p>
                       )}
                     </div>
                   )}
+                </div>
+
+                {/* Optional. With no analytics on the site, this is how enquiries
+                    get traced back to a channel (docs/MEASUREMENT.md). */}
+                <div>
+                  <label htmlFor="connu" className="field-label">
+                    Comment m’avez-vous connu ? <span className="font-normal text-muted-foreground">(facultatif)</span>
+                  </label>
+                  <select
+                    id="connu"
+                    name="connu"
+                    value={formData.connu}
+                    onChange={handleChange}
+                    className="field"
+                  >
+                    <option value="">Choisir…</option>
+                    {CONTACT_SOURCES.map((source) => <option key={source} value={source}>{source}</option>)}
+                  </select>
                 </div>
 
                 {/* RGPD art. 13 — information must be given AT the point of
