@@ -193,6 +193,12 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
  * nothing they typed: the level comes from a fixed list, the labels from
  * COMP_LABELS, and "oral reçu" is a yes/no.
  */
+// The 2027 offers, under the call button for learners not already enrolled.
+// Funding wording follows src/data/funding.ts.
+const GROUPS_URL = `${SITE}/cours-anglais-petit-groupe`;
+const OFFERS_NOTE_HTML = `Nouveau en 2027 : des <a href="${GROUPS_URL}" style="color:${C.accent};">cours en petit groupe</a> à Fréjus et Saint-Raphaël, quatre personnes au plus, groupes par niveau. Pour utiliser votre CPF, votre OPCO ou France Travail, je forme aussi via l'Association ITEC, organisme certifié Qualiopi.`;
+const OFFERS_NOTE_TEXT = `Nouveau en 2027 : des cours en petit groupe à Fréjus et Saint-Raphaël, quatre personnes au plus, groupes par niveau (${GROUPS_URL}). Pour utiliser votre CPF, votre OPCO ou France Travail, je forme aussi via l'Association ITEC, organisme certifié Qualiopi.`;
+
 export function resultEmailV2(r: V2Result, enrolled: boolean) {
   const h = headline(r.level);
   const oralSent = r.oral.length > 0;
@@ -227,7 +233,8 @@ export function resultEmailV2(r: V2Result, enrolled: boolean) {
       <ul style="margin:0 0 24px;padding-left:20px;">
         ${steps.map((s) => `<li style="margin:0 0 6px;">${esc(s)}</li>`).join("")}
       </ul>
-      ${enrolled ? "" : `<p style="margin:0 0 14px;">Pour en parler et construire un programme adapté à vos objectifs :</p>${button(contactUrl, "Réserver un appel avec Antony")}`}
+      ${enrolled ? "" : `<p style="margin:0 0 14px;">Pour en parler et construire un programme adapté à vos objectifs :</p>${button(contactUrl, "Réserver un appel avec Antony")}
+      <p style="margin:20px 0 0;font-size:14px;color:${C.muted};">${OFFERS_NOTE_HTML}</p>`}
       <p style="margin:24px 0 0;">À très vite,</p>
       ${signature}`,
     footer: `Vous recevez cet email parce que cette adresse a été saisie dans le test de positionnement d'<a href="${SITE}/test-de-positionnement" style="color:${C.muted};">antonyaddy.com</a>. Si ce n'est pas vous, ignorez-le simplement : vous ne recevrez rien d'autre.`,
@@ -244,7 +251,7 @@ export function resultEmailV2(r: V2Result, enrolled: boolean) {
     "",
     "Pour passer au palier suivant :",
     ...steps.map((s) => `- ${s}`),
-    ...(enrolled ? [] : ["", `Réserver un appel avec Antony : ${contactUrl}`]),
+    ...(enrolled ? [] : ["", `Réserver un appel avec Antony : ${contactUrl}`, "", OFFERS_NOTE_TEXT]),
     "",
     "À très vite,",
     "Antony Addy",
