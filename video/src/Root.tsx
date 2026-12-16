@@ -9,6 +9,9 @@ import { PREMIUM_FRAMES, PremiumReel } from "./promo/PremiumReel";
 import { FILM_FRAMES, FilmCover, FilmReel } from "./promo/FilmReel";
 import { PromoIntro, PromoIntroProps, promoIntroFrames, promoIntroSchema } from "./promo/PromoIntro";
 import { SOCIAL_FRAMES, SocialClip, socialClipSchema } from "./social/SocialClip";
+import { AvisPost, avisSchema } from "./posts/AvisPost";
+import { DEPART_EXAMPLE, DepartPost, departSchema } from "./posts/DepartPost";
+import { PHRASE_EXAMPLE, PhrasePost, phraseSchema } from "./posts/PhrasePost";
 import { Intro } from "./training/Intro";
 import { Outro } from "./training/Outro";
 import { Steps } from "./training/Steps";
@@ -23,6 +26,14 @@ const FORMATS = [
 ] as const;
 
 const firstArticle = data.articles[0];
+
+// The Studio previews the first listed group, or an example when none is listed yet.
+type GroupData = { niveau: string; jour: string; horaire: string; lieu: string; debutTexte: string; places: number; inscrits: number };
+const firstGroup = (data.groups as GroupData[])[0];
+const departDefaults = firstGroup
+  ? { ...DEPART_EXAMPLE, niveau: firstGroup.niveau, jour: firstGroup.jour, horaire: firstGroup.horaire, lieu: firstGroup.lieu, debut: firstGroup.debutTexte, places: firstGroup.places, inscrits: firstGroup.inscrits }
+  : DEPART_EXAMPLE;
+const lead = data.testimonials.find((t) => t.name === "Adrien KOWALSKI") ?? data.testimonials[0];
 
 const REEL_INTRO: PromoIntroProps = {
   look: "cinema",
@@ -89,6 +100,22 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Promo-Marketing" component={MarketingReel} width={1080} height={1920} fps={30} durationInFrames={MARKETING_FRAMES} />
       <Composition id="Promo-Lieux" component={Lieux} width={1080} height={1920} fps={30} durationInFrames={LIEUX_FRAMES} />
       <Composition id="Promo-Reel" component={PromoReel} width={1080} height={1920} fps={30} durationInFrames={promoIntroFrames("cinema") + LIEUX_FRAMES} />
+    </Folder>
+
+    {/* Social posts, as stills (PNG). Edit the props in the Studio's right panel,
+        or render with scripts/render-posts.mjs. See README, "Social posts". */}
+    <Folder name="Posts">
+      <Still id="Post-Depart-Square" component={DepartPost} schema={departSchema} width={1080} height={1080} defaultProps={departDefaults} />
+      <Still id="Post-Depart-Story" component={DepartPost} schema={departSchema} width={1080} height={1920} defaultProps={departDefaults} />
+      <Still
+        id="Post-Avis"
+        component={AvisPost}
+        schema={avisSchema}
+        width={1080}
+        height={1350}
+        defaultProps={{ quote: lead.quote, name: "Adrien Kowalski", role: "Expert produit, automobile", signature: "formations" as const }}
+      />
+      <Still id="Post-Phrase" component={PhrasePost} schema={phraseSchema} width={1080} height={1350} defaultProps={PHRASE_EXAMPLE} />
     </Folder>
 
     {/* One 9:16 clip per blog post / city page; scripts/render-social.mjs renders them all. */}

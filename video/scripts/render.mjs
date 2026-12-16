@@ -6,6 +6,7 @@
 //   npm run render -- cities  # only the city clips
 //   npm run render -- promo   # promo intro, 4 variants (not part of the default run)
 //   npm run render -- reel    # Instagram reel: cinematic intro + Saint-Raphaël & Fréjus
+//   npm run render -- posts   # "Prochain départ" post + story per small group (not part of the default run)
 //   (Promo-Marketing: the 37 s ad reel, rendered like the others with remotion render)
 //
 // Outputs:
@@ -92,6 +93,31 @@ if (only === "promo") {
   for (const look of ["Site", "Cinema"]) {
     for (const flag of ["StGeorge", "UnionJack"]) {
       await render(`Intro-${look}-${flag}`, resolve(ROOT, `out/promo/intro-${look.toLowerCase()}-${flag.toLowerCase()}.mp4`), { crf: 17 });
+    }
+  }
+}
+if (only === "posts") {
+  // One square post and one story per group in src/data/groupSessions.ts.
+  console.log("Prochain départ posts");
+  if (!data.groups.length) console.log("  No groups listed in src/data/groupSessions.ts: nothing to render.");
+  mkdirSync(resolve(ROOT, "out/posts"), { recursive: true });
+  for (const g of data.groups) {
+    const inputProps = {
+      niveau: g.niveau,
+      jour: g.jour,
+      horaire: g.horaire,
+      lieu: g.lieu,
+      debut: g.debutTexte,
+      places: g.places,
+      inscrits: g.inscrits,
+      cta: "Réservez votre place · lien en bio",
+      signature: "fluentory",
+    };
+    for (const f of ["Square", "Story"]) {
+      const composition = await selectComposition({ serveUrl, id: `Post-Depart-${f}`, inputProps, browserExecutable });
+      const out = resolve(ROOT, `out/posts/depart-${g.id}-${f.toLowerCase()}.png`);
+      await renderStill({ composition, serveUrl, output: out, inputProps, browserExecutable });
+      console.log(`  ${out.replace(ROOT + "/", "")}  ${kb(out)}`);
     }
   }
 }
