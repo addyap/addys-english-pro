@@ -28,7 +28,7 @@ export const LANCEMENT_DEFAULTS: LancementProps = {
   eyebrow: "Petits groupes · dès janvier 2027",
   title: "En 2027, remettez votre anglais en route.",
   points: [
-    "Quatre personnes au plus",
+    "4 participants maximum",
     "10 séances d’1 h 30, une par semaine",
     "À Fréjus et à Saint-Raphaël",
     "Groupes par niveau, selon vos disponibilités",

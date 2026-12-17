@@ -229,8 +229,8 @@ export const DepartPost: React.FC<DepartProps> = (p) => {
             color: C.muted,
           }}
         >
-          Quatre personnes au plus, dix séances d’1 h 30, une par semaine. Avec
-          un formateur britannique certifié.
+          4 participants maximum, dix séances d’1 h 30, une par semaine. Avec un
+          formateur britannique certifié.
         </p>
       )}
 
