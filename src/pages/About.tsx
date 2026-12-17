@@ -18,7 +18,7 @@ const CAREER: [when: string, what: string][] = [
   ['2005', 'Je commence à enseigner l’anglais à des adultes en France.'],
   ['2017', 'J’obtiens le titre professionnel de Formateur Professionnel d’Adultes (FPA).'],
   ['Aujourd’hui', 'Je forme des salariés, des cadres, des particuliers et des étudiants, notamment à l’École Du Journalisme de Nice et en école de commerce.'],
-  ['Janvier 2027', 'J’ouvre des cours en petit groupe à Fréjus et Saint-Raphaël, quatre personnes au plus.'],
+  ['Janvier 2027', 'J’ouvre des cours en petit groupe à Fréjus et Saint-Raphaël, 4 participants maximum.'],
 ];
 
 const About = () => {
