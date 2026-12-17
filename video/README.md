@@ -37,6 +37,45 @@ directly).
 `REMOTION_BROWSER=/path/to/chrome npm run render` uses an existing Chrome or
 Chromium instead of downloading one.
 
+## Social posts
+
+Still images (PNG) for Instagram, Facebook and LinkedIn, in `src/posts/`, in
+the Studio's **Posts** folder:
+
+| Still | Size | For |
+|---|---|---|
+| `Post-Depart-Square` | 1080×1080 | "Prochain départ": one small group, for the feeds |
+| `Post-Depart-Story` | 1080×1920 | The same, for stories (content kept clear of the app's own bars) |
+| `Post-Avis` | 1080×1350 | A LinkedIn recommendation, word for word (no stars) |
+| `Post-Phrase` | 1080×1350 | "Erreur fréquente": the mistake, the fix, one line of explanation |
+
+Each has a `signature`: `fluentory` for the Instagram and Facebook accounts
+(@fluentoryenglish), `formations` for LinkedIn.
+
+**One-off post:** `npm run dev`, open the still in the Posts folder, change the
+text in the props panel on the right, then Render (or right-click → Render).
+
+**Every small group at once:** list the groups in `../src/data/groupSessions.ts`
+(the same list the site shows), then
+
+```sh
+npm run render -- posts     # → out/posts/depart-<id>-square.png and -story.png
+```
+
+Keep `inscrits` up to date before posting: it shows as places left.
+
+From the command line, one still with your own text:
+
+```sh
+npx remotion still src/index.ts Post-Phrase out/phrase.png --props='{"eyebrow":"Erreur fréquente","wrong":"I have 30 years.","right":"I am 30.","note":"…","signature":"fluentory"}'
+```
+
+If a render hangs on "Waiting for root component to load", Remotion's own
+headless Chrome is being blocked (often a macOS prompt about it). Use your
+installed Chrome instead:
+`REMOTION_BROWSER="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run render -- posts`
+(or `--browser-executable=...` with `npx remotion still`).
+
 ## Blender roundel
 
 Needs Blender 4, potrace, Python 3 with Pillow and numpy, and ffmpeg.
