@@ -17,6 +17,8 @@ const routeConfig: Record<string, { label: string; section?: string; sectionPath
   '/anglais-cadres': { label: 'Cadres et dirigeants', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
   '/anglais-particuliers': { label: 'Particuliers', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
   '/anglais-etudiants': { label: 'Étudiants', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
+  '/anglais-nautisme-yachting': { label: 'Nautisme et yachting', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
+  '/anglais-hotellerie-tourisme': { label: 'Hôtellerie et tourisme', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
   '/video/formations-anglais-2027': { label: 'Le film', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
   '/cours-anglais-petit-groupe': { label: 'Cours en petit groupe', section: 'Offres de formation', sectionPath: '/offres-de-formation' },
   '/cours-anglais-a-distance': { label: 'Cours d\'anglais à distance', section: 'Offres de formation', sectionPath: '/offres-de-formation' },

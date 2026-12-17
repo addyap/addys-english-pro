@@ -74,6 +74,8 @@ export const routes: RouteRecord[] = [
           { path: "/anglais-cadres", lazy: page(() => import("./pages/AnglaisCadres")), entry: "src/pages/AnglaisCadres.tsx" },
           { path: "/anglais-particuliers", lazy: page(() => import("./pages/AnglaisParticuliers")), entry: "src/pages/AnglaisParticuliers.tsx" },
           { path: "/anglais-etudiants", lazy: page(() => import("./pages/AnglaisEtudiants")), entry: "src/pages/AnglaisEtudiants.tsx" },
+          { path: "/anglais-nautisme-yachting", lazy: page(() => import("./pages/AnglaisNautisme")), entry: "src/pages/AnglaisNautisme.tsx" },
+          { path: "/anglais-hotellerie-tourisme", lazy: page(() => import("./pages/AnglaisHotellerie")), entry: "src/pages/AnglaisHotellerie.tsx" },
 
           // Per-city landing pages
           { path: "/cours-anglais-frejus-saint-raphael", lazy: page(() => import("./pages/CoursAnglaisFrejusSaintRaphael")), entry: "src/pages/CoursAnglaisFrejusSaintRaphael.tsx" },

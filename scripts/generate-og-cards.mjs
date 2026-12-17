@@ -30,6 +30,8 @@ const CARDS = [
   { slug: "anglais-cadres", kicker: "Cadres & dirigeants", title: "Coaching d'anglais individuel", sub: "Confidentiel, à votre rythme et selon vos enjeux" },
   { slug: "cours-anglais-petit-groupe", kicker: "Nouveau · janvier 2027", title: "Cours d'anglais en petit groupe", sub: "4 personnes au plus · Fréjus et Saint-Raphaël" },
   { slug: "anglais-particuliers", kicker: "Particuliers", title: "Cours d'anglais pour adultes", sub: "À votre rythme, selon vos objectifs" },
+  { slug: "anglais-nautisme-yachting", kicker: "Ports, marinas & yachting", title: "Anglais pour le nautisme", sub: "Accueil, téléphone, radio et emails · avant la saison" },
+  { slug: "anglais-hotellerie-tourisme", kicker: "Hôtellerie & tourisme", title: "Anglais pour l'accueil et le service", sub: "Réception, salle, réservations · avant la saison" },
   { slug: "anglais-etudiants", kicker: "Étudiants", title: "Cours d'anglais pour étudiants", sub: "Examens, TOEIC, Cambridge et entretiens" },
   { slug: "qui-je-suis", kicker: "Qui je suis", title: "Antony Addy, formateur d'anglais britannique", sub: `Certifié FPA · plus de ${Math.floor((new Date().getFullYear() - 2005) / 10) * 10} ans à former des adultes` },
   { slug: "offres-de-formation", kicker: "Formations", title: "Toutes les formations d'anglais", sub: "Entreprises, cadres, particuliers, étudiants · présentiel ou visio" },

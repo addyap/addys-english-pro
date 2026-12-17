@@ -51,6 +51,8 @@ const OFFER_PAGES: Array<[string, string]> = [
   ["Anglais professionnel pour cadres", "/anglais-cadres"],
   ["Cours d'anglais pour particuliers", "/anglais-particuliers"],
   ["Anglais pour étudiants", "/anglais-etudiants"],
+  ["Anglais pour le nautisme et le yachting", "/anglais-nautisme-yachting"],
+  ["Anglais pour l'hôtellerie et le tourisme", "/anglais-hotellerie-tourisme"],
   ["Cours d'anglais à distance", "/cours-anglais-a-distance"],
   ["Cours d'anglais en petit groupe", "/cours-anglais-petit-groupe"],
 ];

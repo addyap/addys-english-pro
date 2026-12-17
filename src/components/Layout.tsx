@@ -32,6 +32,8 @@ const AUDIENCE_LINKS = [
   { name: 'Cadres & dirigeants', href: '/anglais-cadres' },
   { name: 'Particuliers', href: '/anglais-particuliers' },
   { name: 'Étudiants', href: '/anglais-etudiants' },
+  { name: 'Nautisme & yachting', href: '/anglais-nautisme-yachting' },
+  { name: 'Hôtellerie & tourisme', href: '/anglais-hotellerie-tourisme' },
 ];
 
 const RESOURCE_LINKS = [

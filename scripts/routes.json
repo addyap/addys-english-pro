@@ -14,6 +14,8 @@
     { "path": "/anglais-cadres", "priority": 0.9, "changefreq": "monthly", "title": "Anglais pour cadres" },
     { "path": "/anglais-particuliers", "priority": 0.9, "changefreq": "monthly", "title": "Anglais pour particuliers" },
     { "path": "/anglais-etudiants", "priority": 0.9, "changefreq": "monthly", "title": "Anglais pour étudiants" },
+    { "path": "/anglais-nautisme-yachting", "priority": 0.8, "changefreq": "monthly", "title": "Anglais nautisme et yachting" },
+    { "path": "/anglais-hotellerie-tourisme", "priority": 0.8, "changefreq": "monthly", "title": "Anglais hôtellerie et tourisme" },
     { "path": "/cours-anglais-a-distance", "priority": 0.9, "changefreq": "monthly", "title": "Cours d'anglais à distance" },
     { "path": "/cours-anglais-petit-groupe", "priority": 0.9, "changefreq": "monthly", "title": "Cours d'anglais en petit groupe" },
     { "path": "/cours-anglais-frejus-saint-raphael", "priority": 0.8, "changefreq": "monthly", "title": "Cours d'anglais Fréjus et Saint-Raphaël" },
