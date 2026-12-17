@@ -21,6 +21,7 @@ const categoryPostMap: Record<string, string[]> = {
   'Certifications': ['preparer-le-toeic', 'entretien-embauche-en-anglais'],
   "Apprendre l'anglais": ['cours-anglais-en-visio', 'cours-anglais-petit-groupe-frejus-saint-raphael'],
   'Anglais métier': ['anglais-hotellerie-restauration', 'anglais-telephone-visio'],
+  'Formation en entreprise': ['financer-formation-anglais-entreprise', 'toeic-linguaskill-recrutement', 'preparer-le-toeic'],
 };
 
 // Cornerstone posts for ultimate fallback
@@ -46,6 +47,8 @@ const blogTitles: Record<string, string> = {
   'cours-anglais-en-visio': "Cours d'anglais en visio : comment ça se passe",
   'cours-anglais-petit-groupe-frejus-saint-raphael': 'Petit groupe ou cours individuel : que choisir ?',
   'anglais-hotellerie-restauration': "L'anglais dans l'hôtellerie et la restauration",
+  'financer-formation-anglais-entreprise': "Financer une formation d'anglais en entreprise",
+  'toeic-linguaskill-recrutement': "TOEIC, Linguaskill ou CLOE pour recruter",
 };
 
 /**
@@ -122,6 +125,8 @@ export function getRelatedContent(postId: string, category: string): RelatedCont
     practiceSection = `Pour progresser en anglais professionnel, combinez théorie et pratique. Nos exercices couvrent le vocabulaire des affaires et les structures formelles. La lecture de textes professionnels renforce également votre compréhension du registre approprié.`;
   } else if (category === 'Certifications') {
     practiceSection = `Entraînez-vous avec ToeicPath, ma plateforme de préparation au TOEIC : les quatre compétences, des exercices ciblés et un test blanc. Complétez avec des dialogues professionnels pour habituer votre oreille.`;
+  } else if (category === 'Formation en entreprise') {
+    practiceSection = `Pour situer le niveau d'un candidat ou d'une équipe, commencez par le test de positionnement gratuit, du A1 au C1. Entre deux séances de formation, vos collaborateurs peuvent consolider leurs bases avec des exercices corrigés et des dialogues professionnels.`;
   } else if (category === 'Anglais métier' || category === "Apprendre l'anglais") {
     practiceSection = `Entre deux séances ou en autonomie, la régularité compte plus que la durée. Consolidez vos bases de grammaire avec des exercices corrigés, et travaillez votre oreille avec des dialogues professionnels.`;
   } else {

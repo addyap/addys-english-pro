@@ -45,6 +45,7 @@ const AnglaisNautisme = () => (
     articles={[
       { to: "/blog/anglais-telephone-visio", label: "Téléphone et visio en anglais : les phrases utiles" },
       { to: "/blog/email-professionnel-en-anglais", label: "Écrire un email professionnel en anglais" },
+      { to: "/blog/financer-formation-anglais-entreprise", label: "Financer une formation d'anglais en entreprise" },
     ]}
     closingPitch="Vous voulez que votre équipe soit prête en anglais pour la prochaine saison ? Décrivez-moi votre port ou votre activité, je vous propose un programme adapté."
   />

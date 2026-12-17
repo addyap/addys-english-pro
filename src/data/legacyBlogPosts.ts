@@ -588,4 +588,122 @@ export const legacyBlogPosts: Record<string, ArticleData> = {
     description: "Prendre la parole, donner son avis, nuancer un désaccord, demander une précision : les phrases en anglais pour participer pleinement à une réunion.",
     ogImage: '/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png'
   },
+  'financer-formation-anglais-entreprise': {
+    // Buyer-intent article (employers, HR). Facts kept general on purpose: the
+    // rules on CPF and OPCO change often, so no amounts or rates. Antony is
+    // not Qualiopi-certified himself: OPCO/CPF/France Travail go through the
+    // Association ITEC (see src/data/funding.ts). Never write "non éligible au CPF".
+    title: "Financer une formation d'anglais en entreprise : les options",
+    seoTitle: "Financer une formation d'anglais en entreprise",
+    content: `
+      <p>Vous voulez former un collaborateur ou une équipe à l'anglais, et la première question arrive vite : qui paie, et par quel circuit ? En France, il existe plusieurs façons de financer une formation de langue. Elles n'ont ni les mêmes délais, ni les mêmes contraintes. Voici comment s'y retrouver, du plus simple au plus encadré.</p>
+
+      <h2>1. Le budget formation de l'entreprise</h2>
+      <p>C'est le circuit le plus direct : l'entreprise finance la formation sur ses fonds propres, dans le cadre de son <strong>plan de développement des compétences</strong>. La formation est encadrée par une <strong>convention de formation</strong> signée avec l'organisme, et chaque participant reçoit une attestation à la fin.</p>
+      <ul>
+        <li><strong>Avantages</strong> : aucun dossier à monter auprès d'un financeur, un démarrage rapide, et un programme entièrement libre (contenus, durée, rythme, lieu).</li>
+        <li><strong>Pour qui</strong> : les entreprises qui veulent un programme sur mesure, centré sur leurs situations réelles, sans attendre l'accord d'un tiers.</li>
+      </ul>
+      <p>Un organisme de formation déclaré auprès de la DREETS peut établir une convention, ce qui permet à l'entreprise de justifier la dépense comme une action de formation.</p>
+
+      <h2>2. L'OPCO de votre branche</h2>
+      <p>Chaque entreprise relève d'un <strong>opérateur de compétences (OPCO)</strong>, selon sa branche professionnelle. Les OPCO peuvent prendre en charge tout ou partie de certaines formations, en particulier pour les entreprises de moins de 50 salariés. Les règles (montants, durées, formations éligibles) varient d'un OPCO à l'autre et d'une année à l'autre : le plus sûr est d'interroger votre conseiller OPCO avant de vous engager.</p>
+      <p>Point important : pour un financement par un OPCO, l'organisme de formation doit être <strong>certifié Qualiopi</strong>. Il faut aussi compter le délai d'instruction de la demande, à anticiper si vous visez une date de démarrage précise.</p>
+
+      <h2>3. Le CPF du salarié</h2>
+      <p>Le <strong>compte personnel de formation</strong> appartient au salarié : c'est lui qui l'utilise, sur la plateforme Mon Compte Formation. Pour l'anglais, la formation doit préparer une <strong>certification reconnue</strong>, comme le TOEIC, le Linguaskill ou la certification CLOE des CCI, et être proposée par un organisme certifié Qualiopi.</p>
+      <ul>
+        <li>L'employeur peut <strong>abonder</strong> le CPF d'un salarié pour compléter ses droits, ce qui en fait un outil de co-financement.</li>
+        <li>Si la formation a lieu sur le temps de travail, l'accord de l'employeur est nécessaire.</li>
+        <li>Une participation forfaitaire peut rester à la charge du titulaire, sauf exceptions (notamment quand l'employeur abonde).</li>
+      </ul>
+
+      <h2>4. France Travail, pour un recrutement</h2>
+      <p>Si vous recrutez une personne inscrite à France Travail et que l'anglais est une condition du poste, des aides à la formation avant l'embauche peuvent exister. Elles se montent avec le conseiller France Travail du candidat, en amont du recrutement.</p>
+
+      <h2>Comment choisir ?</h2>
+      <ul>
+        <li><strong>Vous voulez démarrer vite, avec un programme sur mesure</strong> : le budget formation de l'entreprise, avec une convention.</li>
+        <li><strong>Vous êtes une petite entreprise et le budget est serré</strong> : interrogez votre OPCO, et passez par un organisme certifié Qualiopi.</li>
+        <li><strong>Le salarié veut une certification reconnue</strong> : le CPF, éventuellement abondé par l'entreprise.</li>
+      </ul>
+      <p>Avant tout, faites le point sur le niveau de départ : le <a href="/test-de-positionnement">test de positionnement gratuit</a> donne un premier repère du A1 au C1, utile pour fixer l'objectif et la durée du programme.</p>
+
+      <h2>Comment je travaille</h2>
+      <p>Je suis organisme de formation déclaré auprès de la DREETS Provence-Alpes-Côte d'Azur. Pour les formations financées directement par l'entreprise, je travaille en convention, avec un programme construit sur mesure : voir les <a href="/anglais-entreprise">formations d'anglais en entreprise</a> et le <a href="/programme-formation-anglais-entreprise.pdf">programme à télécharger</a>.</p>
+      <p>Pour un financement par le CPF, un OPCO ou France Travail, je forme en partenariat avec l'Association ITEC, organisme certifié Qualiopi : sa formation « Anglais professionnel » prépare la certification CLOE. ITEC monte le dossier ; c'est moi qui forme. Au premier échange, je vous dis quel circuit convient le mieux à votre situation.</p>
+
+      <h2>En résumé</h2>
+      <p>Budget de l'entreprise pour la souplesse et la rapidité, OPCO pour alléger le coût, CPF pour une certification : les trois peuvent se combiner. Le tarif est toujours établi sur devis, selon le volume horaire, le format et le lieu. <a href="/contact?sujet=anglais">Décrivez-moi votre projet</a> : je vous réponds sous 24 h ouvrées.</p>
+    `,
+    date: '2026-12-17',
+    author: 'Antony Addy',
+    category: 'Formation en entreprise',
+    readTime: '6 min',
+    description: "Budget formation, OPCO, CPF, France Travail : les façons de financer une formation d'anglais pour vos salariés, leurs conditions et comment choisir.",
+    ogImage: '/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png'
+  },
+  'toeic-linguaskill-recrutement': {
+    // Buyer-intent article (recruiters, HR). Keep test facts to what is stable
+    // and widely documented; check the providers' sites before adding figures.
+    title: "TOEIC, Linguaskill ou CLOE : quel test d'anglais pour recruter ?",
+    seoTitle: "TOEIC ou Linguaskill pour un recrutement ?",
+    content: `
+      <p>Une annonce qui demande « anglais courant », un candidat qui assure avoir « un bon niveau », un CV qui affiche un vieux score TOEIC : au moment de recruter, il est difficile de savoir ce que le candidat saura vraiment faire en anglais. Un test reconnu donne un repère commun. Encore faut-il choisir celui qui mesure ce dont le poste a besoin.</p>
+
+      <h2>Commencez par le poste, pas par le test</h2>
+      <p>Avant de choisir une certification, listez les situations réelles du poste :</p>
+      <ul>
+        <li>lire des documents et des emails en anglais ;</li>
+        <li>écrire à des clients ou des fournisseurs ;</li>
+        <li>parler au téléphone ou en visio ;</li>
+        <li>accueillir une clientèle internationale, présenter, négocier.</li>
+      </ul>
+      <p>Si le poste demande surtout de <strong>comprendre</strong>, un test de compréhension suffit. S'il demande de <strong>parler et d'écrire</strong>, il faut un test qui évalue aussi l'expression, ou un entretien en anglais en complément.</p>
+
+      <h2>Le TOEIC Listening &amp; Reading</h2>
+      <ul>
+        <li><strong>Ce qu'il mesure</strong> : la compréhension orale et écrite, en contexte professionnel, par des questions à choix multiples.</li>
+        <li><strong>Le score</strong> : de 10 à 990 points ; autour de 785, on est au niveau B2, le seuil le plus souvent demandé.</li>
+        <li><strong>Ses atouts</strong> : c'est le test le plus connu des recruteurs en France ; un score se lit immédiatement.</li>
+        <li><strong>Sa limite</strong> : il ne mesure ni l'expression orale ni l'écrit. Un candidat peut avoir un bon score et rester bloqué au téléphone.</li>
+      </ul>
+      <p>Les résultats sont généralement considérés comme valables deux ans : un score ancien dit peu de chose du niveau actuel.</p>
+
+      <h2>Le Linguaskill (Cambridge)</h2>
+      <ul>
+        <li><strong>Ce qu'il mesure</strong> : selon les modules choisis, la compréhension écrite et orale, l'expression écrite et l'expression orale.</li>
+        <li><strong>Le format</strong> : un test en ligne et adaptatif (les questions s'ajustent au niveau du candidat), avec un résultat exprimé sur l'échelle du CECRL, du A1 au C1 et au-delà.</li>
+        <li><strong>Ses atouts</strong> : on peut choisir les compétences à évaluer, et les résultats arrivent vite.</li>
+        <li><strong>Sa limite</strong> : il est moins connu que le TOEIC de certains recruteurs ; le résultat se lit en niveaux du CECRL plutôt qu'en points.</li>
+      </ul>
+
+      <h2>La certification CLOE (CCI)</h2>
+      <ul>
+        <li><strong>Ce qu'elle mesure</strong> : la communication en situation professionnelle, à l'écrit et à l'oral, avec un résultat en niveau du CECRL.</li>
+        <li><strong>Ses atouts</strong> : conçue par les CCI pour l'anglais du travail, elle fait parler le candidat.</li>
+        <li><strong>Sa limite</strong> : elle est moins répandue que le TOEIC dans les annonces d'emploi.</li>
+      </ul>
+
+      <h2>Lequel choisir ?</h2>
+      <ul>
+        <li><strong>Poste où l'on lit et comprend surtout</strong> (back-office, documentation, veille) : le TOEIC Listening &amp; Reading suffit souvent.</li>
+        <li><strong>Poste en contact avec des clients ou des partenaires</strong> (accueil, vente, support, management) : un test qui évalue l'oral, comme le Linguaskill avec le module Speaking ou la CLOE, ou un entretien en anglais.</li>
+        <li><strong>Pour comparer plusieurs candidats rapidement</strong> : le même test pour tous, avec un seuil fixé à l'avance (par exemple B2).</li>
+      </ul>
+      <p>Dans tous les cas, quelques minutes d'échange en anglais pendant l'entretien restent le meilleur complément : on y voit tout de suite l'aisance, la spontanéité et la capacité à se faire comprendre.</p>
+
+      <h2>Et après le recrutement ?</h2>
+      <p>Un score donne une photo du niveau à un instant donné. Si un nouveau collaborateur a le bon profil mais un anglais un peu juste, une formation ciblée sur les situations du poste est souvent plus efficace qu'un long parcours générique. Pour situer rapidement un candidat ou une équipe, le <a href="/test-de-positionnement">test de positionnement gratuit</a> donne un premier repère du A1 au C1 en une vingtaine de minutes, sans inscription.</p>
+
+      <h2>En résumé</h2>
+      <p>Le TOEIC pour un repère connu de tous sur la compréhension, le Linguaskill ou la CLOE quand l'oral compte, et toujours un échange en anglais pendant l'entretien. Je prépare au TOEIC, au Linguaskill et aux examens Cambridge, et je forme les équipes en entreprise : voir les <a href="/anglais-entreprise">formations d'anglais en entreprise</a> ou <a href="/contact?sujet=anglais">parlons de votre besoin</a>.</p>
+    `,
+    date: '2026-12-17',
+    author: 'Antony Addy',
+    category: 'Formation en entreprise',
+    readTime: '6 min',
+    description: "TOEIC, Linguaskill ou CLOE : ce que mesure chaque test d'anglais, ses limites, et lequel choisir pour évaluer un candidat selon le poste.",
+    ogImage: '/lovable-uploads/d29db9de-3e6a-459a-9275-77f27b988947.png'
+  },
 };
