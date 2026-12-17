@@ -44,6 +44,8 @@ const AnglaisEntreprise = () => (
     articles={[
       { to: "/blog/anglais-en-reunion", label: "L'anglais en réunion : les phrases pour prendre la parole" },
       { to: "/blog/anglais-hotellerie-restauration", label: "L'anglais dans l'hôtellerie et la restauration" },
+      { to: "/blog/financer-formation-anglais-entreprise", label: "Financer une formation d'anglais en entreprise" },
+      { to: "/blog/toeic-linguaskill-recrutement", label: "TOEIC, Linguaskill ou CLOE : quel test pour recruter ?" },
     ]}
     closingPitch="Vous voulez faire monter vos équipes en compétence sur l'anglais professionnel ? Décrivez-moi votre contexte et je vous propose un cadre de formation adapté."
   />

@@ -46,6 +46,7 @@ const AnglaisHotellerie = () => (
       { to: "/blog/anglais-hotellerie-restauration", label: "L'anglais dans l'hôtellerie et la restauration" },
       { to: "/blog/anglais-telephone-visio", label: "Téléphone et visio en anglais : les phrases utiles" },
       { to: "/blog/email-professionnel-en-anglais", label: "Écrire un email professionnel en anglais" },
+      { to: "/blog/financer-formation-anglais-entreprise", label: "Financer une formation d'anglais en entreprise" },
     ]}
     closingPitch="Vous voulez que votre équipe accueille la clientèle internationale avec aisance dès la prochaine saison ? Décrivez-moi votre établissement, je vous propose un programme adapté."
   />
