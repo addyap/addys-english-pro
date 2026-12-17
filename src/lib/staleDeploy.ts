@@ -40,3 +40,41 @@ export function reloadForNewDeploy(): boolean {
   window.location.reload();
   return true;
 }
+
+let armed = false;
+
+/**
+ * A new build has taken over this tab (service worker update). Reloading now
+ * would wipe anything the visitor is typing, such as a half-written contact
+ * message. Instead, the next in-app navigation becomes a full page load: a
+ * click on an internal link loads its address from the server, and
+ * back/forward reloads the address it lands on. Programmatic navigations (the
+ * redirect to /thank-you after a form is sent) stay client-side; if they hit a
+ * removed chunk, the vite:preloadError handler above still recovers.
+ */
+export function reloadOnNextNavigation(): void {
+  if (typeof window === 'undefined' || armed) return;
+  armed = true;
+
+  // Capture phase: runs before React Router's <Link> handler, which skips
+  // client-side navigation when the event is already defaultPrevented.
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!link || link.hasAttribute('download')) return;
+      if (link.target && link.target !== '_self') return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      // Same page, only the #fragment changes: nothing to load.
+      if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
+      event.preventDefault();
+      window.location.assign(url.href);
+    },
+    true,
+  );
+
+  window.addEventListener('popstate', () => window.location.reload());
+}

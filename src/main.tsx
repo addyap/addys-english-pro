@@ -35,17 +35,16 @@ export const createRoot = ViteReactSSG(
 
     // Service-worker update logic — production only
     if (import.meta.env.PROD && "serviceWorker" in navigator) {
-      let refreshed = false;
       // controllerchange also fires on a first visit, when the new worker's
-      // clients.claim() takes over an uncontrolled page. Only reload when an
+      // clients.claim() takes over an uncontrolled page. Only act when an
       // older worker is being replaced — otherwise every first-time visitor
-      // got a forced reload ~1 s after landing.
+      // would be affected. And don't reload on the spot: that could wipe a
+      // half-typed contact message. The next navigation loads the new build.
       const hadController = !!navigator.serviceWorker.controller;
 
       navigator.serviceWorker.addEventListener("controllerchange", () => {
-        if (refreshed || !hadController) return;
-        refreshed = true;
-        window.location.reload();
+        if (!hadController) return;
+        staleDeploy.reloadOnNextNavigation();
       });
 
       window.addEventListener("load", () => {
