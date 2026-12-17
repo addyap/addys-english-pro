@@ -44,7 +44,7 @@ export const Signature: React.FC<{
         >
           {isFluentory
             ? "Fluentory · avec Antony Addy"
-            : "Antony Addy Formations"}
+            : "Antony Addy – Formations d’Anglais"}
         </span>
         <span
           style={{
