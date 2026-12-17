@@ -118,9 +118,9 @@ try {
     }
 
     const url = new URL(path, BASE).toString();
-    // Audio links open a download rather than an HTML document. Check the
-    // resource over HTTP without treating that browser navigation as a failure.
-    if (/\.(?:m4a|mp3|ogg|wav)$/i.test(path)) {
+    // Audio and PDF links open a download rather than an HTML document. Check
+    // the resource over HTTP without treating that browser navigation as a failure.
+    if (/\.(?:m4a|mp3|ogg|wav|pdf)$/i.test(path)) {
       try {
         const response = await page.request.head(url);
         if (response.status() >= 400) broken.push({ url, status: response.status() });
