@@ -35,7 +35,7 @@ export const LANCEMENT_DEFAULTS: LancementProps = {
   ],
   note: "Tarif de lancement pour les groupes de janvier et février 2027.",
   cta: "Test de niveau gratuit · lien en bio",
-  signature: "fluentory",
+  signature: "formations",
 };
 
 export const LancementPost: React.FC<LancementProps> = (p) => {

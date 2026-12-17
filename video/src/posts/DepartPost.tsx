@@ -36,7 +36,7 @@ export const DEPART_EXAMPLE: DepartProps = {
   places: 4,
   inscrits: 1,
   cta: "Réservez votre place · lien en bio",
-  signature: "fluentory",
+  signature: "formations",
 };
 
 /** The departure board, as on the site's hero: ink screen, warm amber type. */

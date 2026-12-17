@@ -111,7 +111,7 @@ if (only === "posts") {
       places: g.places,
       inscrits: g.inscrits,
       cta: "Réservez votre place · lien en bio",
-      signature: "fluentory",
+      signature: "formations",
     };
     for (const f of ["Square", "Story"]) {
       const composition = await selectComposition({ serveUrl, id: `Post-Depart-${f}`, inputProps, browserExecutable });

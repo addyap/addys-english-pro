@@ -50,8 +50,9 @@ the Studio's **Posts** folder:
 | `Post-Avis` | 1080×1350 | A LinkedIn recommendation, word for word (no stars) |
 | `Post-Phrase` | 1080×1350 | "Erreur fréquente": the mistake, the fix, one line of explanation |
 
-Each has a `signature`: `fluentory` for the Instagram and Facebook accounts
-(@fluentoryenglish), `formations` for LinkedIn.
+Each has a `signature`. Use `formations` (the Antony Addy Formations roundel)
+on every network: it is the default. `fluentory` is kept only for posts about
+Fluentory itself.
 
 **One-off post:** `npm run dev`, open the still in the Posts folder, change the
 text in the props panel on the right, then Render (or right-click → Render).
@@ -68,7 +69,7 @@ Keep `inscrits` up to date before posting: it shows as places left.
 From the command line, one still with your own text:
 
 ```sh
-npx remotion still src/index.ts Post-Phrase out/phrase.png --props='{"eyebrow":"Erreur fréquente","wrong":"I have 30 years.","right":"I am 30.","note":"…","signature":"fluentory"}'
+npx remotion still src/index.ts Post-Phrase out/phrase.png --props='{"eyebrow":"Erreur fréquente","wrong":"I have 30 years.","right":"I am 30.","note":"…","signature":"formations"}'
 ```
 
 If a render hangs on "Waiting for root component to load", Remotion's own
