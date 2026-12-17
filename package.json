@@ -19,7 +19,8 @@
     "audio:listening": "bun scripts/record-listening.ts",
     "lien:inscrit": "bun scripts/lien-inscrit.ts",
     "items:analyse": "bun scripts/item-analysis.ts",
-    "oral:transcribe": "bun scripts/oral-transcribe.ts"
+    "oral:transcribe": "bun scripts/oral-transcribe.ts",
+    "pdf:programme": "bun scripts/programme-pdf.ts"
   },
   "dependencies": {
     "@elevenlabs/convai-widget-embed": "^0.33.1",

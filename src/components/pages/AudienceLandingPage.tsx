@@ -1,7 +1,7 @@
 import React from 'react';
 import LaunchFilm from '@/components/site/LaunchFilm';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, FileDown } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import { Reveal } from '@/components/motion/Reveal';
 import { PageHero, TrainerCard } from '@/components/site/PageHero';
@@ -9,6 +9,7 @@ import AssistantLink from '@/components/AssistantLink';
 import { Section, SectionHeader, CheckList, FaqList, Eyebrow } from '@/components/site/primitives';
 import { QuoteRow } from '@/components/site/Quotes';
 import CtaBand from '@/components/site/CtaBand';
+import { trackEvent } from '@/lib/analytics';
 import { AREA_LOCAL_AND_REMOTE, AREA_REMOTE, serviceJsonLd } from '@/lib/seo/business';
 
 export interface AudienceFAQ { q: string; a: string }
@@ -33,13 +34,15 @@ export interface AudiencePageProps {
   filmVariant?: 'local' | 'remote';
   /** Blog articles that help this audience, linked under the FAQ. */
   articles?: { to: string; label: string }[];
+  /** A downloadable document (e.g. the programme PDF), linked under "Comment je travaille". */
+  download?: { href: string; label: string; note?: string };
 }
 
 /** Template for the four audience pages and the remote-learning page. */
 export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
   seo, h1, sub, pourQui, comment, benefits, faqs, closingPitch,
   ctaHref = '/contact?sujet=anglais', ctaLabel = 'Demander un devis', showcase,
-  eyebrow = 'Formation en anglais · Selon votre profil', launchFilm = false, filmVariant = 'local', articles = [],
+  eyebrow = 'Formation en anglais · Selon votre profil', launchFilm = false, filmVariant = 'local', articles = [], download,
 }) => {
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -103,6 +106,14 @@ export const AudienceLandingPage: React.FC<AudiencePageProps> = ({
           <SectionHeader id="comment" eyebrow="Méthode" title="Comment je travaille" className="lg:mb-0" />
           <div className="prose-site">
             {comment.map((para, i) => <p key={i}>{para}</p>)}
+            {download && (
+              <p>
+                <a href={download.href} download className="link-arrow" onClick={() => trackEvent('programme_pdf_download', { page })}>
+                  <FileDown className="h-4 w-4" aria-hidden="true" /> {download.label}
+                </a>
+                {download.note && <span className="block text-sm body-muted">{download.note}</span>}
+              </p>
+            )}
           </div>
         </div>
       </Section>

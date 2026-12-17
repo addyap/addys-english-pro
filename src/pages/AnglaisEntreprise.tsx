@@ -35,6 +35,11 @@ const AnglaisEntreprise = () => (
       { q: "Comment se passe la facturation ?", a: "Convention de formation classique, facturation directe à l'entreprise. Je suis enregistré auprès de la DREETS Provence-Alpes-Côte d'Azur en tant qu'organisme de formation." },
       { q: "Pouvez-vous adapter le contenu à notre secteur ?", a: "Oui, c'est la base de mon approche. Vocabulaire technique, situations métier, documents internes — tout est intégré au programme dès la phase de conception." },
     ]}
+    download={{
+      href: '/programme-formation-anglais-entreprise.pdf',
+      label: 'Télécharger le programme (PDF)',
+      note: 'Deux pages à transmettre en interne : objectifs, contenus, déroulement, modalités.',
+    }}
     showcase={<ClassPhoto heading="Une formation collective en entreprise" />}
     articles={[
       { to: "/blog/anglais-en-reunion", label: "L'anglais en réunion : les phrases pour prendre la parole" },
