@@ -44,6 +44,7 @@ the Studio's **Posts** folder:
 
 | Still | Size | For |
 |---|---|---|
+| `Post-Lancement-Square` / `-Story` | 1080×1080 / 1080×1920 | "Inscriptions ouvertes": the small groups before any day or time is fixed |
 | `Post-Depart-Square` | 1080×1080 | "Prochain départ": one small group, for the feeds |
 | `Post-Depart-Story` | 1080×1920 | The same, for stories (content kept clear of the app's own bars) |
 | `Post-Avis` | 1080×1350 | A LinkedIn recommendation, word for word (no stars) |

@@ -8,7 +8,7 @@ import { Line, Signature } from "./Signature";
  * "Prochain départ": one small group, as a post. Square (1080×1080) for the
  * Instagram and Facebook feeds and LinkedIn, vertical (1080×1920) for stories.
  * Same props as one entry of src/data/groupSessions.ts at the repo root;
- * scripts/render-posts.mjs renders one of each per listed group.
+ * `npm run render -- posts` renders one of each per listed group.
  *
  * Keep it true: `inscrits` shows as places left, so update it before posting.
  */
@@ -40,7 +40,11 @@ export const DEPART_EXAMPLE: DepartProps = {
 };
 
 /** The departure board, as on the site's hero: ink screen, warm amber type. */
-const Board: React.FC<{ text: string; size: number }> = ({ text, size }) => {
+export const Board: React.FC<{
+  text: string;
+  size: number;
+  label?: string;
+}> = ({ text, size, label = "Prochain départ" }) => {
   const u = useUnit();
   return (
     <div
@@ -67,7 +71,7 @@ const Board: React.FC<{ text: string; size: number }> = ({ text, size }) => {
           alignItems: "center",
         }}
       >
-        Prochain départ
+        {label}
       </span>
       <span
         style={{

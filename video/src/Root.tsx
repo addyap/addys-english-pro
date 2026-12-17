@@ -10,6 +10,7 @@ import { FILM_FRAMES, FilmCover, FilmReel } from "./promo/FilmReel";
 import { PromoIntro, PromoIntroProps, promoIntroFrames, promoIntroSchema } from "./promo/PromoIntro";
 import { SOCIAL_FRAMES, SocialClip, socialClipSchema } from "./social/SocialClip";
 import { AvisPost, avisSchema } from "./posts/AvisPost";
+import { LANCEMENT_DEFAULTS, LancementPost, lancementSchema } from "./posts/LancementPost";
 import { DEPART_EXAMPLE, DepartPost, departSchema } from "./posts/DepartPost";
 import { PHRASE_EXAMPLE, PhrasePost, phraseSchema } from "./posts/PhrasePost";
 import { Intro } from "./training/Intro";
@@ -105,6 +106,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Social posts, as stills (PNG). Edit the props in the Studio's right panel,
         or render with scripts/render-posts.mjs. See README, "Social posts". */}
     <Folder name="Posts">
+      <Still id="Post-Lancement-Square" component={LancementPost} schema={lancementSchema} width={1080} height={1080} defaultProps={LANCEMENT_DEFAULTS} />
+      <Still id="Post-Lancement-Story" component={LancementPost} schema={lancementSchema} width={1080} height={1920} defaultProps={LANCEMENT_DEFAULTS} />
       <Still id="Post-Depart-Square" component={DepartPost} schema={departSchema} width={1080} height={1080} defaultProps={departDefaults} />
       <Still id="Post-Depart-Story" component={DepartPost} schema={departSchema} width={1080} height={1920} defaultProps={departDefaults} />
       <Still
