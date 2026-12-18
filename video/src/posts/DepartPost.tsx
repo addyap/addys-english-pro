@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { BODY, C, Eyebrow, HEAD, useUnit } from "../brand";
-import { Line, Signature } from "./Signature";
+import { CtaPill, Line, Signature } from "./Signature";
 
 /*
  * "Prochain départ": one small group, as a post. Square (1080×1080) for the
@@ -22,6 +22,8 @@ export const departSchema = z.object({
   places: z.number().int().min(1).max(8),
   inscrits: z.number().int().min(0),
   cta: z.string(),
+  /** Typed in by hand: a link in an image can't be tapped. */
+  link: z.string(),
   signature: z.enum(["formations", "fluentory"]),
 });
 export type DepartProps = z.infer<typeof departSchema>;
@@ -35,7 +37,8 @@ export const DEPART_EXAMPLE: DepartProps = {
   debut: "12 janvier 2027",
   places: 4,
   inscrits: 1,
-  cta: "Réservez votre place · lien en bio",
+  cta: "Réservez votre place",
+  link: "antonyaddy.com/cours-anglais-petit-groupe",
   signature: "formations",
 };
 
@@ -138,7 +141,7 @@ export const DepartPost: React.FC<DepartProps> = (p) => {
   const story = height > width * 1.2;
   // A full group invites people onto the waiting list, as on the site.
   const full = p.inscrits >= p.places;
-  const cta = full ? "Liste d’attente · lien en bio" : p.cta;
+  const cta = full ? "Inscrivez-vous sur liste d’attente" : p.cta;
   const pad = (story ? 90 : 80) * u;
   // Stories: Instagram and Facebook draw their own bar at the top and the reply
   // field at the bottom, so keep the content clear of both.
@@ -236,20 +239,7 @@ export const DepartPost: React.FC<DepartProps> = (p) => {
 
       <div style={{ flex: 1 }} />
 
-      <div
-        style={{
-          alignSelf: "flex-start",
-          background: C.red,
-          color: C.white,
-          fontFamily: HEAD,
-          fontWeight: 700,
-          fontSize: (story ? 44 : 34) * u,
-          padding: `${(story ? 26 : 20) * u}px ${(story ? 40 : 32) * u}px`,
-          borderRadius: 999,
-        }}
-      >
-        {cta}
-      </div>
+      <CtaPill text={cta} link={p.link} big={story} />
 
       <div style={{ marginTop: (story ? 44 : 36) * u }}>
         <Line width={width - pad * 2} />

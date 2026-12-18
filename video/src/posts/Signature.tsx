@@ -115,3 +115,53 @@ export const Line: React.FC<{
     </div>
   );
 };
+
+/**
+ * The red button: what to do, and the web address to type in, since a link in
+ * an image can't be tapped. `big` for stories.
+ */
+export const CtaPill: React.FC<{
+  text: string;
+  link?: string;
+  big?: boolean;
+}> = ({ text, link, big = false }) => {
+  const u = useUnit();
+  return (
+    <div
+      style={{
+        flex: "none",
+        alignSelf: "flex-start",
+        display: "flex",
+        flexDirection: "column",
+        gap: 4 * u,
+        background: C.red,
+        color: C.white,
+        padding: `${(big ? 24 : 16) * u}px ${(big ? 40 : 32) * u}px ${(big ? 26 : 18) * u}px`,
+        borderRadius: (big ? 34 : 26) * u,
+      }}
+    >
+      <span
+        style={{
+          fontFamily: HEAD,
+          fontWeight: 700,
+          fontSize: (big ? 44 : 34) * u,
+          lineHeight: 1.15,
+        }}
+      >
+        {text}
+      </span>
+      {link && (
+        <span
+          style={{
+            fontFamily: BODY,
+            fontWeight: 600,
+            fontSize: (big ? 32 : 25) * u,
+            lineHeight: 1.2,
+          }}
+        >
+          → {link}
+        </span>
+      )}
+    </div>
+  );
+};

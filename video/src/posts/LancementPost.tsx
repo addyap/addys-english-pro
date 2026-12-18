@@ -3,7 +3,7 @@ import { AbsoluteFill, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { BODY, C, Eyebrow, HEAD, useUnit } from "../brand";
 import { Board } from "./DepartPost";
-import { Line, Signature } from "./Signature";
+import { CtaPill, Line, Signature } from "./Signature";
 
 /*
  * "Inscriptions ouvertes": the small groups before any day or time is fixed.
@@ -18,6 +18,8 @@ export const lancementSchema = z.object({
   points: z.array(z.string()).min(1).max(5),
   note: z.string(),
   cta: z.string(),
+  /** Typed in by hand: a link in an image can't be tapped. */
+  link: z.string(),
   /** Who to call or write to; leave empty to hide. */
   contactLabel: z.string(),
   contact: z.array(z.string()).max(3),
@@ -37,7 +39,8 @@ export const LANCEMENT_DEFAULTS: LancementProps = {
     "Groupes par niveau, selon vos disponibilités",
   ],
   note: "Tarif de lancement pour les groupes de janvier et février 2027.",
-  cta: "Test de niveau gratuit · lien en bio",
+  cta: "Test de niveau gratuit",
+  link: "antonyaddy.com/test-de-positionnement",
   contactLabel: "Infos et inscriptions",
   contact: ["06 49 82 98 26", "formations@antonyaddy.com"],
   signature: "formations",
@@ -71,7 +74,7 @@ export const LancementPost: React.FC<LancementProps> = (p) => {
             margin: `${(story ? 30 : 20) * u}px 0 0`,
             fontFamily: HEAD,
             fontWeight: 800,
-            fontSize: (story ? 96 : 64) * u,
+            fontSize: (story ? 96 : 60) * u,
             textWrap: "balance",
             lineHeight: 1.04,
             letterSpacing: "-0.02em",
@@ -89,7 +92,7 @@ export const LancementPost: React.FC<LancementProps> = (p) => {
           listStyle: "none",
           display: "flex",
           flexDirection: "column",
-          gap: (story ? 26 : 12) * u,
+          gap: (story ? 26 : 8) * u,
         }}
       >
         {p.points.map((t) => (
@@ -136,31 +139,17 @@ export const LancementPost: React.FC<LancementProps> = (p) => {
         {p.note}
       </p>
 
-      <div style={{ flex: 1, minHeight: (story ? 40 : 20) * u }} />
+      <div style={{ flex: 1, minHeight: (story ? 40 : 14) * u }} />
 
       <div
         style={{
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
-          gap: (story ? 36 : 22) * u,
+          gap: (story ? 36 : 18) * u,
         }}
       >
-        <div
-          style={{
-            flex: "none",
-            alignSelf: "flex-start",
-            background: C.red,
-            color: C.white,
-            fontFamily: HEAD,
-            fontWeight: 700,
-            fontSize: (story ? 44 : 34) * u,
-            padding: `${(story ? 26 : 20) * u}px ${(story ? 40 : 32) * u}px`,
-            borderRadius: 999,
-          }}
-        >
-          {p.cta}
-        </div>
+        <CtaPill text={p.cta} link={p.link} big={story} />
         {p.contact.length > 0 && (
           // Story: label above, one detail per line. Square: all on one line.
           <div
