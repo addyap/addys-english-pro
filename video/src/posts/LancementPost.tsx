@@ -18,6 +18,9 @@ export const lancementSchema = z.object({
   points: z.array(z.string()).min(1).max(5),
   note: z.string(),
   cta: z.string(),
+  /** Who to call or write to; leave empty to hide. */
+  contactLabel: z.string(),
+  contact: z.array(z.string()).max(3),
   signature: z.enum(["formations", "fluentory"]),
 });
 export type LancementProps = z.infer<typeof lancementSchema>;
@@ -35,6 +38,8 @@ export const LANCEMENT_DEFAULTS: LancementProps = {
   ],
   note: "Tarif de lancement pour les groupes de janvier et février 2027.",
   cta: "Test de niveau gratuit · lien en bio",
+  contactLabel: "Infos et inscriptions",
+  contact: ["06 49 82 98 26", "formations@antonyaddy.com"],
   signature: "formations",
 };
 
@@ -59,14 +64,14 @@ export const LancementPost: React.FC<LancementProps> = (p) => {
     >
       <Board label={p.label} text={p.board} size={(story ? 34 : 30) * u} />
 
-      <div style={{ marginTop: (story ? 70 : 48) * u }}>
+      <div style={{ marginTop: (story ? 60 : 40) * u }}>
         <Eyebrow size={story ? 32 : 28}>{p.eyebrow}</Eyebrow>
         <h1
           style={{
             margin: `${(story ? 30 : 20) * u}px 0 0`,
             fontFamily: HEAD,
             fontWeight: 800,
-            fontSize: (story ? 96 : 72) * u,
+            fontSize: (story ? 96 : 64) * u,
             textWrap: "balance",
             lineHeight: 1.04,
             letterSpacing: "-0.02em",
@@ -79,7 +84,7 @@ export const LancementPost: React.FC<LancementProps> = (p) => {
 
       <ul
         style={{
-          margin: `${(story ? 56 : 30) * u}px 0 0`,
+          margin: `${(story ? 56 : 26) * u}px 0 0`,
           padding: 0,
           listStyle: "none",
           display: "flex",
@@ -121,7 +126,7 @@ export const LancementPost: React.FC<LancementProps> = (p) => {
 
       <p
         style={{
-          margin: `${(story ? 48 : 24) * u}px 0 0`,
+          margin: `${(story ? 40 : 20) * u}px 0 0`,
           fontFamily: BODY,
           fontSize: (story ? 38 : 30) * u,
           lineHeight: 1.4,
@@ -131,24 +136,73 @@ export const LancementPost: React.FC<LancementProps> = (p) => {
         {p.note}
       </p>
 
-      <div style={{ flex: 1, minHeight: (story ? 40 : 32) * u }} />
+      <div style={{ flex: 1, minHeight: (story ? 40 : 20) * u }} />
 
       <div
         style={{
-          alignSelf: "flex-start",
-          background: C.red,
-          color: C.white,
-          fontFamily: HEAD,
-          fontWeight: 700,
-          fontSize: (story ? 44 : 34) * u,
-          padding: `${(story ? 26 : 20) * u}px ${(story ? 40 : 32) * u}px`,
-          borderRadius: 999,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+          gap: (story ? 36 : 22) * u,
         }}
       >
-        {p.cta}
+        <div
+          style={{
+            flex: "none",
+            alignSelf: "flex-start",
+            background: C.red,
+            color: C.white,
+            fontFamily: HEAD,
+            fontWeight: 700,
+            fontSize: (story ? 44 : 34) * u,
+            padding: `${(story ? 26 : 20) * u}px ${(story ? 40 : 32) * u}px`,
+            borderRadius: 999,
+          }}
+        >
+          {p.cta}
+        </div>
+        {p.contact.length > 0 && (
+          // Story: label above, one detail per line. Square: all on one line.
+          <div
+            style={{
+              display: "flex",
+              flexDirection: story ? "column" : "row",
+              alignItems: story ? "flex-start" : "baseline",
+              columnGap: 18 * u,
+              rowGap: 2 * u,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: BODY,
+                fontWeight: 600,
+                fontSize: (story ? 30 : 21) * u,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                color: C.red,
+              }}
+            >
+              {p.contactLabel}
+            </span>
+            {p.contact.map((c, i) => (
+              <span
+                key={c}
+                style={{
+                  fontFamily: HEAD,
+                  fontWeight: 700,
+                  fontSize: (story ? 40 : 27) * u,
+                  lineHeight: 1.25,
+                  color: C.ink,
+                }}
+              >
+                {!story && i > 0 ? `· ${c}` : c}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
-      <div style={{ marginTop: (story ? 44 : 32) * u }}>
+      <div style={{ marginTop: (story ? 44 : 26) * u }}>
         <Line width={width - pad * 2} />
       </div>
       <div style={{ marginTop: (story ? 32 : 24) * u }}>
