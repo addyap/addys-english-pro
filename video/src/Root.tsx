@@ -4,6 +4,7 @@ import { fontsReady } from "./brand";
 import { CAROUSEL_SLIDES, Carousel } from "./promo/Carousel";
 import data from "./data.json";
 import { LIEUX_FRAMES, Lieux } from "./promo/Lieux";
+import { LOGO_STING_FRAMES, LogoSting } from "./promo/LogoSting";
 import { MARKETING_FRAMES, MarketingReel } from "./promo/MarketingReel";
 import { PREMIUM_FRAMES, PremiumReel } from "./promo/PremiumReel";
 import { FILM_FRAMES, FilmCover, FilmReel } from "./promo/FilmReel";
@@ -101,6 +102,13 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="Promo-Marketing" component={MarketingReel} width={1080} height={1920} fps={30} durationInFrames={MARKETING_FRAMES} />
       <Composition id="Promo-Lieux" component={Lieux} width={1080} height={1920} fps={30} durationInFrames={LIEUX_FRAMES} />
       <Composition id="Promo-Reel" component={PromoReel} width={1080} height={1920} fps={30} durationInFrames={promoIntroFrames("cinema") + LIEUX_FRAMES} />
+    </Folder>
+
+    {/* The 3D antony addy wordmark (blender/build_logo.py), as a sting. */}
+    <Folder name="Logo">
+      {FORMATS.map((f) => (
+        <Composition key={f.id} id={`Logo-Sting-${f.id}`} component={LogoSting} width={f.width} height={f.height} fps={30} durationInFrames={LOGO_STING_FRAMES} />
+      ))}
     </Folder>
 
     {/* Social posts, as stills (PNG). Edit the props in the Studio's right panel,
