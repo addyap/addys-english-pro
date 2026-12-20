@@ -26,7 +26,7 @@ const CONTACT = '/contact?sujet=anglais';
 const service = serviceJsonLd({
   page: PAGE,
   name: "Cours d'anglais en petit groupe",
-  description: "Cours d'anglais en présentiel pour adultes, quatre personnes au plus : un cycle de 10 séances de 1 h 30, avec un formateur britannique certifié FPA.",
+  description: "Cours d'anglais en présentiel pour adultes, 4 participants maximum : un cycle de 10 séances de 1 h 30, avec un formateur britannique certifié FPA.",
   areaServed: [{ '@type': 'City', name: 'Fréjus' }, { '@type': 'City', name: 'Saint-Raphaël' }],
 });
 
@@ -82,7 +82,7 @@ const FAQS = [
   { q: 'Combien coûte un cycle en petit groupe ?', a: 'Le tarif est communiqué sur devis, lors du premier échange (offert). Il comprend les 10 séances de 1 h 30 et peut être réglé en plusieurs fois. Un tarif de lancement est prévu pour les premiers groupes de 2027.' },
   { q: 'Quel niveau faut-il pour rejoindre un groupe ?', a: 'Aucun prérequis : les groupes sont constitués par niveau. Le test de positionnement en ligne, puis le premier échange, permettent de vous proposer le groupe où vous serez à l’aise, sans être perdu ni vous ennuyer.' },
   { q: 'Où et quand ont lieu les séances ?', a: `En présentiel, à Fréjus et à Saint-Raphaël, à raison d’une séance de 1 h 30 par semaine. Les premiers groupes démarrent en janvier et février 2027 ; ${GROUP_SESSIONS.length ? 'jours, horaires et lieux des prochains groupes sont indiqués plus haut, dans « Prochains départs ».' : 'jours, horaires et lieux vous sont précisés au premier échange.'}` },
-  { q: 'Pourquoi quatre personnes au plus ?', a: 'Pour que chacun parle vraiment. À quatre, chaque participant a environ un quart d’heure d’attention du formateur par séance, en plus du travail à deux. Au-delà, on attend son tour plus qu’on ne parle.' },
+  { q: 'Pourquoi 4 participants maximum ?', a: 'Pour que chacun parle vraiment. À quatre, chaque participant a environ un quart d’heure d’attention du formateur par séance, en plus du travail à deux. Au-delà, on attend son tour plus qu’on ne parle.' },
   { q: 'Puis-je utiliser mon CPF ?', a: `Les groupes eux-mêmes sont financés à titre personnel, ou par votre employeur avec une convention de formation (TVA non applicable, art. 293 B du CGI). ${CPF_ANSWER}` },
   { q: 'Que se passe-t-il si je manque une séance ?', a: 'Elle peut être rattrapée dans un autre groupe du même niveau, selon les places disponibles.' },
 ];
@@ -267,7 +267,7 @@ const CoursAnglaisPetitGroupe = () => {
     <>
       <SEOHead
         title="Cours d'anglais en petit groupe — Fréjus & Saint-Raphaël"
-        description="Cours d'anglais en petit groupe à Fréjus et Saint-Raphaël, dès janvier 2027 : 4 adultes au plus, 10 séances de 1 h 30, formateur britannique certifié."
+        description="Cours d'anglais en petit groupe à Fréjus et Saint-Raphaël, dès janvier 2027 : 4 participants maximum, 10 séances de 1 h 30, formateur britannique certifié."
         canonicalUrl={`https://www.antonyaddy.com${PAGE}`}
         image="/og/cours-anglais-petit-groupe.jpg"
         jsonLd={[service, faqJsonLd]}
@@ -275,7 +275,7 @@ const CoursAnglaisPetitGroupe = () => {
 
       <PageHero
         eyebrow="Nouveau · dès janvier 2027"
-        title={<>L’anglais en petit groupe, <span className="text-[hsl(var(--red))]">quatre personnes au plus</span></>}
+        title={<>L’anglais en petit groupe, <span className="text-[hsl(var(--red))]">4 participants maximum</span></>}
         lede="Des cours d’anglais pour adultes, en présentiel à Fréjus et Saint-Raphaël, avec un formateur britannique certifié. Dix séances d’une heure trente pour remettre votre anglais en route et parler, vraiment, dès la première semaine."
         actions={
           <>

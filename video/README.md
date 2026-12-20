@@ -11,6 +11,7 @@ it only serves the files rendered into `../public/video/`.
 | Five-step training film (`formation-5-etapes`) | Remotion, `src/training/` | Web version + poster in `../public/video/` (home page and Formations page); 16:9, 1:1 and 9:16 versions in `out/formation/` for LinkedIn and Instagram |
 | One 9:16 clip per blog post and city page | Remotion, `src/social/` | `out/social/` |
 | 3D Formations roundel loop | Blender, `blender/` | `../public/video/roundel-3d.{mp4,webp}` (closing band on every commercial page) |
+| 3D antony addy logo sting (`Logo-Sting-*`) | Blender (`blender/build_logo.py`, `make-logo-video.sh`) + Remotion (`src/promo/LogoSting.tsx`) | `out/logo/`: 16:9, 1:1 and 9:16, 6 s |
 
 The steps come from `../src/data/trainingSteps.ts` (also used by the home
 page), the articles from `../src/data/*BlogPosts.ts`, the cities from
@@ -44,13 +45,15 @@ the Studio's **Posts** folder:
 
 | Still | Size | For |
 |---|---|---|
+| `Post-Lancement-Square` / `-Story` | 1080×1080 / 1080×1920 | "Inscriptions ouvertes": the small groups before any day or time is fixed |
 | `Post-Depart-Square` | 1080×1080 | "Prochain départ": one small group, for the feeds |
 | `Post-Depart-Story` | 1080×1920 | The same, for stories (content kept clear of the app's own bars) |
 | `Post-Avis` | 1080×1350 | A LinkedIn recommendation, word for word (no stars) |
 | `Post-Phrase` | 1080×1350 | "Erreur fréquente": the mistake, the fix, one line of explanation |
 
-Each has a `signature`: `fluentory` for the Instagram and Facebook accounts
-(@fluentoryenglish), `formations` for LinkedIn.
+Each has a `signature`. Use `formations` (the Antony Addy Formations roundel)
+on every network: it is the default. `fluentory` is kept only for posts about
+Fluentory itself.
 
 **One-off post:** `npm run dev`, open the still in the Posts folder, change the
 text in the props panel on the right, then Render (or right-click → Render).
@@ -67,7 +70,7 @@ Keep `inscrits` up to date before posting: it shows as places left.
 From the command line, one still with your own text:
 
 ```sh
-npx remotion still src/index.ts Post-Phrase out/phrase.png --props='{"eyebrow":"Erreur fréquente","wrong":"I have 30 years.","right":"I am 30.","note":"…","signature":"fluentory"}'
+npx remotion still src/index.ts Post-Phrase out/phrase.png --props='{"eyebrow":"Erreur fréquente","wrong":"I have 30 years.","right":"I am 30.","note":"…","signature":"formations"}'
 ```
 
 If a render hangs on "Waiting for root component to load", Remotion's own

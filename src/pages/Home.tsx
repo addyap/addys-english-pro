@@ -214,11 +214,11 @@ const Home = () => {
             <p className="text-xs font-semibold uppercase tracking-[.12em] text-red">Nouveau · dès janvier 2027</p>
             <h3 className="h3 mt-2">Cours en petit groupe à Fréjus et Saint-Raphaël</h3>
             <p className="mt-3 flex-1 leading-relaxed body-muted">
-              Quatre personnes au plus, dix séances d’1 h 30, une fois par semaine. Pour remettre votre anglais
+              4 participants maximum, dix séances d’1 h 30, une fois par semaine. Pour remettre votre anglais
               en route et parler, vraiment, dès la première séance.
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
-              <li className="chip chip-static">4 personnes au plus</li>
+              <li className="chip chip-static">4 participants maximum</li>
               <li className="chip chip-static">10 × 1 h 30</li>
               <li className="chip chip-static">Groupes par niveau</li>
             </ul>

@@ -110,8 +110,9 @@ if (only === "posts") {
       debut: g.debutTexte,
       places: g.places,
       inscrits: g.inscrits,
-      cta: "Réservez votre place · lien en bio",
-      signature: "fluentory",
+      cta: "Réservez votre place",
+      link: "antonyaddy.com/cours-anglais-petit-groupe",
+      signature: "formations",
     };
     for (const f of ["Square", "Story"]) {
       const composition = await selectComposition({ serveUrl, id: `Post-Depart-${f}`, inputProps, browserExecutable });

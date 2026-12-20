@@ -196,8 +196,8 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
 // The 2027 offers, under the call button for learners not already enrolled.
 // Funding wording follows src/data/funding.ts.
 const GROUPS_URL = `${SITE}/cours-anglais-petit-groupe`;
-const OFFERS_NOTE_HTML = `Nouveau en 2027 : des <a href="${GROUPS_URL}" style="color:${C.accent};">cours en petit groupe</a> à Fréjus et Saint-Raphaël, quatre personnes au plus, groupes par niveau. Pour utiliser votre CPF, votre OPCO ou France Travail, je forme aussi via l'Association ITEC, organisme certifié Qualiopi.`;
-const OFFERS_NOTE_TEXT = `Nouveau en 2027 : des cours en petit groupe à Fréjus et Saint-Raphaël, quatre personnes au plus, groupes par niveau (${GROUPS_URL}). Pour utiliser votre CPF, votre OPCO ou France Travail, je forme aussi via l'Association ITEC, organisme certifié Qualiopi.`;
+const OFFERS_NOTE_HTML = `Nouveau en 2027 : des <a href="${GROUPS_URL}" style="color:${C.accent};">cours en petit groupe</a> à Fréjus et Saint-Raphaël, 4 participants maximum, groupes par niveau. Pour utiliser votre CPF, votre OPCO ou France Travail, je forme aussi via l'Association ITEC, organisme certifié Qualiopi.`;
+const OFFERS_NOTE_TEXT = `Nouveau en 2027 : des cours en petit groupe à Fréjus et Saint-Raphaël, 4 participants maximum, groupes par niveau (${GROUPS_URL}). Pour utiliser votre CPF, votre OPCO ou France Travail, je forme aussi via l'Association ITEC, organisme certifié Qualiopi.`;
 
 export function resultEmailV2(r: V2Result, enrolled: boolean) {
   const h = headline(r.level);

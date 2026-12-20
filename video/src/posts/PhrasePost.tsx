@@ -6,7 +6,7 @@ import { Line, Signature } from "./Signature";
 
 /*
  * "Erreur fréquente": the mistake French speakers make, and the fix.
- * 1080×1350 (4:5). The weekly useful post, mostly for the Fluentory accounts.
+ * 1080×1350 (4:5). The weekly useful post.
  */
 export const phraseSchema = z.object({
   eyebrow: z.string(),
@@ -25,7 +25,7 @@ export const PHRASE_EXAMPLE: PhraseProps = {
   wrong: "I am agree.",
   right: "I agree.",
   note: "« Agree » est un verbe : pas besoin de « to be ». Pour nuancer : « I partly agree » ou « I see your point, but… ».",
-  signature: "fluentory",
+  signature: "formations",
 };
 
 const Row: React.FC<{
