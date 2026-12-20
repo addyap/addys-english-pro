@@ -11,7 +11,7 @@ it only serves the files rendered into `../public/video/`.
 | Five-step training film (`formation-5-etapes`) | Remotion, `src/training/` | Web version + poster in `../public/video/` (home page and Formations page); 16:9, 1:1 and 9:16 versions in `out/formation/` for LinkedIn and Instagram |
 | One 9:16 clip per blog post and city page | Remotion, `src/social/` | `out/social/` |
 | 3D Formations roundel loop | Blender, `blender/` | `../public/video/roundel-3d.{mp4,webp}` (closing band on every commercial page) |
-| 3D antony addy logo sting (`Logo-Sting-*`) | Blender (`blender/build_logo.py`, `make-logo-video.sh`) + Remotion (`src/promo/LogoSting.tsx`) | `out/logo/`: 16:9, 1:1 and 9:16, 6 s |
+| 3D antony addy logo sting (`Logo-Sting-*`) | Blender (`blender/build_logo.py`, `make-logo-video.sh`) + Remotion (`src/promo/LogoSting.tsx`) | `out/logo/`: 16:9, 1:1 and 9:16, 6 s; `make-logo-web.sh` → `../public/brand/antony-addy-logo-3d{,-still}.webp` (About page) |
 
 The steps come from `../src/data/trainingSteps.ts` (also used by the home
 page), the articles from `../src/data/*BlogPosts.ts`, the cities from
