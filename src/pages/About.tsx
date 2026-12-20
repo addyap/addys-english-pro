@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import { Reveal } from '@/components/motion/Reveal';
 import { PageHero } from '@/components/site/PageHero';
-import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
+import { PlayOnceImage, RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import { Section, SectionHeader, CheckList, Eyebrow } from '@/components/site/primitives';
 import CtaBand from '@/components/site/CtaBand';
 import InstagramSection from '@/components/site/InstagramSection';
@@ -94,6 +94,15 @@ const About = () => {
                 L'anglais professionnel ne s'apprend pas dans un manuel. Il se construit dans la pratique : simuler une réunion, rédiger un email réel, répondre à un appel difficile. C'est cette approche concrète qui fait la différence pour des adultes occupés.
               </p>
             </blockquote>
+            {/* The 3D wordmark turning in once (video/blender/make-logo-web.sh): baked on white, like this section. */}
+            <PlayOnceImage
+              still="/brand/antony-addy-logo-3d-still.webp"
+              animated="/brand/antony-addy-logo-3d.webp"
+              width={800}
+              height={420}
+              alt="antony addy"
+              className="mt-10 w-full max-w-[22rem]"
+            />
           </div>
           <div className="prose-site">
             <p>

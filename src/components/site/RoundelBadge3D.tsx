@@ -18,8 +18,19 @@ const ANIMATED = '/brand/antony-addy-formations-roundel-3d.webp';
 /** Narrower than this (CSS px), the badge never fetches the animation. */
 const MIN_ANIMATED_WIDTH = 100;
 
-export const RoundelBadge3D: React.FC<{ className?: string; alt?: string }> = ({ className = '', alt = 'Antony Addy Formations' }) => {
-  const [src, setSrc] = useState(STILL);
+/**
+ * An image that shows its still, then swaps in a play-once animated WebP
+ * (same last pose) when it is on screen. See the note at the top of the file.
+ */
+export const PlayOnceImage: React.FC<{
+  still: string;
+  animated: string;
+  width: number;
+  height: number;
+  alt: string;
+  className?: string;
+}> = ({ still, animated, width, height, alt, className = '' }) => {
+  const [src, setSrc] = useState(still);
   const ref = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
@@ -57,7 +68,7 @@ export const RoundelBadge3D: React.FC<{ className?: string; alt?: string }> = ({
     }, { threshold: 0.6 });
     seen.observe(img);
     const start = () => {
-      fetch(ANIMATED)
+      fetch(animated)
         .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
         .then((blob) => {
           if (cancelled) return;
@@ -85,19 +96,23 @@ export const RoundelBadge3D: React.FC<{ className?: string; alt?: string }> = ({
       if (timerId !== undefined) window.clearTimeout(timerId);
       if (url) URL.revokeObjectURL(url);
     };
-  }, []);
+  }, [animated]);
 
   return (
     <img
       ref={ref}
       src={src}
       alt={alt}
-      width={256}
-      height={284}
+      width={width}
+      height={height}
       decoding="async"
       className={className}
     />
   );
 };
+
+export const RoundelBadge3D: React.FC<{ className?: string; alt?: string }> = ({ className = '', alt = 'Antony Addy Formations' }) => (
+  <PlayOnceImage still={STILL} animated={ANIMATED} width={256} height={284} alt={alt} className={className} />
+);
 
 export default RoundelBadge3D;
