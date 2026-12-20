@@ -20,7 +20,7 @@ const FilmFormations2027 = () => (
   <>
     <SEOHead
       title="Le film : formations d'anglais dès janvier 2027"
-      description="Une minute pour découvrir les formations d'anglais d'Antony Addy : petits groupes, entreprises, particuliers, à Fréjus, Saint-Raphaël et en visio."
+      description="Une minute pour découvrir les formations d'anglais d'Antony Addy : petits groupes, entreprises, particuliers, en présentiel de Fréjus à Nice et à distance partout en France."
       canonicalUrl={PAGE_URL}
       image={LAUNCH_FILM_JSONLD.thumbnailUrl[0]}
       imageWidth={720}
@@ -47,7 +47,7 @@ const FilmFormations2027 = () => (
               controls
               playsInline
               preload="metadata"
-              aria-label="Film d’une minute : les formations d’anglais d’Antony Addy à Fréjus, Saint-Raphaël et à distance, dès janvier 2027"
+              aria-label="Film d’une minute : les formations d’anglais d’Antony Addy en présentiel et à distance, dès janvier 2027"
               onPlay={() => trackEvent('launch_film_play', { page: 'film' })}
             />
           </div>
@@ -56,7 +56,8 @@ const FilmFormations2027 = () => (
         <div className="min-w-0 max-w-3xl lg:self-start">
           <p className="lede max-w-2xl">
             Petits groupes, formations sur mesure en entreprise, programmes pour particuliers, étudiants, cadres et
-            dirigeants : en présentiel à Fréjus et Saint-Raphaël, ou à distance en visio.
+            dirigeants : en présentiel à Fréjus, Saint-Raphaël et alentours, de Toulon à Nice pour les centres de formation et
+            écoles privées, et à distance partout en France.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link

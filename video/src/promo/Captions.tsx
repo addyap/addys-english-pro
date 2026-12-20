@@ -20,13 +20,13 @@ const PHRASES: Phrase[] = [
   { from: 3.22, to: 7.95, chunks: ["Dès janvier 2027 🎉", "de nouvelles formations", "d'anglais à Fréjus", "et Saint-Raphaël."] },
   { from: 8.37, to: 8.85, chunks: ["Nouveau :"] },
   { from: 9.16, to: 10.89, chunks: ["des cours d'anglais", "en petits groupes. 👥"] },
-  { from: 12.78, to: 16.67, chunks: ["Pour les entreprises, 💼", "des formations", "sur mesure,", "directement", "dans vos locaux."] },
+  { from: 12.78, to: 15.25, chunks: ["Pour les entreprises, 💼", "des formations", "sur mesure."] },
   { from: 18.57, to: 21.39, chunks: ["Particuliers,", "étudiants,", "cadres et dirigeants :"] },
   { from: 21.57, to: 22.67, chunks: ["chacun son programme. 🎯"] },
   { from: 24.89, to: 26.75, chunks: ["En présentiel", "près de chez vous,"] },
   { from: 27.09, to: 28.9, chunks: ["ou à distance,", "en visio. 💻"] },
-  { from: 29.78, to: 35.53, chunks: ["Je suis britannique, 🇬🇧", "je vis en France", "depuis vingt-six ans,", "et je suis certifié", "Formateur Professionnel", "d'Adultes. 🎓"] },
-  { from: 35.96, to: 37.43, chunks: ["Mes stagiaires", "en parlent", "mieux que moi. 💬"] },
+  { from: 32.78, to: 38.53, chunks: ["Je suis britannique, 🇬🇧", "je vis en France", "depuis vingt-six ans,", "et je suis certifié", "Formateur Professionnel", "d'Adultes. 🎓"] },
+  { from: 38.96, to: 40.43, chunks: ["Mes stagiaires", "en parlent", "mieux que moi. 💬"] },
 ];
 
 const EMOJI = /(\p{Extended_Pictographic}|\p{Regional_Indicator}{2})️?$/u;

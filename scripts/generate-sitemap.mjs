@@ -46,7 +46,7 @@ const staticRoutes = [
   { path: "/blog", lastmod: "2026-12-12" },
 
   // Audience landing pages
-  { path: "/anglais-entreprise", lastmod: "2026-12-12" },
+  { path: "/anglais-entreprise", lastmod: "2026-12-20" },
   { path: "/anglais-cadres", lastmod: "2026-12-14" },
   { path: "/anglais-particuliers", lastmod: "2026-12-14" },
   { path: "/anglais-etudiants", lastmod: "2026-12-14" },
@@ -56,7 +56,7 @@ const staticRoutes = [
   { path: "/cours-anglais-a-distance", lastmod: "2026-12-14" },
   { path: "/cours-anglais-petit-groupe", lastmod: "2026-12-12" },
   // The launch film's watch page (Google indexes a video only on its own page)
-  { path: "/video/formations-anglais-2027", lastmod: "2026-12-10" },
+  { path: "/video/formations-anglais-2027", lastmod: "2026-12-20" },
 
   // City landing pages
   { path: "/cours-anglais-frejus-saint-raphael", lastmod: "2026-12-12" },

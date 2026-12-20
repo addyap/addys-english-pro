@@ -22,12 +22,12 @@ const SMALL_GROUPS_ARTICLE = '/cours-anglais-petit-groupe';
 const COPY = {
   local: {
     eyebrow: 'Nouveau · dès janvier 2027',
-    title: 'Formations d’anglais à Fréjus et Saint-Raphaël',
-    lede: 'En petit groupe, en individuel, en entreprise ou en visio. Préparation aux certifications et examens.',
+    title: 'Formations d’anglais à Fréjus, Saint-Raphaël et à distance',
+    lede: 'En petit groupe, en individuel, en entreprise ou en visio. En présentiel à Fréjus, Saint-Raphaël et alentours, de Toulon à Nice pour les centres de formation et écoles privées, à distance partout en France.',
   },
   remote: {
     eyebrow: 'Le film · 1 minute',
-    title: 'Un vrai formateur, en visio, où que vous soyez',
+    title: 'Un vrai formateur, en visio, partout en France',
     lede: 'En individuel ou en petit groupe, à vos horaires, depuis chez vous ou votre bureau. Préparation aux certifications et examens.',
   },
 } as const;
@@ -76,11 +76,11 @@ export const LaunchFilm: React.FC<{
         <Reveal as="figure" variant="right" className="mx-auto w-full max-w-[300px] sm:max-w-[320px]">
           <div className="photo aspect-[9/16] shadow-[var(--shadow-floating)]">
             <LazyVideo
-              src="/video/formations-anglais-2027.mp4"
-              poster="/video/formations-anglais-2027.webp"
+              src="/video/formations-anglais-film.mp4"
+              poster="/video/formations-anglais-film.webp"
               width={720}
               height={1280}
-              label="Film d’une minute : les formations d’anglais d’Antony Addy à Fréjus, Saint-Raphaël et à distance, dès janvier 2027"
+              label="Film d’une minute : les formations d’anglais d’Antony Addy en présentiel et à distance, dès janvier 2027"
               className="h-full w-full object-cover"
             />
           </div>

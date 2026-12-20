@@ -133,7 +133,7 @@ const Portrait: React.FC = () => {
  * The end card. Everything sits between y ≈ 200 and 1500 (of 1920) so the
  * Instagram Reels header and the caption/buttons overlay never cover it.
  */
-export const Mark: React.FC = () => {
+export const Mark: React.FC<{ places?: string }> = ({ places = "Fréjus · Saint-Raphaël · à distance" }) => {
   const f = useCurrentFrame();
   const u = useUnit();
   const { width } = useVideoConfig();
@@ -165,7 +165,7 @@ export const Mark: React.FC = () => {
           <Stamp at={78} size={76 * u} />
         </div>
         <Line at={88} style={{ fontFamily: BODY, fontWeight: 600, fontSize: 40 * u, color: C.inkSoft, marginTop: 22 * u }}>
-          Fréjus · Saint-Raphaël · à distance
+          {places}
         </Line>
         <Line at={100} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 76 * u, lineHeight: 1.05, letterSpacing: "-0.03em", color: C.red, marginTop: 34 * u }}>
           Intéressé(e) ?
