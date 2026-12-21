@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { trackEvent } from '@/lib/analytics';
+import { ANALYTICS_ENABLED, trackEvent } from '@/lib/analytics';
 
 interface ScrollDepth {
   25: boolean;
@@ -20,6 +20,8 @@ export const useScrollTracking = (pageName: string) => {
   });
 
   useEffect(() => {
+    // No provider connected: don't run a scroll handler that reports to nothing.
+    if (!ANALYTICS_ENABLED) return;
     const handleScroll = () => {
       const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrolled = window.scrollY;

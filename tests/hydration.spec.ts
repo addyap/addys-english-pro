@@ -27,3 +27,19 @@ for (const path of [
     expect(errors, `hydration errors on ${path}`).toEqual([]);
   });
 }
+
+// Dates rendered with the visitor's own time zone ("10 novembre" in Paris,
+// "9 novembre" in Los Angeles) differed from the prerendered HTML west of UTC,
+// and Googlebot renders pages from there. The blog had exactly this bug.
+test.describe("west of UTC", () => {
+  test.use({ timezoneId: "America/Los_Angeles" });
+  for (const path of ["/blog", "/blog/email-professionnel-en-anglais", "/cours-anglais-petit-groupe"]) {
+    test(`${path} hydrates without mismatch in America/Los_Angeles`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("console", (m) => { if (m.type() === "error" && HYDRATION.test(m.text())) errors.push(m.text().slice(0, 200)); });
+      page.on("pageerror", (e) => { if (HYDRATION.test(e.message)) errors.push(e.message.slice(0, 200)); });
+      await page.goto(BASE + path, { waitUntil: "networkidle" });
+      expect(errors, `hydration errors on ${path}`).toEqual([]);
+    });
+  }
+});

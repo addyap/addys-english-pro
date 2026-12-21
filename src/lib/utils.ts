@@ -68,3 +68,15 @@ export function formatMonthYearFR(isoDate: string = CONTENT_LAST_REVIEWED): stri
   const [year, month] = isoDate.split("-");
   return `${FRENCH_MONTHS[Number(month) - 1]} ${year}`;
 }
+
+/**
+ * A `YYYY-MM-DD` date in French ("10 novembre 2026", or "10 nov. 2026" with
+ * `month: "short"`), the same on the build server and in every visitor's
+ * browser. `new Date("2026-11-10")` is UTC midnight, so formatting it in the
+ * visitor's own time zone gave "9 novembre" west of UTC (the Americas, and
+ * Googlebot's renderer): the text no longer matched the prerendered HTML and
+ * React threw the page away and rendered it again on the client.
+ */
+export function formatDateFR(isoDate: string, month: "long" | "short" = "long"): string {
+  return new Date(isoDate).toLocaleDateString("fr-FR", { day: "numeric", month, year: "numeric", timeZone: "UTC" });
+}

@@ -21,7 +21,7 @@
   if (typeof g.sessionStorage === "undefined") g.sessionStorage = noopStorage;
 }
 
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
@@ -29,6 +29,23 @@ import path from "path";
 // builds back to back and may evaluate this config twice; pinning the value in
 // process.env gives both bundles the same instant.
 process.env.AA_BUILD_TIME ??= String(Date.now());
+
+// index.html carries notes for developers (why the SEO tags live in
+// <SEOHead>, why the Christmas script is temporary...). They are useful in
+// the source but every visitor downloads them on every page, so drop them
+// from the built template. Runs before Vite injects anything, so only the
+// hand-written template is touched; React's own <!-- --> markers in the
+// prerendered body are added later by vite-react-ssg and are left alone.
+function stripTemplateComments(): Plugin {
+  return {
+    name: "aa:strip-template-comments",
+    apply: "build",
+    transformIndexHtml: {
+      order: "pre",
+      handler: (html) => html.replace(/[ \t]*<!--(?!\[if)[\s\S]*?-->[ \t]*\r?\n?/g, "").replace(/\n(?:[ \t]*\n)+/g, "\n"),
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode, isSsrBuild }) => ({
@@ -39,7 +56,7 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
     host: "::",
     port: 8080,
   },
-  plugins: [react()],
+  plugins: [react(), stripTemplateComments()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
@@ -61,9 +78,14 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
       output: isSsrBuild
         ? {}
         : {
-            manualChunks: {
-              "react-vendor": ["react", "react-dom"],
-              router: ["react-router-dom"],
+            // Long-lived vendor chunks that survive deploys in the browser
+            // cache. The object form ({ "react-vendor": ["react", "react-dom"] })
+            // emitted an empty react-vendor chunk and put React inside
+            // "router"; matching on the module path puts each package where
+            // it is meant to go.
+            manualChunks(id: string) {
+              if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return "react-vendor";
+              if (/[\\/]node_modules[\\/](react-router|react-router-dom|@remix-run[\\/]router)[\\/]/.test(id)) return "router";
             },
           },
     },

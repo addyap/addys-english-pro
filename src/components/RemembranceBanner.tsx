@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from 'react';
+import { remembranceWindow, type RemembranceWindow } from '@/lib/remembrance';
 
 /**
  * Remembrance theme — a prominent, dignified band shown from Remembrance Sunday
- * through Armistice Day (8–11 November), then it quietly removes itself. Gated
- * on the client so it auto-expires without a rebuild and never causes a
+ * to Armistice Day, whichever comes first, then it quietly removes itself.
+ * Gated on the client so it auto-expires without a rebuild and never causes a
  * hydration mismatch (renders nothing on the server / first paint, then appears
  * on mount if we're inside the window).
  *
- * The window is year-specific on purpose: Remembrance Sunday moves (2nd Sunday
- * of November) while Armistice Day is fixed at the 11th. Update START each year.
+ * The window is worked out for the current year, so nothing needs updating:
+ * Remembrance Sunday is the second Sunday of November (8–14 Nov) and Armistice
+ * Day is fixed on the 11th, so the Sunday can fall before it (8–11 Nov in 2026)
+ * or after it (11–14 Nov in 2027).
  */
-const START = new Date('2026-11-08T00:00:00');
-const END = new Date('2026-11-11T23:59:59');
-
 const Poppy = ({ className = '' }: { className?: string }) => (
   <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
     {/* petals */}
@@ -35,13 +35,16 @@ const Poppy = ({ className = '' }: { className?: string }) => (
 );
 
 export default function RemembranceBanner() {
-  const [show, setShow] = useState(false);
+  const [band, setBand] = useState<RemembranceWindow | null>(null);
   useEffect(() => {
-    const now = new Date();
-    if (now >= START && now <= END) setShow(true);
+    setBand(remembranceWindow(new Date()));
   }, []);
 
-  if (!show) return null;
+  if (!band) return null;
+  const days = band.first === band.last ? `${band.first}` : `${band.first}–${band.last}`;
+  const steps = band.first === band.last
+    ? 'Remembrance Sunday · Armistice Day'
+    : band.sundayFirst ? 'Remembrance Sunday\u00A0→\u00A0Armistice Day' : 'Armistice Day\u00A0→\u00A0Remembrance Sunday';
 
   return (
     <section
@@ -63,7 +66,7 @@ export default function RemembranceBanner() {
             Lest We Forget <span className="text-[#C8102E]">·</span> Nous nous souviendrons d'eux
           </p>
           <p className="mt-1 font-heading text-[0.58rem] sm:text-[0.68rem] uppercase tracking-[0.16em] text-[#9aa2c0]">
-            Remembrance Sunday&nbsp;→&nbsp;Armistice Day · 8–11 novembre
+            {steps} · {days} novembre
           </p>
         </div>
         <Poppy className="w-9 h-9 sm:w-12 sm:h-12 shrink-0 drop-shadow hidden sm:block" />

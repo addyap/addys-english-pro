@@ -32,6 +32,10 @@ for i, f in enumerate(fs[::2] + [fs[-1]]):  # 15 fps, ending on the last pose
 EOF
 args=()
 for f in "$TMP"/web/*.png; do args+=(-d 67 "$f"); done
-img2webp -loop 1 -lossy -q 72 -m 4 "${args[@]}" -o "$OUT/antony-addy-logo-3d.webp" >/dev/null
+# -min_size tries each frame's encoding options and keeps the smallest. At
+# -q 50 it is a third smaller than the previous -q 72 -m 4 and closer to the
+# source frames (mean PSNR 42.5 vs 40.4 dB, SSIM 0.979 vs 0.968). Slow: about
+# a minute.
+img2webp -loop 1 -lossy -q 50 -m 6 -min_size "${args[@]}" -o "$OUT/antony-addy-logo-3d.webp" >/dev/null
 cwebp -q 85 -quiet "$(ls "$TMP"/web/*.png | tail -1)" -o "$OUT/antony-addy-logo-3d-still.webp"
 ls -l "$OUT"/antony-addy-logo-3d*.webp

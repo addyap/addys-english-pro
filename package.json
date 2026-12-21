@@ -15,7 +15,7 @@
     "audit": "node scripts/audit/index.mjs",
     "audit:wiring": "node scripts/audit/index.mjs wiring",
     "lighthouse": "node scripts/lighthouse-ci.mjs",
-    "test:unit": "bun test ./tests/unit/positioningLogic.unit.ts ./tests/unit/itemData.unit.ts ./tests/unit/parisDateTime.unit.ts",
+    "test:unit": "bun test ./tests/unit/positioningLogic.unit.ts ./tests/unit/itemData.unit.ts ./tests/unit/parisDateTime.unit.ts ./tests/unit/remembrance.unit.ts",
     "audio:listening": "bun scripts/record-listening.ts",
     "lien:inscrit": "bun scripts/lien-inscrit.ts",
     "items:analyse": "bun scripts/item-analysis.ts",
@@ -27,7 +27,6 @@
     "@radix-ui/react-slot": "^1.2.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "dompurify": "^3.3.2",
     "lucide-react": "^0.462.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -35,7 +34,6 @@
     "react-router-dom": "^6.30.4",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
-    "terser": "^5.44.1",
     "vite-react-ssg": "^0.9.2",
     "web-vitals": "^4.2.4"
   },
@@ -57,8 +55,14 @@
     "lighthouse": "^13.7.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17",
+    "terser": "^5.51.4",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0",
     "vite": "^7.3.6"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    }
   }
 }

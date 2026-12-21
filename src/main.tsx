@@ -6,6 +6,7 @@ import "./ssg-shims";
 import { ViteReactSSG } from "vite-react-ssg";
 import { routes } from "./routes";
 import * as staleDeploy from "./lib/staleDeploy";
+import { ANALYTICS_ENABLED } from "./lib/analytics";
 import "./index.css";
 
 /**
@@ -30,8 +31,10 @@ export const createRoot = ViteReactSSG(
       if (staleDeploy.reloadForNewDeploy()) event.preventDefault();
     });
 
-    // Web Vitals reporting (registers PerformanceObservers on import)
-    await import("./monitor/vitals");
+    // Web Vitals reporting (registers PerformanceObservers on import). Only
+    // when there is somewhere to report to: otherwise it is a download and five
+    // observers on every page for nothing.
+    if (ANALYTICS_ENABLED) await import("./monitor/vitals");
 
     // Service-worker update logic — production only
     if (import.meta.env.PROD && "serviceWorker" in navigator) {

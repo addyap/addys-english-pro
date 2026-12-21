@@ -51,6 +51,17 @@ interface ContactEmailRequest {
   typing?: unknown;
 }
 
+/**
+ * A visitor's name as the display name of a From header. Unquoted, a comma,
+ * angle bracket or semicolon in it ("Dupont, Jean") reads as a second address
+ * or a malformed one, and the enquiry can fail to send. Quoted, every printable
+ * character is allowed except the quote and backslash themselves, which are
+ * dropped (the name is in the email body in full).
+ */
+function displayName(name: string): string {
+  return `"${name.replace(/["\\]/g, "").trim()}"`;
+}
+
 async function sendEmail(payload: Record<string, unknown>) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -141,7 +152,7 @@ export default async function handler(request: Request): Promise<Response> {
 
     const notice = notificationEmail({ prenom, nom, email, sujet, message, source, connu });
     const notification = await sendEmail({
-      from: `${prenom} ${nom} via antonyaddy.com <contact@${FROM_DOMAIN}>`,
+      from: `${displayName(`${prenom} ${nom} via antonyaddy.com`)} <contact@${FROM_DOMAIN}>`,
       to: [NOTIFY_TO],
       reply_to: email,
       subject: notice.subject,

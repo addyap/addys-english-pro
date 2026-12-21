@@ -321,7 +321,7 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
             </div>
 
             <nav className="md:col-span-3 lg:col-span-2" aria-label="Formations">
-              <h3 className="mb-4 font-heading text-base font-semibold text-white">Formations</h3>
+              <h2 className="mb-4 font-heading text-base font-semibold text-white">Formations</h2>
               <ul className="space-y-2.5">
                 <li><Link to="/offres-de-formation" className="hover:text-white">Toutes les formations</Link></li>
                 {AUDIENCE_LINKS.map((a) => <li key={a.href}><Link to={a.href} className="hover:text-white">{a.name}</Link></li>)}
@@ -331,14 +331,14 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
             </nav>
 
             <nav className="md:col-span-3 lg:col-span-2" aria-label="Près de chez vous">
-              <h3 className="mb-4 font-heading text-base font-semibold text-white">Près de chez vous</h3>
+              <h2 className="mb-4 font-heading text-base font-semibold text-white">Près de chez vous</h2>
               <ul className="space-y-2.5">
                 {CITY_LINKS.map((c) => <li key={c.href}><Link to={c.href} className="hover:text-white">{c.name}</Link></li>)}
               </ul>
             </nav>
 
             <nav className="md:col-span-3 lg:col-span-2" aria-label="Ressources">
-              <h3 className="mb-4 font-heading text-base font-semibold text-white">Ressources</h3>
+              <h2 className="mb-4 font-heading text-base font-semibold text-white">Ressources</h2>
               <ul className="space-y-2.5">
                 <li><Link to="/test-de-positionnement" className="hover:text-white">Test de niveau</Link></li>
                 <li><Link to="/ressources-en-ligne" className="hover:text-white">Fluentory</Link></li>
@@ -349,7 +349,7 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
             </nav>
 
             <div className="md:col-span-3 lg:col-span-2">
-              <h3 className="mb-4 font-heading text-base font-semibold text-white">Contact</h3>
+              <h2 className="mb-4 font-heading text-base font-semibold text-white">Contact</h2>
               <ul className="space-y-2.5">
                 <li className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0" aria-hidden="true" /><PhoneNumber location="footer" className="font-semibold text-white hover:underline" /></li>
                 <li><a href="mailto:formations@antonyaddy.com" className="inline-flex items-center gap-2 hover:text-white"><Mail className="h-4 w-4 shrink-0" aria-hidden="true" />Email</a></li>

@@ -103,12 +103,14 @@ const VoiceAssistant = ({ suppressed = false }: Props) => {
 
   // Phones: the floating button waits until the hero (and its buttons) has
   // scrolled away, so it never covers the page's own calls to action.
+  // Only while the button can show: not when the assistant is switched off.
   useEffect(() => {
+    if (!VOICE_ASSISTANT_ENABLED || hiddenRoute) return;
     const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [pathname]);
+  }, [pathname, hiddenRoute]);
 
   const applyContext = useCallback((el: HTMLElement, mode: AssistantMode) => {
     const path = window.location.pathname;

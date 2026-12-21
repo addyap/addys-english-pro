@@ -4,7 +4,7 @@ import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import { Link, useLoaderData } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { EXPERIENCE_FLOOR, parisDateTime } from '@/lib/utils';
+import { EXPERIENCE_FLOOR, formatDateFR, parisDateTime } from '@/lib/utils';
 import BlogSearch from '../components/BlogSearch';
 import { PageHero } from '@/components/site/PageHero';
 import CtaBand from '@/components/site/CtaBand';
@@ -121,7 +121,7 @@ const Blog = () => {
                 <p className="lede mt-4 flex-1">{displayArticles[0].excerpt}</p>
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-sm body-muted">
                   <span>
-                    {new Date(displayArticles[0].date).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}
+                    {formatDateFR(displayArticles[0].date)}
                     {' · '}{displayArticles[0].author}{' · '}{displayArticles[0].readTime} de lecture
                   </span>
                   <span className="btn btn-dark btn-sm">Lire l'article <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
@@ -140,7 +140,7 @@ const Blog = () => {
                     <div className="mt-2 flex-1"><p className="text-[.9375rem] leading-relaxed body-muted line-clamp-3">{article.excerpt}</p></div>
                     <div className="mt-5 flex items-center justify-between border-t border-ink/10 pt-4 text-sm">
                       <span className="body-muted">
-                        {new Date(article.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        {formatDateFR(article.date, 'short')}
                       </span>
                       <span className="inline-flex items-center gap-1 font-semibold text-ink">
                         Lire <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />

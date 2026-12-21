@@ -1,104 +1,69 @@
-# Bundle Size Optimization Guide
+# Bundle and page weight
 
-## Current Implementation
+How the site keeps what a visitor downloads small, and how to check it.
+Last checked December 2026, on the build in `claude/great-lovelace-lv0orh`.
 
-### Code Splitting
-- All routes are lazy-loaded using `React.lazy()` and `Suspense`
-- This reduces initial bundle size significantly
-- Each page loads only when needed
+## How a page is built
 
-### Tree Shaking
-- Vite automatically removes unused code during production builds
-- Using ES6 imports ensures optimal tree shaking
+- **Static HTML for every route.** `vite-react-ssg build` prerenders each
+  route in `src/routes.tsx` to its own HTML file, then React hydrates it.
+  Route data (blog articles, etc.) comes from route loaders and is written
+  out as static JSON, so an article's text is not in any JS chunk.
+- **One chunk per page.** Every route uses `lazy: page(() => import(...))`,
+  so a visitor only downloads the page they open (plus `react-vendor`,
+  `router` and `app`, shared by all pages).
+- **Stable vendor chunks.** `vite.config.ts` puts React, ReactDOM and
+  scheduler in `react-vendor`, and React Router in `router` (client build
+  only). They change rarely, so they stay cached across deploys.
+- **Only what runs is shipped.** Analytics and Web Vitals are behind
+  `ANALYTICS_ENABLED` in `src/lib/analytics.ts`; while it is `false` the
+  vitals module is not built at all. The voice assistant does no work when
+  `VOICE_ASSISTANT_ENABLED` is off.
+- **Template comments are stripped.** The developer notes in `index.html`
+  are removed from the built pages by the `stripTemplateComments` plugin
+  in `vite.config.ts`. React's `<!-- -->` hydration markers are untouched.
 
-### Image Optimization
-- Images use modern formats (WebP, AVIF) with fallbacks
-- Lazy loading implemented for off-screen images
-- Proper sizing attributes prevent layout shifts
+## Largest client chunks (raw / gzip)
 
-## Bundle Analysis
+| Chunk | Raw | Gzip | Loaded on |
+|---|---|---|---|
+| react-vendor | 140 KB | 45 KB | every page |
+| app (shell, layout) | 122 KB | 41 KB | every page |
+| app CSS (Tailwind) | 102 KB | 21 KB | every page |
+| TestPositionnement | 88 KB | 30 KB | `/test-de-positionnement` |
+| router | 62 KB | 20 KB | every page |
+| legacyBlogPosts | 57 KB | 18 KB | article data (`src/data/blogArticle.ts`), only if a loader runs in the browser |
+| Home | 29 KB | 9 KB | `/` |
+| BlogArticle | 21 KB | 7 KB | blog articles |
 
-To analyze your bundle size, add the rollup-plugin-visualizer:
+Figures from `npm run build` output; they move a little with every change.
 
-```bash
-npm install --save-dev rollup-plugin-visualizer
-```
+## Assets
 
-Then update `vite.config.ts`:
+- **Fonts:** two self-hosted variable WOFF2 files (Inter, Bricolage
+  Grotesque), latin subset, preloaded, `font-display: swap`. No Google
+  Fonts request.
+- **Critical CSS:** the `@font-face` rules and base body/heading styles are
+  inline in `index.html`.
+- **Images:** WebP, with width/height set and `loading="lazy"` below the
+  fold. The two animated logos on the About page are animated WebP; the
+  3D wordmark is encoded by `video/blender/make-logo-web.sh`
+  (`img2webp -lossy -q 50 -m 6 -min_size`), re-run it if the source frames
+  change.
+- **Compression and caching:** Vercel serves Brotli/gzip. Cache headers for
+  hashed assets, fonts and images are in `vercel.json`.
 
-```typescript
-import { visualizer } from 'rollup-plugin-visualizer';
+## Checking for regressions
 
-export default defineConfig({
-  plugins: [
-    // ... existing plugins
-    visualizer({
-      open: true,
-      gzipSize: true,
-      brotliSize: true,
-    })
-  ]
-});
-```
+- `npm run build` prints every chunk with its gzip size.
+- `npm run audit` checks the built site (asset references, indexability,
+  internal links, content).
+- `npm run lighthouse` runs Lighthouse on one page per template against a
+  served build (`node scripts/serve-dist.mjs` first) and fails if a score
+  drops under its threshold.
+- To see what is inside a chunk, run a one-off build with
+  `rollup-plugin-visualizer` added locally; it is not a project dependency.
 
-Run `npm run build` to generate the visualization.
-
-## Optimization Checklist
-
-### Dependencies
-- ✅ React Router DOM (code splitting enabled)
-- ✅ Framer Motion (animations)
-- ✅ Radix UI (component library)
-- ⚠️ Consider if all Radix components are needed
-- ⚠️ Check if any large libraries can be replaced with lighter alternatives
-
-### Assets
-- ✅ SVGs for icons (small file size)
-- ✅ WebP/AVIF images with fallbacks
-- ✅ Lazy loading implemented
-- ✅ Critical CSS inlined
-
-### Code
-- ✅ All routes lazy loaded
-- ✅ Components split into smaller files
-- ✅ Unused imports removed
-- ✅ Production build optimized
-
-## Monitoring
-
-Track bundle size changes with:
-```bash
-npm run build -- --mode production
-```
-
-Look for:
-- Main bundle < 200KB (gzipped)
-- Route chunks < 50KB each (gzipped)
-- Total CSS < 50KB (gzipped)
-
-## Further Optimizations
-
-1. **Dynamic Imports for Heavy Components**
-   - Import large components only when needed
-   - Example: `const HeavyChart = lazy(() => import('./HeavyChart'))`
-
-2. **CDN for Large Libraries**
-   - Consider loading React from CDN in production
-   - Use external dependencies for very large libraries
-
-3. **Compression**
-   - Ensure server uses Brotli or Gzip compression
-   - Handled automatically by Vercel
-
-4. **Font Optimization**
-   - Use font-display: swap
-   - Preload critical fonts
-   - Consider variable fonts
-
-## Current Metrics
-
-After implementing all optimizations:
-- Initial load: ~100-150KB (gzipped)
-- Time to Interactive: < 3s on 3G
-- First Contentful Paint: < 1.5s
-- Lighthouse Performance: 90+
+When adding a dependency, check its effect on `app` or `react-vendor`: those
+two are paid on every page. Anything only one page needs belongs in that
+page's chunk (import it from the page, not from a shared component).
