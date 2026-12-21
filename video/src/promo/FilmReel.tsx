@@ -23,17 +23,21 @@ import canal from "../../assets/lieux/port-frejus-canal.jpg";
  */
 const PORTRAIT = "lovable-uploads/4cd831d2-27d6-4dbd-abcf-edcee4b0d28a.png";
 
+/** Frames added to the dive for the "Où j'interviens" card; every later scene,
+ *  voice line and caption moves by this much. */
+export const ZONES_EXTRA = 90;
+const Z = ZONES_EXTRA;
 const S = {
   stRaphael: [0, 355],
   strips: [340, 215],
   cards: [535, 200],
-  dive: [720, 150],
-  antony: [870, 210],
-  quotes: [1056, 240],
-  mosaic: [1272, 120],
-  mark: [1362, 465],
+  dive: [720, 150 + Z],
+  antony: [870 + Z, 210],
+  quotes: [1056 + Z, 240],
+  mosaic: [1272 + Z, 120],
+  mark: [1362 + Z, 465],
 } as const;
-export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1827 ≈ 61 s
+export const FILM_FRAMES = S.mark[0] + S.mark[1]; // 1917 ≈ 64 s
 /** The 3D logo's turn-in plays this much faster in Antony's scene and on the end card. */
 const FAST = 1.5;
 
@@ -291,7 +295,7 @@ const SceneStrips: React.FC = () => {
         out={dur - 40}
         kicker="Entreprises"
         title={<>Formation<br />en entreprise</>}
-        sub="Sur mesure, dans vos locaux"
+        sub="Sur mesure, en présentiel ou en visio"
       />
     </AbsoluteFill>
   );
@@ -393,6 +397,61 @@ const SceneCards: React.FC = () => {
   );
 };
 
+/**
+ * Where Antony teaches, as three stations on the red line: the same three
+ * areas, in the same words, as the site's home page and footer.
+ */
+const ZONES: { where: string; what: string }[] = [
+  { where: "Fréjus, Saint-Raphaël et alentours", what: "Cours en présentiel" },
+  { where: "De Toulon à Nice", what: "Centres de formation et écoles privées" },
+  { where: "Partout en France", what: "Cours à distance, en visio" },
+];
+/** Each station's height, so the dots sit evenly after the text above them. */
+const ROW_H = [218, 158, 130];
+const Zones: React.FC<{ at: number; out: number }> = ({ at, out }) => {
+  const u = useUnit();
+  const f = useCurrentFrame();
+  const inP = interpolate(f, [at - 6, at + 18], [0, 1], { ...clamp, easing: EASE_OUT });
+  const shade = Math.min(inP, interpolate(f, [out + 6, out + 30], [1, 0], clamp));
+  const rowAt = (i: number) => at + 30 + i * 34;
+  const lineTo = interpolate(f, [at + 24, rowAt(2) + 10], [0, 1], { ...clamp, easing: inOut });
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+      <div
+        style={{
+          width: 960 * u,
+          padding: `${64 * u}px ${56 * u}px ${70 * u}px`,
+          borderRadius: 60 * u,
+          background: "rgba(253,250,244,.96)",
+          boxShadow: `${SOFT_SHADOW}, inset 0 0 0 ${3 * u}px rgba(186,54,44,.18)`,
+          opacity: shade,
+          scale: 0.92 + 0.08 * inP,
+        }}
+      >
+        <Fade at={at} out={out} style={{ ...caps(u, 38), color: C.red, letterSpacing: "0.22em", textAlign: "center" }}>
+          Où j’interviens
+        </Fade>
+        <div style={{ position: "relative", marginTop: 46 * u }}>
+          {/* The red line joining the three stations. */}
+          <div style={{ position: "absolute", left: 27 * u, top: 40 * u, width: 10 * u, height: (ROW_H[0] + ROW_H[1]) * u * lineTo, borderRadius: 99, background: C.red, boxShadow: `0 0 ${24 * u}px rgba(231,106,93,.5)` }} />
+          {ZONES.map((z, i) => {
+            const p = interpolate(f, [rowAt(i), rowAt(i) + 16], [0, 1], { ...clamp, easing: pop });
+            return (
+              <div key={z.where} style={{ position: "relative", display: "flex", alignItems: "flex-start", gap: 34 * u, height: ROW_H[i] * u }}>
+                <div style={{ flex: "none", width: 64 * u, height: 64 * u, marginTop: 8 * u, borderRadius: "50%", background: C.white, border: `${12 * u}px solid ${C.red}`, boxSizing: "border-box", scale: p, boxShadow: "0 8px 20px rgba(17,22,49,.18)" }} />
+                <Fade at={rowAt(i) + 4} out={out} style={{ flex: 1 }}>
+                  <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 58 * u, lineHeight: 1.04, letterSpacing: "-0.03em", color: INK }}>{z.where}</div>
+                  <div style={{ fontFamily: BODY, fontWeight: 600, fontSize: 38 * u, lineHeight: 1.25, color: C.muted, marginTop: 10 * u }}>{z.what}</div>
+                </Fade>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 /** Down the canal, under the bridge, into the dark. */
 const SceneDive: React.FC = () => {
   const f = useCurrentFrame();
@@ -418,14 +477,9 @@ const SceneDive: React.FC = () => {
       <AbsoluteFill style={{ opacity: bassinOut }}>
         <Pan src={bassin} pan={[40, 40]} zoom={[1, 1]} dur={dur} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: PAPER, opacity: interpolate(f, [104, dur - 4], [0, 1], clamp) }} />
-      <Pitch
-        at={12}
-        out={112}
-        kicker="Où vous voulez"
-        title={<>En présentiel<br />ou à distance</>}
-        sub="À Fréjus, à Saint-Raphaël ou en visio"
-      />
+      <AbsoluteFill style={{ background: PAPER, opacity: interpolate(f, [104, dur - 4], [0, 0.55], clamp) }} />
+      <AbsoluteFill style={{ background: PAPER, opacity: interpolate(f, [dur - 40, dur - 4], [0, 1], clamp) }} />
+      <Zones at={12} out={dur - 46} />
     </AbsoluteFill>
   );
 };
@@ -499,7 +553,7 @@ const SceneAntony: React.FC = () => {
         <Fade at={L + 86} style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 58 * u, lineHeight: 1.15, letterSpacing: "-0.02em", color: INK }}>
           Votre formateur d’anglais
           <br />
-          <span style={{ color: C.red }}>à Saint-Raphaël et Fréjus</span>
+          <span style={{ color: C.red }}>en présentiel et à distance</span>
         </Fade>
       </div>
     </AbsoluteFill>
@@ -597,14 +651,14 @@ const Cross: React.FC<{ dur: number; inF?: number; outF?: number; children: Reac
 const VOICE: [number, number, number][] = [
   [0.0, 7.71, 0.4], // Hello, I'm Antony Addy. Dès janvier 2027…
   [7.71, 10.57, 8.2], // Nouveau : des cours d'anglais en petits groupes.
-  [10.57, 14.81, 12.6], // Pour les entreprises…
+  [10.57, 13.26, 12.6], // Pour les entreprises, des formations sur mesure. ("directement dans vos locaux" cut: in-company lessons are in person only near Fréjus)
   [14.81, 19.18, 18.4], // Particuliers, étudiants, cadres et dirigeants : chacun son programme. (exam names cut)
-  [26.7, 32.75, 29.6], // Je suis britannique… Formateur Professionnel d'Adultes.
-  [32.75, 34.5, 35.83], // Mes stagiaires en parlent mieux que moi.
-  [34.5, 35.51, 42.83], // Votre anglais.
-  [35.51, 36.55, 43.88], // Votre rythme.
-  [36.55, 37.71, 44.93], // Vos objectifs.
-  [37.71, 48.93, 48.53], // Intéressé ? … antonyaddy.com … 06 49 82 98 26. See you soon!
+  [26.7, 32.75, 29.6 + Z / 30], // Je suis britannique… Formateur Professionnel d'Adultes.
+  [32.75, 34.5, 35.83 + Z / 30], // Mes stagiaires en parlent mieux que moi.
+  [34.5, 35.51, 42.83 + Z / 30], // Votre anglais.
+  [35.51, 36.55, 43.88 + Z / 30], // Votre rythme.
+  [36.55, 37.71, 44.93 + Z / 30], // Vos objectifs.
+  [37.71, 48.93, 48.53 + Z / 30], // Intéressé ? … antonyaddy.com … 06 49 82 98 26. See you soon!
 ];
 const Voiceover: React.FC = () => {
   const { fps } = useVideoConfig();
@@ -661,7 +715,7 @@ export const FilmReel: React.FC = () => (
     </Sequence>
     <Sequence from={S.mark[0]} durationInFrames={S.mark[1]}>
       <Cross dur={S.mark[1]} inF={30}>
-        <Mark />
+        <Mark places="Fréjus · Saint-Raphaël · Toulon–Nice · à distance" />
       </Cross>
     </Sequence>
     {/* Dès janvier 2027, pinned at the top through the photo scenes. */}
