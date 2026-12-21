@@ -79,7 +79,8 @@ const number = () => (process.env.WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
 function waUrl(context: string): string | null {
   const n = number();
   if (!n) return null;
-  const text = MESSAGES[context] ?? MESSAGES.default;
+  // Own keys only: "constructor" or "toString" must not resolve to Object's.
+  const text = Object.prototype.hasOwnProperty.call(MESSAGES, context) ? MESSAGES[context] : MESSAGES.default;
   return `https://wa.me/${n}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
 

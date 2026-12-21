@@ -1,38 +1,21 @@
+import { memo, useCallback, useRef } from "react";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
 
-import { useEffect, useState, memo } from "react";
-
-// Optimized with passive listener and RAF throttling for better scroll performance
+/** Thin bar at the very top of every page, filling as the page scrolls. */
 export const ScrollProgressBar = memo(() => {
-  const [scroll, setScroll] = useState(0);
-  
-  useEffect(() => {
-    let ticking = false;
-    
-    const updateProgress = () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        setScroll((window.scrollY / total) * 100);
-      }
-      ticking = false;
-    };
-    
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(updateProgress);
-        ticking = true;
-      }
-    };
-    
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+  const ref = useRef<HTMLDivElement>(null);
+  const setValue = useCallback((percent: number) => {
+    ref.current?.setAttribute("aria-valuenow", String(percent));
   }, []);
-  
+  useScrollProgress(ref, setValue);
+
   return (
-    <div 
-      className="fixed top-0 left-0 z-[60] h-0.5 bg-accent will-change-[width]"
-      style={{ width: `${scroll}%` }} 
+    <div
+      ref={ref}
+      className="fixed top-0 left-0 z-[60] h-0.5 bg-accent"
+      style={{ width: "0%" }}
       role="progressbar"
-      aria-valuenow={Math.round(scroll)}
+      aria-valuenow={0}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label="Progression de lecture"

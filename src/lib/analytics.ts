@@ -16,6 +16,15 @@ type EventParams = {
 };
 
 /**
+ * Whether an analytics provider is connected. While false, trackEvent is a
+ * no-op and the work that only feeds it is skipped too: the web-vitals module
+ * is not downloaded (src/main.tsx) and the scroll-depth listeners are not
+ * attached (src/hooks/useScrollTracking.ts). Set it to true in the same change
+ * that connects a provider in trackEvent below.
+ */
+export const ANALYTICS_ENABLED = false;
+
+/**
  * Track a custom event.
  *
  * The site has no analytics provider (Umami was removed in October 2026, by

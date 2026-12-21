@@ -8,10 +8,10 @@ Static site: every route is prerendered at build time and served as HTML, so sea
 
 - **Vite** + **React 18** + **TypeScript**
 - **vite-react-ssg** — static generation, one HTML file per route
-- **Tailwind CSS** + **shadcn/ui** (Radix primitives)
+- **Tailwind CSS**, with the site's own component classes and primitives (see Design system below)
 - **react-helmet-async** — per-page title, meta description, canonical, Open Graph
-- **i18next** — French/English copy
-- **Vercel edge functions** — contact form (`api/send-contact-email.ts`, emails via Resend) the WhatsApp link (`api/whatsapp.ts`) and the Fluentory Instagram feed (`api/instagram.ts`, token renewed weekly by `api/instagram-refresh.ts`). No database.
+- **`src/i18n`** — a small typed lookup of the French UI strings in `fr.json` (the site is French-only)
+- **Vercel edge functions** — contact form (`api/send-contact-email.ts`, emails via Resend), the placement test results (`api/send-test-result.ts`), the WhatsApp link (`api/whatsapp.ts`) and the Fluentory Instagram feed (`api/instagram.ts`, token renewed weekly by `api/instagram-refresh.ts`). No database.
 - Deployed on **Vercel**
 
 ## Design system

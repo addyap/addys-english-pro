@@ -61,9 +61,14 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
       output: isSsrBuild
         ? {}
         : {
-            manualChunks: {
-              "react-vendor": ["react", "react-dom"],
-              router: ["react-router-dom"],
+            // Long-lived vendor chunks that survive deploys in the browser
+            // cache. The object form ({ "react-vendor": ["react", "react-dom"] })
+            // emitted an empty react-vendor chunk and put React inside
+            // "router"; matching on the module path puts each package where
+            // it is meant to go.
+            manualChunks(id: string) {
+              if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return "react-vendor";
+              if (/[\\/]node_modules[\\/](react-router|react-router-dom|@remix-run[\\/]router)[\\/]/.test(id)) return "router";
             },
           },
     },

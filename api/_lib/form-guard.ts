@@ -62,6 +62,14 @@ function secret(): string | null {
   return process.env.FORM_SECRET || process.env.RESEND_API_KEY || null;
 }
 
+/** Constant-time comparison, so response timing reveals nothing about a valid signature. */
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 async function hmac(text: string): Promise<string> {
   const key = await crypto.subtle.importKey(
     "raw", enc.encode(`form-guard:${secret()}`), { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
@@ -98,7 +106,7 @@ export async function verifySolution(p: unknown): Promise<PowResult> {
   if (!s || typeof s.salt !== "string" || typeof s.challenge !== "string" ||
       typeof s.signature !== "string" || typeof s.number !== "number") return "missing";
 
-  if ((await hmac(s.challenge)) !== s.signature) return "invalid";
+  if (!safeEqual(await hmac(s.challenge), s.signature)) return "invalid";
   if ((await sha256(s.salt + s.number)) !== s.challenge) return "invalid";
 
   const issuedAt = Number(s.salt.split(".")[0]);

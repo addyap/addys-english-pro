@@ -4,7 +4,6 @@ import { Outlet } from "react-router-dom";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import DiagnosticsPanel from "./components/DiagnosticsPanel";
 import OfflineBanner from "./components/OfflineBanner";
-import A11yProvider from "./components/A11yProvider";
 import ScrollToTop from "./components/ScrollToTop";
 import PrefetchRoutes from "./components/PrefetchRoutes";
 import Layout from "./components/Layout";
@@ -34,15 +33,16 @@ export const AppShell = () => (
     {/* React Query, the tooltip provider and both toasters (Radix + Sonner)
         used to wrap the app here; nothing called them, so they were ~60 KB of
         dead JS on every page. Re-add a provider when a feature needs it. */}
-    <A11yProvider>
-      <ScrollToTop />
-      <PrefetchRoutes />
-      <DiagnosticsPanel />
-      <OfflineBanner />
-      <Suspense fallback={<PageLoader />}>
-        <Outlet />
-      </Suspense>
-    </A11yProvider>
+    {/* An A11yProvider wrapped this too. It set a CSS variable and a class
+        that no stylesheet read: reduced motion is a media query in
+        index.css, and <html lang> comes from each page's SEOHead. */}
+    <ScrollToTop />
+    <PrefetchRoutes />
+    <DiagnosticsPanel />
+    <OfflineBanner />
+    <Suspense fallback={<PageLoader />}>
+      <Outlet />
+    </Suspense>
   </AppErrorBoundary>
 );
 

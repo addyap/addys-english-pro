@@ -1,16 +1,5 @@
 
 import React, { useRef } from 'react';
-import DOMPurify from 'dompurify';
-
-// DOMPurify in Node SSG mode (no window) exports a factory function instead
-// of an object with .sanitize. Article content is trusted (authored in the
-// repo, no user input), so during SSG we pass it through unchanged; the
-// browser still re-sanitises after hydration.
-const dpAny = DOMPurify as unknown as { sanitize?: (html: string) => string };
-const sanitize: (html: string) => string =
-  typeof window !== 'undefined' && typeof dpAny.sanitize === 'function'
-    ? (html) => dpAny.sanitize!(html)
-    : (html) => html;
 import { useParams, useLoaderData, Link } from 'react-router-dom';
 import { ArrowLeft, BookOpen, GraduationCap, ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
@@ -18,7 +7,7 @@ import ReadingProgress from '../components/ReadingProgress';
 import CtaBand from '@/components/site/CtaBand';
 import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import SocialShare from '../components/SocialShare';
-import { EXPERIENCE_FLOOR, parisDateTime } from '@/lib/utils';
+import { EXPERIENCE_FLOOR, formatDateFR, parisDateTime } from '@/lib/utils';
 import { ArticleSchema } from '@/lib/seo/structuredData';
 import { BUSINESS_NAME } from '@/lib/seo/business';
 import { useScrollTracking } from '@/hooks/useScrollTracking';
@@ -107,7 +96,7 @@ const BlogArticle = () => {
               <h1 className="h1 mt-4 sm:pr-36">{article.title}</h1>
               <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm body-muted">
                 <time dateTime={article.date}>
-                  {new Date(article.date).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}
+                  {formatDateFR(article.date)}
                 </time>
                 <Link to="/qui-je-suis" className="text-ink hover:underline">{article.author}</Link>
                 <span>{article.readTime} de lecture</span>
@@ -137,7 +126,12 @@ const BlogArticle = () => {
             <div className="container-narrow py-12 sm:py-16">
               <div
                 className="prose prose-lg max-w-none text-[hsl(var(--ink-soft))] prose-headings:font-heading prose-headings:tracking-tight prose-headings:text-ink prose-strong:text-ink prose-a:text-[hsl(var(--red-deep))] prose-blockquote:border-l-signal prose-li:marker:text-signal"
-                dangerouslySetInnerHTML={{ __html: sanitize(article.content) }}
+                // Article bodies are HTML written in this repository
+                // (src/data/*BlogPosts.ts) and baked in at build time: no
+                // visitor input reaches them. DOMPurify used to run here in the
+                // browser only, so the prerendered page was never sanitised and
+                // it changed none of the articles: ~8 KB gzipped for nothing.
+                dangerouslySetInnerHTML={{ __html: article.content }}
               />
 
               {/* Practice section: internal linking */}
