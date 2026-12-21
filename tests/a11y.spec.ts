@@ -26,7 +26,8 @@ async function checkA11y(page: Page, path: string, open?: (page: Page) => Promis
 
 // One page per template: home, contact form, about, offers, blog index,
 // blog article, assessment, audience landing, city landing, resources,
-// testimonials, thank-you, websites landing.
+// testimonials, thank-you. (The old websites pages now redirect to
+// thevitrine.fr, see vercel.json, so they are no longer this site's to check.)
 for (const path of [
   "/",
   "/contact",
@@ -41,9 +42,6 @@ for (const path of [
   "/video/formations-anglais-2027",
   "/temoignages",
   "/thank-you?sujet=anglais",
-  "/creation-site-web-multilingue",
-  "/en/multilingual-websites",
-  "/creation-site-web-frejus",
 ]) {
   test(`${path} passes axe`, async ({ page }) => { await checkA11y(page, path); });
   test(`${path} passes axe on a phone`, async ({ page }) => {
