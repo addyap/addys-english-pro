@@ -78,18 +78,28 @@ Measured before any change, on the same machine.
 Lighthouse was not run: its scores on this sandbox would not be comparable
 with production. Run `LH_URL=… npm run lighthouse` on the Vercel preview.
 
-## Not changed, needs a decision
+## Second pass: the items left open
 
-| # | Sev | Finding | Recommendation |
+The first pass left eight items (A–H) for a decision. All were then worked
+through in order of priority; this is the outcome.
+
+| # | Sev | Finding | Outcome |
 |---|---|---|---|
-| A | High (advisory) | **react-router 6.x advisories** (open redirect via `\`/tab in `<Link>`/`redirect()`, ReDoS in `matchPath`, SSR error deserialisation). No 6.x fix exists. Exposure here is low: navigation targets are hard-coded or come from a fixed map (`VoiceAssistant`), and there is no server-side React Router. | Plan a move to React Router 7 once `vite-react-ssg` supports it; it is a major upgrade and needs its own branch and test pass. |
-| B | Medium | `@tailwindcss/typography` pulls a vulnerable `postcss-selector-parser` (build time only, needs a malicious stylesheet). `npm audit fix --force` would *downgrade* the plugin. | Wait for an upstream release; do not force. |
-| C | Medium | Two animated WebPs are 769 KB (roundel) and 719 KB (About logo). They load lazily, on idle, only on screens wide enough, never with reduced motion or Save-Data, so the impact is already contained. | Re-encode with a lower quality or fewer frames if the look survives it; that is a visual call. |
-| D | Low | `@tailwindcss/typography` + `tailwindcss-animate`: the animate plugin is used only through `duration-*`. | Leave; removing it saves almost nothing and risks transition changes. |
-| E | Low | `RemembranceBanner` (expired 11 Nov) and the Christmas theme (expires 2 Jan) ship all year. | After 2 January, follow the removal note at the top of `ChristmasTheme.tsx`; update `RemembranceBanner` dates before next November. |
-| F | Low | The a11y spec tests four paths that redirect to thevitrine.fr, i.e. another site. | Drop them from `tests/a11y.spec.ts` (and test that site in its own repo). |
-| G | Low | `index.html` carries ~1.5 KB of developer comments into every page. | Optional: strip HTML comments at build time. |
-| H | Info | `docs/bundle-optimization.md` describes an older stack (Framer Motion, Radix, React.lazy). | Rewrite or delete. |
+| A | High (advisory) | **react-router 6.x advisories** (open redirect via `\`/tab in `<Link>`/`redirect()`, ReDoS in `matchPath`, SSR error deserialisation). No 6.x fix exists. | **Blocked upstream, not changed.** `vite-react-ssg` 0.9.3 (the latest) requires `react-router-dom` ^6.14 and imports `react-router-dom/server.js`, which React Router 7 no longer exports, so the build cannot run on 7. None of the advisories is reachable here: every navigation target is hard-coded or comes from a fixed map, route patterns are fixed, and there is no React Router server. Revisit when `vite-react-ssg` supports 7. These are the 3 remaining `npm audit` entries (all one chain). |
+| B | Medium | `@tailwindcss/typography` pulls a vulnerable `postcss-selector-parser`. | **Fixed** with an `overrides` entry in `package.json` (`^6.1.6`, same major). The built CSS is byte-identical. |
+| C | Medium | Two animated WebPs: 769 KB (roundel) and 719 KB (About logo). | **About logo re-encoded: 719 → 494 KB (−31 %)** from the original lossless frames (`img2webp -lossy -q 50 -m 6 -min_size`, same 800×420 canvas, 73 frames, timing and single loop). Against the source frames it is *closer* than the old file (mean PSNR 40.4 → 42.5 dB, worst frame 30.4 → 35.9 dB; SSIM 0.968 → 0.979), and side by side it looks the same. `video/blender/make-logo-web.sh` now uses these settings. **Roundel left as is:** re-encoding saved 0 % at the same quality and only 5 % with visible loss. |
+| D | Low | `tailwindcss-animate` used only through `duration-*`. | Left as is (saves almost nothing, risks transition changes). |
+| E | Low | Remembrance band had fixed 2025 dates; Christmas theme ships until removed. | **Remembrance fixed:** the dates are now worked out every year (`src/lib/remembrance.ts`, second Sunday of November to Armistice Day, whichever comes first), with unit tests for 2025–2029 and a browser check at mocked dates in 2026 (8–11 Nov) and 2027 (11–14 Nov). **Christmas:** still live until 2 January, so it is not removed now; a reminder is scheduled for 2 January 2027 to remove it following the note in `ChristmasTheme.tsx`. |
+| F | Low | The a11y spec tested three paths that redirect to thevitrine.fr. | **Fixed:** removed from `tests/a11y.spec.ts`. The Playwright suite now runs 40/40 here. |
+| G | Low | `index.html` put ~1.5 KB of developer comments into every page. | **Fixed:** a small build plugin in `vite.config.ts` strips them from the template only (React's hydration markers are added later and kept). About 0.8 KB less gzip per page (e.g. home 16.3 → 15.6 KB, contact 10.2 → 9.4 KB). The source keeps its comments. |
+| H | Info | `docs/bundle-optimization.md` described an older stack. | **Rewritten** to describe the current build, chunks, assets and checks. |
+
+Verification after the second pass: type-check (app, root, node), ESLint
+(0 warnings), unit tests 29/29, build (41 pages), `npm run audit` 0 errors /
+0 warnings, Playwright 40/40, link check (47 pages, 0 broken), every route
+hydrates with no error in America/Los_Angeles and Europe/Paris, the About
+logo animation loads (800×420), and screenshots of 10 pages on desktop and
+phone are pixel-identical to the baseline build.
 
 ## Checked and fine
 
