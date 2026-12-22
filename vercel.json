@@ -13,6 +13,8 @@
     { "source": "/mock-test", "destination": "/toeic/mock-test", "permanent": true },
     { "source": "/listening-reading", "destination": "/toeic/listening-reading", "permanent": true },
     { "source": "/progress", "destination": "/toeic/progress", "permanent": true },
+    { "source": "/terms", "destination": "/toeic/terms", "permanent": true },
+    { "source": "/toeic/study-tips/speaking-writing-guide", "destination": "/toeic/study-tips", "permanent": true },
     { "source": "/cours-anglais-saint-raphael", "destination": "/cours-anglais-frejus-saint-raphael", "permanent": true },
     { "source": "/video/formations-anglais-2027.mp4", "destination": "/video/formations-anglais-film.mp4", "permanent": true },
     { "source": "/video/formations-anglais-2027.webp", "destination": "/video/formations-anglais-film.webp", "permanent": true },
