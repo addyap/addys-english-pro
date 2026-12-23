@@ -12,6 +12,7 @@ it only serves the files rendered into `../public/video/`.
 | One 9:16 clip per blog post and city page | Remotion, `src/social/` | `out/social/` |
 | 3D Formations roundel loop | Blender, `blender/` | `../public/video/roundel-3d.{mp4,webp}` (closing band on every commercial page) |
 | 3D antony addy logo sting (`Logo-Sting-*`) | Blender (`blender/build_logo.py`, `make-logo-video.sh`) + Remotion (`src/promo/LogoSting.tsx`) | `out/logo/`: 16:9, 1:1 and 9:16, 6 s; `make-logo-web.sh` → `../public/brand/antony-addy-logo-3d{,-still}.webp` (About page) |
+| The 2027 silk reel (`Promo-Silk`, 9:16, 41 s) | Blender (`blender/silk.py`, `make-silk.sh`) + Remotion (`src/promo/SilkReel.tsx`) + original score (`sfx/silk_score.py`) | `out/promo/silk-2027.mp4` and its cover, for Reels, Stories and Shorts |
 
 The steps come from `../src/data/trainingSteps.ts` (also used by the home
 page), the articles from `../src/data/*BlogPosts.ts`, the cities from
@@ -78,6 +79,19 @@ headless Chrome is being blocked (often a macOS prompt about it). Use your
 installed Chrome instead:
 `REMOTION_BROWSER="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run render -- posts`
 (or `--browser-executable=...` with `npx remotion still`).
+
+## Silk reel
+
+```sh
+blender/make-silk.sh                               # 3D shots → blender/silk/ (about an hour on an M3; resumable)
+blender -b -P sfx/silk_score.py                    # the music → sfx/silk-score.wav
+npx remotion render Promo-Silk out/promo/silk-2027.mp4 --crf=16 --color-space=bt709
+npx remotion still Promo-Silk-Cover out/promo/silk-2027-cover.png
+```
+
+Every cut falls on a beat (72 bpm, 25 frames): move a scene and the score's
+chord list has to move with it. Most of the text is in `SilkReel.tsx`; "2027"
+and the three facts on the ribbon are 3D text in `silk.py`.
 
 ## Blender roundel
 
