@@ -9,13 +9,13 @@ const CoursAnglaisDistance = () => (
     launchFilm
     filmVariant="remote"
     seo={{
-      title: "Cours d'anglais à distance, en visio avec un formateur",
-      description: "Cours d'anglais en visio, en direct avec un formateur britannique certifié FPA. Individuel ou petit groupe, partout en France et à l'étranger, à vos horaires.",
+      title: "Cours d'anglais à distance et en ligne, en visio en direct",
+      description: "Cours particuliers d'anglais en ligne, en visio et en direct avec un formateur britannique certifié FPA, partout en France. Individuel ou petit groupe.",
       canonical: "https://www.antonyaddy.com/cours-anglais-a-distance",
       image: "/og/cours-anglais-a-distance.jpg",
     }}
     h1="Cours d'anglais à distance, en direct avec votre formateur"
-    sub="Des séances en visio, en tête-à-tête ou en petit groupe, avec un formateur britannique certifié. Pas une application ni des vidéos enregistrées : une vraie personne, qui vous fait parler, vous corrige et adapte chaque séance à vos objectifs. Où que vous soyez."
+    sub="Des séances en visio, en tête-à-tête ou en petit groupe, avec un formateur britannique certifié. Pas une application ni des vidéos enregistrées : une vraie personne, qui vous fait parler, vous corrige et adapte chaque séance à vos objectifs. À distance partout en France ; en présentiel à Fréjus et Saint-Raphaël, et pour les centres de formation et écoles de Toulon à Nice."
     pourQui="La distance convient à tous ceux pour qui se déplacer est le vrai frein : professionnels aux agendas chargés, équipes réparties sur plusieurs sites, indépendants, expatriés ou futurs expatriés, parents qui n'ont qu'une heure le soir. J'accompagne à distance des apprenants partout en France et à l'étranger, de la reprise en douceur au niveau avancé, ainsi que des candidats au TOEIC, au Linguaskill ou aux examens Cambridge."
     comment={[
       "Tout commence par un premier échange gratuit en visio : votre niveau, vos objectifs, les situations où l'anglais vous manque (réunions, appels, emails, entretiens, voyages). Vous pouvez aussi passer le test de positionnement en ligne avant, pour avoir un premier repère.",
@@ -33,6 +33,8 @@ const CoursAnglaisDistance = () => (
     ]}
     faqs={[
       { q: "Les cours à distance sont-ils aussi efficaces qu'en présentiel ?", a: "Oui, pour l'essentiel de ce qui fait progresser : parler, être corrigé, recommencer. La visio a même des avantages : supports partagés à l'écran, aucun temps perdu en trajet, et une régularité plus facile à tenir. Si vous êtes à Fréjus, Saint-Raphaël ou alentour, on peut aussi combiner les deux." },
+      { q: "En quoi est-ce différent d'un cours d'anglais en ligne classique ?", a: "Beaucoup de cours en ligne sont des vidéos enregistrées ou une application : vous apprenez seul, sans personne pour vous faire parler. Ici, chaque séance se fait en direct avec moi : vous parlez dès la première minute, je vous corrige et je reprends ce qui bloque d'une séance à l'autre. Les plateformes Fluentory servent à pratiquer entre deux séances, pas à les remplacer." },
+      { q: "Comment se passe un cours particulier d'anglais en visio ?", a: "La séance se fait en tête-à-tête, à l'horaire qui vous convient. On part de vos situations réelles : une réunion à préparer, un entretien, des emails, un voyage. Je partage les supports à l'écran et vous les gardez ensuite. La durée, le rythme et le nombre de séances sont fixés ensemble, avec un devis après le premier échange, gratuit." },
       { q: "De quoi ai-je besoin ?", a: "D'une connexion internet correcte et d'un ordinateur, d'une tablette ou d'un téléphone équipé d'un micro. Un casque ou des écouteurs améliorent nettement le confort. Je vous envoie le lien de chaque séance ; aucune installation compliquée." },
       { q: "Puis-je suivre les cours depuis l'étranger ?", a: "Oui. J'accompagne des apprenants partout en France et à l'étranger ; on cale simplement les séances en tenant compte du décalage horaire." },
       { q: "Mon entreprise peut-elle financer une formation à distance ?", a: "Oui. En tant qu'organisme de formation déclaré, je fournis une convention de formation à votre employeur, exactement comme en présentiel. Pour utiliser un CPF, un OPCO ou France Travail, je forme aussi via l'Association ITEC, organisme certifié Qualiopi (formation « Anglais professionnel », certification CLOE) : parlons-en au premier échange." },
