@@ -304,10 +304,12 @@ GAP = 7.4  # distance between two phrases
 
 
 def shot_phrases():
-    """The ribbon threads through three English sentences; the camera follows it down."""
+    """The ribbon threads behind three facts about the courses; the camera follows it down."""
     navy = principled("Lacquer", "#0c1230", Roughness=0.38, Specular_IOR_Level=0.35)
-    for i, p in enumerate(("Let’s get\nstarted.", "Could we\nmeet on\nTuesday?", "Any\nquestions?")):
-        o = text(p, (0.98, 0.9, 0.8)[i], navy, (0, 0, -GAP * i + 0.55), depth=0.1, bevel=0.022)
+    for i, p in enumerate(("Tous\nniveaux", "Anglais\npro", "Examens")):
+        o = text(p, 1.15, navy, (0, 0, -GAP * i + 0.55), depth=0.1, bevel=0.022)
+        bpy.context.view_layer.update()
+        o.data.size *= min(1, 3.4 / o.dimensions.x)  # the frame is ~4 units wide here
         o.rotation_euler.x = math.pi / 2
     bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 2.2, -8), rotation=(math.pi / 2, 0, 0))
     bpy.context.object.data.materials.append(principled("Wall", PAPER, Roughness=0.9))

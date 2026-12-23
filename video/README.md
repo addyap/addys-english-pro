@@ -90,8 +90,8 @@ npx remotion still Promo-Silk-Cover out/promo/silk-2027-cover.png
 ```
 
 Every cut falls on a beat (72 bpm, 25 frames): move a scene and the score's
-chord list has to move with it. The French text is in `SilkReel.tsx`; the
-English sentences and "2027" are 3D text in `silk.py`.
+chord list has to move with it. Most of the text is in `SilkReel.tsx`; "2027"
+and the three facts on the ribbon are 3D text in `silk.py`.
 
 ## Blender roundel
 

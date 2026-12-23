@@ -143,10 +143,10 @@ const Reveal: React.FC = () => {
   );
 };
 
-const SITUATIONS = [
-  { at: 16, out: 54, text: "Ouvrir une réunion" },
-  { at: 90, out: 129, text: "Caler un rendez-vous" },
-  { at: 165, out: 400, text: "Conclure une présentation" },
+const FACTS = [
+  { at: 16, out: 54, text: "De A1 à C1" },
+  { at: 90, out: 129, text: "Réunions, appels, emails, présentations" },
+  { at: 165, out: 400, text: "TOEIC, Cambridge, Linguaskill, CLOE" },
 ];
 
 const Phrases: React.FC = () => {
@@ -155,10 +155,10 @@ const Phrases: React.FC = () => {
   return (
     <AbsoluteFill>
       <Clip src={phrases} />
-      {SITUATIONS.map((s) => (
+      {FACTS.map((s) => (
         <Leave key={s.text} out={s.out} style={{ top: 1330 * u }}>
           <Line at={s.at}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 20 * u, padding: `${24 * u}px ${44 * u}px`, borderRadius: 999, background: "rgba(255,255,255,.96)", boxShadow: "0 18px 50px rgba(17,22,49,.2)", fontFamily: BODY, fontWeight: 600, fontSize: 46 * u, color: C.ink, letterSpacing: "-0.01em" }}>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 20 * u, padding: `${24 * u}px ${44 * u}px`, borderRadius: 999, background: "rgba(255,255,255,.96)", boxShadow: "0 18px 50px rgba(17,22,49,.2)", fontFamily: BODY, fontWeight: 600, fontSize: 41 * u, whiteSpace: "nowrap", color: C.ink, letterSpacing: "-0.01em" }}>
               <span style={{ width: 28 * u, height: 28 * u, borderRadius: "50%", border: `${7 * u}px solid ${C.red}`, boxSizing: "border-box", scale: interpolate(f, [s.at + 8, s.at + 24], [0, 1], { ...clamp, easing: Easing.out(Easing.back(2)) }) }} />
               {s.text}
             </span>
