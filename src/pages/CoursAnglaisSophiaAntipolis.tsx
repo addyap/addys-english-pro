@@ -1,6 +1,7 @@
 import React from 'react';
 import CityLandingPage from '@/components/pages/CityLandingPage';
 import { EXPERIENCE_FLOOR } from '@/lib/utils';
+import { CPF_ANSWER } from '@/data/funding';
 
 const OTHER_CITIES = [
   { name: 'Fréjus · Saint-Raphaël', path: '/cours-anglais-frejus-saint-raphael' },
@@ -13,8 +14,8 @@ const CoursAnglaisSophiaAntipolis = () => (
   <CityLandingPage
     remote
     seo={{
-      title: "Cours d'anglais Sophia Antipolis",
-      description: "Formations d'anglais sur mesure en visio pour les équipes tech et les professionnels internationaux de Sophia Antipolis. Convention de formation.",
+      title: "Cours d'anglais Sophia Antipolis : formation en entreprise",
+      description: "Cours et formations d'anglais en visio pour les équipes tech de Sophia Antipolis, avec un formateur britannique certifié FPA. Convention, CPF ou OPCO.",
       canonical: "https://www.antonyaddy.com/cours-anglais-sophia-antipolis",
       image: "/og/cours-anglais-sophia-antipolis.jpg",
       geoRegion: "FR-06",
@@ -39,6 +40,8 @@ const CoursAnglaisSophiaAntipolis = () => (
     faqs={[
       { q: "Travaillez-vous avec des équipes tech / R&D ?", a: "Oui, c'est une grande partie de mon activité sur Sophia. Standups, présentations techniques, communication écrite (specs, docs, code review) — j'adapte le contenu à votre stack et à vos process." },
       { q: "Formats possibles pour une équipe internationale ?", a: "Sessions individuelles ou ateliers collectifs, en visio : idéal pour les équipes mixtes France / autres pays. Convention de formation classique." },
+      { q: "Proposez-vous des cours individuels ?", a: "Oui : des cours particuliers en visio pour un manager, un ingénieur ou un chef de projet, à des horaires qui s'insèrent dans la journée de travail. Le programme part de vos réunions, présentations et écrits réels." },
+      { q: "Ma formation peut-elle être financée ?", a: CPF_ANSWER },
       { q: "Intervention dans nos locaux ?", a: "Les formations pour les entreprises de Sophia Antipolis se font en visio. En présentiel, j'interviens pour les centres de formation et les écoles privées." },
     ]}
     otherCities={OTHER_CITIES}

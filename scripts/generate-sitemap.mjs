@@ -60,10 +60,10 @@ const staticRoutes = [
 
   // City landing pages
   { path: "/cours-anglais-frejus-saint-raphael", lastmod: "2026-12-23" },
-  { path: "/cours-anglais-nice", lastmod: "2026-12-14" },
+  { path: "/cours-anglais-nice", lastmod: "2026-12-23" },
   { path: "/cours-anglais-cannes", lastmod: "2026-12-23" },
-  { path: "/cours-anglais-antibes", lastmod: "2026-12-14" },
-  { path: "/cours-anglais-sophia-antipolis", lastmod: "2026-12-14" },
+  { path: "/cours-anglais-antibes", lastmod: "2026-12-23" },
+  { path: "/cours-anglais-sophia-antipolis", lastmod: "2026-12-23" },
 
   // Free resources
   { path: "/test-de-positionnement", lastmod: "2026-12-09" },
