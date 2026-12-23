@@ -59,7 +59,7 @@ const staticRoutes = [
   { path: "/video/formations-anglais-2027", lastmod: "2026-12-20" },
 
   // City landing pages
-  { path: "/cours-anglais-frejus-saint-raphael", lastmod: "2026-12-12" },
+  { path: "/cours-anglais-frejus-saint-raphael", lastmod: "2026-12-23" },
   { path: "/cours-anglais-nice", lastmod: "2026-12-14" },
   { path: "/cours-anglais-cannes", lastmod: "2026-12-14" },
   { path: "/cours-anglais-antibes", lastmod: "2026-12-14" },
