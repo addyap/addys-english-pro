@@ -53,7 +53,7 @@ const staticRoutes = [
   // Sector pages
   { path: "/anglais-nautisme-yachting", lastmod: "2026-12-17" },
   { path: "/anglais-hotellerie-tourisme", lastmod: "2026-12-17" },
-  { path: "/cours-anglais-a-distance", lastmod: "2026-12-14" },
+  { path: "/cours-anglais-a-distance", lastmod: "2026-12-23" },
   { path: "/cours-anglais-petit-groupe", lastmod: "2026-12-12" },
   // The launch film's watch page (Google indexes a video only on its own page)
   { path: "/video/formations-anglais-2027", lastmod: "2026-12-20" },
