@@ -15,3 +15,6 @@ blender/flag-union/
 blender/flag-england/
 
 blender/logo-frames/
+
+# Silk reel frames (blender/make-silk.sh)
+blender/silk-frames/
