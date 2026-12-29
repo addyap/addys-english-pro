@@ -18,3 +18,6 @@ blender/logo-frames/
 
 # Silk reel frames (blender/make-silk.sh)
 blender/silk-frames/
+
+# Departure reel frames (blender/make-tube.sh)
+blender/tube-frames/
