@@ -13,6 +13,7 @@ it only serves the files rendered into `../public/video/`.
 | 3D Formations roundel loop | Blender, `blender/` | `../public/video/roundel-3d.{mp4,webp}` (closing band on every commercial page) |
 | 3D antony addy logo sting (`Logo-Sting-*`) | Blender (`blender/build_logo.py`, `make-logo-video.sh`) + Remotion (`src/promo/LogoSting.tsx`) | `out/logo/`: 16:9, 1:1 and 9:16, 6 s; `make-logo-web.sh` → `../public/brand/antony-addy-logo-3d{,-still}.webp` (About page) |
 | The 2027 silk reel (`Promo-Silk`, 9:16, 41 s) | Blender (`blender/silk.py`, `make-silk.sh`) + Remotion (`src/promo/SilkReel.tsx`) + original score (`sfx/silk_score.py`) | `out/promo/silk-2027.mp4` and its cover, for Reels, Stories and Shorts |
+| The departure reel (`Promo-Depart`, 9:16, 25.5 s) | Blender (`blender/tube.py`, `make-tube.sh`) + Remotion (`src/promo/DepartReel.tsx`) + original score (`sfx/depart_score.py`) | `out/promo/depart-2027.mp4`, for Reels, Stories and Shorts |
 
 The steps come from `../src/data/trainingSteps.ts` (also used by the home
 page), the articles from `../src/data/*BlogPosts.ts`, the cities from
@@ -92,6 +93,17 @@ npx remotion still Promo-Silk-Cover out/promo/silk-2027-cover.png
 Every cut falls on a beat (72 bpm, 25 frames): move a scene and the score's
 chord list has to move with it. Most of the text is in `SilkReel.tsx`; "2027"
 and the three facts on the ribbon are 3D text in `silk.py`.
+
+## Departure reel
+
+```sh
+blender/make-tube.sh                               # 3D shots → blender/tube/ (about 45 min on an M3; resumable)
+blender -b -P sfx/depart_score.py                  # the music → sfx/depart-score.wav
+npx remotion render Promo-Depart out/promo/depart-2027.mp4 --crf=16 --color-space=bt709
+```
+
+If frames slow down from about 3 s to 15 s or more, stop and rerun the script:
+a fresh Blender is fast again.
 
 ## Blender roundel
 
