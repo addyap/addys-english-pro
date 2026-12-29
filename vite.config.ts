@@ -31,7 +31,7 @@ import path from "path";
 process.env.AA_BUILD_TIME ??= String(Date.now());
 
 // index.html carries notes for developers (why the SEO tags live in
-// <SEOHead>, why the Christmas script is temporary...). They are useful in
+// <SEOHead>, why fonts are self-hosted...). They are useful in
 // the source but every visitor downloads them on every page, so drop them
 // from the built template. Runs before Vite injects anything, so only the
 // hand-written template is touched; React's own <!-- --> markers in the
