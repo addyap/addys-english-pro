@@ -5,8 +5,7 @@ import { useEffect, type RefObject } from 'react';
  *
  * Written straight to the element once per animation frame. Both progress
  * bars used to keep this in React state, so every scrolled frame re-rendered
- * a component. Width rather than a transform on purpose: the Christmas theme
- * draws this bar as a striped candy cane, which scaleX would squash.
+ * a component.
  * `onProgress` gets the same percentage, e.g. for aria-valuenow.
  */
 export function useScrollProgress(bar: RefObject<HTMLElement>, onProgress?: (percent: number) => void) {
