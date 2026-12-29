@@ -7,7 +7,6 @@ import { MY_TOOLS, toolHref, toolOpensNewTab } from '@/data/platforms';
 import { ScrollProgressBar } from '@/components/Effects';
 import RemembranceBanner from '@/components/RemembranceBanner';
 import PhoneNumber from '@/components/PhoneNumber';
-import ChristmasTheme from '@/components/ChristmasTheme'; // TEMPORARY: remove after the holidays
 import Breadcrumbs from '@/components/Breadcrumbs';
 import VoiceAssistant from '@/components/VoiceAssistant';
 import { trackEvent } from '@/lib/analytics';
@@ -178,7 +177,6 @@ const Layout = ({ children, breadcrumbTitle, breadcrumbSection }: LayoutProps) =
       </a>
       <ScrollProgressBar />
       <RemembranceBanner />
-      <ChristmasTheme />
 
       <header ref={headerRef} className="sticky top-0 z-header border-b border-[hsl(var(--ink)/.08)] bg-[hsl(var(--paper)/.92)] backdrop-blur-md">
         <div className="container-site flex min-h-[72px] items-center justify-between gap-6 lg:min-h-[80px]">
