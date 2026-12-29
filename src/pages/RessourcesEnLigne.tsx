@@ -34,12 +34,12 @@ const FluentoryFilm = () => {
       playsInline
       controls
       preload="metadata"
-      poster="/fluentory/fluentory-website-intro-poster.webp"
+      poster="/fluentory/fluentory-website-intro-2027-poster.webp"
       width={1280}
       height={720}
       aria-label="Présentation de Fluentory : les 7 plateformes et leur formateur, Antony Addy"
     >
-      <source src="/fluentory/fluentory-website-intro.mp4" type="video/mp4" />
+      <source src="/fluentory/fluentory-website-intro-2027.mp4" type="video/mp4" />
     </video>
   );
 };
@@ -69,7 +69,7 @@ const RessourcesEnLigne = () => {
         title="Fluentory : mes plateformes pour pratiquer l'anglais"
         description="Grammaire, écoute, lecture, TOEIC et CLOE : les plateformes d'anglais d'Antony Addy, formateur certifié FPA. Gratuites pendant le lancement."
         canonicalUrl="https://www.antonyaddy.com/ressources-en-ligne"
-        image="/og/fluentory-og.jpg"
+        image="/og/fluentory-2027-og.jpg"
         imageAlt="Fluentory — English in Context : 7 plateformes gratuites pour progresser en anglais, par Antony Addy."
         imageWidth={1200}
         imageHeight={630}
