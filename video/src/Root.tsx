@@ -7,6 +7,8 @@ import { LIEUX_FRAMES, Lieux } from "./promo/Lieux";
 import { LOGO_STING_FRAMES, LogoSting } from "./promo/LogoSting";
 import { MARKETING_FRAMES, MarketingReel } from "./promo/MarketingReel";
 import { PREMIUM_FRAMES, PremiumReel } from "./promo/PremiumReel";
+import { DEPART_FRAMES, DepartReel } from "./promo/DepartReel";
+import { SILK_FRAMES, SilkCover, SilkReel } from "./promo/SilkReel";
 import { FILM_FRAMES, FilmCover, FilmReel } from "./promo/FilmReel";
 import { PromoIntro, PromoIntroProps, promoIntroFrames, promoIntroSchema } from "./promo/PromoIntro";
 import { SOCIAL_FRAMES, SocialClip, socialClipSchema } from "./social/SocialClip";
@@ -95,6 +97,9 @@ export const RemotionRoot: React.FC = () => (
           />
         )),
       )}
+      <Composition id="Promo-Depart" component={DepartReel} width={1080} height={1920} fps={30} durationInFrames={DEPART_FRAMES} />
+      <Composition id="Promo-Silk" component={SilkReel} width={1080} height={1920} fps={30} durationInFrames={SILK_FRAMES} />
+      <Still id="Promo-Silk-Cover" component={SilkCover} width={1080} height={1920} />
       <Composition id="Promo-Film" component={FilmReel} width={1080} height={1920} fps={30} durationInFrames={FILM_FRAMES} />
       <Still id="Promo-Film-Cover" component={FilmCover} width={1080} height={1920} />
       <Composition id="Promo-Carousel" component={Carousel} durationInFrames={CAROUSEL_SLIDES} fps={30} width={1080} height={1350} />
