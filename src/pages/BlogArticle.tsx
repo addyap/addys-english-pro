@@ -5,6 +5,7 @@ import { ArrowLeft, BookOpen, GraduationCap, ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import ReadingProgress from '../components/ReadingProgress';
 import CtaBand from '@/components/site/CtaBand';
+import AssistantLink from '@/components/AssistantLink';
 import { RoundelBadge3D } from '@/components/site/RoundelBadge3D';
 import SocialShare from '../components/SocialShare';
 import { EXPERIENCE_FLOOR, formatDateFR, parisDateTime } from '@/lib/utils';
@@ -153,6 +154,10 @@ const BlogArticle = () => {
                       <a href={readingLink.href} target="_blank" rel="noopener" className="btn btn-outline btn-sm">
                         <BookOpen className="h-4 w-4" aria-hidden="true" /> {readingLink.label} ↗
                       </a>
+                    </div>
+                    <div className="assistant-links mt-4">
+                      <AssistantLink mode="test_oral" />
+                      <AssistantLink>Une question sur ce sujet ? Demandez à l'assistant</AssistantLink>
                     </div>
                     {relatedTopics.length > 0 && (
                       <div className="mt-6 border-t border-ink/10 pt-5">
